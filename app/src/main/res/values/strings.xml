@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">菜鱼</string>
+    <string name="module_desc">闲鱼/菜鸟任务奖励自动化：钓闲鱼币、收菜鸟裹酱、地图寻宝、勋章/碎片/金豆商店到点抢购</string>
+    <string name="app_version">v1.3.0</string>
+</resources>
