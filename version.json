@@ -1,0 +1,6 @@
+{
+  "latest": "1.2.2",
+  "url": "https://github.com/Lotuszn/piggyhand-fish/releases/latest",
+  "cnUrl": "https://gitee.com/lotuszn/piggyhand-fish/releases",
+  "notes": "v1.2.2 更新：兑换助手真身接口修复（礼品店/兑好礼/抢兑列表直连 pointbank.shoppingmall 系列，不再全失败）+ 闲鱼滑块验证自动过（弹出即自动拖动，30 秒兜底手动）+ 拉取失败提示拆分（闲鱼没跑 vs 模板没学会分开提示）"
+}
