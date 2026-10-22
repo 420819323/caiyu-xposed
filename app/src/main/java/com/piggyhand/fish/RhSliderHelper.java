@@ -1,0 +1,365 @@
+package com.piggyhand.fish;
+
+import android.app.Activity;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.InputDevice;
+import android.view.MotionEvent;
+
+import de.robv.android.xposed.XC_MethodHook;
+import de.robv.android.xposed.XposedBridge;
+import de.robv.android.xposed.XposedHelpers;
+
+/**
+ * v1.2.2 闲鱼滑块自动过验证：
+ * 阿里系滑块（mosgram/nocaptcha/nc）本质是弹出 H5 WebView 容器。方案（无 root、无 UiAutomation 依赖）：
+ *  1) hook android.webkit.WebView.loadUrl + com.tencent.smtt.sdk.WebView.loadUrl（X5 兜底）
+ *     —— URL 命中 punish/captcha/nc → 进入 30s 观察窗；
+ *  2) 每 700ms 扫前台 Activity 视树找 WebView，URL 命中即往里钻：
+ *     a) JS 层：main + 同源 iframe 里找 .btn_slide / #nc_1_n1z，取调度矩形；
+ *        若 window.nc.verify 存在直接调（新版 nc 自带自动化轨道动画）；
+ *     b) 原生层：按 JS 返回的 css 矩形 → view 像素缩放（wv.width / clientWidth），
+ *        dispatchTouchEvent 造一段 22 步的拟人滑动轨迹（起点/终点带随机抖动）。
+ *  3) 25s 未过 → 停手打日志（不吞验证框，用户手动滑兜底）。
+ */
+public final class RhSliderHelper {
+
+    private RhSliderHelper() {}
+
+    private static volatile boolean armed = false;
+    private static volatile boolean watching = false;
+    private static volatile long startedAt = 0L;
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+
+    /** 已尝试 poke 次数（>4 则本窗口放弃，等用户） */
+    private static volatile int pokes = 0;
+
+    public static void hook(ClassLoader cl, Context appCtx) {
+        if (armed) return;
+        armed = true;
+        // 系统 WebView
+        try {
+            Class<?> wv = android.webkit.WebView.class;
+            XposedBridge.hookAllMethods(wv, "loadUrl", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) {
+                    onUrl(String.valueOf(param.args[0]));
+                }
+            });
+        } catch (Throwable t) {
+            log("[slider] system webview hook FAILED: " + t);
+        }
+        // X5 兼容（闲鱼国内包内含腾讯 X5 的可能性）
+        try {
+            Class<?> x5 = XposedHelpers.findClass("com.tencent.smtt.sdk.WebView", cl);
+            XposedBridge.hookAllMethods(x5, "loadUrl", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) {
+                    onUrl(String.valueOf(param.args[0]));
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+        log("[slider] webview hooks armed");
+    }
+
+    private static void onUrl(String url) {
+        try {
+            if (url == null || url.length() < 4) return;
+            if (url.contains("punish") || url.contains("captcha") || url.contains("nocaptcha")
+                    || url.contains("x5validate") || url.contains("/nc/")
+                    || url.contains("aliyuncs") && url.contains("verify")
+                    || url.contains("mosgram")) {
+                if (!watching) {
+                    log("[slider] captcha webview detected: " + url);
+                    startWatch();
+                } else {
+                    startedAt = System.currentTimeMillis(); // 网址刷新时刷新观察窗
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void startWatch() {
+        watching = true;
+        pokes = 0;
+        startedAt = System.currentTimeMillis();
+        MAIN.removeCallbacks(WATCH_RUN);
+        MAIN.postDelayed(WATCH_RUN, 900);
+    }
+
+    private static final Runnable WATCH_RUN = new Runnable() {
+        @Override public void run() {
+            if (!watching) return;
+            try {
+                if (System.currentTimeMillis() - startedAt > 30000L || pokes > 4) {
+                    log("[slider] watchdog done (pokes=" + pokes + "), leave to user");
+                    watching = false;
+                    return;
+                }
+                boolean poked = tryPoke();
+                if (poked) {
+                    pokes++;
+                    MAIN.postDelayed(this, 2500);  // 等 nc 上报轨迹后复查是否仍弹框
+                } else {
+                    MAIN.postDelayed(this, 700);   // 没找到，继续扫
+                }
+            } catch (Throwable t) {
+                watching = false;
+                log("[slider] watch err " + t);
+            }
+        }
+    };
+
+    private static boolean tryPoke() {
+        Activity act = currentForegroundActivity();
+        if (act == null) return false;
+        return scanAndPoke(act.getWindow().getDecorView(), 0);
+    }
+
+    /** ActivityThread.mActivities 里找当前未 paused 的 Activity（Xposed 进程内反射） */
+    private static Activity currentForegroundActivity() {
+        try {
+            Object at = XposedHelpers.callStaticMethod(
+                    XposedHelpers.findClass("android.app.ActivityThread", Activity.class.getClassLoader()),
+                    "currentActivityThread");
+            Object table = at == null ? null : XposedHelpers.getObjectField(at, "mActivities");
+            if (!(table instanceof java.util.Map)) return null;
+            for (Object v : ((java.util.Map<?, ?>) table).values()) {
+                try {
+                    Object r = XposedHelpers.getObjectField(v, "activity");
+                    if (r == null) continue;
+                    Object fin = XposedHelpers.getObjectField(r, "mFinished");
+                    Object pau = XposedHelpers.getObjectField(v, "paused");
+                    if (Boolean.TRUE.equals(fin)) continue;
+                    if (Boolean.TRUE.equals(pau)) continue;
+                    return (Activity) r;
+                } catch (Throwable ignored) {
+                }
+            }
+            return null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static boolean scanAndPoke(View v, int depth) {
+        if (depth > 16 || v == null) return false;
+        try {
+            String cls = v.getClass().getName();
+            boolean isWeb = v instanceof android.webkit.WebView
+                    || cls.contains("WebView") || cls.contains("webview")
+                    || cls.contains("smtt.sdk");
+            if (isWeb) {
+                String u = "";
+                try {
+                    Object url = XposedHelpers.callMethod(v, "getUrl");
+                    u = url == null ? "" : String.valueOf(url);
+                } catch (Throwable ignored) {
+                }
+                if (u.contains("punish") || u.contains("captcha") || u.contains("nocaptcha")
+                        || u.contains("x5validate") || u.contains("/nc/")
+                        || u.contains("mosgram") || u.contains("aliyun")) {
+                    log("[slider] found captcha webview, url=" + u);
+                    return pokeWebView(v);
+                }
+            }
+            if (v instanceof ViewGroup || cls.contains("Layout")) {
+                ViewGroup g = (ViewGroup) v;
+                for (int i = 0; i < g.getChildCount(); i++) {
+                    if (scanAndPoke(g.getChildAt(i), depth + 1)) return true;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
+    /** 1) JS 找滑块 tnfy 位置（main + 同源 iframes）→ 2) 原生 MotionEvent 拖轨 */
+    private static final String JS_PROBE =
+            "javascript:(function(){"
+            + "var find=function(doc){"
+            + " var sel=['#nc_1_n1z','.btn_slide','#nc_1_n1t .btn_slide','[data-nc-role=\"slider-btn\"]',"
+            + "'.nc-lang-cnt','#nocaptcha .nc-container','#aliyunCaptcha-sliding'];"
+            + " for(var i=0;i<sel.length;i++){var e=doc.querySelector(sel[i]);"
+            + "  if(e && e.getBoundingClientRect){var r=e.getBoundingClientRect();"
+            + "   if(r.width>10 && r.height>10){"
+            + "    var track=e.parentElement?e.parentElement.getBoundingClientRect():r;"
+            + "    return {x:r.left+doc.defaultView.pageXOffset,y:r.top+doc.defaultView.pageYOffset,"
+            + "     w:r.width,h:r.height,vw:doc.documentElement.clientWidth,vh:doc.documentElement.clientHeight,"
+            + "     tx:track.left+doc.defaultView.pageXOffset,tw:track.width};}"
+            + "  }} return null;};"
+            + " var hit=find(document);"
+            + " if(!hit){var fs=document.querySelectorAll('iframe');"
+            + "  for(var j=0;j<fs.length;j++){try{var d=fs[j].contentDocument;"
+            + "   if(d){hit=find(d); if(hit) break;}}catch(e){}}}"
+            + " if(!hit){try{var nc=window.nc||window.___nc||window.NCApp;"
+            + "  if(nc&&nc.verify){nc.verify(function(){});return 'nc-called';}}catch(e){}}"
+            + " return hit?JSON.stringify(hit):'none';})()";
+
+    /** 灵活版 dispatch：既有 android.webkit.WebView 也有 X5，统一反射 */
+    private static boolean pokeWebView(final View wv) {
+        try {
+            MHandle.cb = new MCallback() {
+                @Override public void onProbe(String json) {
+                    try {
+                        log("[slider] probe=" + json);
+                        if (json == null || json.startsWith("none") || json.startsWith("nc-called")
+                                || json.startsWith("e:")) return;
+                        applySwipe(wv, json);
+                    } catch (Throwable t) {
+                        log("[slider] apply err " + t);
+                    }
+                }
+            };
+            // 切回 UI 线程执行 evaluateJavascript
+            wv.post(new Runnable() {
+                @Override public void run() {
+                    try {
+                        MHandle.eval(wv, JS_PROBE);
+                    } catch (Throwable t) {
+                        log("[slider] eval err " + t);
+                    }
+                }
+            });
+            return true;
+        } catch (Throwable t) {
+            log("[slider] poke err " + t);
+            return false;
+        }
+    }
+
+    private interface MCallback { void onProbe(String json); }
+
+    /** 反射进程间兼容的 WebView 助手：android.webkit / 腾讯 X5 双轨 */
+    private static final class MHandle {
+        static volatile MCallback cb;
+        static void eval(View wv, String js) throws Throwable {
+            String cls = wv.getClass().getName();
+            if (cls.contains("smtt")) {
+                // X5: evaluateJavascript(String, ValueCallback)
+                try {
+                    java.lang.reflect.Method m = wv.getClass()
+                            .getMethod("evaluateJavascript", String.class, Class.forName("com.tencent.smtt.sdk.ValueCallback"));
+                    m.invoke(wv, js, proxyX5Callback());
+                } catch (Throwable t) {
+                    // 兜底仍走 loadUrl（回调丢但结果会写进 page）
+                    java.lang.reflect.Method m2 = wv.getClass().getMethod("loadUrl", String.class);
+                    m2.invoke(wv, js);
+                }
+            } else {
+                String r = (String) wv.getClass()
+                        .getMethod("evaluateJavascript", String.class,
+                                Class.forName("android.webkit.ValueCallback"))
+                        .invoke(wv, js, proxyWebCallback());
+                if (r != null && cb != null) cb.onProbe(r);
+            }
+        }
+        private static Object proxyWebCallback() {
+            try {
+                Class<?> cbCls = Class.forName("android.webkit.ValueCallback");
+                return java.lang.reflect.Proxy.newProxyInstance(
+                        cbCls.getClassLoader(), new Class<?>[]{cbCls},
+                        new java.lang.reflect.InvocationHandler() {
+                            @Override public Object invoke(Object p, java.lang.reflect.Method m, Object[] a) {
+                                if (a != null && a.length > 0 && a[0] instanceof String && cb != null) {
+                                    cb.onProbe((String) a[0]);
+                                }
+                                return null;
+                            }
+                        });
+            } catch (Throwable t) {
+                return null;
+            }
+        }
+        private static Object proxyX5Callback() {
+            try {
+                Class<?> cbCls = Class.forName("com.tencent.smtt.sdk.ValueCallback");
+                return java.lang.reflect.Proxy.newProxyInstance(
+                        cbCls.getClassLoader(), new Class<?>[]{cbCls},
+                        new java.lang.reflect.InvocationHandler() {
+                            @Override public Object invoke(Object p, java.lang.reflect.Method m, Object[] a) {
+                                if (a != null && a.length > 0 && a[0] instanceof String && cb != null) {
+                                    cb.onProbe((String) a[0]);
+                                }
+                                return null;
+                            }
+                        });
+            } catch (Throwable t) {
+                return null;
+            }
+        }
+    }
+
+    /** css 局部矩形 → view 像素化 + 22 步拟人滑动轨（含速度起伏 + 落点抖动） */
+    private static void applySwipe(View wv, String json) {
+        try {
+            org.json.JSONObject j = new org.json.JSONObject(trimResp(json));
+            float viewW = wv.getWidth() > 0 ? wv.getWidth() : j.getInt("vw");
+            float scale = viewW / j.getInt("vw");
+            float bx = j.getInt("x") * scale + j.getInt("w") * scale * 0.5f;
+            float by = (j.getInt("y") * scale) + (j.getInt("h") * scale * 0.5f);
+            float ex = j.getInt("tx") * scale + j.getInt("tw") * scale * 0.92f;  // 终点回缩 8% 匀速带感稳妥
+
+            long base = android.os.SystemClock.uptimeMillis();
+            MotionEvent down = MotionEvent.obtain(base, base, MotionEvent.ACTION_DOWN, bx, by, 0);
+            down.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+            wv.dispatchTouchEvent(down);
+            down.recycle();
+            int steps = 22;
+            float lastX = bx, lastY = by;
+            float ty = by + (float) (Math.random() * 3 - 1.5); // 终点 y 轻抖
+            for (int i = 1; i <= steps; i++) {
+                // 速度起伏：先快后慢再缓势
+                float prog = (float) i / steps;
+                float eased = prog < 0.35f ? prog * 1.7f : 0.595f + (prog - 0.35f) * 0.62f;
+                if (eased > 1f) eased = 1f;
+                float x = bx + (ex - bx) * eased + (float) (Math.random() * 2 - 1); // 起点抖动，越接近尾自然减少
+                float y = by + (ty - by) * eased + (float) (Math.random() * 2 - 1);
+                long t = base + (long) (620.0 * prog);
+                MotionEvent mv = MotionEvent.obtain(base, t, MotionEvent.ACTION_MOVE, x, y, 0);
+                mv.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+                wv.dispatchTouchEvent(mv);
+                mv.recycle();
+                lastX = x; lastY = y;
+            }
+            MotionEvent up = MotionEvent.obtain(base, base + 640,
+                    MotionEvent.ACTION_UP, lastX, lastY, 0);
+            up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+            wv.dispatchTouchEvent(up);
+            up.recycle();
+            log("[slider] native swipe injected (" + (int) bx + "," + (int) by + " -> " + (int) lastX + "," + (int) lastY + ")");
+        } catch (Throwable t) {
+            log("[slider] applySwipe err " + t);
+        }
+    }
+
+    private static String trimResp(String s) {
+        try {
+            if (s == null) return "{}";
+            String t = s.trim();
+            if (t.startsWith("\"") && t.endsWith("\"") && t.length() >= 2) {
+                t = t.substring(1, t.length() - 1)
+                        .replace("\\\"", "\"").replace("\\\\", "\\");
+            }
+            int b = t.indexOf('{');
+            int e = t.lastIndexOf('}');
+            if (b >= 0 && e > b) t = t.substring(b, e + 1);
+            return t;
+        } catch (Throwable tt) {
+            return "{}";
+        }
+    }
+
+    private static void log(String msg) {
+        try {
+            XposedBridge.log("[RewardHook] " + msg);
+        } catch (Throwable ignored) {
+        }
+        RhFileLog.write(msg);
+    }
+}
