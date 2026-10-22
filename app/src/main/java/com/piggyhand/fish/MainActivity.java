@@ -1,0 +1,2591 @@
+package com.piggyhand.fish;
+
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * 模块主界面（液态玻璃亮色版）：
+ * - 三页横滑（主页 / 日志 / 关于）+ 果冻 pill Tab + 贝塞尔缓动视差
+ * - 主页：头卡 / 状态脉冲 / 开始钓鱼 / 功能开关抽屉（LiquidSwitch）/ 间隔分钟制点击填写
+ * - 日志：三通道读钓鱼报告（直读 / socket / su，全失败时逐通道诊断），钓鱼触发走 socket RUN
+ * - 关于：GitHub 更新检查（有新版本红点 + 副标题，无则隐藏副标题自动居中）
+ * - 配置即改即存（SharedPreferences），重启闲鱼生效
+ */
+public class MainActivity extends Activity {
+
+    private static final String ACTION_MTOP_CALL = "com.piggyhand.fish.MTOP_CALL";
+    private static final String ACTION_RESULT = "com.piggyhand.fish.RESULT";
+    private static final String FISH_PKG = "com.taobao.idlefish";
+    private static final String RELEASES_URL =
+            "https://github.com/Lotuszn/piggyhand-fish/releases/latest";
+    private static final String GITEE_RELEASES_URL =
+            "https://gitee.com/lotuszn/piggyhand-fish/releases";
+    private static final String PAN_URL =
+            "https://1827807734.share.123pan.cn/123pan/5faujv-budcH?pwd=iHLf";
+    private static final String COOLAPK_URL = "https://www.coolapk.com/u/2206962";
+
+    /* 导航 */
+    private ViewGroup track;
+    private View pagesWrap;
+    private View pill;
+    private LinearLayout tabHome, tabLog, tabAbout;
+    private ImageView[] tabIcons;
+    private TextView[] tabLabels;
+    private int cur = 0;
+    private boolean pillReady = false;
+
+    /* 控件 */
+    private TextView tvVersion, tvStatus, tvStatusMeta, tvReport, tvGhSub, tvGhVal, tvLspState, tvRootState, tvCoinToday;
+    /** 头卡同步循环：前台每 10s 重读差分日志（引擎采集 60s 周期，显示滞后 ≤10s），onPause 停 */
+    private Handler coinUiHandler;
+    private Runnable coinUiLoop;
+    private volatile boolean coinRefreshing = false;
+    private View dotNew, dotOk, pulseHalo, scoutArgs, rowUpdate, rowCoolapk;
+    private View drawerHead, drawerContent;
+    private TextView tvDrawerArrow;
+    private boolean drawerOpen = true;
+    private View drawerHead2, drawerContent2;
+    private TextView tvDrawerArrow2;
+    private boolean drawerOpen2 = true;
+    private View drawerHead3, drawerContent3;
+    private TextView tvDrawerArrow3;
+    /** 🎒 背包功能第三个折叠面板状态 */
+    private boolean drawerOpen3 = true;
+    /** 🎁 兑换助手（v1.2.0）第四个折叠面板 */
+    private View drawerHead4, drawerContent4;
+    private TextView tvDrawerArrow4;
+    private boolean drawerOpen4 = true;
+    /** 抽屉动画互斥标记（true=动画进行中忽略点击） */
+    private final java.util.concurrent.atomic.AtomicBoolean drawerBusy = new java.util.concurrent.atomic.AtomicBoolean(false);
+    private final java.util.concurrent.atomic.AtomicBoolean drawerBusy2 = new java.util.concurrent.atomic.AtomicBoolean(false);
+    private final java.util.concurrent.atomic.AtomicBoolean drawerBusy3 = new java.util.concurrent.atomic.AtomicBoolean(false);
+    private final java.util.concurrent.atomic.AtomicBoolean drawerBusy4 = new java.util.concurrent.atomic.AtomicBoolean(false);
+    private View linkPicker; // 下载渠道选择弹层（非空 = 正在显示）
+    private LiquidSwitch swAutoRun, swMtop, swAds, swScout, swPolish, swToast, swFishMedia, swPondTask, swNoChatSwipe;
+    // v1.2.1 直达开关：每日签到 / 跳格子掷骰 / 后台守护
+    private LiquidSwitch swSignIn, swMapRoll, swGuard;
+    // 🎒 背包自动使用：6 道具行（输入框+开关）
+    private android.widget.EditText etBagLuck, etBag8, etBag12, etBagRocket, etBagDouble, etBagGgk;
+    private LiquidSwitch swBagLuck, swBag8, swBag12, swBagRocket, swBagDouble, swBagGgk;
+    private EditText etPattern, etMax;
+    private Button btnRun, btnRefresh, btnExportLog;
+
+    private boolean dirty = false;
+    private boolean logLoaded = false;
+    // v1.2.1 日志缓存：最近一次成功读到的报告（全通道失败时兜底展示，解决"进去看不到内容"）
+    private String lastReportCache = null;
+    private String lastReportVia = null;
+    private long lastReportAt = 0L;
+    private boolean updateCheckFailed = false;
+
+    private final BroadcastReceiver resultReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent intent) {
+            String report = intent.getStringExtra("report");
+            if (tvReport == null) return;
+            tvReport.setText(report == null || report.trim().isEmpty()
+                    ? "暂无钓鱼记录（先跑一轮）" : report);
+        }
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        // 亮色状态栏 / 导航栏，与 blob 背景衔接
+        getWindow().setStatusBarColor(0xFFFDF3E3);
+        getWindow().setNavigationBarColor(0xFFF2F4F8);
+        getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+
+        setContentView(R.layout.activity_main);
+
+        track = findViewById(R.id.track);
+        pagesWrap = findViewById(R.id.pagesWrap);
+        pill = findViewById(R.id.pill);
+        tabHome = findViewById(R.id.tabHome);
+        tabLog = findViewById(R.id.tabLog);
+        tabAbout = findViewById(R.id.tabAbout);
+        tabIcons = new ImageView[]{findViewById(R.id.ivTabHome), findViewById(R.id.ivTabLog), findViewById(R.id.ivTabAbout)};
+        tabLabels = new TextView[]{findViewById(R.id.tvTabHome), findViewById(R.id.tvTabLog), findViewById(R.id.tvTabAbout)};
+
+        tvVersion = findViewById(R.id.tvVersion);
+        tvStatus = findViewById(R.id.tvStatus);
+        tvStatusMeta = findViewById(R.id.tvStatusMeta);
+        tvReport = findViewById(R.id.tvReport);
+        tvGhSub = findViewById(R.id.tvGhSub);
+        tvGhVal = findViewById(R.id.tvGhVal);
+        tvLspState = findViewById(R.id.tvLspState);
+        tvRootState = findViewById(R.id.tvRootState);
+        tvCoinToday = findViewById(R.id.tvCoinToday);
+        dotNew = findViewById(R.id.dotNew);
+        dotOk = findViewById(R.id.dotOk);
+        pulseHalo = findViewById(R.id.pulseHalo);
+        scoutArgs = findViewById(R.id.scoutArgs);
+        rowUpdate = findViewById(R.id.rowUpdate);
+        rowCoolapk = findViewById(R.id.rowCoolapk);
+        swAutoRun = findViewById(R.id.swAutoRun);
+        swMtop = findViewById(R.id.swMtop);
+        swAds = findViewById(R.id.swAds);
+        swScout = findViewById(R.id.swScout);
+        swPolish = findViewById(R.id.swPolish);
+        swToast = findViewById(R.id.swToast);
+        swSignIn = findViewById(R.id.swSignIn);
+        swMapRoll = findViewById(R.id.swMapRoll);
+        swGuard = findViewById(R.id.swGuard);
+        drawerHead = findViewById(R.id.drawerHead);
+        drawerContent = findViewById(R.id.drawerContent);
+        tvDrawerArrow = findViewById(R.id.tvDrawerArrow);
+        drawerHead2 = findViewById(R.id.drawerHead2);
+        drawerContent2 = findViewById(R.id.drawerContent2);
+        tvDrawerArrow2 = findViewById(R.id.tvDrawerArrow2);
+        drawerHead3 = findViewById(R.id.drawerHead3);
+        drawerContent3 = findViewById(R.id.drawerContent3);
+        tvDrawerArrow3 = findViewById(R.id.tvDrawerArrow3);
+        swFishMedia = findViewById(R.id.swFishMedia);
+        swPondTask = findViewById(R.id.swPondTask);
+        swNoChatSwipe = findViewById(R.id.swNoChatSwipe);
+        // 🎒 背包功能控件
+        etBagLuck = findViewById(R.id.etBagLuck);       swBagLuck = findViewById(R.id.swBagLuck);
+        etBag8 = findViewById(R.id.etBag8);             swBag8 = findViewById(R.id.swBag8);
+        etBag12 = findViewById(R.id.etBag12);           swBag12 = findViewById(R.id.swBag12);
+        etBagRocket = findViewById(R.id.etBagRocket);   swBagRocket = findViewById(R.id.swBagRocket);
+        etBagDouble = findViewById(R.id.etBagDouble);   swBagDouble = findViewById(R.id.swBagDouble);
+        etBagGgk = findViewById(R.id.etBagGgk);         swBagGgk = findViewById(R.id.swBagGgk);
+        // 鱼塘任务副标题：「未完善，谨慎开启」染红（8 字符，span 前后含逗号）
+        android.widget.TextView tvPondWarn = findViewById(R.id.tvPondWarn);
+        String pw = tvPondWarn.getText().toString();
+        android.text.SpannableString pwSs = new android.text.SpannableString(pw);
+        int pwIdx = pw.indexOf("未完善，谨慎开启");
+        if (pwIdx >= 0) {
+            pwSs.setSpan(new android.text.style.ForegroundColorSpan(0xFFE53935),
+                    pwIdx, pwIdx + 8, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            tvPondWarn.setText(pwSs);
+        }
+        etPattern = findViewById(R.id.etPattern);
+        etMax = findViewById(R.id.etMax);
+        btnRun = findViewById(R.id.btnRun);
+        btnRefresh = findViewById(R.id.btnRefresh);
+        btnExportLog = findViewById(R.id.btnExportLog);
+
+        // v1.3.0 功能矩阵（全部新功能归纳首页）
+        LinearLayout funcMatrix = findViewById(R.id.funcMatrix);
+        if (funcMatrix != null) RhUiMatrix.build(this, funcMatrix);
+
+        // 版本号
+        String ver = UpdateChecker.currentVersion(this);
+        tvVersion.setText("v" + ver + " · LSPosed");
+        tvGhVal.setText("v" + ver + " ›");
+
+        // 模块启用状态：读自身 SharedPreferences（不得调 ConfigManager.load——
+        // 它内部用 XSharedPreferences/XposedBridge，模块自身进程无 Xposed 环境会闪退）
+        JSONObject cfg = currentConfig();
+        boolean enabled = cfg.optBoolean("enabled", true);
+        tvStatus.setText(enabled ? "引擎运行中" : "模块未启用 · 请在 LSPosed 中启用");
+        tvStatus.setTextColor(enabled ? 0xFF17181C : 0xFFB35F00);
+        // 间隔分钟制（2026-10-19 UI 改版）：新键 autoRunIntervalMin，旧键 autoRunIntervalHours 兼容换算
+        int mins = cfg.optInt("autoRunIntervalMin", -1);
+        if (mins < 0) mins = cfg.optInt("autoRunIntervalHours", 4) * 60;
+        mins = Math.min(1440, Math.max(0, mins));
+        tvStatusMeta.setText("自动间隔 " + mins + " 分钟 ▾");
+
+        // ===== 开关初始态（静默，不触发持久化） =====
+        swAutoRun.setOnSilent(cfg.optBoolean("autoRun", true));
+        swMtop.setOnSilent(cfg.optBoolean("mtopHook", true));
+        swAds.setOnSilent(cfg.optBoolean("adSdkPresets", true));
+        swScout.setOnSilent(true); // 侦察模式 UI 已隐藏：功能保持默认开启
+        swPolish.setOnSilent(cfg.optBoolean("polish", true));
+        swToast.setOnSilent(cfg.optBoolean("toastNotify", true));
+        swSignIn.setOnSilent(cfg.optBoolean("signInOn", true));
+        swMapRoll.setOnSilent(cfg.optBoolean("mapRollOn", true));
+        swGuard.setOnSilent(cfg.optBoolean("guard", true));
+        scoutArgs.setVisibility(View.GONE); // 恒隐藏
+        etMax.setText("400");
+
+        // ===== 开关监听：即改即存 =====
+        swAutoRun.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put("autoRun", on); }
+        });
+        swMtop.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put("mtopHook", on); }
+        });
+        swAds.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put("adSdkPresets", on); }
+        });
+        swScout.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override
+            public void onToggle(boolean on) {
+                // 侦察模式 UI 已隐藏：开关不再可操作，保持恒开（此监听为视图隐藏后的死代码，兜底恒写 true）
+                put("scout", true);
+                scoutArgs.setVisibility(View.GONE);
+            }
+        });
+        swPolish.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put("polish", on); }
+        });
+        swToast.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put("toastNotify", on); }
+        });
+        // v1.2.1 每日签到开关（FishTaskAuto 默认读 signInOn）
+        swSignIn.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put("signInOn", on); }
+        });
+        // v1.2.1 跳格子掷骰开关（FishTaskAuto 默认读 mapRollOn）
+        swMapRoll.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put("mapRollOn", on); }
+        });
+        // v1.2.1 后台守护开关：开启=守护服务每 guardIntervalMin 分钟 PING 闲鱼，失活自动拉起（root 静默启动）
+        swGuard.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) {
+                put("guard", on);
+                RhGuardService.setGuard(MainActivity.this, on);
+            }
+        });
+        // 🎣 无水印保存总开关（强化功能抽屉；RhFishFloat.hook 时读 fishMedia）
+        swFishMedia.setOnSilent(cfg.optBoolean("fishMedia", true));
+        swFishMedia.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put("fishMedia", on); }
+        });
+        // 🐟 鱼塘任务开关：开启=打开闲鱼自动跑一次（RhPondTask.autoRunDaily 读 pond）
+        swPondTask.setOnSilent(cfg.optBoolean("pond", true));
+        swPondTask.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put("pond", on); }
+        });
+        // 💬 禁止聊天左滑：禁用聊天页左滑进对方主页手势（RhChatHook 60s 热读 noChatSwipe）
+        swNoChatSwipe.setOnSilent(cfg.optBoolean("noChatSwipe", false));
+        swNoChatSwipe.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put("noChatSwipe", on); }
+        });
+        // 🎒 背包自动使用：初始态 + 绑定（数量 0=全部用光，>0=保留该数量；开关打开立即执行一轮）
+        installBag(cfg, etBagLuck, swBagLuck, "bagLuckOn", "bagLuckNum", "好运骰");
+        installBag(cfg, etBag8, swBag8, "bag8On", "bag8Num", "八面骰");
+        installBag(cfg, etBag12, swBag12, "bag12On", "bag12Num", "十二面骰");
+        installBag(cfg, etBagRocket, swBagRocket, "bagRocketOn", "bagRocketNum", "火箭骰子");
+        installBag(cfg, etBagDouble, swBagDouble, "bagDoubleOn", "bagDoubleNum", "双倍骰子");
+        installBag(cfg, etBagGgk, swBagGgk, "bagGgkOn", "bagGgkNum", "刮刮卡");
+        // 🐟 鱼塘任务：触发闲鱼进程内 RhPondTask（AWARD 批量领+签到气泡），报告弹窗
+        findViewById(R.id.rowPondTask).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(MainActivity.this, "🐟 已触发鱼塘任务引擎…", Toast.LENGTH_SHORT).show();
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        final String kick = socketCmd("POND");
+                        if (kick == null || kick.length() == 0) {
+                            runUi(new Runnable() {
+                                @Override public void run() {
+                                    Toast.makeText(MainActivity.this,
+                                            "触发失败：闲鱼未运行或 socket 不通", Toast.LENGTH_LONG).show();
+                                }
+                            });
+                            return;
+                        }
+                        // 引擎后台跑（列表+逐个领奖），轮询等报告生成（最多 40s）
+                        String report = null;
+                        for (int i = 0; i < 20; i++) {
+                            try { Thread.sleep(2000); } catch (InterruptedException ignored) { }
+                            String r = socketCmd("POND_REPORT");
+                            if (r != null && r.contains("鱼塘任务报告")) { report = r; break; }
+                        }
+                        final String rep = report;
+                        runUi(new Runnable() {
+                            @Override public void run() {
+                                showPondReport(rep);
+                            }
+                        });
+                    }
+                }, "rh-pond-ui").start();
+            }
+        });
+
+        // ===== 功能开关抽屉：点击展开/收起（高度+透明度动画） =====
+        drawerHead.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (drawerBusy.get()) return; // 动画中忽略连点
+                drawerOpen = !drawerOpen;
+                // 实心三角 ▼：收起 -90°（指向右），展开 0°（指向下），与抽屉动画同步
+                tvDrawerArrow.animate().rotation(drawerOpen ? 0f : -90f)
+                        .setDuration(drawerOpen ? 260 : 200).start();
+                animateDrawer((ViewGroup) drawerContent, drawerOpen, drawerBusy);
+            }
+        });
+
+        // ===== 强化功能抽屉：同款连体折叠 =====
+        drawerHead2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (drawerBusy2.get()) return;
+                drawerOpen2 = !drawerOpen2;
+                tvDrawerArrow2.animate().rotation(drawerOpen2 ? 0f : -90f)
+                        .setDuration(drawerOpen2 ? 260 : 200).start();
+                animateDrawer((ViewGroup) drawerContent2, drawerOpen2, drawerBusy2);
+            }
+        });
+
+        // ===== 🎒 背包功能抽屉：第三个连体折叠 =====
+        drawerHead3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (drawerBusy3.get()) return;
+                drawerOpen3 = !drawerOpen3;
+                tvDrawerArrow3.animate().rotation(drawerOpen3 ? 0f : -90f)
+                        .setDuration(drawerOpen3 ? 260 : 200).start();
+                animateDrawer((ViewGroup) drawerContent3, drawerOpen3, drawerBusy3);
+            }
+        });
+
+        // ===== 🎁 兑换助手抽屉（v1.2.0）：第四个连体折叠，内容 Java 动态构建 =====
+        drawerHead4 = findViewById(R.id.drawerHead4);
+        drawerContent4 = findViewById(R.id.drawerContent4);
+        tvDrawerArrow4 = findViewById(R.id.tvDrawerArrow4);
+        drawerHead4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (drawerBusy4.get()) return;
+                drawerOpen4 = !drawerOpen4;
+                tvDrawerArrow4.animate().rotation(drawerOpen4 ? 0f : -90f)
+                        .setDuration(drawerOpen4 ? 260 : 200).start();
+                animateDrawer((ViewGroup) drawerContent4, drawerOpen4, drawerBusy4);
+            }
+        });
+        buildExchDrawer(cfg);
+
+        // ===== 自动间隔：点击弹输入卡（分钟制 0-1440） =====
+        tvStatusMeta.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                askInterval();
+            }
+        });
+
+        // ===== 开始钓鱼：socket 直触发引擎（MIUI 拦跨 App 广播，旧广播通道已废弃）=====
+        btnRun.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                btnRun.setText("触发中…");
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        final String resp = socketCmd("RUN");
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                boolean ok = resp != null && resp.contains("OK");
+                                btnRun.setText(ok ? "已触发 · 闲鱼内执行中…" : "未连通 · 打开闲鱼后重试");
+                                Toast.makeText(MainActivity.this,
+                                        ok ? "引擎已启动，钓鱼进行中，完成后通知栏推送"
+                                                : "socket 未连通：请先打开闲鱼（引擎随进程加载），再点开始钓鱼",
+                                        Toast.LENGTH_LONG).show();
+                                if (!ok) {
+                                    // 兜底：su 后台拉起闲鱼（不弹前台），进程起来引擎自动加载
+                                    new Thread(new Runnable() {
+                                        @Override public void run() {
+                                            boolean pulledB = false;
+                                            try {
+                                                Process p = Runtime.getRuntime().exec(new String[]{"su", "-c",
+                                                        "monkey -p " + FISH_PKG + " -c android.intent.category.LAUNCHER 1"});
+                                                pulledB = p.waitFor(10, java.util.concurrent.TimeUnit.SECONDS);
+                                                Thread.sleep(1200);
+                                                Runtime.getRuntime().exec(new String[]{"su", "-c", "input keyevent KEYCODE_HOME"});
+                                                p.destroy();
+                                            } catch (Throwable ignored) { }
+                                            final boolean pulled = pulledB;
+                                            runOnUiThread(new Runnable() {
+                                                @Override public void run() {
+                                                    Toast.makeText(MainActivity.this, pulled
+                                                            ? "已后台拉起闲鱼，约 40 秒后引擎就绪，再点一次开始钓鱼"
+                                                            : "拉起失败：请手动打开闲鱼后重试", Toast.LENGTH_LONG).show();
+                                                }
+                                            });
+                                        }
+                                    }, "rh-bg-pull").start();
+                                }
+                                btnRun.postDelayed(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        btnRun.setText("开始钓鱼");
+                                    }
+                                }, 5000);
+                            }
+                        });
+                    }
+                }, "rh-run-cmd").start();
+            }
+        });
+
+        // ===== 刷新报告 =====
+        btnRefresh.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                refreshLog();
+            }
+        });
+        // ===== v1.3.0 日志分类切换：钓鱼（闲鱼）/ 收菜（菜鸟） =====
+        final TextView segFish = findViewById(R.id.segLogFish);
+        final TextView segCainiao = findViewById(R.id.segLogCainiao);
+        if (segFish != null && segCainiao != null) {
+            View.OnClickListener segClick = new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    boolean cainiao = v.getId() == R.id.segLogCainiao;
+                    logKind = cainiao ? "cainiao" : "fish";
+                    segFish.setBackground(cainiao ? null : getDrawable(R.drawable.bg_glass_pill));
+                    segCainiao.setBackground(cainiao ? getDrawable(R.drawable.bg_glass_pill) : null);
+                    segFish.setTextColor(cainiao ? 0xFF8A8B92 : 0xFFB35F00);
+                    segFish.setTypeface(cainiao ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+                    segCainiao.setTextColor(cainiao ? 0xFFB35F00 : 0xFF8A8B92);
+                    segCainiao.setTypeface(cainiao ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                    refreshLog();
+                }
+            };
+            segFish.setOnClickListener(segClick);
+            segCainiao.setOnClickListener(segClick);
+        }
+        // 导出小猪手运行日志（B 类）：su cp 当天 files 运行日志到 sd 卡根目录 xiaozhushou日期.log
+        btnExportLog.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                exportRunLog();
+            }
+        });
+
+        // ===== 版本更新行点击：检查失败 → 重试检查；否则弹出下载渠道选择 =====
+        rowUpdate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (updateCheckFailed) {
+                    checkUpdate();
+                    return;
+                }
+                showDownloadPicker();
+            }
+        });
+
+        // ===== 酷安行点击 → 作者主页：优先直拉酷安 App（免 MIUI 关联启动确认），未装则浏览器 =====
+        rowCoolapk.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent cool = new Intent(Intent.ACTION_VIEW, Uri.parse(COOLAPK_URL));
+                cool.setPackage("com.coolapk.market");
+                try {
+                    startActivity(cool);
+                    return;
+                } catch (Throwable ignored) {
+                }
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(COOLAPK_URL)));
+                } catch (Throwable t) {
+                    Toast.makeText(MainActivity.this, "无可用浏览器", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        // ===== Tab 切换 =====
+        View.OnClickListener tl0 = new View.OnClickListener() {
+            @Override public void onClick(View v) { setIndex(0); }
+        };
+        View.OnClickListener tl1 = new View.OnClickListener() {
+            @Override public void onClick(View v) { setIndex(1); }
+        };
+        View.OnClickListener tl2 = new View.OnClickListener() {
+            @Override public void onClick(View v) { setIndex(2); }
+        };
+        tabHome.setOnClickListener(tl0);
+        tabLog.setOnClickListener(tl1);
+        tabAbout.setOnClickListener(tl2);
+        setTabVisual(0, true);
+        setTabVisual(1, false);
+        setTabVisual(2, false);
+
+        // 状态脉冲光环
+        startPulse();
+
+        // pill 定位 + 页面初始偏移（等布局完成）
+        tabHome.post(new Runnable() {
+            @Override
+            public void run() {
+                final float w = pagesWrap.getWidth();
+                for (int i = 0; i < track.getChildCount(); i++) {
+                    track.getChildAt(i).setTranslationX(i * w);
+                }
+                placePill(0, false);
+                pillReady = true;
+            }
+        });
+
+        // 接收引擎回传的报告
+        IntentFilter f = new IntentFilter(ACTION_RESULT);
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(resultReceiver, f, RECEIVER_EXPORTED);
+        } else {
+            registerReceiver(resultReceiver, f);
+        }
+
+        // 模块状态检测（onResume 统一触发，此处不再重复启动）
+        startStateCheck();
+
+        // v1.2.1 后台守护：Android 13+ 先请求通知权限（前台服务的可见载体），再按开关启动
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                        != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 3001);
+        }
+        RhGuardService.setGuard(this, cfg.optBoolean("guard", true));
+
+        // 延迟检查更新（避免抢首帧渲染）
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                checkUpdate();
+            }
+        }, 700);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // 每次回到前台重检模块状态（闲鱼可能在后台被启停，一次检测会过期误导）
+        startStateCheck();
+        startCoinUiLoop(); // 前台同步：每 10s 重算今日领取，引擎采集写入后最迟 10s 上屏
+    }
+
+    /**
+     * 模块状态检测（异步防 ANR，两线程并行；onCreate / onResume 都会触发）：
+     * - LSPosed 三级判定：① PING 引擎报告服务（最真实：引擎此刻在闲鱼里跑）；
+     *   ② 失败时 su 查 LSPosed 日志留痕（本开机周期模块被加载过 = 已启用，
+     *   覆盖"闲鱼没跑导致引擎不在"的误报——10-17 用户实锤）；③ 均无 = 未激活
+     * - Root = su 试跑（未授权设备首次调用可能触发管理器弹窗，5s 超时判失败）
+     */
+    private void startStateCheck() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                boolean ok = socketCmd("PING") != null;
+                if (!ok) {
+                    // 闲鱼未运行时引擎必然不在——回查 LSPosed 模块日志留痕
+                    String out = suExec("grep -c piggyhand $(ls -t /data/adb/lspd/log/modules_*.log 2>/dev/null | head -1) 2>/dev/null");
+                    ok = parseIntSafe(out) > 0;
+                }
+                final boolean okF = ok;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        tvLspState.setText(okF ? "LSPosed：已激活" : "LSPosed：未激活");
+                        tvLspState.setTextColor(okF ? 0xFF0DB85A : 0xFFD32F2F);
+                    }
+                });
+            }
+        }, "rh-lsp-check").start();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final boolean ok = hasRootAccess();
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        tvRootState.setText(ok ? "Root权限：已激活" : "Root权限：未激活");
+                        tvRootState.setTextColor(ok ? 0xFF0DB85A : 0xFFD32F2F);
+                    }
+                });
+            }
+        }, "rh-root-check").start();
+    }
+
+    /** 前台同步循环：进前台立即刷一轮，之后每 10s 一轮；与引擎 60s 采集周期错频，读到新行即上屏 */
+    private void startCoinUiLoop() {
+        if (coinUiHandler == null) coinUiHandler = new Handler(Looper.getMainLooper());
+        if (coinUiLoop == null) {
+            coinUiLoop = new Runnable() {
+                @Override
+                public void run() {
+                    refreshCoinToday();
+                    coinUiHandler.postDelayed(this, 10000L);
+                }
+            };
+        }
+        coinUiHandler.removeCallbacks(coinUiLoop);
+        refreshCoinToday();
+        coinUiHandler.postDelayed(coinUiLoop, 10000L);
+    }
+
+    private void stopCoinUiLoop() {
+        if (coinUiHandler != null && coinUiLoop != null) coinUiHandler.removeCallbacks(coinUiLoop);
+    }
+
+    /**
+     * 读差分日志重算今日领取并上屏（重入保护：su cat 约 1s，10s 周期不会堆积）。
+     * 一次 su 读「昨日最后一行 + 今日全文」，相邻行差分：涨了累加、跌了（兑换支出）跳过。
+     * 拿不到值不改 UI（保留上次显示），不存在假 0。
+     */
+    private void refreshCoinToday() {
+        if (coinRefreshing) return;
+        coinRefreshing = true;
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                long gain = -1;
+                try {
+                    java.text.SimpleDateFormat df = new java.text.SimpleDateFormat("yyyy.MM.dd", Locale.US);
+                    String today = df.format(new java.util.Date());
+                    String yest = df.format(new java.util.Date(System.currentTimeMillis() - 86400000L));
+                    String dir = "/storage/emulated/0/Android/data/com.taobao.idlefish/files";
+                    String out = suExec("tail -1 '" + dir + "/zhushou_" + yest
+                            + ".log' 2>/dev/null; echo '---RHSEP---'; cat '"
+                            + dir + "/zhushou_" + today + ".log' 2>/dev/null");
+                    if (out != null && out.contains("---RHSEP---")) {
+                        String[] parts = out.split("---RHSEP---", 2);
+                        java.text.SimpleDateFormat tf =
+                                new java.text.SimpleDateFormat("yyyy.MM.dd HH:mm:ss", Locale.US);
+                        ArrayList<long[]> rows = new ArrayList<long[]>();
+                        collectCoinRows(parts[0], tf, rows);
+                        collectCoinRows(parts[1], tf, rows);
+                        java.util.Collections.sort(rows, new Comparator<long[]>() {
+                            @Override
+                            public int compare(long[] a, long[] b) {
+                                return a[0] < b[0] ? -1 : (a[0] > b[0] ? 1 : 0);
+                            }
+                        });
+                        int startIdx = -1;
+                        for (int i = 0; i < rows.size(); i++) {
+                            if (today.equals(df.format(new java.util.Date(rows.get(i)[0])))) {
+                                startIdx = i;
+                                break;
+                            }
+                        }
+                        if (startIdx >= 0) {
+                            gain = 0;
+                            // 基准=今日首行的上一行（即昨日最后一行，跨天衔接）；首日无昨日文件则基准=首行自身
+                            long prev = startIdx > 0 ? rows.get(startIdx - 1)[1] : rows.get(startIdx)[1];
+                            for (int i = startIdx; i < rows.size(); i++) {
+                                long v = rows.get(i)[1];
+                                if (v > prev) gain += v - prev; // 只记增加的，不记支出
+                                prev = v;
+                            }
+                        }
+                    }
+                } catch (Throwable t) {
+                    gain = -1;
+                }
+                final long g = gain;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (g >= 0) {
+                            tvCoinToday.setText("今日领取：" + g);
+                            tvCoinToday.setTextColor(0xFF0DB85A);
+                        }
+                        // g < 0：不改 UI——保留上次成功值或初始「--」占位，10s 后下轮重试
+                    }
+                });
+                coinRefreshing = false;
+            }
+        }, "rh-coin-check").start();
+    }
+
+    /**
+     * 导出小猪手运行日志（B 类，10-17）：su cp 当天 files 运行日志到 sd 卡根目录。
+     * 文件名 xiaozhushouYYYY.MM.DD.log；cp 一步到位不经 App 内存（日志可达数百 KB）。
+     */
+    private void exportRunLog() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                java.text.SimpleDateFormat df = new java.text.SimpleDateFormat("yyyy.MM.dd", Locale.US);
+                String day = df.format(new java.util.Date());
+                String src = "/storage/emulated/0/Android/data/com.taobao.idlefish/files/zhushou_run_" + day + ".log";
+                String dst = "/storage/emulated/0/xiaozhushou" + day + ".log";
+                String probe = suExec("ls -la '" + src + "' 2>/dev/null");
+                final String msg;
+                if (probe == null || probe.trim().isEmpty()) {
+                    msg = "今天还没有运行日志（引擎运行后自动产生）";
+                } else {
+                    String r = suExec("cp -f '" + src + "' '" + dst + "' 2>&1; chmod 644 '" + dst + "' 2>/dev/null");
+                    boolean ok = r != null && !r.contains("No such") && !r.contains("denied") && !r.contains("Permission");
+                    msg = ok ? "已导出到 sd 卡根目录：xiaozhushou" + day + ".log" : "导出失败：" + r;
+                }
+                final String m = msg;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        }, "rh-export").start();
+    }
+
+    /** su 执行任意命令（5s 超时）。返回 stdout（可能为空串），失败/超时返回 null */
+    private static String suExec(String cmd) {
+        Process p = null;
+        try {
+            p = Runtime.getRuntime().exec(new String[]{"su", "-c", cmd});
+            boolean done = p.waitFor(5, java.util.concurrent.TimeUnit.SECONDS);
+            if (!done) {
+                p.destroy();
+                return null;
+            }
+            return readAll(p.getInputStream());
+        } catch (Throwable t) {
+            try {
+                if (p != null) p.destroy();
+            } catch (Throwable ignored) {
+            }
+            return null;
+        }
+    }
+
+    /** 宽松解析首个整数（"12\n" → 12），失败返回 -1 */
+    private static int parseIntSafe(String s) {
+        if (s == null) return -1;
+        try {
+            StringBuilder sb = new StringBuilder();
+            for (char ch : s.trim().toCharArray()) {
+                if (ch >= '0' && ch <= '9') sb.append(ch);
+                else if (sb.length() > 0) break;
+            }
+            return sb.length() == 0 ? -1 : Integer.parseInt(sb.toString());
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
+    /** 解析余额日志行「yyyy.MM.dd HH:mm:ss val」进 rows（容错跳过残行/空行/CRLF） */
+    private static void collectCoinRows(String text, java.text.SimpleDateFormat tf, ArrayList<long[]> rows) {
+        if (text == null) return;
+        String[] lines = text.split("\n");
+        for (String ln : lines) {
+            String s = ln.trim();
+            if (s.length() == 0) continue;
+            String[] tk = s.split("[ \\t]+");
+            if (tk.length < 3) continue;
+            try {
+                long ts = tf.parse(tk[0] + " " + tk[1]).getTime();
+                long v = Long.parseLong(tk[2].trim());
+                if (v >= 0) rows.add(new long[]{ts, v});
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    /* ============================ 导航：三页横滑 + 果冻 pill ============================ */
+
+    private View tab(int i) {
+        return i == 0 ? tabHome : i == 1 ? tabLog : tabAbout;
+    }
+
+    private void setIndex(int i) {
+        if (i == cur) return;
+        final int dir = i > cur ? 1 : -1;
+
+        if (pillReady) animatePill(i, dir);
+
+        // 页面横滑（ViewPager 式：各页叠在本地 0 位，仅动 translationX，
+        // 规避父容器把超出自身边界的子页裁剪掉的问题）+ 入页视差
+        animatePages(cur, i, dir);
+
+        setTabVisual(cur, false);
+        setTabVisual(i, true);
+        cur = i;
+
+        // v1.2.1 每次进日志页都自动拉取（此前仅首次，闲鱼刚启动或前次失败时看不到内容）
+        if (i == 1) {
+            refreshLog();
+        }
+    }
+
+    /** 页面横滑动画：每帧更新各页 translationX，入页带视差偏移 + 透明度渐入 */
+    private void animatePages(final int from, final int to, final int dir) {
+        final float w = pagesWrap.getWidth();
+        if (w <= 0) return;
+        ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
+        a.setDuration(550);
+        a.setInterpolator(BezierInterpolator.jelly());
+        a.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator anim) {
+                float t = (float) anim.getAnimatedValue();
+                float off = (from + (to - from) * t) * w;
+                int n = track.getChildCount();
+                for (int idx = 0; idx < n; idx++) {
+                    View page = track.getChildAt(idx);
+                    float base = idx * w - off;
+                    if (idx == to) {
+                        page.setTranslationX(base + dir * -dp(26) * (1f - t));
+                        page.setAlpha(0.4f + 0.6f * t);
+                    } else {
+                        page.setTranslationX(base);
+                    }
+                }
+            }
+        });
+        a.start();
+    }
+
+    /** pill 滑动：中段拉伸 1.32 倍模拟果冻，两端回收 */
+    private void animatePill(int i, int dir) {
+        View tab = tab(i);
+        final float fromTx = pill.getTranslationX();
+        final float toTx = tab.getX() + dp(3) - dp(7);
+        final float stretch = Math.min(1.32f, 1f + Math.abs(toTx - fromTx) / (240 * getResources().getDisplayMetrics().density));
+        pill.setPivotX(dir > 0 ? 0 : pill.getWidth());
+        ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
+        a.setDuration(560);
+        a.setInterpolator(BezierInterpolator.jelly());
+        a.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator anim) {
+                float t = (float) anim.getAnimatedValue();
+                pill.setTranslationX(fromTx + (toTx - fromTx) * t);
+                float s = 1f + (stretch - 1f) * (float) Math.sin(Math.PI * t);
+                pill.setScaleX(s);
+            }
+        });
+        a.start();
+    }
+
+    private void placePill(int i, boolean animate) {
+        View tab = tab(i);
+        float tx = tab.getX() + dp(3) - dp(7);
+        int w = tab.getWidth() - dp(6);
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) pill.getLayoutParams();
+        if (lp.width != w) {
+            lp.width = w;
+            pill.setLayoutParams(lp);
+        }
+        pill.setPivotX(0);
+        if (animate) {
+            pill.animate().translationX(tx).setDuration(300).start();
+        } else {
+            pill.setTranslationX(tx);
+        }
+    }
+
+    private void setTabVisual(int i, boolean on) {
+        tabIcons[i].setColorFilter(on ? 0xFFE07800 : 0x6617181C);
+        tabLabels[i].setTextColor(on ? 0xFFC76800 : 0xFF8A8B92);
+        tabLabels[i].setTypeface(Typeface.DEFAULT, on ? Typeface.BOLD : Typeface.NORMAL);
+        tabIcons[i].animate().scaleX(on ? 1.1f : 1f).scaleY(on ? 1.1f : 1f)
+                .translationY(on ? -dp(1) : 0).setDuration(280).start();
+    }
+
+    private void startPulse() {
+        ValueAnimator p = ValueAnimator.ofFloat(0f, 1f);
+        p.setDuration(1800);
+        p.setRepeatCount(ValueAnimator.INFINITE);
+        p.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator a) {
+                float t = (float) a.getAnimatedValue();
+                pulseHalo.setScaleX(1f + t * 1.6f);
+                pulseHalo.setScaleY(1f + t * 1.6f);
+                pulseHalo.setAlpha(1f - t);
+            }
+        });
+        p.start();
+    }
+
+    /* ============================ 更新检查 ============================ */
+
+    private void checkUpdate() {
+        updateCheckFailed = false;
+        tvGhSub.setVisibility(View.VISIBLE);
+        tvGhSub.setText("检查更新中…");
+        tvGhSub.setTextColor(0xFF8A8B92);
+        UpdateChecker.check(this, new UpdateChecker.Callback() {
+            @Override
+            public void onResult(boolean hasUpdate, String latest, boolean failed) {
+                if (failed) {
+                    // 网络失败（如国内直连 api.github.com 不通）：可见可重试，不再静默
+                    updateCheckFailed = true;
+                    dotNew.setVisibility(View.GONE);
+                    dotOk.setVisibility(View.GONE);
+                    tvGhSub.setVisibility(View.VISIBLE);
+                    tvGhSub.setText("检查失败 · 点按重试");
+                    tvGhSub.setTextColor(0xFF8A8B92);
+                    // 主页 banner 版本号恢复默认
+                    tvVersion.setTextColor(0xFFB35F00);
+                    tvVersion.setText("v" + UpdateChecker.currentVersion(MainActivity.this) + " · LSPosed");
+                } else if (hasUpdate) {
+                    dotNew.setVisibility(View.VISIBLE);
+                    dotOk.setVisibility(View.GONE);
+                    tvGhSub.setVisibility(View.VISIBLE);
+                    tvGhSub.setText("发现新版本 · 点击前往下载");
+                    tvGhSub.setTextColor(0xFFC76800);
+                    tvGhVal.setText("v" + latest + " ›");
+                    // 主页 banner 版本号：红色提醒 + 前缀文案
+                    tvVersion.setTextColor(0xFFD32F2F);
+                    tvVersion.setText("请及时更新插件 v" + latest);
+                } else {
+                    // 已是最新：绿点 + 「当前为最新版 + 版本号」
+                    dotNew.setVisibility(View.GONE);
+                    dotOk.setVisibility(View.VISIBLE);
+                    tvGhSub.setVisibility(View.VISIBLE);
+                    tvGhSub.setText("当前为最新版 v" + UpdateChecker.currentVersion(MainActivity.this));
+                    tvGhSub.setTextColor(0xFF0DB85A);
+                    // 主页 banner 版本号：绿色
+                    tvVersion.setTextColor(0xFF0DB85A);
+                    tvVersion.setText("v" + UpdateChecker.currentVersion(MainActivity.this) + " · LSPosed");
+                }
+            }
+        });
+    }
+
+    /* ============================ 下载渠道选择弹层 ============================ */
+
+    private void showDownloadPicker() {
+        if (linkPicker != null) return;
+        final ViewGroup root = (ViewGroup) findViewById(android.R.id.content);
+
+        final FrameLayout mask = new FrameLayout(this);
+        mask.setBackgroundColor(0x59000000);
+        mask.setClickable(true);
+        mask.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { dismissPicker(); }
+        });
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackgroundResource(R.drawable.bg_glass);
+        int pad = dp(16);
+        card.setPadding(pad, pad, pad, dp(2));
+
+        TextView title = new TextView(this);
+        title.setText("选择下载渠道");
+        title.setTextSize(13.5f);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextColor(0xFF17181C);
+        card.addView(title);
+
+        card.addView(pickRow("GitHub Releases", "国际源 · 需代理环境", RELEASES_URL));
+        card.addView(divider());
+        card.addView(pickRow("Gitee 发行版", "国内直连 · 推荐", GITEE_RELEASES_URL));
+        card.addView(divider());
+        card.addView(pickRow("123 网盘", "备用通道 · 提取码 iHLf", PAN_URL));
+
+        TextView cancel = new TextView(this);
+        cancel.setText("取消");
+        cancel.setTextSize(11.5f);
+        cancel.setTextColor(0xFF8A8B92);
+        cancel.setGravity(Gravity.CENTER);
+        cancel.setPadding(0, dp(10), 0, dp(10));
+        cancel.setClickable(true);
+        cancel.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { dismissPicker(); }
+        });
+        card.addView(cancel);
+
+        mask.addView(card, new FrameLayout.LayoutParams(
+                dp(280), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        root.addView(mask, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        linkPicker = mask;
+
+        mask.setAlpha(0f);
+        card.setTranslationY(dp(18));
+        mask.animate().alpha(1f).setDuration(180).start();
+        card.animate().translationY(0f).setDuration(180).start();
+    }
+
+    /** 弹层选项行：标题 + 副标题 + 点击打开链接后收起 */
+    private View pickRow(String title, String sub, final String url) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setClickable(true);
+        row.setFocusable(true);
+        TypedValue tv = new TypedValue();
+        getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tv, true);
+        row.setForeground(getResources().getDrawable(tv.resourceId));
+        int vpad = dp(11);
+        row.setPadding(0, vpad, 0, vpad);
+
+        TextView t = new TextView(this);
+        t.setText(title);
+        t.setTextSize(12.5f);
+        t.setTextColor(0xFF17181C);
+        row.addView(t);
+
+        TextView s = new TextView(this);
+        s.setText(sub);
+        s.setTextSize(10f);
+        s.setTextColor(0xFF8A8B92);
+        s.setPadding(0, dp(2), 0, 0);
+        row.addView(s);
+
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                dismissPicker();
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Throwable e) {
+                    Toast.makeText(MainActivity.this, "无可用浏览器", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        return row;
+    }
+
+    private View divider() {
+        View d = new View(this);
+        d.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+        d.setBackgroundColor(0x0F17181C);
+        return d;
+    }
+
+    private void dismissPicker() {
+        if (linkPicker == null) return;
+        final View m = linkPicker;
+        linkPicker = null;
+        m.animate().alpha(0f).setDuration(140).start();
+        // 兜底：Activity onStop 时 Choreographer 帧回调冻结，动画 withEndAction 不执行，
+        // 必须用 Handler 定时强移，否则 clickable 的遮罩残留会挡住整个界面
+        m.postDelayed(new Runnable() {
+            @Override public void run() {
+                ViewGroup p = (ViewGroup) m.getParent();
+                if (p != null) p.removeView(m);
+            }
+        }, 160);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (linkPicker != null) {
+            dismissPicker();
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    /* ============================ 配置读写 ============================ */
+
+    private JSONObject currentConfig() {
+        try {
+            SharedPreferences sp = getSharedPreferences("config", Context.MODE_PRIVATE);
+            JSONObject o = new JSONObject(sp.getString("config_json", ConfigManager.DEFAULT_JSON));
+            // 侦察模式已固化为默认（UI 隐藏）：历史配置里的自定义值一律校正回默认
+            o.put("scout", true);
+            o.put("scoutPattern", "reward|bonus|coin");
+            o.put("maxScoutMethods", 400);
+            return o;
+        } catch (Throwable t) {
+            try {
+                return new JSONObject(ConfigManager.DEFAULT_JSON);
+            } catch (Throwable ignored) {
+                return new JSONObject();
+            }
+        }
+    }
+
+    /** 抽屉展开/收起动画：高度 0↔满 + alpha 同步（展开 260ms 减速 / 收起 200ms 加速）；busy 为所属抽屉的动画互斥标记 */
+    private void animateDrawer(final ViewGroup v, final boolean expand, final java.util.concurrent.atomic.AtomicBoolean busy) {
+        drawerBusySet(busy, true);
+        if (expand) {
+            v.setVisibility(View.VISIBLE);
+            v.setAlpha(0f);
+            // post 等 layout 完成，拿到真实满高
+            v.post(new Runnable() {
+                @Override
+                public void run() {
+                    final int full = v.getHeight();
+                    if (full == 0) { // 兜底：量不到直接显示
+                        v.setAlpha(1f);
+                        drawerBusySet(busy, false);
+                        return;
+                    }
+                    ValueAnimator va = ValueAnimator.ofFloat(0f, 1f);
+                    va.setDuration(260);
+                    va.setInterpolator(new android.view.animation.DecelerateInterpolator(1.4f));
+                    va.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                        @Override
+                        public void onAnimationUpdate(ValueAnimator a) {
+                            float t = (Float) a.getAnimatedValue();
+                            ViewGroup.LayoutParams lp = v.getLayoutParams();
+                            lp.height = (int) (full * t);
+                            v.setLayoutParams(lp);
+                            v.setAlpha(t);
+                        }
+                    });
+                    va.addListener(new android.animation.AnimatorListenerAdapter() {
+                        @Override
+                        public void onAnimationEnd(android.animation.Animator a) {
+                            ViewGroup.LayoutParams lp = v.getLayoutParams();
+                            lp.height = ViewGroup.LayoutParams.WRAP_CONTENT; // 归还自适应高
+                            v.setLayoutParams(lp);
+                            v.setAlpha(1f);
+                            drawerBusySet(busy, false);
+                        }
+                    });
+                    va.start();
+                }
+            });
+        } else {
+            final int full = v.getHeight();
+            ValueAnimator va = ValueAnimator.ofFloat(0f, 1f);
+            va.setDuration(200);
+            va.setInterpolator(new android.view.animation.AccelerateInterpolator(1.2f));
+            va.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
+                public void onAnimationUpdate(ValueAnimator a) {
+                    float t = (Float) a.getAnimatedValue();
+                    ViewGroup.LayoutParams lp = v.getLayoutParams();
+                    lp.height = (int) (full * (1 - t));
+                    v.setLayoutParams(lp);
+                    v.setAlpha(1 - t);
+                }
+            });
+            va.addListener(new android.animation.AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(android.animation.Animator a) {
+                    v.setVisibility(View.GONE);
+                    v.setAlpha(1f);
+                    ViewGroup.LayoutParams lp = v.getLayoutParams();
+                    lp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                    v.setLayoutParams(lp);
+                    drawerBusySet(busy, false);
+                }
+            });
+            va.start();
+        }
+    }
+
+    private void drawerBusySet(java.util.concurrent.atomic.AtomicBoolean busy, boolean val) {
+        busy.set(val);
+    }
+
+    /** 自动间隔填写卡：分钟制 0-1440（默认 240），确定即存（自绘圆角卡，风格对齐主界面） */
+    /** 主线程执行 */
+    private void runUi(Runnable r) {
+        runOnUiThread(r);
+    }
+
+    /** 🐟 鱼塘任务报告弹窗（等宽字体滚动查看） */
+    private void showPondReport(String rep) {
+        try {
+            final android.app.Dialog dlg = new android.app.Dialog(this);
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setCornerRadius(dp(24));
+            bg.setColor(0xFFFFFFFF);
+            card.setBackground(bg);
+
+            TextView title = new TextView(this);
+            title.setText("🐟 鱼塘任务报告");
+            title.setTextSize(15);
+            title.setTypeface(Typeface.DEFAULT_BOLD);
+            title.setTextColor(0xFF17181C);
+            title.setPadding(dp(24), dp(22), dp(24), dp(8));
+            card.addView(title);
+
+            TextView close = new TextView(this);
+            close.setText("关闭");
+            close.setTextSize(14);
+            close.setTypeface(Typeface.DEFAULT_BOLD);
+            close.setTextColor(0xFF0A7AFF);
+            close.setGravity(Gravity.CENTER);
+            close.setPadding(0, dp(12), 0, dp(14));
+            close.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { dlg.dismiss(); }
+            });
+
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            TextView body = new TextView(this);
+            body.setText(rep == null || rep.length() == 0
+                    ? "报告尚未生成（闲鱼进程可能未运行，或引擎仍在执行）\n\n稍后重新点击「鱼塘任务」查看。" : rep);
+            body.setTextSize(11);
+            body.setTypeface(Typeface.MONOSPACE);
+            body.setTextColor(0xFF2A2E35);
+            body.setPadding(dp(24), dp(4), dp(24), dp(16));
+            sv.addView(body);
+            LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(420));
+            sv.setLayoutParams(svlp);
+            card.addView(sv);
+            card.addView(close);
+
+            dlg.setContentView(card);
+            android.view.Window w = dlg.getWindow();
+            if (w != null) {
+                w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(
+                        android.graphics.Color.TRANSPARENT));
+                android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                lp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.88f);
+                w.setAttributes(lp);
+            }
+            dlg.show();
+        } catch (Throwable t) {
+            Toast.makeText(this, "报告展示失败: " + t, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void askInterval() {
+        try {
+            JSONObject cfg = currentConfig();
+            int cur = cfg.optInt("autoRunIntervalMin", -1);
+            if (cur < 0) cur = cfg.optInt("autoRunIntervalHours", 4) * 60;
+
+            final android.app.Dialog dlg = new android.app.Dialog(this);
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setCornerRadius(dp(24));
+            bg.setColor(0xFFFFFFFF);
+            card.setBackground(bg);
+
+            TextView title = new TextView(this);
+            title.setText("自动间隔（分钟）");
+            title.setTextSize(15);
+            title.setTypeface(Typeface.DEFAULT_BOLD);
+            title.setTextColor(0xFF17181C);
+            title.setPadding(dp(24), dp(22), dp(24), dp(2));
+            card.addView(title);
+
+            TextView sub = new TextView(this);
+            sub.setText("0 = 打开闲鱼即跑 · 最大 1440（24 小时）");
+            sub.setTextSize(10.5f);
+            sub.setTextColor(0xFF8A8F99);
+            sub.setPadding(dp(24), 0, dp(24), dp(10));
+            card.addView(sub);
+
+            final EditText et = new EditText(this);
+            et.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+            et.setHint("0 - 1440");
+            et.setText(String.valueOf(cur));
+            et.setSelection(et.getText().length());
+            et.setTextSize(15);
+            et.setTextColor(0xFF17181C);
+            et.setHintTextColor(0xFFB9BEC7);
+            et.setBackground(getDrawable(R.drawable.bg_input));
+            et.setPadding(dp(14), dp(11), dp(14), dp(11));
+            LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            elp.setMargins(dp(24), 0, dp(24), dp(6));
+            et.setLayoutParams(elp);
+            card.addView(et);
+
+            // 按钮行
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setPadding(0, dp(6), 0, 0);
+            TextView cancel = new TextView(this);
+            cancel.setText("取消");
+            cancel.setTextSize(14);
+            cancel.setTextColor(0xFF8A8F99);
+            cancel.setGravity(Gravity.CENTER);
+            cancel.setPadding(0, dp(14), 0, dp(14));
+            cancel.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { dlg.dismiss(); }
+            });
+            TextView ok = new TextView(this);
+            ok.setText("确定");
+            ok.setTextSize(14);
+            ok.setTypeface(Typeface.DEFAULT_BOLD);
+            ok.setTextColor(0xFF0A7AFF);
+            ok.setGravity(Gravity.CENTER);
+            ok.setPadding(0, dp(14), 0, dp(14));
+            ok.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    try {
+                        int v2 = Integer.parseInt(et.getText().toString().trim());
+                        v2 = Math.min(1440, Math.max(0, v2));
+                        put("autoRunIntervalMin", v2);
+                        tvStatusMeta.setText("自动间隔 " + v2 + " 分钟 ▾");
+                        Toast.makeText(MainActivity.this, "已保存：自动间隔 " + v2 + " 分钟（重启闲鱼生效）", Toast.LENGTH_SHORT).show();
+                        dlg.dismiss();
+                    } catch (Throwable t) {
+                        Toast.makeText(MainActivity.this, "请输入 0-1440 的数字", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            cancel.setLayoutParams(clp);
+            LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            ok.setLayoutParams(olp);
+            row.addView(cancel);
+            View divider = new View(this);
+            divider.setBackgroundColor(0x1417181C);
+            row.addView(divider, new LinearLayout.LayoutParams(dp(1), ViewGroup.LayoutParams.MATCH_PARENT));
+            row.addView(ok);
+            card.addView(row);
+
+            dlg.setContentView(card);
+            android.view.Window w = dlg.getWindow();
+            if (w != null) {
+                w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+                w.setDimAmount(0.35f);
+                android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                lp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.82);
+                lp.gravity = Gravity.CENTER;
+                w.setAttributes(lp);
+            }
+            dlg.setCancelable(true);
+            dlg.setCanceledOnTouchOutside(true);
+            dlg.show();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private int dp(float v) {
+        return (int) (TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v,
+                getResources().getDisplayMetrics()) + 0.5f);
+    }
+
+    /* ============================ 🎒 背包自动使用 ============================ */
+
+    /** 背包行绑定：初始态回填、开关切换保存并立即执行一轮、输入框失焦保存 */
+    private void installBag(JSONObject cfg, final android.widget.EditText et, final LiquidSwitch sw,
+                            final String onKey, final String numKey, final String label) {
+        int num = cfg.optInt(numKey, 0);
+        et.setText(String.valueOf(num)); // 默认显示 0（0=全部用光；>0=保留该数量）
+        sw.setOnSilent(cfg.optBoolean(onKey, false));
+        sw.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) {
+                put(onKey, on);
+                put(numKey, bagNumOf(et));
+                if (on) kickRun(label);
+            }
+        });
+        et.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override public void onFocusChange(View v, boolean hasFocus) {
+                if (!hasFocus) {
+                    int nv = bagNumOf(et);
+                    et.setText(String.valueOf(nv)); // 失焦校正显示（-2→-1、1000→999、空→0）
+                    put(numKey, nv);
+                }
+            }
+        });
+    }
+
+    /** 背包数量框解析：空=0（全部用光）；合法区间 [-1, 999]，越界自动收敛（-2→-1、1000→999）；非法输入按 0 处理 */
+    private static int bagNumOf(android.widget.EditText et) {
+        try {
+            String s = et.getText().toString().trim();
+            if (s.isEmpty()) return 0;
+            int v;
+            try {
+                v = Integer.parseInt(s);
+            } catch (Throwable neg) {
+                return 0; // 纯"-"或残缺输入
+            }
+            if (v < -1) v = -1;   // 最小 -1（用到 0）
+            if (v > 999) v = 999; // 最大 999
+            return v;
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    /** 背包开关打开后立即执行一轮（socket RUN；闲鱼未运行则提示，下次打开闲鱼自动执行） */
+    private void kickRun(final String label) {
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final String resp = socketCmd("RUN");
+                runUi(new Runnable() {
+                    @Override public void run() {
+                        boolean ok = resp != null && resp.contains("OK");
+                        Toast.makeText(MainActivity.this,
+                                ok ? "🎒 已开始执行，" + label + " 将自动使用"
+                                        : "暂未连通闲鱼（打开闲鱼后将自动执行）",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+        }, "rh-bag-kick").start();
+    }
+
+    /* ============================ 🎁 兑换助手（v1.2.0） ============================ */
+
+    /** 兑换助手抽屉内容：开关/时间/目标物品/拉列表/立即兑换/学习状态，全部即改即存 */
+    private void buildExchDrawer(JSONObject cfg) {
+        ViewGroup c = (ViewGroup) drawerContent4;
+        c.addView(exchNote("手动做一次即学会：在闲鱼里投喂一次 / 打开鱼塘礼品店 / 打开兑好礼页 / 会员页签到，模块自动抓协议并自动定时执行"));
+        c.addView(exchSwitchRow("👑 会员签到", "每日随任务引擎自动签到一次", cfg, "memberSigninOn", true));
+        c.addView(exchInputSwitchRow("🐟 鱼塘投喂", "开关打开后鱼塘任务每轮投喂指定次数", cfg,
+                "pondFeedOn", false, "pondFeedTimes", "3", "次数"));
+        c.addView(exchInputSwitchRow("🎁 礼品店定时兑换", "每天到点自动兑换选中物品", cfg,
+                "exchangeOn", false, "exchangeTime", "", "时间 HH:mm"));
+        c.addView(exchItemRow("兑换目标", cfg, "exchangeItem", "礼品店列表", "SHOP_LIST", "EXCHANGE_POND "));
+        c.addView(exchInputSwitchRow("⚡ 每晚八点抢兑", "每晚 20:00 准点连发抢兑选中物品", cfg,
+                "rushOn", false, "rushTime", "20:00", "时间 HH:mm"));
+        c.addView(exchItemRow("抢兑目标", cfg, "rushItem", "兑好礼列表", "RUSH_LIST", "EXCHANGE_RUSH "));
+        c.addView(exchInputSwitchRow("💰 每日一分兑", "时间以列表页公示场次为准，到点自动兑换", cfg,
+                "oneCentOn", false, "oneCentTime", "10:00", "时间 HH:mm"));
+        c.addView(exchItemRow("一分兑目标", cfg, "oneCentItem", "兑好礼列表", "RUSH_LIST", "EXCHANGE_RUSH "));
+        c.addView(exchDiagRow());
+    }
+
+    private TextView exchNote(String text) {
+        TextView t = new TextView(this);
+        t.setText(text);
+        t.setTextSize(10f);
+        t.setTextColor(0xFF8A8B92);
+        t.setPadding(dp(14), dp(10), dp(14), dp(6));
+        return t;
+    }
+
+    /** 行：标题+副标题+开关（即改即存） */
+    private View exchSwitchRow(String title, String sub, JSONObject cfg, final String key, boolean def) {
+        LinearLayout row = baseRow();
+        LinearLayout left = textBlock(title, sub);
+        row.addView(left);
+        final LiquidSwitch sw = new LiquidSwitch(this);
+        sw.setOnSilent(cfg.optBoolean(key, def));
+        sw.setOnToggleListener(new LiquidSwitch.OnToggleListener() {
+            @Override public void onToggle(boolean on) { put(key, on); }
+        });
+        row.addView(sw);
+        return row;
+    }
+
+    /** 行：标题+副标题+开关，下方小输入框（时间/数量，失焦保存） */
+    private View exchInputSwitchRow(String title, String sub, JSONObject cfg, final String swKey,
+                                    boolean swDef, final String valKey, String defVal, String hint) {
+        LinearLayout wrap = new LinearLayout(this);
+        wrap.setOrientation(LinearLayout.VERTICAL);
+        wrap.addView(exchSwitchRow(title, sub, cfg, swKey, swDef));
+        final EditText et = new EditText(this);
+        et.setText(cfg.optString(valKey, defVal));
+        et.setHint(hint);
+        et.setTextSize(11f);
+        et.setTextColor(0xFF17181C);
+        et.setHintTextColor(0xFFB9BEC7);
+        et.setBackground(getDrawable(R.drawable.bg_input));
+        et.setPadding(dp(12), dp(7), dp(12), dp(7));
+        et.setMaxLines(1);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(dp(13), 0, dp(13), dp(9));
+        et.setLayoutParams(lp);
+        et.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override public void onFocusChange(View v, boolean hasFocus) {
+                if (!hasFocus) put(valKey, et.getText().toString().trim());
+            }
+        });
+        wrap.addView(et);
+        return wrap;
+    }
+
+    /** 行：目标物品输入框 + 拉列表（弹窗选择回填） + 立即执行 */
+    private View exchItemRow(String label, JSONObject cfg, final String itemKey,
+                             final String listBtn, final String listCmd, final String exchPrefix) {
+        LinearLayout wrap = new LinearLayout(this);
+        wrap.setOrientation(LinearLayout.VERTICAL);
+
+        LinearLayout row = baseRow();
+        row.addView(textBlock(label, "可填物品 id 或名称关键字（空=第一个有货的）"));
+        wrap.addView(row);
+
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        bar.setPadding(dp(13), 0, dp(13), dp(9));
+        final EditText et = new EditText(this);
+        et.setText(cfg.optString(itemKey, ""));
+        et.setHint("物品 id / 名称关键字");
+        et.setTextSize(11f);
+        et.setTextColor(0xFF17181C);
+        et.setHintTextColor(0xFFB9BEC7);
+        et.setBackground(getDrawable(R.drawable.bg_input));
+        et.setPadding(dp(12), dp(7), dp(12), dp(7));
+        et.setMaxLines(1);
+        et.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        et.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override public void onFocusChange(View v, boolean hasFocus) {
+                if (!hasFocus) put(itemKey, et.getText().toString().trim());
+            }
+        });
+        bar.addView(et);
+
+        TextView b1 = exchButton(listBtn, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                fetchListDialog(listCmd, et, itemKey, listBtn);
+            }
+        });
+        LinearLayout.LayoutParams b1lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        b1lp.setMargins(dp(8), 0, 0, 0);
+        b1.setLayoutParams(b1lp);
+        bar.addView(b1);
+
+        TextView b2 = exchButton("立即执行", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                final String id = et.getText().toString().trim();
+                if (id.isEmpty()) {
+                    Toast.makeText(MainActivity.this, "先填物品 id 或拉列表选择", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                put(itemKey, id);
+                Toast.makeText(MainActivity.this, "已发送兑换指令…", Toast.LENGTH_SHORT).show();
+                new Thread(new Runnable() {
+                    @Override public void run() {
+                        final String r = socketCmdLong(exchPrefix + id, 90000);
+                        runUi(new Runnable() {
+                            @Override public void run() {
+                                Toast.makeText(MainActivity.this, "兑换结果: " + r, Toast.LENGTH_LONG).show();
+                            }
+                        });
+                    }
+                }, "rh-exch-manual").start();
+            }
+        });
+        LinearLayout.LayoutParams b2lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        b2lp.setMargins(dp(6), 0, 0, 0);
+        b2.setLayoutParams(b2lp);
+        bar.addView(b2);
+        wrap.addView(bar);
+        return wrap;
+    }
+
+    /** 行：已学协议 / 兑换记录 两个诊断按钮 */
+    private View exchDiagRow() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setPadding(dp(13), dp(2), dp(13), dp(10));
+        TextView b1 = exchButton("已学协议", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                new Thread(new Runnable() {
+                    @Override public void run() {
+                        final String r = socketCmdLong("LEARN", 20000);
+                        runUi(new Runnable() {
+                            @Override public void run() {
+                                showTextDialog("📚 已学协议模板", r == null ? "闲鱼未运行或 socket 不通" : r);
+                            }
+                        });
+                    }
+                }, "rh-learn-ui").start();
+            }
+        });
+        bar.addView(b1);
+        TextView b2 = exchButton("兑换记录", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                new Thread(new Runnable() {
+                    @Override public void run() {
+                        final String r = socketCmdLong("EXCH_REPORT", 20000);
+                        runUi(new Runnable() {
+                            @Override public void run() {
+                                showTextDialog("🧾 兑换记录", r == null ? "闲鱼未运行或 socket 不通" : r);
+                            }
+                        });
+                    }
+                }, "rh-exchlog-ui").start();
+            }
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(dp(6), 0, 0, 0);
+        b2.setLayoutParams(lp);
+        bar.addView(b2);
+        return bar;
+    }
+
+    /** 拉列表 → 弹窗选择 → 回填物品输入框。v1.2.2：socket null 时实探连通性区分「闲鱼没跑」与「引擎列表超时」 */
+    private void fetchListDialog(final String listCmd, final EditText et, final String itemKey, final String label) {
+        Toast.makeText(this, "拉取" + label + "…（首次需先在闲鱼打开对应页面让模块学会）", Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final String r = socketCmdLong(listCmd, 90000);
+                runUi(new Runnable() {
+                    @Override public void run() {
+                        if (r == null) {
+                            // 区分真实原因：先 PING 探引擎报告服务是否在听
+                            boolean pingable = socketCmd("PING") != null;
+                            Toast.makeText(MainActivity.this, pingable
+                                    ? "拉取失败：引擎在跑但列表接口超时/异常——先在闲鱼里打开对应页面让模块学会，再拉一次"
+                                    : "拉取失败：闲鱼未运行（引擎报告服务不可达）——请先打开闲鱼",
+                                    Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        showItemListDialog(label, r, et, itemKey);
+                    }
+                });
+            }
+        }, "rh-list-ui").start();
+    }
+
+    /** 商品列表选择弹窗：每行「名称 — 价格币 · id」，点选回填并保存 */
+    private void showItemListDialog(String title, String json, final EditText et, final String itemKey) {
+        try {
+            JSONObject jo = new JSONObject(json);
+            if (jo.has("error")) {
+                showTextDialog(title, jo.optString("error"));
+                return;
+            }
+            final JSONArray items = jo.optJSONArray("items");
+            if (items == null || items.length() == 0) {
+                showTextDialog(title, "列表为空（ret=" + jo.optString("ret") + "）\n先在闲鱼打开对应页面，模块学会后才能拉到");
+                return;
+            }
+            final android.app.Dialog dlg = new android.app.Dialog(this);
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setCornerRadius(dp(24));
+            bg.setColor(0xFFFFFFFF);
+            card.setBackground(bg);
+
+            TextView t = new TextView(this);
+            t.setText(title + "（" + items.length() + " 项，点选）");
+            t.setTextSize(14);
+            t.setTypeface(Typeface.DEFAULT_BOLD);
+            t.setTextColor(0xFF17181C);
+            t.setPadding(dp(24), dp(20), dp(24), dp(6));
+            card.addView(t);
+
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            LinearLayout list = new LinearLayout(this);
+            list.setOrientation(LinearLayout.VERTICAL);
+            for (int i = 0; i < items.length(); i++) {
+                final JSONObject it = items.optJSONObject(i);
+                if (it == null) continue;
+                TextView row = new TextView(this);
+                String price = it.has("price") ? " · " + it.optString("price") + "币" : "";
+                String stock = it.has("stock") ? " · 库存" + it.optString("stock") : "";
+                row.setText("· " + it.optString("name") + price + stock + "\n   id=" + it.optString("id"));
+                row.setTextSize(11.5f);
+                row.setTextColor(0xFF17181C);
+                row.setPadding(dp(22), dp(9), dp(22), dp(9));
+                row.setClickable(true);
+                row.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        et.setText(it.optString("id"));
+                        put(itemKey, it.optString("id"));
+                        Toast.makeText(MainActivity.this, "已选择: " + it.optString("name"), Toast.LENGTH_SHORT).show();
+                        dlg.dismiss();
+                    }
+                });
+                list.addView(row);
+            }
+            sv.addView(list);
+            LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(420));
+            sv.setLayoutParams(svlp);
+            card.addView(sv);
+
+            TextView close = new TextView(this);
+            close.setText("关闭");
+            close.setTextSize(14);
+            close.setTypeface(Typeface.DEFAULT_BOLD);
+            close.setTextColor(0xFF0A7AFF);
+            close.setGravity(Gravity.CENTER);
+            close.setPadding(0, dp(10), 0, dp(14));
+            close.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { dlg.dismiss(); }
+            });
+            card.addView(close);
+
+            dlg.setContentView(card);
+            android.view.Window w = dlg.getWindow();
+            if (w != null) {
+                w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+                android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                lp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.88f);
+                w.setAttributes(lp);
+            }
+            dlg.show();
+        } catch (Throwable t) {
+            Toast.makeText(this, "列表解析失败: " + t, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /** 纯文本弹窗（已学协议 / 兑换记录） */
+    private void showTextDialog(String title, String body) {
+        try {
+            final android.app.Dialog dlg = new android.app.Dialog(this);
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setCornerRadius(dp(24));
+            bg.setColor(0xFFFFFFFF);
+            card.setBackground(bg);
+
+            TextView t = new TextView(this);
+            t.setText(title);
+            t.setTextSize(14);
+            t.setTypeface(Typeface.DEFAULT_BOLD);
+            t.setTextColor(0xFF17181C);
+            t.setPadding(dp(24), dp(20), dp(24), dp(6));
+            card.addView(t);
+
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            TextView b = new TextView(this);
+            b.setText(body == null || body.length() == 0 ? "（空）" : body);
+            b.setTextSize(11);
+            b.setTypeface(Typeface.MONOSPACE);
+            b.setTextColor(0xFF2A2E35);
+            b.setPadding(dp(24), dp(4), dp(24), dp(14));
+            sv.addView(b);
+            LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(420));
+            sv.setLayoutParams(svlp);
+            card.addView(sv);
+
+            TextView close = new TextView(this);
+            close.setText("关闭");
+            close.setTextSize(14);
+            close.setTypeface(Typeface.DEFAULT_BOLD);
+            close.setTextColor(0xFF0A7AFF);
+            close.setGravity(Gravity.CENTER);
+            close.setPadding(0, dp(10), 0, dp(14));
+            close.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { dlg.dismiss(); }
+            });
+            card.addView(close);
+
+            dlg.setContentView(card);
+            android.view.Window w = dlg.getWindow();
+            if (w != null) {
+                w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+                android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                lp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.88f);
+                w.setAttributes(lp);
+            }
+            dlg.show();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private LinearLayout baseRow() {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(13), dp(9), dp(13), dp(6));
+        return row;
+    }
+
+    private LinearLayout textBlock(String title, String sub) {
+        LinearLayout left = new LinearLayout(this);
+        left.setOrientation(LinearLayout.VERTICAL);
+        left.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView t = new TextView(this);
+        t.setText(title);
+        t.setTextSize(12.5f);
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setTextColor(0xFF17181C);
+        left.addView(t);
+        TextView s = new TextView(this);
+        s.setText(sub);
+        s.setTextSize(9.5f);
+        s.setTextColor(0xFF8A8B92);
+        s.setPadding(0, dp(2), 0, 0);
+        left.addView(s);
+        return left;
+    }
+
+    private TextView exchButton(String text, View.OnClickListener l) {
+        TextView b = new TextView(this);
+        b.setText(text);
+        b.setTextSize(11f);
+        b.setTextColor(0xFFC76800);
+        b.setGravity(Gravity.CENTER);
+        b.setBackground(getDrawable(R.drawable.bg_input));
+        b.setPadding(dp(12), dp(7), dp(12), dp(7));
+        b.setClickable(true);
+        b.setOnClickListener(l);
+        return b;
+    }
+
+    /** 长超时 socket 指令（拉列表/兑换等同步重操作） */
+    private static String socketCmdLong(String cmd, long timeoutMs) {
+        java.net.Socket s = null;
+        try {
+            s = new java.net.Socket();
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", 27715), 3000);
+            s.setSoTimeout((int) timeoutMs);
+            java.io.OutputStream os = s.getOutputStream();
+            os.write((cmd + "\n").getBytes("UTF-8"));
+            os.flush();
+            return readAll(s.getInputStream());
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            try {
+                if (s != null) s.close();
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private void put(String key, Object val) {
+        try {
+            JSONObject o = currentConfig();
+            o.put(key, val);
+            // 关键词/上限输入框内容一并带上（若用户改过未失焦也兜底读一次）
+            if (etPattern != null && etMax != null) {
+                String pat = etPattern.getText().toString().trim();
+                o.put("scoutPattern", pat.isEmpty() ? "reward|bonus|coin" : pat);
+                try {
+                    o.put("maxScoutMethods", Integer.parseInt(etMax.getText().toString().trim()));
+                } catch (Throwable ignored) {
+                    o.put("maxScoutMethods", 400);
+                }
+            }
+            persistSilent(o);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void persistSilent(JSONObject o) {
+        SharedPreferences sp = getSharedPreferences("config", Context.MODE_PRIVATE);
+        sp.edit().putString("config_json", o.toString()).apply();
+        openPrefsPerm();
+        syncSdcardConfig(o); // su 双写 /sdcard/RewardHook/config.json（引擎 sdcard 通道优先读，绕开 LSPosed 快照滞后）
+        dirty = true;
+    }
+
+    /** 异步 su 双写配置到闲鱼外部私有 files/（目标进程必可读；失败静默，仍走 XSharedPreferences 兜底） */
+    private void syncSdcardConfig(final JSONObject o) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                int exit = -1;
+                try {
+                    java.lang.Process p = Runtime.getRuntime().exec(new String[]{
+                            "su", "-c", "mkdir -p /sdcard/Android/data/com.taobao.idlefish/files"
+                                    + " && cat > " + ConfigManager.OVERRIDE_PATH});
+                    java.io.OutputStream os = p.getOutputStream();
+                    os.write(o.toString().getBytes("UTF-8"));
+                    os.flush();
+                    os.close();
+                    exit = p.waitFor();
+                    java.io.InputStream es = p.getErrorStream();
+                    byte[] err = new byte[es.available()];
+                    int n = es.read(err);
+                    android.util.Log.i("RhSync", "override config written, exit=" + exit
+                            + (n > 0 ? " err=" + new String(err, 0, n) : ""));
+                    p.destroy();
+                } catch (Throwable t) {
+                    android.util.Log.e("RhSync", "su write fail", t);
+                }
+            }
+        }, "rh-cfg-sync").start();
+    }
+
+    /** 放开文件权限，让 LSPosed 的 XSharedPreferences 能在目标进程读到 */
+    private void openPrefsPerm() {
+        try {
+            File prefsDir = new File(getApplicationInfo().dataDir, "shared_prefs");
+            prefsDir.setExecutable(true, false);
+            prefsDir.setReadable(true, false);
+            File xml = new File(prefsDir, "config.xml");
+            xml.setReadable(true, false);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        stopCoinUiLoop(); // 退后台停轮询，零后台开销
+        if (dirty) {
+            dirty = false;
+            Toast.makeText(this, "配置已保存 · 重启闲鱼生效", Toast.LENGTH_SHORT).show();
+        }
+        super.onPause();
+    }
+
+    /* ============================ 报告四通道读取 ============================ */
+
+    /** v1.3.0 日志分类：fish=钓鱼（闲鱼）/ cainiao=收菜（菜鸟） */
+    private String logKind = "fish";
+
+    private void refreshLog() {
+        tvReport.setText("加载中…");
+        pollReport(0);
+    }
+
+    /** 轮询读报告（socket 秒回；v1.3.1 重试 6→3 + 缓存兜底） */
+    private void pollReport(final int attempt) {
+        if (attempt >= 3) return;
+        tvReport.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        final ReadResult r = tryReadReport(logKind);
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (r.text != null) {
+                                    lastReportCache = r.text;
+                                    lastReportVia = r.via;
+                                    lastReportAt = System.currentTimeMillis();
+                                    cacheReportToPrefs(r.text);
+                                    tvReport.setText("· 读取通道: " + r.via + "\n\n" + r.text);
+                                } else if (attempt >= 1) {
+                                    StringBuilder sb = new StringBuilder(r.diag);
+                                    // v1.2.1 缓存兜底：最近一次成功读到的报告直接展示，页面不再空白
+                                    if (lastReportCache == null) lastReportCache = readCachedReport();
+                                    if (lastReportCache != null && lastReportCache.length() > 0) {
+                                        String ago = lastReportAt > 0
+                                                ? Math.max(1, (System.currentTimeMillis() - lastReportAt) / 60000) + " 分钟前"
+                                                : "更早时候";
+                                        sb.append("\n\n━━ 以下为缓存报告（").append(ago)
+                                                .append("成功读取）━━\n\n").append(lastReportCache);
+                                    }
+                                    tvReport.setText(sb.append(DIAG_FOOT).toString());
+                                } else {
+                                    pollReport(attempt + 1);
+                                }
+                            }
+                        });
+                    }
+                }, "rh-read-report").start();
+            }
+        }, attempt == 0 ? 300 : 800);
+    }
+
+    /** v1.2.1 报告缓存：成功读取后写入自身 prefs，跨进程生命周期兜底 */
+    private void cacheReportToPrefs(String text) {
+        try {
+            getSharedPreferences("config", Context.MODE_PRIVATE).edit()
+                    .putString("last_report", text)
+                    .putLong("last_report_at", System.currentTimeMillis())
+                    .apply();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private String readCachedReport() {
+        try {
+            return getSharedPreferences("config", Context.MODE_PRIVATE).getString("last_report", null);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static final String DIAG_FOOT =
+            "\n\n解决步骤：\n"
+                    + "1. root 授权：打开 Magisk / APatch → 超级用户 → 允许「咸鱼小猪手」，回本页点「刷新报告」\n"
+                    + "2. MIUI 联网放行：安全中心 → 应用管理 → 咸鱼小猪手 → 联网控制 → 允许 WLAN 与数据\n"
+                    + "3. 保持闲鱼在后台运行（报告服务随闲鱼进程启动，端口 27715）\n"
+                    + "4. 最近一次钓鱼结果也会推送在通知栏";
+
+    /** 四通道读报告结果：text=报告全文 / via=成功通道 / diag=全失败诊断 */
+    private static class ReadResult {
+        String text;
+        String via;
+        String diag;
+    }
+
+    /**
+     * 通道优先级（v1.3.1 提速）：1) 本机 socket（引擎活着 1s 内回，最快）2) 直读文件 3) su root 读。
+     * v1.2.1 旧序（直读→socket→su）在沙盒机型上直读必失败白耗一次 IO 才到 socket，体感"日志加载慢"。
+     * 广播回传（ACTION_RESULT）作为独立即时通道由 resultReceiver 承担，不在此列。
+     * v1.3.0：logKind = "fish"（钓鱼/闲鱼）或 "cainiao"（收菜/菜鸟）——读不同报告文件。
+     */
+    private static ReadResult tryReadReport(String logKind) {
+        boolean cainiao = "cainiao".equals(logKind);
+        String path = cainiao
+                ? "/storage/emulated/0/Android/data/com.taobao.idlefish/cache/rh_cainiao_all.txt"
+                : "/storage/emulated/0/Android/data/com.taobao.idlefish/cache/rh_tasks_result.txt";
+        String label = cainiao ? "收菜日志" : "钓鱼日志";
+        ReadResult r = new ReadResult();
+        StringBuilder diag = new StringBuilder("无法读取" + label + "\n\n逐通道诊断：\n");
+        // ① socket 优先
+        if (cainiao) {
+            String body = socketCmd("CAINIAO_REPORT");
+            if (body != null && !body.trim().isEmpty()) {
+                r.text = body;
+                r.via = "socket (127.0.0.1:27715)";
+                return r;
+            }
+            diag.append("· socket：服务返回空（收菜日志尚未生成）\n");
+        } else {
+            String[] p = readViaSocket();
+            if (p[0] != null) { r.text = p[0]; r.via = "socket (127.0.0.1:27715)"; return r; }
+            diag.append("· socket：").append(p[1]).append('\n');
+        }
+        // ② 直读文件
+        String[] p2 = readPlain(path);
+        if (p2[0] != null) { r.text = p2[0]; r.via = "直读文件"; return r; }
+        diag.append("· 直读：").append(p2[1]).append('\n');
+        // ③ su root
+        p2 = readViaSu(path);
+        if (p2[0] != null) { r.text = p2[0]; r.via = "su (root)"; return r; }
+        diag.append("· su (root)：").append(p2[1]).append('\n');
+        r.diag = diag.toString();
+        return r;
+    }
+
+    /** 向报告服务发指令（RUN / REPORT），返回响应全文，失败返回 null。v1.3.1：超时 5000/8000→1500/4000 提速 */
+    static String socketCmd(String cmd) {
+        java.net.Socket s = null;
+        try {
+            s = new java.net.Socket();
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", 27715), 1500);
+            s.setSoTimeout(4000);
+            java.io.OutputStream os = s.getOutputStream();
+            os.write((cmd + "\n").getBytes("UTF-8"));
+            os.flush();
+            return readAll(s.getInputStream());
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            try {
+                if (s != null) s.close();
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    /** 本机 socket 通道：连闲鱼主进程的报告服务（127.0.0.1:27715，无任何权限依赖）。返回 {内容, 失败原因}。v1.3.1 超时收窄 */
+    private static String[] readViaSocket() {
+        java.net.Socket s = null;
+        try {
+            s = new java.net.Socket();
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", 27715), 1500);
+            s.setSoTimeout(4000);
+            java.io.OutputStream os = s.getOutputStream();
+            os.write("REPORT\n".getBytes("UTF-8"));
+            os.flush();
+            String body = readAll(s.getInputStream());
+            return body.length() > 0 ? new String[]{body, null}
+                    : new String[]{null, "服务返回空（钓鱼报告尚未生成）"};
+        } catch (java.net.SocketTimeoutException e) {
+            return new String[]{null, "连接超时（闲鱼进程可能被杀，或 MIUI 联网管控拦截了本机回环）"};
+        } catch (java.net.ConnectException e) {
+            return new String[]{null, "连接被拒（端口未监听，闲鱼未启动或引擎未加载）"};
+        } catch (Throwable t) {
+            return new String[]{null, "失败: " + t.getClass().getSimpleName()};
+        } finally {
+            try {
+                if (s != null) s.close();
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private static String[] readPlain(String path) {
+        try {
+            File f = new File(path);
+            if (!f.exists()) return new String[]{null, "文件不存在（先在闲鱼里跑一轮任务）"};
+            if (!f.canRead()) return new String[]{null, "无读取权限（Android 11+ 沙盒隔离，正常现象，走后续通道）"};
+            String t = readAll(new java.io.FileInputStream(f));
+            return t.length() > 0 ? new String[]{t, null} : new String[]{null, "文件为空"};
+        } catch (Throwable t) {
+            return new String[]{null, "读取异常: " + t.getClass().getSimpleName()};
+        }
+    }
+
+    /** root 通道：su 读沙盒内报告。授权弹窗首次出现需用户确认，waitFor 放宽到 10s。返回 {内容, 失败原因} */
+    private static String[] readViaSu(String path) {
+        Process p = null;
+        try {
+            p = Runtime.getRuntime().exec(new String[]{"su", "-c", "cat " + path});
+            boolean done = p.waitFor(10, java.util.concurrent.TimeUnit.SECONDS);
+            if (!done) {
+                p.destroy();
+                return new String[]{null, "等待授权超时（root 管理器弹窗未确认——打开 Magisk / APatch → 超级用户 → 允许咸鱼小猪手）"};
+            }
+            String out = readAll(p.getInputStream());
+            String err = readAll(p.getErrorStream());
+            if (out.length() > 0) return new String[]{out, null};
+            int code;
+            try {
+                code = p.exitValue();
+            } catch (Throwable t) {
+                code = -1;
+            }
+            if (code != 0) {
+                String e = err == null ? "" : err.trim();
+                if (e.contains("No such file")) {
+                    return new String[]{null, "命令失败：报告文件不存在（先在闲鱼里跑一轮任务）"};
+                }
+                if (e.contains("not in sudoers") || e.contains("denied") || e.contains("denied by")) {
+                    return new String[]{null, "授权被拒 (exit " + code + "): " + e};
+                }
+                return new String[]{null, "执行失败 (exit " + code + (e.length() > 0 ? ": " + e : "") + ")"};
+            }
+            return new String[]{null, err != null && err.length() > 0 ? "失败: " + err.trim() : "无输出（报告文件不存在？）"};
+        } catch (java.io.IOException e) {
+            return new String[]{null, "su 不存在（设备未 root，或 root 管理器未提供 su）"};
+        } catch (Throwable t) {
+            try {
+                if (p != null) p.destroy();
+            } catch (Throwable ignored) {
+            }
+            return new String[]{null, "失败: " + t.getClass().getSimpleName()};
+        }
+    }
+
+    /** 流读取公共方法：按行读到 EOF */
+    private static String readAll(java.io.InputStream is) throws java.io.IOException {
+        java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(is));
+        StringBuilder sb = new StringBuilder();
+        String line;
+        while ((line = br.readLine()) != null) sb.append(line).append('\n');
+        br.close();
+        return sb.toString();
+    }
+
+    /** root 可用性检测：su -c id 输出含 uid=0 即已授权（未授权被拒 / 无 su 二进制 / 超时均判否） */
+    private static boolean hasRootAccess() {
+        Process p = null;
+        try {
+            p = Runtime.getRuntime().exec(new String[]{"su", "-c", "id"});
+            boolean done = p.waitFor(5, java.util.concurrent.TimeUnit.SECONDS);
+            if (!done) {
+                p.destroy();
+                return false;
+            }
+            String out = readAll(p.getInputStream());
+            return out.contains("uid=0");
+        } catch (Throwable t) {
+            try {
+                if (p != null) p.destroy();
+            } catch (Throwable ignored) {
+            }
+            return false;
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        try {
+            unregisterReceiver(resultReceiver);
+        } catch (Throwable ignored) {
+        }
+        super.onDestroy();
+    }
+
+    private int dp(int v) {
+        return (int) (v * getResources().getDisplayMetrics().density);
+    }
+
+    /* ==================== v1.3.0 功能矩阵静态对话框 ==================== */
+
+    /** 文本报告对话框（功能矩阵后台任务结果展示；任意线程调用，内部切 UI） */
+    static void showTextDialog(final Activity act, final String title, final String text) {
+        if (act == null || act.isFinishing()) return;
+        act.runOnUiThread(() -> {
+            try {
+                final android.app.Dialog dlg = new android.app.Dialog(act);
+                LinearLayout card = new LinearLayout(act);
+                card.setOrientation(LinearLayout.VERTICAL);
+                android.graphics.drawable.GradientDrawable bg =
+                        new android.graphics.drawable.GradientDrawable();
+                bg.setCornerRadius(dp24(act));
+                bg.setColor(0xFFFFFFFF);
+                card.setBackground(bg);
+
+                TextView tv = new TextView(act);
+                tv.setText(title);
+                tv.setTextSize(15);
+                tv.setTypeface(Typeface.DEFAULT_BOLD);
+                tv.setTextColor(0xFF17181C);
+                tv.setPadding(dp24(act), dp20(act), dp24(act), dp2(act));
+                card.addView(tv);
+
+                android.widget.ScrollView sv = new android.widget.ScrollView(act);
+                TextView body = new TextView(act);
+                body.setText(text == null || text.trim().isEmpty()
+                        ? "无返回（接口未通或任务为空）" : text);
+                body.setTextSize(10.5f);
+                body.setTypeface(Typeface.MONOSPACE);
+                body.setTextColor(0xFF2A2E35);
+                body.setPadding(dp24(act), dp4(act), dp24(act), dp16(act));
+                sv.addView(body);
+                LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, dp420(act));
+                sv.setLayoutParams(svlp);
+                card.addView(sv);
+
+                TextView close = new TextView(act);
+                close.setText("关闭");
+                close.setGravity(Gravity.CENTER);
+                close.setTextSize(13);
+                close.setTypeface(Typeface.DEFAULT_BOLD);
+                close.setTextColor(0xFFB35F00);
+                close.setBackground(getRoundRipple(act));
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, dp44(act));
+                clp.setMargins(dp24(act), 0, dp24(act), dp16(act));
+                close.setLayoutParams(clp);
+                close.setOnClickListener(v -> dlg.dismiss());
+                card.addView(close);
+
+                dlg.setContentView(card);
+                android.view.Window w = dlg.getWindow();
+                if (w != null) {
+                    w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(
+                            android.graphics.Color.TRANSPARENT));
+                    android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                    lp.width = (int) (act.getResources().getDisplayMetrics().widthPixels * 0.88f);
+                    w.setAttributes(lp);
+                }
+                dlg.show();
+            } catch (Throwable ignored) {
+            }
+        });
+    }
+
+    /**
+     * 多选抢购对话框（v1.3.0）：
+     * listJson = {items:[{id,name,price,stock,openTime,...}]}，checkbox 多选 →
+     * 「立即抢购」串行连发 / 「到点抢购」走 RhGrab 多线程（北京时间对齐）。
+     */
+    static void showGrabDialog(final Activity act, final String label, final String listJson) {
+        if (act == null || act.isFinishing()) return;
+        act.runOnUiThread(() -> {
+            try {
+                final List<JSONObject> items = new ArrayList<>();
+                String rawBody = listJson == null ? "{}" : listJson;
+                try {
+                    JSONObject j = new JSONObject(rawBody);
+                    JSONArray arr = j.optJSONArray("items");
+                    if (arr != null) {
+                        for (int i = 0; i < arr.length(); i++) {
+                            JSONObject it = arr.optJSONObject(i);
+                            if (it != null) items.add(it);
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+                // v1.3.1 空列表兜底：解析失败/接口报错也进入可勾选界面（用户要求：没库存也显示列表供勾选）
+                final boolean parseFail = items.isEmpty()
+                        && !(listJson != null && listJson.trim().startsWith("{")
+                             && listJson.contains("\"items\""));
+                final android.app.Dialog dlg = new android.app.Dialog(act);
+                LinearLayout card = new LinearLayout(act);
+                card.setOrientation(LinearLayout.VERTICAL);
+                android.graphics.drawable.GradientDrawable bg =
+                        new android.graphics.drawable.GradientDrawable();
+                bg.setCornerRadius(dp24(act));
+                bg.setColor(0xFFFFFFFF);
+                card.setBackground(bg);
+
+                TextView tv = new TextView(act);
+                tv.setText(label + "（可多选）");
+                tv.setTextSize(15);
+                tv.setTypeface(Typeface.DEFAULT_BOLD);
+                tv.setTextColor(0xFF17181C);
+                tv.setPadding(dp24(act), dp20(act), dp24(act), dp2(act));
+                card.addView(tv);
+
+                // v1.3.1 实时代数条（勋章/碎片/金豆/裹酱；按 label 路由对应 count 方法）
+                if (items.size() > 0 || label != null) {
+                    final String cntStr = liveCountOf(label);
+                    if (cntStr != null) {
+                        TextView cnt = new TextView(act);
+                        cnt.setText(cntStr);
+                        cnt.setTextSize(11);
+                        cnt.setTypeface(Typeface.DEFAULT_BOLD);
+                        cnt.setTextColor(0xFF3B7CFF);
+                        cnt.setPadding(dp24(act), dp2(act), dp24(act), dp6(act));
+                        card.addView(cnt);
+                    }
+                }
+
+                if (items.isEmpty()) {
+                    TextView empty = new TextView(act);
+                    empty.setText(parseFail
+                            ? "列表暂未获取到（接口未解析或无响应）\n可在下方输入商品 ID 到点抢购，或稍后点列表重试"
+                            : "当前场次暂无在售/有库存商品（开放时段会自动出列表）\n可先输入商品 ID 预约到点抢购");
+                    empty.setTextSize(11);
+                    empty.setTextColor(0xFF8A8B92);
+                    empty.setPadding(dp24(act), dp8(act), dp24(act), dp4(act));
+                    card.addView(empty);
+                }
+
+                // 勾选列表
+                android.widget.ScrollView sv = new android.widget.ScrollView(act);
+                LinearLayout list = new LinearLayout(act);
+                list.setOrientation(LinearLayout.VERTICAL);
+                list.setPadding(dp16(act), dp4(act), dp16(act), dp4(act));
+                final List<android.widget.CheckBox> boxes = new ArrayList<>();
+                for (int i = 0; i < items.size(); i++) {
+                    JSONObject it = items.get(i);
+                    android.widget.CheckBox cb = new android.widget.CheckBox(act);
+                    String nm = it.optString("name", it.optString("id", ""));
+                    String pr = it.optString("price", "");
+                    String pt = it.optString("priceText", "");
+                    String ot = it.optString("openTime", "");
+                    StringBuilder sb = new StringBuilder(nm);
+                    if (!pr.isEmpty()) sb.append(" · ").append(pr);
+                    if (!pt.isEmpty()) sb.append(' ').append(pt);
+                    if (!ot.isEmpty()) sb.append(" · ").append(ot);
+                    cb.setText(sb.toString());
+                    cb.setTextSize(11);
+                    cb.setTextColor(0xFF2A2E35);
+                    cb.setTag(it.optString("id", ""));
+                    list.addView(cb);
+                    boxes.add(cb);
+                }
+                sv.addView(list);
+                LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, dp360(act));
+                sv.setLayoutParams(svlp);
+                card.addView(sv);
+
+                // v1.3.1 手动商品 ID 输入（上新自动抢购：列表未出时可先预约 ID 到点抢）
+                LinearLayout idRow = new LinearLayout(act);
+                idRow.setOrientation(LinearLayout.HORIZONTAL);
+                idRow.setGravity(Gravity.CENTER_VERTICAL);
+                idRow.setPadding(dp16(act), dp4(act), dp16(act), 0);
+                final android.widget.EditText etId = new android.widget.EditText(act);
+                etId.setHint("或输入商品ID（上新预约）");
+                etId.setTextSize(11);
+                etId.setSingleLine(true);
+                LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                etId.setLayoutParams(ilp);
+                idRow.addView(etId);
+                card.addView(idRow);
+
+                // 按钮行
+                LinearLayout btns = new LinearLayout(act);
+                btns.setOrientation(LinearLayout.HORIZONTAL);
+                btns.setPadding(dp16(act), dp4(act), dp16(act), dp16(act));
+
+                final TextView btnNow = new TextView(act);
+                btnNow.setText("立即抢购");
+                btnNow.setGravity(Gravity.CENTER);
+                btnNow.setTextSize(13);
+                btnNow.setTypeface(Typeface.DEFAULT_BOLD);
+                btnNow.setTextColor(0xFF3A2400);
+                btnNow.setBackground(act.getDrawable(R.drawable.bg_btn_run));
+                LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(0,
+                        dp44(act), 1f);
+                blp.setMarginEnd(dp6(act));
+                btnNow.setLayoutParams(blp);
+                btnNow.setOnClickListener(v -> {
+                    List<String> ids = checkedIds(boxes);
+                    if (ids.isEmpty()) {
+                        String manual = etId.getText() == null ? "" : etId.getText().toString().trim();
+                        if (manual.isEmpty()) {
+                            Toast.makeText(act, "先勾选商品或输入商品ID", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        ids.add(manual.replaceAll("[^0-9A-Za-z_-]", ""));
+                    }
+                    dlg.dismiss();
+                    doGrab(act, label, items, ids, true);
+                });
+
+                final TextView btnTimed = new TextView(act);
+                btnTimed.setText("到点抢购");
+                btnTimed.setGravity(Gravity.CENTER);
+                btnTimed.setTextSize(13);
+                btnTimed.setTypeface(Typeface.DEFAULT_BOLD);
+                btnTimed.setTextColor(0xFFB35F00);
+                btnTimed.setBackground(getRoundRipple(act));
+                LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0,
+                        dp44(act), 1f);
+                tlp.setMarginStart(dp6(act));
+                btnTimed.setLayoutParams(tlp);
+                btnTimed.setOnClickListener(v -> {
+                    List<String> ids = checkedIds(boxes);
+                    if (ids.isEmpty()) {
+                        String manual = etId.getText() == null ? "" : etId.getText().toString().trim();
+                        if (manual.isEmpty()) {
+                            Toast.makeText(act, "先勾选商品或输入商品ID", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        ids.add(manual.replaceAll("[^0-9A-Za-z_-]", ""));
+                    }
+                    dlg.dismiss();
+                    doGrab(act, label, items, ids, false);
+                });
+
+                btns.addView(btnNow);
+                btns.addView(btnTimed);
+                card.addView(btns);
+
+                dlg.setContentView(card);
+                android.view.Window w = dlg.getWindow();
+                if (w != null) {
+                    w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(
+                            android.graphics.Color.TRANSPARENT));
+                    android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                    lp.width = (int) (act.getResources().getDisplayMetrics().widthPixels * 0.88f);
+                    w.setAttributes(lp);
+                }
+                dlg.show();
+            } catch (Throwable t) {
+                Toast.makeText(act, "列表展示失败: " + t, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    /** 执行抢购：now=true 立即连发；now=false 到点多线程（RhGrab）。
+     *  v1.3.0：按 label 路由到各模块自己的 grab（勋章/包裹/金豆），未匹配的走闲鱼币抢兑通用链 */
+    private static void doGrab(final Activity act, final String label,
+                               final List<JSONObject> items, final List<String> ids, boolean now) {
+        new Thread(() -> {
+            Context ctx = FishMtopHook.appCtx;
+            if (ctx == null) {
+                act.runOnUiThread(() -> Toast.makeText(act,
+                        "闲鱼未运行，先打开闲鱼", Toast.LENGTH_LONG).show());
+                return;
+            }
+            String result;
+            String kind = null;
+            if (label.contains("勋章")) kind = "medal";
+            else if (label.contains("包裹星球")) kind = "parcel";
+            else if (label.contains("金豆")) kind = "redpacket";
+            else if (label.contains("夺宝")) kind = "lottery";
+
+            if ("lottery".equals(kind)) {
+                // v1.3.1 积分夺宝多选投注（进程内引擎；闲鱼未运行提示先启动）
+                if (ctx == null) {
+                    showTextDialog(act, label + " 投注结果", "闲鱼未运行，先打开闲鱼");
+                    return;
+                }
+                final boolean nowF = now;
+                result = RhCainiao.lotteryGrab(ctx, ids, nowF);
+            } else if (kind != null) {
+                // 模块自有 grab（内部已含多线程/到点逻辑；传入勾选 id）
+                result = moduleGrab(ctx, kind, label, ids, now);
+            } else {
+                List<JSONObject> picked = new ArrayList<>();
+                for (JSONObject it : items) {
+                    if (!ids.contains(it.optString("id", ""))) continue;
+                    JSONObject o = new JSONObject();
+                    try {
+                        o.put("id", it.optString("id", ""));
+                        o.put("name", it.optString("name", o.optString("id")));
+                        o.put("openTime", it.optString("openTime",
+                                it.optString("startTime", it.optString("beginTime", ""))));
+                    } catch (Throwable ignored) {
+                    }
+                    picked.add(o);
+                }
+                String[] cands = new String[]{
+                        "mtop.taobao.idle.point.pointbank.shoppingmall.upload",
+                        "mtop.taobao.idle.coin.exchange",
+                };
+                if (now) {
+                    int ok = 0;
+                    StringBuilder sb = new StringBuilder();
+                    for (JSONObject o : picked) {
+                        String r = RhExchange.exchangeNow(RhProtoBook.TAG_COIN_EXCHANGE, cands,
+                                o.optString("id"), "抢购");
+                        if (r != null && r.contains("SUCCESS")) ok++;
+                        sb.append(o.optString("name")).append(" → ").append(r).append('\n');
+                    }
+                    result = "立即抢购完成：" + ok + "/" + picked.size() + "\n" + sb;
+                } else {
+                    RhGrab.GrabResult gr = RhGrab.grabBatch(RhProtoBook.TAG_COIN_EXCHANGE, cands,
+                            picked, RhGrab.DEFAULT_THREADS, 0);
+                    result = "到点抢购 " + gr.summary() + "\n" + String.join("\n", gr.detail);
+                }
+            }
+            showTextDialog(act, label + " 抢购结果", result);
+        }, "rh-doGrab").start();
+    }
+
+    /** 模块自有抢购（勋章/包裹星球/金豆）——反射调各自 grab 签名，传入勾选 id */
+    private static String moduleGrab(Context ctx, String kind, String label, List<String> ids, boolean now) {
+        try {
+            if ("medal".equals(kind)) {
+                Class<?> c = Class.forName("com.piggyhand.fish.RhMedal");
+                Object v = c.getMethod("grab", Context.class, List.class)
+                        .invoke(null, ctx, ids);
+                return v == null ? "无返回" : String.valueOf(v);
+            }
+            if ("parcel".equals(kind)) {
+                Class<?> c = Class.forName("com.piggyhand.fish.RhParcel");
+                Object v = c.getMethod("grab", Context.class, String.class, List.class)
+                        .invoke(null, ctx, "normal", ids);
+                return v == null ? "无返回" : String.valueOf(v);
+            }
+            if ("redpacket".equals(kind)) {
+                Class<?> c = Class.forName("com.piggyhand.fish.RhRedPacket");
+                Object v = c.getMethod("grab", Context.class, String.class, List.class)
+                        .invoke(null, ctx, "redpacket", ids);
+                return v == null ? "无返回" : String.valueOf(v);
+            }
+        } catch (Throwable t) {
+            return "模块抢购调用失败: " + t;
+        }
+        return "未知模块";
+    }
+
+    private static List<String> checkedIds(List<android.widget.CheckBox> boxes) {
+        List<String> ids = new ArrayList<>();
+        for (android.widget.CheckBox cb : boxes) {
+            if (cb.isChecked() && cb.getTag() != null) ids.add(String.valueOf(cb.getTag()));
+        }
+        return ids;
+    }
+
+    /** v1.3.1 对话框顶部实时代数（按 label 路由；无对应返回 null 不显示） */
+    private static String liveCountOf(String label) {
+        if (label == null) return null;
+        try {
+            Context ctx = FishMtopHook.appCtx;
+            if (label.contains("勋章")) {
+                return ctx == null ? null : "当前勋章：" + callStaticText("RhMedal", "medalCount", ctx);
+            }
+            if (label.contains("包裹星球")) {
+                return ctx == null ? null : "当前碎片：" + callStaticText("RhParcel", "fragmentCount", ctx);
+            }
+            if (label.contains("金豆")) {
+                return ctx == null ? null : "当前金豆：" + callStaticText("RhRedPacket", "beanCount", ctx);
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    /** 反射调静态方法(Context)->String；失败返回 "?" */
+    private static String callStaticText(String cls, String method, Context ctx) {
+        try {
+            Class<?> c = Class.forName("com.piggyhand.fish." + cls);
+            Object v = c.getMethod(method, Context.class).invoke(null, ctx);
+            return v == null ? "?" : String.valueOf(v);
+        } catch (Throwable t) {
+            return "?";
+        }
+    }
+
+    private static android.graphics.drawable.Drawable getRoundRipple(Activity act) {
+        return act.getDrawable(R.drawable.ripple_round);
+    }
+
+    private static int dp24(Context c) { return (int) (24 * c.getResources().getDisplayMetrics().density); }
+    private static int dp20(Context c) { return (int) (20 * c.getResources().getDisplayMetrics().density); }
+    private static int dp16(Context c) { return (int) (16 * c.getResources().getDisplayMetrics().density); }
+    private static int dp6(Context c) { return (int) (6 * c.getResources().getDisplayMetrics().density); }
+    private static int dp4(Context c) { return (int) (4 * c.getResources().getDisplayMetrics().density); }
+    private static int dp8(Context c) { return (int) (8 * c.getResources().getDisplayMetrics().density); }
+    private static int dp2(Context c) { return (int) (2 * c.getResources().getDisplayMetrics().density); }
+    private static int dp44(Context c) { return (int) (44 * c.getResources().getDisplayMetrics().density); }
+    private static int dp360(Context c) { return (int) (360 * c.getResources().getDisplayMetrics().density); }
+    private static int dp420(Context c) { return (int) (420 * c.getResources().getDisplayMetrics().density); }
+}
