@@ -13,8 +13,8 @@ try {
 } catch { $ROOT = "" }
 if ([string]::IsNullOrEmpty($ROOT)) { $ROOT = (Get-Location).Path }
 $WS   = Split-Path $ROOT -Parent
-$VER     = if ($env:VER) { $env:VER } else { "1.3.0" }
-$VERCODE = if ($env:VERCODE) { $env:VERCODE } else { "18" }
+$VER     = if ($env:VER) { $env:VER } else { "1.3.5" }
+$VERCODE = if ($env:VERCODE) { $env:VERCODE } else { "19" }
 # 10-21：脚本内含中文的文件名在 PS5.1 + 本机编码下会写成乱码（"菜鱼"→"鑿滈奔"），
 # 故内部一律用 ASCII 中间名，最后一步用 .NET 显式 UTF-8 改正确中文名。
 # 关键：中文目标名绝不能用 PS5.1 字面量（会被 GBK 误码），改用 [char] 数组构造。
@@ -52,15 +52,15 @@ if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }
 
 Write-Host "[2/8] javac"
 $stub = Get-ChildItem "stub\de\robv\android\xposed\*.java","stub\de\robv\android\xposed\callbacks\*.java" | Select-Object -ExpandProperty FullName
-$app  = Get-ChildItem "app\src\main\java\com\piggyhand\fish\*.java" | Select-Object -ExpandProperty FullName
-$rjava = Get-ChildItem "build\gen\com\piggyhand\fish\*.java" | Select-Object -ExpandProperty FullName
+$app  = Get-ChildItem "app\src\main\java\caiyu\app\*.java" | Select-Object -ExpandProperty FullName
+$rjava = Get-ChildItem "build\gen\caiyu\app\*.java" | Select-Object -ExpandProperty FullName
 $srcs = @($stub) + @($rjava) + @($app)
 & $JAVAC -encoding UTF-8 -source 11 -target 11 -nowarn -classpath $AJ -d build/classes $srcs 2> build/javac.log
 if ($LASTEXITCODE -ne 0) { Write-Host "javac FAILED:"; Get-Content build/javac.log | Where-Object { $_ -notmatch "bootstrap" }; throw "javac failed" }
 Get-Content build/javac.log -ErrorAction SilentlyContinue | Where-Object { $_ -notmatch "bootstrap" } | ForEach-Object { Write-Host $_ }
 
 Write-Host "[3/8] jar hook.jar"
-& $JAR cf build/hook.jar -C build/classes com
+& $JAR cf build/hook.jar -C build/classes caiyu
 if ($LASTEXITCODE -ne 0) { throw "jar failed" }
 
 Write-Host "[4/8] d8"

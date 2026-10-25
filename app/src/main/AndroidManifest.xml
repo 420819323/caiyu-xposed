@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.piggyhand.fish">
+    package="caiyu.app">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- v1.2.1 后台守护 -->
@@ -32,6 +32,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- v1.3.4 抢购商品列表独立页 -->
+        <activity
+            android:name=".GrabListActivity"
+            android:exported="false" />
 
         <!-- v1.2.1 后台守护服务：定时 PING 闲鱼 + 失活自动拉起 -->
         <service

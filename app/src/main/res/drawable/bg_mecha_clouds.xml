@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.3.5 机甲风格页背景：灰暗云层（多层径向渐变模拟云团）+ 深空底色 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 深空底 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#0B0E13"
+                android:centerColor="#12161D"
+                android:endColor="#1A2029" />
+        </shape>
+    </item>
+    <!-- 云层 1：左上暗云 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="620dp"
+                android:centerX="0.18"
+                android:centerY="0.12"
+                android:startColor="#33262C36"
+                android:endColor="#00262C36" />
+        </shape>
+    </item>
+    <!-- 云层 2：右上亮灰云 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="540dp"
+                android:centerX="0.85"
+                android:centerY="0.20"
+                android:startColor="#2E39424E"
+                android:endColor="#0039424E" />
+        </shape>
+    </item>
+    <!-- 云层 3：中部横幅云带 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="760dp"
+                android:centerX="0.50"
+                android:centerY="0.45"
+                android:startColor="#222E3540"
+                android:endColor="#002E3540" />
+        </shape>
+    </item>
+    <!-- 云层 4：左下重云 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="680dp"
+                android:centerX="0.10"
+                android:centerY="0.88"
+                android:startColor="#2B1C2129"
+                android:endColor="#001C2129" />
+        </shape>
+    </item>
+    <!-- 云层 5：右下轻云 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="520dp"
+                android:centerX="0.92"
+                android:centerY="0.85"
+                android:startColor="#24323B47"
+                android:endColor="#00323B47" />
+        </shape>
+    </item>
+    <!-- 顶部 HUD 扫描光 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="90"
+                android:startColor="#00000000"
+                android:centerColor="#1400D4FF"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

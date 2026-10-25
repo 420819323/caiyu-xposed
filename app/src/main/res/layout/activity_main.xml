@@ -3,12 +3,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- 底层色斑背景（模糊光斑图） -->
+    <!-- 底层色斑背景（模糊光斑图）；v1.3.2 tag=themeBg 供自定义背景色换色 -->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
-        android:src="@drawable/bg_blobs"
+        android:src="@drawable/bg_mecha_clouds"
+        android:tag="themeBg"
         android:importantForAccessibility="no" />
 
     <LinearLayout
@@ -49,7 +50,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_glass"
+                            android:background="@drawable/bg_mecha_panel"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:paddingLeft="15dp"
@@ -126,7 +127,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="9dp"
-                            android:background="@drawable/bg_glass"
+                            android:background="@drawable/bg_mecha_panel"
                             android:orientation="vertical"
                             android:paddingLeft="14dp"
                             android:paddingRight="14dp"
@@ -221,34 +222,70 @@
                             </LinearLayout>
                         </LinearLayout>
 
-                        <!-- 主按钮 -->
-                        <Button
-                            android:id="@+id/btnRun"
+                        <!-- 双主按钮：开始钓鱼（闲鱼全功能）/ 开始收菜（菜鸟全功能） -->
+                        <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="46dp"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
-                            android:background="@drawable/bg_btn_run"
-                            android:letterSpacing="0.14"
-                            android:text="开始钓鱼"
-                            android:textColor="@color/btn_text"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/btnFish"
+                                android:layout_width="0dp"
+                                android:layout_height="50dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_btn_fish"
+                                android:drawableStart="@drawable/ic_run_fish"
+                                android:drawablePadding="7dp"
+                                android:gravity="center"
+                                android:letterSpacing="0.06"
+                                android:text="开始钓鱼"
+                                android:textColor="@color/cta_on"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <Button
+                                android:id="@+id/btnCainiao"
+                                android:layout_width="0dp"
+                                android:layout_height="50dp"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_btn_cainiao"
+                                android:drawableStart="@drawable/ic_run_cainiao"
+                                android:drawablePadding="7dp"
+                                android:gravity="center"
+                                android:letterSpacing="0.06"
+                                android:text="开始收菜"
+                                android:textColor="@color/cta_on"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_horizontal"
-                            android:layout_marginTop="6dp"
-                            android:text="钓鱼由引擎按设定间隔自动执行，一般无需手动点击"
+                            android:layout_marginTop="7dp"
+                            android:text="一键开启对应分组全部功能 · 已开启则重启该功能"
                             android:textColor="@color/text_sub"
                             android:textSize="9.5sp" />
 
-                        <!-- 功能开关折叠面板：头部与内容同一张卡，点头部下方展开（连体 Accordion） -->
+                        <!-- v1.3.0 功能矩阵容器（代码动态构建：全部功能按钮 + 实时数量，闲鱼/菜鸟分区） -->
+                        <LinearLayout
+                            android:id="@+id/funcMatrix"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="vertical" />
+
+                        <!-- 功能开关折叠面板：头部与内容同一张卡，点头部下方展开（连体 Accordion）
+                             v1.3.0 已由 RhUiMatrix 取代，MainActivity.hideLegacyPanels() 运行时隐藏 -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="11dp"
-                            android:background="@drawable/bg_glass"
+                            android:background="@drawable/bg_mecha_panel"
                             android:orientation="vertical">
 
                             <LinearLayout
@@ -371,7 +408,7 @@
                                         android:textSize="9.5sp" />
                                 </LinearLayout>
 
-                                <com.piggyhand.fish.LiquidSwitch
+                                <caiyu.app.LiquidSwitch
                                     android:id="@+id/swAutoRun"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content" />
@@ -428,7 +465,7 @@
                                         android:textSize="9.5sp" />
                                 </LinearLayout>
 
-                                <com.piggyhand.fish.LiquidSwitch
+                                <caiyu.app.LiquidSwitch
                                     android:id="@+id/swMtop"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content" />
@@ -485,7 +522,7 @@
                                         android:textSize="9.5sp" />
                                 </LinearLayout>
 
-                                <com.piggyhand.fish.LiquidSwitch
+                                <caiyu.app.LiquidSwitch
                                     android:id="@+id/swAds"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content" />
@@ -545,7 +582,7 @@
                                         android:textSize="9.5sp" />
                                 </LinearLayout>
 
-                                <com.piggyhand.fish.LiquidSwitch
+                                <caiyu.app.LiquidSwitch
                                     android:id="@+id/swScout"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content" />
@@ -602,7 +639,7 @@
                                         android:textSize="9.5sp" />
                                 </LinearLayout>
 
-                                <com.piggyhand.fish.LiquidSwitch
+                                <caiyu.app.LiquidSwitch
                                     android:id="@+id/swPolish"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content" />
@@ -659,7 +696,7 @@
                                         android:textSize="9.5sp" />
                                 </LinearLayout>
 
-                                <com.piggyhand.fish.LiquidSwitch
+                                <caiyu.app.LiquidSwitch
                                     android:id="@+id/swToast"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content" />
@@ -717,7 +754,7 @@
                                         android:textSize="9.5sp" />
                                 </LinearLayout>
 
-                                <com.piggyhand.fish.LiquidSwitch
+                                <caiyu.app.LiquidSwitch
                                     android:id="@+id/swSignIn"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content" />
@@ -775,7 +812,7 @@
                                         android:textSize="9.5sp" />
                                 </LinearLayout>
 
-                                <com.piggyhand.fish.LiquidSwitch
+                                <caiyu.app.LiquidSwitch
                                     android:id="@+id/swMapRoll"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content" />
@@ -833,7 +870,7 @@
                                         android:textSize="9.5sp" />
                                 </LinearLayout>
 
-                                <com.piggyhand.fish.LiquidSwitch
+                                <caiyu.app.LiquidSwitch
                                     android:id="@+id/swGuard"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content" />
@@ -895,7 +932,7 @@
                                         android:textSize="9.5sp" />
                                 </LinearLayout>
 
-                                <com.piggyhand.fish.LiquidSwitch
+                                <caiyu.app.LiquidSwitch
                                     android:id="@+id/swPondTask"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content" />
@@ -909,7 +946,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:background="@drawable/bg_glass"
+                            android:background="@drawable/bg_mecha_panel"
                             android:orientation="vertical">
 
                             <LinearLayout
@@ -1024,7 +1061,7 @@
                                             android:textSize="9.5sp" />
                                     </LinearLayout>
 
-                                    <com.piggyhand.fish.LiquidSwitch
+                                    <caiyu.app.LiquidSwitch
                                         android:id="@+id/swFishMedia"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content" />
@@ -1083,7 +1120,7 @@
                                             android:textSize="9.5sp" />
                                     </LinearLayout>
 
-                                    <com.piggyhand.fish.LiquidSwitch
+                                    <caiyu.app.LiquidSwitch
                                         android:id="@+id/swNoChatSwipe"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content" />
@@ -1097,7 +1134,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:background="@drawable/bg_glass"
+                            android:background="@drawable/bg_mecha_panel"
                             android:orientation="vertical">
 
                             <LinearLayout
@@ -1237,7 +1274,7 @@
                                         android:paddingRight="4dp"
                                         android:textSize="11sp" />
 
-                                    <com.piggyhand.fish.LiquidSwitch
+                                    <caiyu.app.LiquidSwitch
                                         android:id="@+id/swBagLuck"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
@@ -1295,7 +1332,7 @@
                                         android:paddingRight="4dp"
                                         android:textSize="11sp" />
 
-                                    <com.piggyhand.fish.LiquidSwitch
+                                    <caiyu.app.LiquidSwitch
                                         android:id="@+id/swBag8"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
@@ -1353,7 +1390,7 @@
                                         android:paddingRight="4dp"
                                         android:textSize="11sp" />
 
-                                    <com.piggyhand.fish.LiquidSwitch
+                                    <caiyu.app.LiquidSwitch
                                         android:id="@+id/swBag12"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
@@ -1411,7 +1448,7 @@
                                         android:paddingRight="4dp"
                                         android:textSize="11sp" />
 
-                                    <com.piggyhand.fish.LiquidSwitch
+                                    <caiyu.app.LiquidSwitch
                                         android:id="@+id/swBagRocket"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
@@ -1469,7 +1506,7 @@
                                         android:paddingRight="4dp"
                                         android:textSize="11sp" />
 
-                                    <com.piggyhand.fish.LiquidSwitch
+                                    <caiyu.app.LiquidSwitch
                                         android:id="@+id/swBagDouble"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
@@ -1527,7 +1564,7 @@
                                         android:paddingRight="4dp"
                                         android:textSize="11sp" />
 
-                                    <com.piggyhand.fish.LiquidSwitch
+                                    <caiyu.app.LiquidSwitch
                                         android:id="@+id/swBagGgk"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
@@ -1542,7 +1579,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:background="@drawable/bg_glass"
+                            android:background="@drawable/bg_mecha_panel"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:paddingLeft="13dp"
@@ -1614,7 +1651,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
-                        android:background="@drawable/bg_glass"
+                        android:background="@drawable/bg_mecha_panel"
                         android:orientation="horizontal"
                         android:padding="4dp">
 
@@ -1623,7 +1660,7 @@
                             android:layout_width="0dp"
                             android:layout_height="34dp"
                             android:layout_weight="1"
-                            android:background="@drawable/bg_glass_pill"
+                            android:background="@drawable/bg_mecha_seg_on"
                             android:gravity="center"
                             android:text="🐟 钓鱼"
                             android:textColor="@color/brand_deep"
@@ -1639,19 +1676,61 @@
                             android:text="📦 收菜"
                             android:textColor="@color/text_sub"
                             android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/segLogCap"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="🕵️ 抓包"
+                            android:textColor="@color/text_sub"
+                            android:textSize="12sp" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="0dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_glass"
+                        android:background="@drawable/bg_mecha_panel"
                         android:orientation="vertical"
                         android:padding="10dp">
 
+                        <!-- v1.3.5 抓包控制条：开始/停止/清空 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="6dp">
+
+                            <TextView
+                                android:id="@+id/btnCapToggle"
+                                android:layout_width="0dp"
+                                android:layout_height="32dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="▶ 开始抓包"
+                                android:textColor="#FFFFFF"
+                                android:textSize="12sp"
+                                android:background="@drawable/bg_btn_run" />
+
+                            <TextView
+                                android:id="@+id/btnCapClear"
+                                android:layout_width="0dp"
+                                android:layout_height="32dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="8dp"
+                                android:gravity="center"
+                                android:text="🧹 清空日志"
+                                android:textColor="@color/text_main"
+                                android:textSize="12sp"
+                                android:background="@drawable/bg_mecha_panel" />
+                        </LinearLayout>
+
                         <ScrollView
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
                             android:scrollbars="none"
                             android:overScrollMode="never">
 
@@ -1719,10 +1798,122 @@
                             android:textSize="10.5sp"
                             android:textStyle="bold" />
 
+                        <!-- v1.3.2 主题与外观：跟随时间黑白 + 自定义背景色 -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_glass"
+                            android:layout_marginBottom="10dp"
+                            android:background="@drawable/bg_mecha_panel"
+                            android:orientation="vertical"
+                            android:paddingLeft="14dp"
+                            android:paddingRight="14dp"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="4dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingTop="11dp"
+                                android:paddingBottom="11dp">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="主题模式"
+                                        android:textColor="@color/text_main"
+                                        android:textSize="12.5sp" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="跟随时间 6:00-18:30 浅色 / 其余深色"
+                                        android:textColor="@color/text_sub"
+                                        android:textSize="10sp" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/tvThemeMode"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/ripple_round"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:paddingLeft="8dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingRight="8dp"
+                                    android:paddingBottom="4dp"
+                                    android:text="跟随时间 ▾"
+                                    android:textColor="@color/brand_deep"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="#0F17181C" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingTop="11dp"
+                                android:paddingBottom="11dp">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="自定义背景颜色"
+                                        android:textColor="@color/text_main"
+                                        android:textSize="12.5sp" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="覆盖光斑背景 · 留空恢复默认"
+                                        android:textColor="@color/text_sub"
+                                        android:textSize="10sp" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/tvBgColor"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/ripple_round"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:paddingLeft="8dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingRight="8dp"
+                                    android:paddingBottom="4dp"
+                                    android:text="默认 ›"
+                                    android:textColor="@color/brand_deep"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_mecha_panel"
                             android:orientation="vertical"
                             android:paddingLeft="14dp"
                             android:paddingRight="14dp"
@@ -1805,7 +1996,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="闲鱼"
+                                    android:text="闲鱼 · 菜鸟"
                                     android:textColor="@color/text_sub"
                                     android:textSize="11sp" />
                             </LinearLayout>
@@ -1854,79 +2045,7 @@
                             </LinearLayout>
                         </LinearLayout>
 
-                        <!-- 兑换助手折叠面板（v1.2.0：礼品店定时兑换 / 晚间抢兑 / 一分兑 / 投喂 / 会员签到） -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:background="@drawable/bg_glass"
-                            android:orientation="vertical">
-
-                            <LinearLayout
-                                android:id="@+id/drawerHead4"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:baselineAligned="false"
-                                android:clickable="true"
-                                android:focusable="true"
-                                android:foreground="@drawable/ripple_round"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal"
-                                android:paddingLeft="14dp"
-                                android:paddingRight="14dp"
-                                android:paddingTop="11dp"
-                                android:paddingBottom="11dp">
-
-                                <FrameLayout
-                                    android:layout_width="27dp"
-                                    android:layout_height="27dp"
-                                    android:background="@drawable/bg_icon_o">
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_gravity="center"
-                                        android:includeFontPadding="false"
-                                        android:text="🎁"
-                                        android:textSize="13sp" />
-                                </FrameLayout>
-
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="10dp"
-                                    android:layout_weight="1"
-                                    android:text="兑换助手"
-                                    android:textColor="@color/text_main"
-                                    android:textSize="13.5sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:id="@+id/tvDrawerArrow4"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginRight="14dp"
-                                    android:rotation="0"
-                                    android:text="▼"
-                                    android:textColor="@color/text_sub"
-                                    android:textSize="8.5sp" />
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:id="@+id/drawerContent4"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:visibility="visible">
-
-                                <View
-                                    android:layout_width="match_parent"
-                                    android:layout_height="1dp"
-                                    android:layout_marginLeft="14dp"
-                                    android:layout_marginRight="14dp"
-                                    android:background="#0F17181C" />
-                            </LinearLayout>
-                        </LinearLayout>
+                        <!-- v1.3.0 兑换助手功能已合并至首页功能矩阵（商店抢购/道具任务分区），此处面板移除 -->
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -1943,7 +2062,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_glass"
+                            android:background="@drawable/bg_mecha_panel"
                             android:orientation="vertical"
                             android:paddingLeft="14dp"
                             android:paddingRight="14dp"
@@ -1972,7 +2091,7 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="酷安"
+                                        android:text="GitHub"
                                         android:textColor="@color/text_main"
                                         android:textSize="12.5sp" />
 
@@ -1980,7 +2099,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="2dp"
-                                        android:text="作者主页"
+                                        android:text="作者仓库"
                                         android:textColor="@color/text_sub"
                                         android:textSize="10sp" />
                                 </LinearLayout>
@@ -1988,7 +2107,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="@Lotuszn ›"
+                                    android:text="420819323/caiyu-xposed ›"
                                     android:textColor="@color/text_sub"
                                     android:textSize="11sp" />
                             </LinearLayout>
@@ -2069,13 +2188,6 @@
                             android:text="引擎在闲鱼进程内自主运行"
                             android:textColor="@color/text_faint"
                             android:textSize="10.5sp" />
-
-                        <!-- v1.3.0 功能矩阵容器（代码动态构建：全部新功能按钮 + 实时数量） -->
-                        <LinearLayout
-                            android:id="@+id/funcMatrix"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical" />
                     </LinearLayout>
                 </ScrollView>
             </FrameLayout>
@@ -2088,7 +2200,7 @@
             android:layout_marginLeft="14dp"
             android:layout_marginRight="14dp"
             android:layout_marginBottom="10dp"
-            android:background="@drawable/bg_glass">
+            android:background="@drawable/bg_mecha_panel">
 
             <View
                 android:id="@+id/pill"
@@ -2096,7 +2208,7 @@
                 android:layout_height="48dp"
                 android:layout_gravity="start|center_vertical"
                 android:layout_marginStart="7dp"
-                android:background="@drawable/bg_glass_pill" />
+                android:background="@drawable/bg_mecha_seg_on" />
 
             <LinearLayout
                 android:layout_width="match_parent"

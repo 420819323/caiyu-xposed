@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 玻璃卡：半透明白 + 顶部高光 + 发丝描边（配合 elevation 阴影使用） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 发丝描边（外圈，留 1dp 给 stroke 视觉） -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp" />
+            <solid android:color="#CFFFFFFF" />
+        </shape>
+    </item>
+    <!-- 主体玻璃面（内缩 1dp，露出描边） -->
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="19dp" />
+            <solid android:color="#9EE8F0FA" />
+        </shape>
+    </item>
+    <!-- 顶部高光渐变 -->
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="19dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#5FFFFFFF"
+                android:endColor="#00FFFFFF"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

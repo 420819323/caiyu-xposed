@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.3.5 机甲按钮（激活态）：琥珀填充+黑字，扫描线质感 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#E6FFB300" />
+            <stroke android:width="1dp" android:color="#FF000000" />
+            <corners android:radius="3dp" />
+        </shape>
+    </item>
+    <item android:gravity="bottom">
+        <shape android:shape="rectangle">
+            <size android:height="2dp" />
+            <solid android:color="#80FF8F00" />
+        </shape>
+    </item>
+</layer-list>

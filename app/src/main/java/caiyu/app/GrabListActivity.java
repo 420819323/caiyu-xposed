@@ -1,0 +1,389 @@
+package caiyu.app;
+
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.CompoundButton;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * v1.3.4 抢购商品列表独立页（GrabListActivity）：
+ *  - 点击抢购商店磁贴进入（不再是首页内联折叠——列表全屏，勾选/预约一页完成）
+ *  - 打开即显示 RhListCache 缓存（零等待），后台静默刷新
+ *  - 勾选持久化 sel_<swKey>；「预约」写引擎配置（到点自动抢，关 App 也执行）
+ *  - 返回键/顶部←返回首页
+ */
+public class GrabListActivity extends Activity {
+
+    private String label;      // 商店名（每晚八点抢兑/勋章商店...）
+    private String swKey;      // 磁贴开关键（sel_ 持久化 + 引擎配置路由）
+    private LinearLayout listBox;
+    private TextView statusTv;
+    private final List<JSONObject> itemsRef = new ArrayList<>();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        label = getIntent() == null || getIntent().getStringExtra("label") == null
+                ? "商品列表" : getIntent().getStringExtra("label");
+        swKey = getIntent() == null || getIntent().getStringExtra("swKey") == null
+                ? "" : getIntent().getStringExtra("swKey");
+
+        boolean dark = RhTheme.isDark(this);
+        int bg = dark ? RhTheme.DARK_PAGE_BG : 0xFFF4F6FA;
+        int textMain = dark ? RhTheme.DARK_TEXT_MAIN : 0xFF17181C;
+        int textSub = dark ? RhTheme.DARK_TEXT_SUB : 0xFF8A8B92;
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(bg);
+        root.setPadding(dp(14), dp(10), dp(14), dp(10));
+        setContentView(root);
+
+        // —— 顶栏：← 标题 ——
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        TextView back = new TextView(this);
+        back.setText("←");
+        back.setTextSize(20f);
+        back.setTextColor(textMain);
+        back.setPadding(dp(4), dp(4), dp(14), dp(4));
+        back.setOnClickListener(v -> finish());
+        head.addView(back);
+        TextView title = new TextView(this);
+        title.setText(label + " · 商品列表");
+        title.setTextSize(16f);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextColor(textMain);
+        head.addView(title);
+        root.addView(head);
+
+        // —— 状态行（数量/刷新中/来源）——
+        statusTv = new TextView(this);
+        statusTv.setTextColor(textSub);
+        statusTv.setTextSize(11f);
+        statusTv.setPadding(dp(4), dp(6), dp(4), dp(6));
+        statusTv.setText("加载中…");
+        root.addView(statusTv);
+
+        // —— 按钮行：刷新 / 立即抢购 / 预约到点抢 ——
+        LinearLayout btnRow = new LinearLayout(this);
+        btnRow.setOrientation(LinearLayout.HORIZONTAL);
+        btnRow.setPadding(dp(2), dp(2), dp(2), dp(8));
+        TextView btnRefresh = pill(this, "刷新列表", 0xFF3B7CFF, 0xFF1E9BFF);
+        TextView btnNow = pill(this, "立即抢购", 0xFFFF8A00, 0xFFE6780A);
+        TextView btnTimer = pill(this, "预约到点抢", 0xFF22C55E, 0xFF0FA94F);
+        btnRefresh.setOnClickListener(v -> fetch(false));
+        btnNow.setOnClickListener(v -> grab(true, 0));
+        btnTimer.setOnClickListener(v -> showReserveDialog());
+        btnRow.addView(btnRefresh);
+        btnRow.addView(btnNow);
+        btnRow.addView(btnTimer);
+        root.addView(btnRow);
+
+        // —— 商品列表（全屏滚动）——
+        listBox = new LinearLayout(this);
+        listBox.setOrientation(LinearLayout.VERTICAL);
+        ScrollView scroll = new ScrollView(this);
+        scroll.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        scroll.setVerticalScrollBarEnabled(true);
+        scroll.setScrollbarFadingEnabled(false);
+        scroll.addView(listBox);
+        root.addView(scroll);
+
+        // 打开即显示缓存（零等待），后台刷新
+        fetch(true);
+    }
+
+    /** v1.3.5 本地离线缓存文件（App files 目录，跨进程持久，打开秒显） */
+    private java.io.File offlineFile() {
+        return new java.io.File(getFilesDir(), "shelf_" + label.hashCode() + ".json");
+    }
+
+    private String readOffline() {
+        try {
+            java.io.File f = offlineFile();
+            if (!f.exists() || f.length() == 0) return null;
+            byte[] b = new byte[(int) f.length()];
+            java.io.FileInputStream in = new java.io.FileInputStream(f);
+            in.read(b); in.close();
+            String s = new String(b, "UTF-8");
+            return s.contains("\"items\":[{") ? s : null;
+        } catch (Throwable t) { return null; }
+    }
+
+    private void saveOffline(String json) {
+        try {
+            if (json == null || !json.contains("\"items\":[{")) return;
+            java.io.FileWriter w = new java.io.FileWriter(offlineFile(), false);
+            w.write(json); w.close();
+        } catch (Throwable ignored) { }
+    }
+
+    /** 三级取列表：本地离线秒显 → 引擎缓存 → 现场拉 → 成功即写离线 */
+    private void fetch(boolean cacheFirst) {
+        statusTv.setText(cacheFirst ? "加载缓存…" : "刷新中…");
+        new Thread(() -> {
+            String json = null;
+            if (cacheFirst) {
+                // 0) 引擎内存缓存（最新货架，优先）
+                String cached = MainActivity.socketCmd("LIST_CACHE " + label);
+                if (cached != null && cached.contains("\"items\":[{")) {
+                    json = cached;
+                    saveOffline(cached);
+                }
+                // 1) 本地离线缓存（引擎不在线时兜底显示）
+                if (json == null) json = readOffline();
+            }
+            final boolean fromCache = json != null;
+            if (json == null) {
+                // v1.3.5 菜鸟商店：先读菜鸟进程内直调落盘的商品列表
+                if (label.contains("裹酱商城") || label.contains("秒杀") || label.contains("夺宝")) {
+                    try {
+                        java.io.File nf = new java.io.File(getCacheDir(), "../com.cainiao.wireless/cache/rh_native_mall.txt");
+                        if (!nf.exists()) nf = new java.io.File("/storage/emulated/0/Android/data/com.cainiao.wireless/cache/rh_native_mall.txt");
+                        if (nf.exists()) {
+                            byte[] b = new byte[(int) nf.length()];
+                            java.io.FileInputStream in = new java.io.FileInputStream(nf);
+                            in.read(b); in.close();
+                            String nativeJson = new String(b, "UTF-8");
+                            if (nativeJson.contains("\"items\":[{")) json = nativeJson;
+                        }
+                    } catch (Throwable ignored) { }
+                }
+            }
+            if (json == null) {
+                String cmd = listCmdFor(label);
+                if (cmd != null) {
+                    String r = MainActivity.socketCmdLong(cmd, 20_000L);
+                    if (r != null && r.trim().startsWith("{")) json = r;
+                }
+            }
+            final String j = json;
+            if (j != null && !fromCache) saveOffline(j); // 现场拉成功 → 写离线
+            final boolean emptyShelf = j != null && !j.contains("\"items\":[{");
+            runOnUiThread(() -> {
+                if (j != null) {
+                    render(parseItems(j), fromCache);
+                    if (emptyShelf) statusTv.setText("本场次暂无商品（10:00/20:00 场次开抢前自动上架，引擎到点自动抢）");
+                } else {
+                    statusTv.setText("列表获取失败——点「刷新列表」重试");
+                }
+            });
+            if (fromCache) {
+                String cmd = listCmdFor(label);
+                if (cmd != null) MainActivity.socketCmd(cmd); // 静默刷新引擎侧
+            }
+        }, "rh-grablist-" + label).start();
+    }
+
+    private void render(List<JSONObject> items, boolean fromCache) {
+        itemsRef.clear();
+        itemsRef.addAll(items);
+        boolean dark = RhTheme.isDark(this);
+        int textMain = dark ? RhTheme.DARK_TEXT_MAIN : 0xFF17181C;
+        listBox.removeAllViews();
+        String cnt = MainActivity.liveCountOf(label);
+        String src = fromCache ? "缓存" : "实时";
+        statusTv.setText((cnt == null ? "" : cnt + "  ·  ")
+                + "共 " + items.size() + " 件（" + src + "）");
+        if (items.isEmpty()) {
+            TextView empty = new TextView(this);
+            empty.setText("当前无商品（场次未开/接口待学习）——稍后点「刷新列表」重试");
+            empty.setTextColor(textMain);
+            empty.setTextSize(12f);
+            empty.setPadding(dp(4), dp(16), dp(4), dp(4));
+            listBox.addView(empty);
+            return;
+        }
+        String sel = getSharedPreferences("config", MODE_PRIVATE)
+                .getString("sel_" + swKey, "");
+        Set<String> selSet = new HashSet<>(Arrays.asList(sel.split(",")));
+        for (final JSONObject it : items) {
+            final String id = it.optString("benefitId", it.optString("id", ""));
+            // v1.3.5 兼容页面快照字段：商品名在 title（页面响应）/name（引擎直调响应）
+            String name = it.optString("title", it.optString("name", "?"));
+            String price = it.optString("priceText", it.optString("price", ""));
+            String ot = it.optString("startTimeStamp", it.optString("openTime", ""));
+            long otMs = ot.matches("\\d{10,13}") ? (ot.length() >= 13 ? Long.parseLong(ot)
+                    : Long.parseLong(ot) * 1000L) : -1;
+            String otStr = "";
+            if (otMs > 0) {
+                try {
+                    java.text.SimpleDateFormat f = new java.text.SimpleDateFormat(
+                            "MM-dd HH:mm", java.util.Locale.US);
+                    f.setTimeZone(java.util.TimeZone.getTimeZone("Asia/Shanghai"));
+                    otStr = "  开抢 " + f.format(new java.util.Date(otMs));
+                } catch (Throwable ignored) {
+                }
+            }
+            android.widget.CheckBox cb = new android.widget.CheckBox(this);
+            cb.setText(name + (price.isEmpty() ? "" : "  ·  " + price) + otStr);
+            cb.setTextColor(textMain);
+            cb.setTextSize(12.5f);
+            cb.setPadding(dp(2), dp(7), dp(2), dp(7));
+            cb.setTag(id);
+            cb.setChecked(!id.isEmpty() && selSet.contains(id));
+            cb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override
+                public void onCheckedChanged(CompoundButton v, boolean checked) {
+                    persistSel();
+                }
+            });
+            listBox.addView(cb);
+        }
+    }
+
+    private void persistSel() {
+        List<String> ids = collectChecked();
+        getSharedPreferences("config", MODE_PRIVATE).edit()
+                .putString("sel_" + swKey, join(ids, ",")).apply();
+        // 引擎配置同步（到点自动抢读这里）
+        RhUiMatrix.persistReservationBySwKey(this, swKey, ids, null);
+    }
+
+    private void grab(boolean now, long atMs) {
+        List<String> ids = collectChecked();
+        if (ids.isEmpty()) {
+            Toast.makeText(this, "请先勾选要抢购的商品", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        MainActivity.doGrab(this, label, itemsRef, ids, now, atMs);
+    }
+
+    /** 预约对话框（HH:mm；写引擎配置到点自动抢） */
+    private void showReserveDialog() {
+        List<String> ids = collectChecked();
+        if (ids.isEmpty()) {
+            Toast.makeText(this, "请先勾选要抢购的商品", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        final android.widget.EditText et = new android.widget.EditText(this);
+        et.setHint("如 20:00（留空按商品自带开抢时间）");
+        et.setSingleLine(true);
+        et.setInputType(android.text.InputType.TYPE_CLASS_DATETIME
+                | android.text.InputType.TYPE_DATETIME_VARIATION_TIME);
+        LinearLayout wrap = new LinearLayout(this);
+        wrap.setOrientation(LinearLayout.VERTICAL);
+        int p = dp(20);
+        wrap.setPadding(p, dp(8), p, 0);
+        wrap.addView(et);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("预约到点抢 · " + label)
+                .setMessage("确定后写入引擎：到点自动多线程抢购，模块 App 关闭也执行。")
+                .setView(wrap)
+                .setPositiveButton("确定预约", (d, w) -> {
+                    String s = et.getText() == null ? "" : et.getText().toString().trim();
+                    String hhmm = "";
+                    if (!s.isEmpty()) {
+                        java.util.regex.Matcher m = java.util.regex.Pattern
+                                .compile("(\\d{1,2}):(\\d{2})").matcher(s);
+                        if (!m.find()) {
+                            Toast.makeText(this, "格式不对（HH:mm）", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        hhmm = String.format(java.util.Locale.US, "%02d:%02d",
+                                Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)));
+                    }
+                    RhUiMatrix.persistReservationBySwKey(this, swKey, ids, hhmm);
+                    Toast.makeText(this, hhmm.isEmpty()
+                            ? "已预约 " + ids.size() + " 项（按商品自带时间）"
+                            : "已预约 " + ids.size() + " 项，" + hhmm + " 自动抢", Toast.LENGTH_LONG).show();
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private List<String> collectChecked() {
+        List<String> ids = new ArrayList<>();
+        for (int i = 0; i < listBox.getChildCount(); i++) {
+            View v = listBox.getChildAt(i);
+            if (v instanceof android.widget.CheckBox) {
+                android.widget.CheckBox c = (android.widget.CheckBox) v;
+                if (c.isChecked() && c.getTag() != null) ids.add(String.valueOf(c.getTag()));
+            }
+        }
+        return ids;
+    }
+
+    private String listCmdFor(String label) {
+        if (label == null) return null;
+        // v1.3.5 实测定版：medal 路径（40001 全量货架 23 件 SUCCESS）是唯一稳定有货链路，
+        // rush/onecent/shopListNow 手拼 data 全部超时/空 → 统一走 EXCHANGE_LIST medal
+        if (label.contains("每晚八点抢兑")) return "EXCHANGE_LIST medal";
+        if (label.contains("一分兑")) return "EXCHANGE_LIST medal";
+        if (label.contains("鱼塘礼品店")) return "EXCHANGE_LIST medal";
+        if (label.contains("勋章")) return "EXCHANGE_LIST medal";
+        if (label.contains("包裹星球")) return "EXCHANGE_LIST parcel";
+        if (label.contains("金豆")) return "EXCHANGE_LIST redpacket";
+        if (label.contains("裹酱商城")) return "EXCHANGE_LIST mall";
+        if (label.contains("秒杀")) return "EXCHANGE_LIST seckill";
+        return null;
+    }
+
+    private List<JSONObject> parseItems(String json) {
+        List<JSONObject> out = new ArrayList<>();
+        if (json == null) return out;
+        try {
+            JSONObject o = new JSONObject(json);
+            JSONArray arr = o.optJSONArray("items");
+            if (arr == null) return out;
+            for (int i = 0; i < arr.length(); i++) out.add(arr.getJSONObject(i));
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+    private String join(List<String> l, String sep) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < l.size(); i++) {
+            if (i > 0) sb.append(sep);
+            sb.append(l.get(i));
+        }
+        return sb.toString();
+    }
+
+    private TextView pill(Activity act, String text, int c1, int c2) {
+        TextView b = new TextView(act);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
+                dp(38), 1f);
+        lp.setMargins(dp(4), 0, dp(4), 0);
+        b.setLayoutParams(lp);
+        b.setText(text);
+        b.setTextColor(0xFFFFFFFF);
+        b.setTextSize(12.5f);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setGravity(Gravity.CENTER);
+        GradientDrawable d = new GradientDrawable();
+        d.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+        d.setColors(new int[]{c1, c2});
+        d.setCornerRadius(dp(11));
+        b.setBackground(d);
+        b.setClickable(true);
+        b.setFocusable(true);
+        return b;
+    }
+
+    private int dp(int v) {
+        return (int) (v * getResources().getDisplayMetrics().density + 0.5f);
+    }
+}

@@ -11,8 +11,17 @@
     <color name="ok_green">#0DB85A</color>
     <color name="dot_red">#FF3B30</color>
     <color name="glass_white">#8CFFFFFF</color>
+    <color name="glass_strong">#BFFFFFFF</color>
+    <color name="glass_hair">#CCFFFFFF</color>
+    <color name="glass_tint">#18FFFFFF</color>
     <color name="page_bg">#EEF0F4</color>
     <color name="code_bg">#23242A</color>
     <color name="code_text">#D6E2F0</color>
     <color name="white">#FFFFFF</color>
+    <!-- 品牌主色（solid CTA 用，保证对比度 ≥4.5:1） -->
+    <color name="fish_primary">#0A84FF</color>
+    <color name="fish_primary_dark">#0066D6</color>
+    <color name="cainiao_primary">#00B36B</color>
+    <color name="cainiao_primary_dark">#00935A</color>
+    <color name="cta_on">#FFFFFF</color>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 开始收菜：实心绿 CTA（非玻璃，保证对比度） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="18dp" />
+    <gradient android:angle="315" android:startColor="#15C77A" android:endColor="#00935A" android:type="linear" />
+</shape>
