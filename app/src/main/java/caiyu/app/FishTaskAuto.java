@@ -1639,10 +1639,21 @@ public final class FishTaskAuto {
     }
 
     private String respFile(String api) {
+        // v1.3.7 模块按【完整 api 名】落盘(fix62), 这里必须优先用完整名, 尾段名仅作回退
+        String full = cacheDir + "/rh_resp_" + api + ".json";
+        try {
+            if (new java.io.File(full).exists()) return full;
+        } catch (Throwable ignored) {
+        }
         String last = api;
         int dot = last.lastIndexOf('.');
         if (dot >= 0) last = last.substring(dot + 1);
-        return cacheDir + "/rh_resp_" + last + ".json";
+        String tailPath = cacheDir + "/rh_resp_" + last + ".json";
+        try {
+            if (new java.io.File(tailPath).exists()) return tailPath;
+        } catch (Throwable ignored) {
+        }
+        return full;
     }
 
     private String fileFp(String path) {

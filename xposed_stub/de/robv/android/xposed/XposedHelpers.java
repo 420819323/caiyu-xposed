@@ -23,4 +23,6 @@ public final class XposedHelpers {
 
     public static Field findField(Class<?> clazz, String fieldName) { return null; }
     public static Field findFieldExact(Class<?> clazz, String fieldName) { return null; }
+    public static Object findAndHookMethod(String className, ClassLoader classLoader, String methodName, de.robv.android.xposed.XC_MethodHook callback) { return null; }
+    public static Object findAndHookMethod(Class<?> clazz, String methodName, de.robv.android.xposed.XC_MethodHook callback) { return null; }
 }

@@ -73,6 +73,15 @@ public final class Reflect {
     public static void hookAllMethods(Class<?> cls, String name, XC_MethodHook hook) {
         if (cls == null) return;
         int n = 0;
+        // v1.3.7 优先走 XposedBridge.hookAllMethods(当前运行时可用);
+        // 旧实现用 hookMethod(Member,...) 在本运行时抛 NoSuchMethodError -> 全部 hook 静默失效
+        try {
+            java.util.Set<XC_MethodHook.UnhookCallback> cbs =
+                    XposedBridge.hookAllMethods(cls, name, hook);
+            if (cbs != null && !cbs.isEmpty()) return;
+        } catch (Throwable t) {
+            XposedBridge.log("[RewardHook] hookAllMethods(bridge) " + cls.getName() + "." + name + " FAIL: " + t);
+        }
         try {
             for (Method m : cls.getDeclaredMethods()) {
                 if (m.getName().equals(name)) {
@@ -95,6 +104,14 @@ public final class Reflect {
     public static void hookAllConstructors(Class<?> cls, XC_MethodHook hook) {
         if (cls == null) return;
         int n = 0;
+        // v1.3.7 优先走 XposedBridge.hookAllConstructors(当前运行时可用)
+        try {
+            java.util.Set<XC_MethodHook.UnhookCallback> cbs =
+                    XposedBridge.hookAllConstructors(cls, hook);
+            if (cbs != null && !cbs.isEmpty()) return;
+        } catch (Throwable t) {
+            XposedBridge.log("[RewardHook] hookAllConstructors(bridge) " + cls.getName() + " FAIL: " + t);
+        }
         try {
             for (Constructor<?> c : cls.getDeclaredConstructors()) {
                 try {

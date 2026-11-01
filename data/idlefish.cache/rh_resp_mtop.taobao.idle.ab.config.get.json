@@ -1,0 +1,1 @@
+{"api":"mtop.taobao.idle.ab.config.get","data":{"degradeUnionReg":"false","enableUnionReg":"false","funHitABList":{},"trackParams":{"commonBucketId":"3","ex1BucketId":"13","ex2BucketId":"35"}},"ret":["SUCCESS::调用成功"],"v":"1.0"}

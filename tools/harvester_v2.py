@@ -18,14 +18,23 @@ os.makedirs(LOCAL, exist_ok=True)
 
 # 商店 -> (界面标签, 档案 code, UI 文件 hash)
 SHOPS = [
-    ('\u52cb\u7ae0\u5546\u5e97', 'XIANYU_MEDAL', 662350406, lambda a: 'mapsearch' in a),
-    ('\u91d1\u8c46\u5151\u6362', 'BEAN', 1147248518, lambda a: 'dailyredpacket' in a),
+    # v1.3.7 hook 全解锁后学到的真实接口名已并入匹配规则
+    ('\u52cb\u7ae0\u5546\u5e97', 'XIANYU_MEDAL', 662350406,
+     lambda a: 'mapsearch' in a or 'medal.goods' in a or 'medal.exchange' in a
+     or 'medal.shop' in a or 'medal.store' in a or 'medal.mall' in a),
+    ('\u91d1\u8c46\u5151\u6362', 'BEAN', 1147248518,
+     lambda a: 'dailyredpacket' in a or 'redpacket.goods' in a or 'bean.exchange' in a
+     or 'hongbao.exchange' in a or 'coin.exchange' in a),
     ('\u5305\u88f9\u661f\u7403\u5151\u6362', 'PACKAGE_STAR', 1696520585,
-     lambda a: 'packagestar' in a or 'orderbundling' in a),
+     lambda a: 'packagestar' in a or 'orderbundling' in a or 'planet.parcel' in a
+     or 'parcel.exchange' in a),
+    ('\u83dc\u9e1f\u79d2\u6740', 'SECKILL', 1045518513,
+     lambda a: 'seckill' in a or 'flashsale' in a or 'guajiang.shop.goods' in a),
     ('\u88f9\u9171\u5546\u57ce', 'MALL', 1081101536,
-     lambda a: 'longquan' in a or 'placecontent' in a or 'freeexchange' in a or 'guajiang' in a),
-    ('\u83dc\u9e1f\u79d2\u6740', 'SECKILL', 1045518513, lambda a: 'seckill' in a or 'flashsale' in a),
-    ('\u6bcf\u65e5\u4e00\u5206\u5151', 'XIANYU_BEAN', 515411541, lambda a: 'shoppingmall' in a),
+     lambda a: 'longquan' in a or 'placecontent' in a or 'freeexchange' in a
+     or 'guajiang.redpacket' in a),
+    ('\u6bcf\u65e5\u4e00\u5206\u5151', 'XIANYU_BEAN', 515411541,
+     lambda a: 'pointbank.shoppingmall' in a or 'shoppingmall' in a),
 ]
 NAME_K = ('showName', 'title', 'name', 'awardName', 'goodsName', 'activityName',
           'prizeName', 'productName', 'subject', 'awardTitle')

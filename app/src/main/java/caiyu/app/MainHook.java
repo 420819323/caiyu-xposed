@@ -34,8 +34,29 @@ public class MainHook implements IXposedHookLoadPackage {
         // v1.3.5 菜鸟进程内直调引擎：任务/商品全部在菜鸟进程内完成（不绕闲鱼）。
         // handleLoadPackage 时 Application 未 attach（currentApplication=null 实测）→
         // hook Application.attach 生命周期，attach 完成后（Context 就绪）再启动。
+
         if ("com.cainiao.wireless".equals(lpp.packageName)) {
-            // 延迟 8s 等 Application attach 完成，再取 context 启动（currentApplication 实测此时仍 null）
+            // v1.3.7 借壳载体必须在 App 第一个 mtop 请求(启动即签到)之前就位:
+            // hook Application.attach, attach 完成瞬间挂 pending。
+            try {
+                // v1.3.7 运行时 XposedBridge.hookMethod 在个别 App 里被遮蔽,
+                // 改走 XposedHelpers.findAndHookMethod(不同类, 避开遮蔽)
+                XposedHelpers.findAndHookMethod("android.app.Application", lpp.classLoader,
+                        "attach", new XC_MethodHook() {
+                    @Override
+                    protected void afterHookedMethod(MethodHookParam param) {
+                        try {
+                            android.content.Context c = (android.content.Context) param.thisObject;
+                            FishMtopHook.armPendingFromFile(c);
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                });
+                log("[hijack] Application.attach hook armed (pending will arm at attach)");
+            } catch (Throwable t) {
+                log("[hijack] attach hook fail: " + t);
+            }
+
             new Thread(() -> {
                 android.content.Context c = null;
                 for (int i = 0; i < 10; i++) {

@@ -1,0 +1,1 @@
+{"api":"com.taobao.idle.get.config","data":{"disableChat":"0","publishDraftDefaultCondition":"帖子仅在鱼塘中能看到","alipay":"1","publishDraftUselessToast":"没有鱼塘不能发帖子","disableSameCity":"0","publishDraftUselessToastWithoutGPS":"没有GPS不能发帖子","itemCycle":"每个闲鱼都有固定的在线展示时间(90天)，如果连续90天内没有编辑或擦亮，系统会自动对它进行下架操作。\n\n不过不用担心，只用重新编辑或擦亮，你的闲鱼又会重新充满活力，游起来啦！"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
