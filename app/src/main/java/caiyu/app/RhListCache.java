@@ -202,9 +202,46 @@ public final class RhListCache {
         }
     }
 
+    /** 读取公共目录里的商店档案(收割器持续写入, 免去进程内现拉) */
+    public static String shelfArchive(String code) {
+        try {
+            if (code == null) return null;
+            java.io.File dir = new java.io.File(
+                    android.os.Environment.getExternalStorageDirectory(), "Download");
+            java.io.File f = new java.io.File(dir, "caiyu_shelf_" + code + ".json");
+            if (!f.exists() || f.length() < 100) return null;
+            byte[] b = new byte[(int) f.length()];
+            java.io.FileInputStream in = new java.io.FileInputStream(f);
+            in.read(b);
+            in.close();
+            String s = new String(b, "UTF-8");
+            return s.contains("\"items\":[") ? s : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 商店名 -> 档案编码 */
+    public static String archiveCode(String label) {
+        if (label == null) return null;
+        if (label.contains("金豆")) return "BEAN";
+        if (label.contains("包裹星球")) return "PACKAGE_STAR";
+        if (label.contains("一分兑")) return "XIANYU_BEAN";
+        if (label.contains("礼品店")) return "FISH_POND_ANT_ENERGY";
+        if (label.contains("勋章")) return "XIANYU_MEDAL";
+        if (label.contains("裹酱商城")) return "MALL";
+        return null;
+    }
+
     /** 取缓存（UI 秒回路径） */
     public static String get(String label) {
-        return label == null ? null : CACHE.get(label);
+        if (label == null) return null;
+        String v = CACHE.get(label);
+        if (v != null && v.length() > 20) return v;
+        // v1.3.7 进程内缓存为空时读公共目录档案(收割器持续写入, 免去现拉超时)
+        String arc = shelfArchive(archiveCode(label));
+        if (arc != null) return arc;
+        return v;
     }
 
     /** 启动常驻刷新线程（引擎主进程 Application 就绪后调用一次） */
