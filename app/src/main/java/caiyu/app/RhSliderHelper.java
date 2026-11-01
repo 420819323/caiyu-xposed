@@ -377,6 +377,146 @@ public final class RhSliderHelper {
         }
     }
 
+
+    /* ==================== v1.3.8 原生滑块(阿里安全 ContainerActivity) ==================== */
+
+    /** 阿里安全滑块容器 Activity 名单 */
+    private static final String[] NATIVE_SLIDER_ACTS = {
+            "com.alibaba.wireless.security.open.middletier.fc.ui.ContainerActivity",
+            "com.alibaba.wireless.security.open.middletier.fc.ui.MiddleTierActivity",
+            "com.alibaba.wireless.security.middletier.fc.ui.ContainerActivity" };
+
+    /** 挂原生滑块 Activity 的 onResume/onCreate */
+    public static void hookNativeSlider(final ClassLoader cl) {
+        for (final String cn : NATIVE_SLIDER_ACTS) {
+            try {
+                Class<?> c = Reflect.findClassIfExists(cn, cl);
+                if (c == null) continue;
+                for (final java.lang.reflect.Method m : c.getDeclaredMethods()) {
+                    if (!m.getName().equals("onResume") && !m.getName().equals("onCreate")
+                            && !m.getName().equals("onWindowFocusChanged")) continue;
+                    try {
+                        XposedBridge.hookMethod(m, new XC_MethodHook() {
+                            @Override
+                            protected void afterHookedMethod(MethodHookParam param) {
+                                try { scheduleNativeSlider(); } catch (Throwable ignored) { }
+                            }
+                        });
+                    } catch (Throwable ignored) {
+                    }
+                }
+                log("[slider] native hook armed: " + cn);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    /** 延迟扫描并尝试拖动原生滑块 */
+    private static void scheduleNativeSlider() {
+        try {
+            MAIN.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    try { nativeSlider(); } catch (Throwable t) { log("[slider] native err " + t); }
+                }
+            }, 1600);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 找滑块 View 并拖动; 找不到则按经验位置拖 */
+    private static void nativeSlider() {
+        Activity act = currentForegroundActivity();
+        if (act == null) return;
+        View root = null;
+        try { root = act.getWindow().getDecorView().getRootView(); } catch (Throwable ignored) { }
+        if (root == null) return;
+        int[] screen = new int[2];
+        try { root.getLocationOnScreen(screen); } catch (Throwable ignored) { }
+        int sw = root.getWidth();
+        int sh = root.getHeight();
+        if (sw <= 0 || sh <= 0) return;
+        View knob = findKnob(root, 0);
+        float sx, sy, tx;
+        if (knob != null) {
+            int[] loc = new int[2];
+            try { knob.getLocationOnScreen(loc); } catch (Throwable ignored) { }
+            sx = loc[0] + knob.getWidth() * 0.5f;
+            sy = loc[1] + knob.getHeight() * 0.5f;
+            tx = Math.min(sx + sw * 0.72f, screen[0] + sw * 0.95f);
+            log("[slider] native knob found at " + (int) sx + "," + (int) sy);
+        } else {
+            // 经验位置: 滑块一般在水平中线附近, 左侧起点
+            sx = screen[0] + sw * 0.12f;
+            sy = screen[1] + sh * 0.56f;
+            tx = screen[0] + sw * 0.88f;
+            log("[slider] native knob not found, use fallback position");
+        }
+        dragOnView(root, sx, sy, tx, sy);
+    }
+
+    /** 递归找"小而靠左"的可拖动控件 */
+    private static View findKnob(View v, int depth) {
+        try {
+            if (v == null || depth > 8) return null;
+            if (v.getVisibility() != View.VISIBLE) return null;
+            int w = v.getWidth(), h = v.getHeight();
+            if (w > 0 && h > 0 && w < 260 && h > 20 && h < 260) {
+                // 靠左(相对屏幕)且不太扁 -> 可能是滑块圆点
+                int[] loc = new int[2];
+                try { v.getLocationOnScreen(loc); } catch (Throwable ignored) { }
+                if (loc[0] < 400 && loc[1] > 200) return v;
+            }
+            if (v instanceof android.view.ViewGroup) {
+                android.view.ViewGroup g = (android.view.ViewGroup) v;
+                for (int i = 0; i < g.getChildCount(); i++) {
+                    View r = findKnob(g.getChildAt(i), depth + 1);
+                    if (r != null) return r;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    /** 在指定 View 上派发拟人拖动轨迹 */
+    private static void dragOnView(View target, float sx, float sy, float tx, float ty) {
+        try {
+            long base = android.os.SystemClock.uptimeMillis();
+            int steps = 22 + (int) (Math.random() * 8);
+            long dur = 560 + (long) (Math.random() * 320);
+            MotionEvent down = MotionEvent.obtain(base, base, MotionEvent.ACTION_DOWN, sx, sy, 0);
+            down.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+            target.dispatchTouchEvent(down);
+            down.recycle();
+            float span = tx - sx;
+            float lastX = sx, lastY = sy;
+            for (int i = 1; i <= steps; i++) {
+                float prog = (float) i / steps;
+                float eased;
+                if (prog < 0.2f) eased = (float) (Math.pow(prog / 0.2, 1.8) * 0.18);
+                else if (prog < 0.8f) eased = (float) (0.18 + Math.pow((prog - 0.2) / 0.6, 1.05) * 0.74);
+                else eased = (float) (0.92 + Math.pow((prog - 0.8) / 0.2, 1.5) * 0.08);
+                float x = sx + span * eased + (float) (Math.random() * 2.4 - 1.2);
+                float y = sy + (ty - sy) * eased + (float) (Math.random() * 2.4 - 1.2);
+                MotionEvent mv = MotionEvent.obtain(base, base + (long) (dur * prog),
+                        MotionEvent.ACTION_MOVE, x, y, 0);
+                mv.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+                target.dispatchTouchEvent(mv);
+                mv.recycle();
+                lastX = x; lastY = y;
+            }
+            MotionEvent up = MotionEvent.obtain(base, base + dur + 40,
+                    MotionEvent.ACTION_UP, lastX, lastY, 0);
+            up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+            target.dispatchTouchEvent(up);
+            up.recycle();
+            log("[slider] native drag done (" + (int) sx + "," + (int) sy + " -> " + (int) lastX + "," + (int) lastY + ")");
+        } catch (Throwable t) {
+            log("[slider] native drag err " + t);
+        }
+    }
+
     private static String trimResp(String s) {
         try {
             if (s == null) return "{}";

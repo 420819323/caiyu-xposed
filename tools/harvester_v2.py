@@ -165,6 +165,12 @@ def install(lab, code, h, rows, api):
 
 
 
+def app_uid():
+    """菜鱼 App 的 uid(目录属主), 写文件要 chown 成它, 否则 App 读不到"""
+    out = sh('stat -c %%U /data/user/0/caiyu.app 2>/dev/null').strip()
+    return out if out.isdigit() else ''
+
+
 def sync_daily_logs():
     """v1.3.8 当天全量动作日志搬运: 引擎 cache 的 rh_log_<date>.txt
        -> 公共目录 + 各用户菜鱼私有目录(UI 日志页直读, 一天所有动作都在)"""
@@ -183,9 +189,13 @@ def sync_daily_logs():
         targets = [DL, '/data/data/caiyu.app/files', '/data/user/0/caiyu.app/files']
         for u in USER_IDS:
             targets.append('/data/user/%s/caiyu.app/files' % u)
+        uid = app_uid()
         for t in targets:
+            # v1.3.8 写进菜鱼私有目录的文件必须 chown 成 App 用户(App 才读得到)
             sh('mkdir -p %s 2>/dev/null; cp /data/local/tmp/_dlog.txt %s/%s; '
                'chmod 666 %s/%s' % (t, t, fname, t, fname))
+            if uid and '/caiyu.app/files' in t:
+                sh('chown %s:%s %s/%s 2>/dev/null' % (uid, uid, t, fname))
         print('[dlog] %s <- %s (%d bytes)' % (fname, base, len(b)), flush=True)
 
 

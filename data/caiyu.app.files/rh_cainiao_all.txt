@@ -1,18 +1,38 @@
 ===== rh_native_task.txt =====
 
-📋 菜鸟任务报告（进程内直调·反编译接口） 2026-10-31 10:05:31
+📋 菜鸟任务报告（进程内直调·反编译接口） 2026-11-01 17:26:54
 
-[余额] 查询失败（页面未热）
+[余额] 裹酱积分 -1
 
-[签到] {"result":{"placeContentMap":{"1152001":{"contentList":[{"data":{"currentProgress":"1","bizType":"packageStar","needSendReward":false,"sendRewardFinish":false,"canReceivedUserDelayReward":{"id":852348216,"joinEndTime":"2026-10-31 00:00:00","joinStartTime":"2026-10-30 00:00:00","rewardSendEndTime":"2026-11-01 00:00:00","rewardSendStartTime":"2026-10-31 00:00:00","status":1,"templateCode":"DR23051055827491653628166"},"currentProgressType":1,"proceedUserDelayReward":{"id":852548317,"joinEndTime":"2026-11-01 00:00:00","joinStartTime":"2026-10-31 00:00:00","rewardSendEndTime":"2026-11-02 00:00:00","rewardSendStartTime":"2026-11-01 00:00:00","status":0,"templateCode":"DR23051055827491653628166"},"timedRefreshSecond":60},"entityCode":"userDelayRewardShowConfig","recallContentId":1400001,"resourceId":999001}],"placeName":"延迟奖励展示","traceId":"213e00c617934123468918930e0aac"}}}}
+[任务] #1 FAIL_SYS_SESSION_EXPIRED::Session过期
 
-[任务] #1 直调无响应，已挂页面载体
+[任务] #2 FAIL_SYS_SESSION_EXPIRED::Session过期
+
+[任务] #3 FAIL_SYS_SESSION_EXPIRED::Session过期
+
+[任务] #4 FAIL_SYS_SESSION_EXPIRED::Session过期
+
+[任务] #5 FAIL_SYS_SESSION_EXPIRED::Session过期
+
+[任务] #6 FAIL_SYS_SESSION_EXPIRED::Session过期
+
+[任务] #7 FAIL_SYS_SESSION_EXPIRED::Session过期
+
+[任务] #8 FAIL_SYS_SESSION_EXPIRED::Session过期
+
+[任务] #9 FAIL_SYS_SESSION_EXPIRED::Session过期
+
+[任务] #10 FAIL_SYS_SESSION_EXPIRED::Session过期
 
 [任务] 共完成 0 次
 
+[进度·包裹碎片] 体力值 +29 (code=RP23100755767993755382047)
+
+[进度·领奖] 未领取
+
 [商城] 查询失败
 
-[领奖] 自动领取 0 次
+[步骤 5/5 领奖] 自动领取 0 次
 
 
 
@@ -20,11 +40,13 @@
 
 ===== rh_cainiao_find.txt =====
 
-09:47:15 📦 菜鸟找裹酱报告 2026-10-31 09:47:02
+13:22:07 📦 菜鸟找裹酱报告 2026-11-01 13:22:03
 
-09:47:15 [1] 找裹酱列表无响应 mtop.cainiao.pcs.package.check.cn
+13:22:07 [1] 可捡收益 0 个 (learn: mtop.com.cainiao.longquan.place.getPageResourceContent.cn)
 
-09:47:15 耗时 12s
+13:22:07   暂无可捡裹酱（或接口未下发收益气泡）
+
+13:22:07 耗时 3s
 
 
 
@@ -34,11 +56,17 @@
 
 ===== rh_cainiao_task.txt =====
 
-09:48:30 📋 菜鸟赚裹酱任务报告 2026-10-31 09:47:20
+13:23:23 📋 菜鸟赚裹酱任务报告 2026-11-01 13:22:58
 
-09:48:30 [1] 任务完成接口未解析（先在菜鸟 APP 打开一次喂小鸟/赚裹酱页让模块学会）
+13:23:23 [1] 任务完成接口: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
 
-09:48:30 耗时 70s
+13:23:23 [2] 完成任务 0 次，停止/上限 1 次
+
+13:23:23   #1 FAIL_SYS_SESSION_EXPIRED::Session过期
+
+13:23:23   #2 无响应，中止
+
+13:23:23 耗时 24s
 
 
 
@@ -48,10 +76,10 @@
 
 ===== rh_native_boot.txt =====
 
-booted 2026-10-31 10:07:29
+booted 2026-11-01 17:26:02
 
 
 
 ===== rh_cn_shop_seckill.txt =====
 
-{"api":"mtop.cncreditmarket.seckill.detail.cn","source":"cainiao-native","ret":"SUCCESS::接口调用成功"}
+{"api":"mtop.cncreditmarket.seckill.detail.cn","source":"cainiao-native","items":[]}

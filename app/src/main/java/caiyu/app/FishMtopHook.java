@@ -415,6 +415,8 @@ public final class FishMtopHook {
         /* ---------- 5. v1.2.2 滑块自动过验证（WebView nc 检测 + 注入滑动） ---------- */
         try {
             RhSliderHelper.hook(cl, appCtx);
+            // v1.3.8 原生滑块(阿里安全 ContainerActivity) —— WebView 方案对原生滑块无效
+            try { RhSliderHelper.hookNativeSlider(cl); } catch (Throwable ignored) { }
         } catch (Throwable t) {
             log("[slider] arm FAILED: " + t);
         }

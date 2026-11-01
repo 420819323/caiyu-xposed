@@ -343,6 +343,47 @@ public class MainActivity extends Activity {
         });
 
 
+        // ===== v1.3.8 悬浮任务气泡按钮(任何页面都能点) =====
+        try {
+            findViewById(R.id.btnTokenBubbleFab).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            final String st = socketCmd("TOKEN_STAT");
+                            runUi(new Runnable() {
+                                @Override public void run() {
+                                    showTokenBubble(st);
+                                }
+                            });
+                        }
+                    }, "rh-token-fab").start();
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+        // ===== v1.3.8 任务气泡按钮: 显示当前任务完成获得的代币数量 =====
+        try {
+            findViewById(R.id.btnTokenBubble).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Toast.makeText(MainActivity.this, "正在统计今日任务代币…", Toast.LENGTH_SHORT).show();
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            final String st = socketCmd("TOKEN_STAT");
+                            runUi(new Runnable() {
+                                @Override public void run() {
+                                    showTokenBubble(st);
+                                }
+                            });
+                        }
+                    }, "rh-token-bubble").start();
+                }
+            });
+        } catch (Throwable ignored) {
+        }
         // ===== v1.3.7 长按入口: 接口能力表 / 任务计划表 =====
         findViewById(R.id.rowPondTask).setOnLongClickListener(new View.OnLongClickListener() {
             @Override
@@ -2762,6 +2803,27 @@ public class MainActivity extends Activity {
                 });
             }
         }, "rh-plan-ui-" + key).start();
+    }
+
+
+
+    /** v1.3.8 任务气泡: 展示"当前任务完成获得的代币数量" */
+    private void showTokenBubble(String stat) {
+        try {
+            String body = stat == null || stat.trim().isEmpty() ? "暂无统计数据（任务引擎还没跑或进程未运行）" : stat;
+            android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(this);
+            b.setTitle("🎈 任务气泡 · 今日代币");
+            b.setMessage(body);
+            b.setPositiveButton("刷新", new android.content.DialogInterface.OnClickListener() {
+                @Override public void onClick(android.content.DialogInterface d, int w) {
+                    d.dismiss();
+                    findViewById(R.id.btnTokenBubble).performClick();
+                }
+            });
+            b.setNegativeButton("关闭", null);
+            b.show();
+        } catch (Throwable ignored) {
+        }
     }
 
 }

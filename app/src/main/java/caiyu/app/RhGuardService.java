@@ -65,9 +65,132 @@ public class RhGuardService extends Service {
         }
         startLoop();
         armAlarm();
+        // v1.3.8 启动即检查一次任务气泡(不用等一个守护间隔)
+        try {
+            new Thread(new Runnable() {
+                @Override public void run() {
+                    try { Thread.sleep(8000L); notifyTokenBubble(); } catch (Throwable ignored) { }
+                }
+            }, "rh-bubble-start").start();
+        } catch (Throwable ignored) { }
         return START_STICKY;
     }
 
+
+
+    /* ==================== v1.3.8 任务气泡(通知栏) ==================== */
+
+    private static long lastTokenNotifyAt = 0L;
+
+    /**
+     * 任务气泡: 读【当天日志】里的"[今日币变化]"(或领取成功条数),
+     * 有新增收益就弹通知(带数量), 点击通知直接进菜鱼看明细。
+     */
+    /** v1.3.8 抢购自检: 广播给闲鱼进程, 让它检查今天是否已触发(错过也能补抢) */
+    private void broadcastGrabSelfCheck() {
+        try {
+            android.content.Intent i = new android.content.Intent("caiyu.MTOP_CALL");
+            i.setPackage("com.taobao.idlefish");
+            i.putExtra("api", "__GRAB_CHECK__");
+            getApplicationContext().sendBroadcast(i);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void notifyTokenBubble() {
+        try {
+            String day = new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(new java.util.Date());
+            // v1.3.8 优先读【菜鱼自己目录】(收割器搬来的) —— Android 11+ 读不了别的 App 的 Android/data
+            String[] paths = {
+                    "/storage/emulated/0/Download/rh_log_" + day + ".txt",
+                    "/data/user/0/caiyu.app/files/rh_log_" + day + ".txt",
+                    "/storage/emulated/0/Android/data/com.taobao.idlefish/cache/rh_log_" + day + ".txt",
+                    "/storage/emulated/0/Android/data/com.cainiao.wireless/cache/rh_log_" + day + ".txt" };
+            double delta = 0;
+            int claims = 0;
+            for (String path : paths) {
+                String txt = readFileSafe(path);
+                if (txt == null || txt.length() < 10) continue;
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("今日币变化\\s*\\+?(-?\\d+)").matcher(txt);
+                if (m.find()) {
+                    try {
+                        double v = Double.parseDouble(m.group(1));
+                        if (v > delta) delta = v;
+                    } catch (Throwable ignored) {
+                    }
+                }
+                java.util.regex.Matcher c = java.util.regex.Pattern.compile("领取成功\\s*(\\d+)").matcher(txt);
+                if (c.find()) {
+                    try {
+                        claims += Integer.parseInt(c.group(1));
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+            if (delta <= 0 && claims <= 0) return;
+            long now = System.currentTimeMillis();
+            if (now - lastTokenNotifyAt < 30 * 60_000L) return;   // 30 分钟内不重复弹
+            lastTokenNotifyAt = now;
+            String text = (delta > 0 ? ("今日获得 +" + ((long) delta) + " 代币") : "")
+                    + (claims > 0 ? ("  已领 " + claims + " 项任务") : "");
+            postBubbleNotification(text);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 发任务气泡通知(点击进菜鱼) */
+    private void postBubbleNotification(String text) {
+        try {
+            android.app.NotificationManager nm = (android.app.NotificationManager)
+                    getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            android.content.Intent i = new android.content.Intent(this, MainActivity.class);
+            i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            android.app.PendingIntent pi = android.app.PendingIntent.getActivity(
+                    this, 8801, i, android.app.PendingIntent.FLAG_UPDATE_CURRENT
+                            | (android.os.Build.VERSION.SDK_INT >= 23 ? android.app.PendingIntent.FLAG_IMMUTABLE : 0));
+            // v1.3.8 通知渠道必须先创建(Android 8+ 强���)
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                try {
+                    android.app.NotificationChannel ch = new android.app.NotificationChannel(
+                            "rh_bubble", "任务气泡", android.app.NotificationManager.IMPORTANCE_DEFAULT);
+                    ch.setDescription("任务完成后的代币收益提醒");
+                    nm.createNotificationChannel(ch);
+                } catch (Throwable ignored) {
+                }
+            }
+            android.app.Notification.Builder b;
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                b = new android.app.Notification.Builder(this, "rh_bubble");
+            } else {
+                b = new android.app.Notification.Builder(this);
+            }
+            b.setContentTitle("🎈 任务气泡 · 今日代币")
+             .setContentText(text)
+             .setSmallIcon(android.R.drawable.ic_dialog_info)
+             .setAutoCancel(true)
+             .setContentIntent(pi);
+            nm.notify(8801, b.build());
+            updateNoti("任务气泡: " + text);
+            android.util.Log.i("RhBubble", "notify: " + text);
+        } catch (Throwable t) {
+            android.util.Log.w("RhBubble", "notify fail: " + t);
+        }
+    }
+
+    private static String readFileSafe(String path) {
+        try {
+            java.io.File f = new java.io.File(path);
+            if (!f.exists() || f.length() < 8) return null;
+            byte[] b = new byte[(int) f.length()];
+            java.io.FileInputStream in = new java.io.FileInputStream(f);
+            int n = in.read(b);
+            in.close();
+            return n > 0 ? new String(b, 0, n, "UTF-8") : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
 
     /* ==================== v1.3.7 风控自愈 ==================== */
 
@@ -167,6 +290,9 @@ public class RhGuardService extends Service {
                     try { warmIfCold(); } catch (Throwable ignored) { }
                     // v1.3.7 风控自愈: 进程活着但长时间无原生请求 → 判定被限流, 自动重启/换网
                     try { healRiskBlock(); } catch (Throwable ignored) { }
+                    // v1.3.8 抢购自检 + 任务气泡通知
+                    try { broadcastGrabSelfCheck(); } catch (Throwable ignored) { }
+                    try { notifyTokenBubble(); } catch (Throwable ignored) { }
                     boolean alive = pingFish();
                     if (alive) {
                         fail = 0;
