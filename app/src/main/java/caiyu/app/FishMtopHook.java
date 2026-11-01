@@ -945,7 +945,30 @@ public final class FishMtopHook {
                                     } else if (req != null && req.trim().equals("REPORT")) {
                                         body = readCacheFile("rh_tasks_result.txt");
                                         if (body == null) body = "";
-                                    } else if (req != null && req.startsWith("TOKEN_STAT")) {
+                                    } else if (req != null && req.startsWith("BENEFIT ")) {
+            // v1.3.9 查单个任务的奖励数量(菜鱼 App 读不了引擎目录, 故走 socket)
+            try {
+                String id = req.substring("BENEFIT ".length()).trim();
+                // 领取列表里的数字是 benefitId, 先用 benefitId, 再试 deliveryId
+                String data = "{\"benefitId\":\"" + id + "\"}";
+                body = ApiDirect.sendWait(appCtx.getClassLoader(),
+                        "mtop.taobao.idle.task.getolivertaskbenefit", "1.0", data, 12000L);
+                if (body == null || body.length() < 8) {
+                    String d2 = "{\"deliveryId\":\"" + id + "\"}";
+                    body = ApiDirect.sendWait(appCtx.getClassLoader(),
+                            "mtop.taobao.idle.task.getolivertaskbenefit", "1.0", d2, 12000L);
+                }
+            } catch (Throwable t) {
+                body = "ERR " + t;
+            }
+        } else if (req != null && req.startsWith("TOKEN_TABLE")) {
+            // v1.3.9 今日代币数据表(来源/数量/所属软件)
+            try {
+                body = RhTokenTable.toJson(RhTokenTable.build(appCtx));
+            } catch (Throwable t) {
+                body = "{\"total\":0,\"rows\":[]}";
+            }
+        } else if (req != null && req.startsWith("TOKEN_STAT")) {
             // v1.3.7 每日代币/积分统计(从任务报告汇总)
             try {
                 body = RhTokenStat.build(appCtx);

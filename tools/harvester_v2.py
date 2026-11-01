@@ -165,9 +165,15 @@ def install(lab, code, h, rows, api):
 
 
 
+def engine_uid():
+    """闲鱼 App 的 uid(引擎读不到 root 属主文件)"""
+    out = sh('stat -c %%u /storage/emulated/0/Android/data/com.taobao.idlefish 2>/dev/null').strip()
+    return out if out.isdigit() else ''
+
+
 def app_uid():
     """菜鱼 App 的 uid(目录属主), 写文件要 chown 成它, 否则 App 读不到"""
-    out = sh('stat -c %%U /data/user/0/caiyu.app 2>/dev/null').strip()
+    out = sh('stat -c %%u /data/user/0/caiyu.app 2>/dev/null').strip()
     return out if out.isdigit() else ''
 
 
@@ -196,6 +202,11 @@ def sync_daily_logs():
                'chmod 666 %s/%s' % (t, t, fname, t, fname))
             if uid and '/caiyu.app/files' in t:
                 sh('chown %s:%s %s/%s 2>/dev/null' % (uid, uid, t, fname))
+            eid = engine_uid()
+            if eid and 'Android/data/com.taobao.idlefish/cache' in t:
+                sh('chown %s:%s %s/%s 2>/dev/null' % (eid, eid, t, fname))
+            if eid and 'Android/data/com.cainiao.wireless/cache' in t:
+                sh('chown %s:%s %s/%s 2>/dev/null' % (eid, eid, t, fname))
         print('[dlog] %s <- %s (%d bytes)' % (fname, base, len(b)), flush=True)
 
 

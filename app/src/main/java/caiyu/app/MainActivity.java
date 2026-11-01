@@ -343,47 +343,11 @@ public class MainActivity extends Activity {
         });
 
 
-        // ===== v1.3.8 悬浮任务气泡按钮(任何页面都能点) =====
-        try {
-            findViewById(R.id.btnTokenBubbleFab).setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    new Thread(new Runnable() {
-                        @Override
-                        public void run() {
-                            final String st = socketCmd("TOKEN_STAT");
-                            runUi(new Runnable() {
-                                @Override public void run() {
-                                    showTokenBubble(st);
-                                }
-                            });
-                        }
-                    }, "rh-token-fab").start();
-                }
-            });
-        } catch (Throwable ignored) {
-        }
-        // ===== v1.3.8 任务气泡按钮: 显示当前任务完成获得的代币数量 =====
-        try {
-            findViewById(R.id.btnTokenBubble).setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Toast.makeText(MainActivity.this, "正在统计今日任务代币…", Toast.LENGTH_SHORT).show();
-                    new Thread(new Runnable() {
-                        @Override
-                        public void run() {
-                            final String st = socketCmd("TOKEN_STAT");
-                            runUi(new Runnable() {
-                                @Override public void run() {
-                                    showTokenBubble(st);
-                                }
-                            });
-                        }
-                    }, "rh-token-bubble").start();
-                }
-            });
-        } catch (Throwable ignored) {
-        }
+
+        // ===== v1.3.9 新拟物(soft UI)交互 =====
+        applyNeumorphism();
+        applyNeumorphicWallpaper();
+
         // ===== v1.3.7 长按入口: 接口能力表 / 任务计划表 =====
         findViewById(R.id.rowPondTask).setOnLongClickListener(new View.OnLongClickListener() {
             @Override
@@ -535,6 +499,7 @@ public class MainActivity extends Activity {
                         segCap.setTypeface(cap ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
                     }
                     refreshLog();
+                    renderTokenTable();
                 }
             };
             segFish.setOnClickListener(segClick);
@@ -1029,10 +994,102 @@ public class MainActivity extends Activity {
         }
     }
 
+    /* ==================== v1.3.9 新拟物交互 + 代币数据表 ==================== */
+
+
+    /** v1.3.9 主背景: 模糊透出桌面壁纸(暖米白叠加, 保留新拟物质感) */
+    private void applyNeumorphicWallpaper() {
+        try {
+            android.view.View w = findViewById(R.id.neuWallpaper);
+            if (w == null) return;
+            android.graphics.drawable.Drawable dw = android.app.WallpaperManager.getInstance(this).getDrawable();
+            if (dw != null) w.setBackground(dw);
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                try {
+                    w.setRenderEffect(android.graphics.RenderEffect.createBlurEffect(48f, 48f, android.graphics.Shader.TileMode.CLAMP));
+                } catch (Throwable ignored) {
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void applyNeumorphism() {
+        try {
+            int[] keys = {R.id.btnFish, R.id.btnCainiao, R.id.btnRefresh, R.id.btnExportLog};
+            for (int id : keys) {
+                try { NeuUi.keycap(findViewById(id)); } catch (Throwable ignored) { }
+            }
+            try {
+                final NeuSwitch sw = findViewById(R.id.neuEngineSwitch);
+                if (sw != null) {
+                    ConfigManager cfg = ConfigManager.load();
+                    boolean engOn = cfg != null && cfg.guard;
+                    sw.setOn(engOn, false);
+                    try { NeuChart.setSaturation(findViewById(R.id.tvCoinToday), engOn ? 1f : 0f); } catch (Throwable ignored) { }
+                    sw.setOnToggleListener(new NeuSwitch.OnToggleListener() {
+                        @Override
+                        public void onToggled(boolean on) {
+                            try { put("guard", on); } catch (Throwable ignored) { }
+                            try {
+                                android.content.Intent i = new android.content.Intent("caiyu.MTOP_CALL");
+                                i.setPackage("com.taobao.idlefish");
+                                i.putExtra("api", on ? "__ENGINE_ON__" : "__ENGINE_OFF__");
+                                sendBroadcast(i);
+                            } catch (Throwable ignored) {
+                            }
+                            Toast.makeText(MainActivity.this,
+                                    on ? "引擎已开启" : "引擎已停止", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
+            } catch (Throwable ignored) {
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 渲染【今日代币数据表】(来源 / 数量 / 所属软件) */
+    private void renderTokenTable() {
+        try {
+            final LinearLayout box = findViewById(R.id.containerTokenTable);
+            if (box == null) return;
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    final java.util.List<RhTokenTable.Row> rows = RhTokenTable.build(MainActivity.this);
+                    runUi(new Runnable() {
+                        @Override public void run() {
+                            RhTokenTable.render(box, rows);
+                        }
+                    });
+                }
+            }, "rh-token-table").start();
+        } catch (Throwable ignored) {
+        }
+    }
+
     private void setTabVisual(int i, boolean on) {
-        tabIcons[i].setColorFilter(on ? 0xFFE07800 : 0x6617181C);
-        tabLabels[i].setTextColor(on ? 0xFFC76800 : 0xFF8A8B92);
-        tabLabels[i].setTypeface(Typeface.DEFAULT, on ? Typeface.BOLD : Typeface.NORMAL);
+        // v1.3.9 新拟物: 当前项 = 凹陷底 + 蓝色指示灯 + 钴蓝文字; 其它 = 键帽 + 灰
+        try {
+            int accent = 0xFF2F4BD0;
+            int muted = 0xFF6E655E;
+            tabIcons[i].setColorFilter(on ? accent : 0xFF9A9089);
+            tabLabels[i].setTextColor(on ? accent : muted);
+            tabLabels[i].setTypeface(Typeface.DEFAULT, on ? Typeface.BOLD : Typeface.NORMAL);
+            tabLabels[i].setBackgroundResource(on ? R.drawable.bg_neu_inset : R.drawable.bg_neu_tab);
+            // 蓝色指示灯
+            int[] lampIds = {R.id.lampTabHome, R.id.lampTabLog, R.id.lampTabAbout};
+            int lid = (i >= 0 && i < lampIds.length) ? lampIds[i] : 0;
+            if (lid != 0) {
+                View lamp = findViewById(lid);
+                if (lamp != null) {
+                    lamp.setSelected(on);
+                    lamp.setAlpha(on ? 1f : 0.3f);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
         tabIcons[i].animate().scaleX(on ? 1.1f : 1f).scaleY(on ? 1.1f : 1f)
                 .translationY(on ? -dp(1) : 0).setDuration(280).start();
     }
@@ -2807,23 +2864,30 @@ public class MainActivity extends Activity {
 
 
 
-    /** v1.3.8 任务气泡: 展示"当前任务完成获得的代币数量" */
-    private void showTokenBubble(String stat) {
+
+
+    /** 标记当前菜单项(其它项复位) */
+    private void markNeuTab(int tabId, int lampId) {
         try {
-            String body = stat == null || stat.trim().isEmpty() ? "暂无统计数据（任务引擎还没跑或进程未运行）" : stat;
-            android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(this);
-            b.setTitle("🎈 任务气泡 · 今日代币");
-            b.setMessage(body);
-            b.setPositiveButton("刷新", new android.content.DialogInterface.OnClickListener() {
-                @Override public void onClick(android.content.DialogInterface d, int w) {
-                    d.dismiss();
-                    findViewById(R.id.btnTokenBubble).performClick();
+            int[][] all = {{R.id.tvTabHome, R.id.lampTabHome},
+                    {R.id.tvTabLog, R.id.lampTabLog},
+                    {R.id.tvTabAbout, R.id.lampTabAbout}};
+            for (int[] p : all) {
+                View t = findViewById(p[0]);
+                View l = findViewById(p[1]);
+                boolean cur = (p[0] == tabId);
+                if (t != null) {
+                    t.setSelected(cur);
+                    t.setBackgroundResource(cur ? R.drawable.bg_neu_inset : R.drawable.bg_neu_tab);
                 }
-            });
-            b.setNegativeButton("关闭", null);
-            b.show();
+                if (l != null) {
+                    l.setSelected(cur);
+                    l.setAlpha(cur ? 1f : 0.3f);
+                }
+            }
         } catch (Throwable ignored) {
         }
     }
+
 
 }
