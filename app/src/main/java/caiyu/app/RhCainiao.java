@@ -204,6 +204,17 @@ public final class RhCainiao {
      * 先拉可捡收益列表（气泡/包裹收益），筛可领状态逐个领取，汇总积分。
      */
     public static String findAndClaim(Context ctx) {
+        // v1.3.7 自动链路: 先试 taskKey 链路(服务端要求 taskKey), 失败再走原流程
+        try {
+            String auto = RhAutoFlow.findAndClaim(ctx);
+            if (auto != null && auto.contains("taskKey")) return auto;
+        } catch (Throwable ignored) {
+        }
+        return findAndClaimLegacy(ctx);
+    }
+
+    /** 原找裹酱流程(保留) */
+    private static String findAndClaimLegacy(Context ctx) {
         long t0 = System.currentTimeMillis();
         StringBuilder sb = new StringBuilder();
         sb.append("📦 菜鸟找裹酱报告 ").append(now()).append('\n');

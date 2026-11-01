@@ -121,6 +121,8 @@ public final class FishMtopHook {
                         directSentApi = null;
                     }
                     log("[mtop-req] api = " + param.args[0]);
+                    // v1.3.7 记录最近一次原生请求时间(供风控自愈判定"长时间无请求")
+                    try { RhGuardService.noteMtopRequest(); } catch (Throwable ignored) { }
                 }
             });
             Reflect.hookAllMethods(reqCls, "setVersion", new XC_MethodHook() {
@@ -941,7 +943,52 @@ public final class FishMtopHook {
                                     } else if (req != null && req.trim().equals("REPORT")) {
                                         body = readCacheFile("rh_tasks_result.txt");
                                         if (body == null) body = "";
-                                    } else if (req != null && req.startsWith("POND_REPORT")) {
+                                    } else if (req != null && req.startsWith("PLAN_LIST")) {
+            // v1.3.7 任务计划表清单
+            body = RhTaskPlan.list();
+        } else if (req != null && req.startsWith("PLAN_RUN ")) {
+            // v1.3.7 执行一个任务计划(引擎进程内逐接口执行并回读响应)
+            final String key = req.substring("PLAN_RUN ".length()).trim();
+            try {
+                body = RhTaskPlan.run(appCtx, key);
+            } catch (Throwable t) {
+                body = "PLAN_RUN fail: " + t;
+            }
+        } else if (req != null && req.startsWith("API_TABLE")) {
+            // v1.3.7 接口能力表(实测固化, UI 一键查看每个功能的真实状态)
+            body = RhApiTable.dump();
+        } else if (req != null && req.startsWith("SHOP_STATS")) {
+            // v1.3.7 各商店商品数统计(来自公共目录档案)
+            try {
+                StringBuilder sb = new StringBuilder();
+                java.io.File dl = new java.io.File(
+                        android.os.Environment.getExternalStorageDirectory(), "Download");
+                String[] codes = {"XIANYU_MEDAL", "BEAN", "PACKAGE_STAR", "MALL", "SECKILL",
+                        "XIANYU_BEAN", "FISH_POND_ANT_ENERGY"};
+                for (String c : codes) {
+                    java.io.File f = new java.io.File(dl, "caiyu_shelf_" + c + ".json");
+                    int n = 0;
+                    if (f.exists() && f.length() > 100) {
+                        byte[] b = new byte[(int) f.length()];
+                        java.io.FileInputStream in = new java.io.FileInputStream(f);
+                        int r = in.read(b);
+                        in.close();
+                        if (r > 0) {
+                            try {
+                                org.json.JSONObject j = new org.json.JSONObject(new String(b, 0, r, "UTF-8"));
+                                org.json.JSONArray a = j.optJSONArray("items");
+                                n = a == null ? 0 : a.length();
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    }
+                    sb.append(c).append('=').append(n).append('\n');
+                }
+                body = sb.toString();
+            } catch (Throwable t) {
+                body = "ERR " + t;
+            }
+        } else if (req != null && req.startsWith("POND_REPORT")) {
                                         // v1.0.9 鱼塘任务报告读取
                                         body = readCacheFile("rh_tasks_pond.txt");
                                         if (body == null) body = "NO_REPORT";

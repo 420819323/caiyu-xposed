@@ -68,6 +68,81 @@ public class RhGuardService extends Service {
         return START_STICKY;
     }
 
+
+    /* ==================== v1.3.7 风控自愈 ==================== */
+
+    private long lastHealAt = 0L;
+    private int healCount = 0;
+    private static final long HEAL_COOLDOWN = 10 * 60_000L;
+
+    /**
+     * 风控自愈：闲鱼进程活着但连续无原生 mtop 请求 → 判定被风控("访问被拒绝")
+     * → 依次重启进程 / 切换网络 → 再重启。最多连续 3 次, 冷却 10 分钟。
+     */
+    private void healRiskBlock() {
+        try {
+            if (!pingFish()) return;                 // 进程都没, 交给保活逻辑
+            long now = System.currentTimeMillis();
+            long last = lastMtopReqAt;
+            if (last <= 0) return;                    // 还没有请求样本, 不判定
+            long idle = now - last;
+            if (idle < 8 * 60_000L) { healCount = 0; return; }   // 8 分钟内有请求 -> 正常
+            if (now - lastHealAt < HEAL_COOLDOWN) return;         // 冷却中
+            if (healCount >= 3) return;                            // 不超过 3 次
+            lastHealAt = now;
+            healCount++;
+            updateNoti("检测到闲鱼无原生请求(疑似风控)，自愈中(" + healCount + "/3)");
+            // ① 重启闲鱼
+            try {
+                android.content.Intent i = new android.content.Intent();
+                i.setClassName("com.taobao.idlefish",
+                        "com.taobao.idlefish.appbase.HomeActivity");
+                i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                getApplicationContext().startActivity(i);
+            } catch (Throwable ignored) {
+            }
+            try { Thread.sleep(8000); } catch (InterruptedException ignored) { return; }
+            // ② 切换一次网络(流量/无线交替), 再重启一次
+            try {
+                boolean useData = (healCount % 2 == 1);
+                if (useData) {
+                    exec("svc wifi disable");
+                    exec("svc data enable");
+                } else {
+                    exec("svc data disable");
+                    exec("svc wifi enable");
+                }
+            } catch (Throwable ignored) {
+            }
+            try { Thread.sleep(6000); } catch (InterruptedException ignored) { return; }
+            try {
+                android.content.Intent i = new android.content.Intent();
+                i.setClassName("com.taobao.idlefish",
+                        "com.taobao.idlefish.appbase.HomeActivity");
+                i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                getApplicationContext().startActivity(i);
+            } catch (Throwable ignored) {
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 最近一次原生 mtop 请求时间(由 FishMtopHook 更新) */
+    private static volatile long lastMtopReqAt = 0L;
+
+    public static void noteMtopRequest() {
+        lastMtopReqAt = System.currentTimeMillis();
+    }
+
+    /** 执行 shell 命令(root) */
+    private void exec(String cmd) {
+        try {
+            Process p = Runtime.getRuntime().exec(new String[]{"su", "-c", cmd});
+            p.waitFor();
+        } catch (Throwable ignored) {
+        }
+    }
+
     private synchronized void startLoop() {
         if (running) return;
         running = true;
@@ -90,6 +165,8 @@ public class RhGuardService extends Service {
                     try { wakeForSchedule(); } catch (Throwable ignored) { }
                     // 上下文保温: 进程在但上下文冷 → 每轮补一次预热
                     try { warmIfCold(); } catch (Throwable ignored) { }
+                    // v1.3.7 风控自愈: 进程活着但长时间无原生请求 → 判定被限流, 自动重启/换网
+                    try { healRiskBlock(); } catch (Throwable ignored) { }
                     boolean alive = pingFish();
                     if (alive) {
                         fail = 0;

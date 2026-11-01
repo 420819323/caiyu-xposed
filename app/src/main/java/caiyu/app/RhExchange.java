@@ -951,6 +951,10 @@ public final class RhExchange {
                     appendReport("[" + fKind + "] 定时自动抢 目标 " + targets.size()
                             + " 项，" + RhGrab.DEFAULT_THREADS + " 线程");
                     if ("medal".equals(fKind)) {
+                        // v1.3.7 优先走公共档案直发(不现拉列表, 现拉必超时)
+                        String ar = RhAutoFlow.grabFromArchive(FishMtopHook.appCtx, "XIANYU_MEDAL",
+                                fItem, "mtop.taobao.idle.medal.exchange", "1.0", "{}");
+                        appendReport("[" + fKind + "] 档案直发\n" + ar);
                         String r = RhMedal.grab(FishMtopHook.appCtx, ids);
                         appendReport("[" + fKind + "] " + r);
                     } else if ("parcel".equals(fKind)) {

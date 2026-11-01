@@ -342,6 +342,41 @@ public class MainActivity extends Activity {
             }
         });
 
+
+        // ===== v1.3.7 长按入口: 接口能力表 / 任务计划表 =====
+        findViewById(R.id.rowPondTask).setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        final String t = socketCmd("API_TABLE");
+                        runUi(new Runnable() {
+                            @Override public void run() {
+                                showTextDialog(MainActivity.this, "接口能力表（实测）",
+                                        t == null || t.length() == 0 ? "读取失败（闲鱼未运行？）" : t);
+                            }
+                        });
+                    }
+                }, "rh-api-table-ui").start();
+                return true;
+            }
+        });
+        findViewById(R.id.btnCainiao).setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                runPlan("cn_daily", "菜鸟每日任务计划");
+                return true;
+            }
+        });
+        findViewById(R.id.btnFish).setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                runPlan("idle_daily", "闲鱼每日任务计划");
+                return true;
+            }
+        });
+
         // ===== 功能开关抽屉：点击展开/收起（高度+透明度动画） =====
         drawerHead.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2664,4 +2699,24 @@ public class MainActivity extends Activity {
     private static int dp44(Context c) { return (int) (44 * c.getResources().getDisplayMetrics().density); }
     private static int dp360(Context c) { return (int) (360 * c.getResources().getDisplayMetrics().density); }
     private static int dp420(Context c) { return (int) (420 * c.getResources().getDisplayMetrics().density); }
+
+
+    // ===== v1.3.7 任务计划/能力表 UI 辅助 =====
+    /** 执行一个任务计划(引擎进程内逐步执行, 完成后弹窗) */
+    private void runPlan(final String key, final String title) {
+        Toast.makeText(this, "已触发" + title + "…", Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final String r = socketCmd("PLAN_RUN " + key);
+                runUi(new Runnable() {
+                    @Override public void run() {
+                        showTextDialog(MainActivity.this, title,
+                                r == null || r.length() == 0 ? "执行失败（引擎进程未运行？）" : r);
+                    }
+                });
+            }
+        }, "rh-plan-ui-" + key).start();
+    }
+
 }
