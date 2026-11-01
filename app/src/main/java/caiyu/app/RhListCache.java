@@ -215,7 +215,23 @@ public final class RhListCache {
             in.read(b);
             in.close();
             String s = new String(b, "UTF-8");
-            return s.contains("\"items\":[") ? s : null;
+            if (s.contains("\"items\":[")) return s;
+            // 兼容 arch 格式({"data":{"data":[...]}}) -> 转成 ui 格式
+            try {
+                org.json.JSONObject j = new org.json.JSONObject(s);
+                org.json.JSONObject d = j.optJSONObject("data");
+                org.json.JSONArray arr = d == null ? null : d.optJSONArray("data");
+                if (arr != null && arr.length() > 0) {
+                    org.json.JSONObject o = new org.json.JSONObject();
+                    o.put("api", j.optString("api", ""));
+                    o.put("source", "harvest-arch");
+                    o.put("ret", "SUCCESS::调用成功");
+                    o.put("items", arr);
+                    return o.toString();
+                }
+            } catch (Throwable ignored) {
+            }
+            return null;
         } catch (Throwable t) {
             return null;
         }

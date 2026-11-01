@@ -1766,4 +1766,39 @@ public final class FishMtopHook {
         XposedBridge.log("[" + TAG + "] " + msg);
         RhFileLog.write(msg);
     }
+
+    /**
+     * v1.3.7 启动即借壳: 读 <cache>/rh_pending.json 挂 pending,
+     * 让菜鸟 App 自己的第一个 mtop 请求被改写成我们的目标接口。
+     * 实测依据: 菜鸟进程内 Mtop.instance 直调不进入构建层; MTOPWrapper 直调一律 406;
+     * 只有借壳(App 自己的请求通道)能带完整 session/签名。
+     */
+    public static void armPendingFromFile(Context c) {
+        try {
+            if (c == null) return;
+            java.io.File f = new java.io.File(c.getExternalCacheDir(), "rh_pending.json");
+            if (!f.exists()) { log("[hijack] no pending file"); return; }
+            byte[] b = new byte[(int) f.length()];
+            java.io.FileInputStream in = new java.io.FileInputStream(f);
+            int n = in.read(b);
+            in.close();
+            if (n <= 0) return;
+            org.json.JSONObject j = new org.json.JSONObject(new String(b, 0, n, "UTF-8"));
+            String api = j.optString("api", "");
+            if (api.length() < 6) { log("[hijack] pending file bad api"); return; }
+            long ts = j.optLong("ts", 0L);
+            if (ts > 0 && System.currentTimeMillis() - ts > 15 * 60_000L) {
+                log("[hijack] pending file expired: " + api);
+                return;
+            }
+            String ver = j.optString("version", "1.0");
+            String data = j.optString("data", "{}");
+            pendingInvoke = new String[]{api, ver, data};
+            pendingAt = System.currentTimeMillis();
+            log("[hijack] armed from file: " + api + " v" + ver + " data=" + data);
+        } catch (Throwable t) {
+            log("[hijack] arm from file fail: " + t);
+        }
+    }
+
 }

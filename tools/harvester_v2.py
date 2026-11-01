@@ -125,7 +125,7 @@ def install(lab, code, h, rows, api):
         targets.append('/data/user/%s/caiyu.app/files' % u)
         targets.append('/data/user/0/%s/caiyu.app/files' % u)
     for base in targets:
-        sh('mkdir -p %s 2>/dev/null; cp /data/local/tmp/_ha.json %s/caiyu_shelf_%s.json; chmod 666 %s/caiyu_shelf_%s.json'
+        sh('mkdir -p %s 2>/dev/null; cp /data/local/tmp/_hu.json %s/caiyu_shelf_%s.json; chmod 666 %s/caiyu_shelf_%s.json'
            % (base, base, code, base, code))
     # 写入所有用户(含分身)的私有目录 + 各自引擎 cache, 分身里也能看到商品
     dirs = list(PRIVATE_DIRS) + ['/data/data/caiyu.app/files']
@@ -139,7 +139,7 @@ def install(lab, code, h, rows, api):
     for u in USER_IDS:
         for pkg in ('com.taobao.idlefish', 'com.cainiao.wireless'):
             d = '/data/user/%s/%s/cache' % (u, pkg)
-            sh('mkdir -p %s 2>/dev/null; cp /data/local/tmp/_ha.json %s/caiyu_shelf_%s.json; chmod 666 %s/caiyu_shelf_%s.json'
+            sh('mkdir -p %s 2>/dev/null; cp /data/local/tmp/_hu.json %s/caiyu_shelf_%s.json; chmod 666 %s/caiyu_shelf_%s.json'
                % (d, d, code, d, code))
 
 

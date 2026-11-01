@@ -49,6 +49,8 @@ public class MainHook implements IXposedHookLoadPackage {
                 }
                 if (c != null) {
                     try {
+                        // v1.3.7 启动即借壳: 赶在 App 第一个 mtop 请求(启动签到)之前挂 pending
+                        try { FishMtopHook.armPendingFromFile(c); } catch (Throwable ignored) { }
                         RhCainiaoNative.start(c);
                         try { FishMtopHook.probeChannels(lpp.classLoader); } catch (Throwable ignored) { }
                     } catch (Throwable t) {
