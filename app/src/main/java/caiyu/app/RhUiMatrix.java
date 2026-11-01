@@ -1,6 +1,7 @@
 package caiyu.app;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -182,13 +183,13 @@ public final class RhUiMatrix {
     private static List<Tile> cainiaoSection(final Activity act) {
         List<Tile> l = new ArrayList<>();
         l.add(new Tile("🥬", "找裹酱领裹酱", "逛页面收益一键领取", C_GREEN,
-                () -> runBg(act, "找裹酱", ctx -> callEngine("RhCainiao", "findAndClaim", ctx)), null, "swCnFind"));
+                () -> runCainiaoBroadcast(act, "找裹酱", "__CAINIAO_FIND__"), null, "swCnFind"));
         l.add(new Tile("📋", "赚裹酱任务", "任务自动完成+领取", C_TEAL,
-                () -> runBg(act, "赚裹酱任务", ctx -> callEngine("RhCainiao", "runTasks", ctx)), null, "swCnTask"));
+                () -> runCainiaoBroadcast(act, "赚裹酱任务", "__CAINIAO_TASK__"), null, "swCnTask"));
         l.add(new Tile("🎰", "积分夺宝", "列表勾选+定时投注 · 菜鸟", C_PURPLE,
                 () -> showList(act, "积分夺宝", ctx -> callEngine("RhCainiao", "lotteryList", ctx)), null, "swLottery"));
         l.add(new Tile("🗺️", "地图寻宝", "体力任务+摇色子前进 · 菜鸟", C_BLUE,
-                () -> runBg(act, "地图寻宝", ctx -> callEngine("RhTreasure", "runDailyTasks", ctx)), null, "swTreasure"));
+                () -> runCainiaoTasks(act, "地图寻宝"), null, "swTreasure"));
         for (Tile t : l) t.group = GROUP_CAINIAO;
         return l;
     }
@@ -249,7 +250,7 @@ public final class RhUiMatrix {
         l.add(new Tile("🎒", "包裹道具", "骰子/刮刮卡全部用光", C_PURPLE,
                 () -> socketRun(act, "RUN"), null, "swBagAll"));
         l.add(new Tile("🧩", "星球任务", "做任务得碎片+领", C_GREEN,
-                () -> runBg(act, "星球任务", ctx -> callEngine("RhParcel", "runTasks", ctx)), null, "swPlanetTask"));
+                () -> runCainiaoTasks(act, "星球任务"), null, "swPlanetTask"));
         l.add(new Tile("📮", "开包裹", "自动开包裹+瓜分卡", C_PINK,
                 () -> runBg(act, "开包裹", ctx -> {
                     String a = callEngine("RhParcel", "openParcel", ctx);
@@ -257,9 +258,12 @@ public final class RhUiMatrix {
                     return a + "\n" + b;
                 }), null, "swOpenParcel"));
         l.add(new Tile("🧧", "天天领红包", "攒金豆每日任务", C_RED,
-                () -> runBg(act, "攒金豆", ctx -> callEngine("RhRedPacket", "runTasks", ctx)), null, "swRedPacket"));
-        // v1.3.5 归属定版：包裹道具/星球任务/开包裹/天天领红包 = 菜鸟功能
-        for (Tile t : l) t.group = GROUP_CAINIAO;
+                () -> runCainiaoTasks(act, "攒金豆"), null, "swRedPacket"));
+        // 归属定版(用户指正): 包裹道具/开包裹 = 闲鱼功能; 星球任务/天天领红包 = 菜鸟任务
+        for (Tile t : l) {
+            if ("swBagAll".equals(t.swKey) || "swOpenParcel".equals(t.swKey)) t.group = GROUP_FISH;
+            else t.group = GROUP_CAINIAO;
+        }
         return l;
     }
 
@@ -1129,13 +1133,160 @@ public final class RhUiMatrix {
         new Thread(() -> {
             Context ctx = FishMtopHook.appCtx;
             if (ctx == null) {
+                final String tip = isCainiaoLabel(label)
+                        ? "菜鸟未运行，先打开菜鸟" : "闲鱼未运行，先打开闲鱼";
                 act.runOnUiThread(() -> Toast.makeText(act,
-                        "闲鱼未运行，先打开闲鱼", Toast.LENGTH_LONG).show());
+                        tip, Toast.LENGTH_LONG).show());
                 return;
             }
             String r = fn.apply(ctx);
             act.runOnUiThread(() -> MainActivity.showTextDialog(act, label, r));
         }, "rh-mx-" + label).start();
+    }
+
+    /** 该功能归属菜鸟(点开提示应为"菜鸟未运行") */
+    static boolean isCainiaoLabel(String label) {
+        if (label == null) return false;
+        return label.contains("裹酱") || label.contains("菜鸟") || label.contains("秒杀")
+                || label.contains("地图寻宝") || label.contains("星球任务")
+                || label.contains("攒金豆") || label.contains("红包") || label.contains("夺宝")
+                || label.contains("包裹星球") || label.contains("金豆");
+    }
+
+    /**
+     * 菜鸟任务统一入口：广播定向到菜鸟进程执行(菜鸟域接口必须在菜鸟进程发)，
+     * 完成后读公共目录 /sdcard/Download/rh_cainiao_task.txt 的报告。
+     */
+    /** 菜鸟任务广播执行(在菜鸟进程内跑, 报告回传后显示) */
+    private static void runCainiaoBroadcast(final Activity act, final String label, final String api) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Intent i = new Intent("caiyu.MTOP_CALL");
+                    i.setPackage("com.cainiao.wireless");
+                    i.putExtra("api", api);
+                    act.sendBroadcast(i);
+                } catch (Throwable ignored) {
+                }
+                String r = waitPrivateReport(label.contains("找裹酱")
+                        ? "rh_cainiao_find.txt" : "rh_cainiao_task.txt", 90);
+                final String rep = r;
+                act.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        MainActivity.showTextDialog(act, label,
+                                rep == null || rep.trim().isEmpty()
+                                        ? "菜鸟任务未产出报告（菜鸟进程未运行？）" : rep);
+                    }
+                });
+            }
+        }, "rh-cn-bc-" + label).start();
+    }
+
+
+    private static void runCainiaoTasks(final Activity act, final String label) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                // v1.3.7 先把菜鸟拉热(打开裹酱页产生真实交互, mtopsdk 上下文才热)
+                try {
+                    Intent w = new Intent(Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://page.cainiao.com/mcn/cainiao-score/web/index.html"));
+                    // 注意: VIEW intent 用 setPackage 无法被解析, 必须显式 component
+                    w.setComponent(new android.content.ComponentName("com.cainiao.wireless",
+                            "com.cainiao.wireless.thirdroute.OpenGuoGuoUrlActivity"));
+                    w.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    act.startActivity(w);
+                } catch (Throwable ignored) {
+                }
+                try { Thread.sleep(20000); } catch (InterruptedException ignored) { }
+                try {
+                    Intent i = new Intent("caiyu.MTOP_CALL");
+                    i.setPackage("com.cainiao.wireless");
+                    i.putExtra("api", "__CAINIAO_TASKS__");
+                    act.sendBroadcast(i);
+                } catch (Throwable t) { }
+                // 报告由收割器搬到【菜鱼私有目录】(App 一定有权限读); 公共目录作兜底
+                String rep = waitPrivateReport("rh_cainiao_task.txt", 90);
+                if (rep == null) rep = waitPublicReport("rh_cainiao_task.txt", 5);
+                final String r = rep;
+                act.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        MainActivity.showTextDialog(act, label,
+                                r == null || r.trim().isEmpty()
+                                        ? "菜鸟任务未产出报告（菜鸟进程未运行？）" : r);
+                    }
+                });
+            }
+        }, "rh-cn-task-" + label).start();
+    }
+
+    /** 读菜鱼 App 私有目录报告(/data/data/caiyu.app/files/<name>)——App 自己一定有权限 */
+    private static String waitPrivateReport(String name, int waitSec) {
+        try {
+            java.io.File f = new java.io.File(act0FilesDir(), name);
+            long deadline = System.currentTimeMillis() + waitSec * 1000L;
+            long lastSize = -1;
+            while (System.currentTimeMillis() < deadline) {
+                if (f.exists() && f.length() > 0) {
+                    long sz = f.length();
+                    if (sz != lastSize) {
+                        byte[] b = new byte[(int) sz];
+                        java.io.FileInputStream in = new java.io.FileInputStream(f);
+                        in.read(b);
+                        in.close();
+                        String s = new String(b, "UTF-8");
+                        if (s != null && s.trim().length() > 0) {
+                            lastSize = sz;
+                            return s;
+                        }
+                    }
+                }
+                Thread.sleep(1200);
+            }
+            return null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 当前 Activity 的 files 目录(拿不到时回落到模块私有目录常量) */
+    private static java.io.File act0FilesDir() {
+        try {
+            java.lang.reflect.Field fld = android.app.Activity.class.getField("mMainThread");
+            Object t = fld.get(null);
+            java.lang.reflect.Method m = t.getClass().getMethod("getApplication");
+            Object app = m.invoke(t);
+            java.io.File d = ((android.content.Context) app).getFilesDir();
+            if (d != null) return d;
+        } catch (Throwable ignored) {
+        }
+        return new java.io.File("/data/data/caiyu.app/files");
+    }
+
+    /** 读公共目录报告(/sdcard/Download/<name>)，等待最多 waitSec 秒 */
+    private static String waitPublicReport(String name, int waitSec) {
+        try {
+            java.io.File f = new java.io.File(
+                    new java.io.File(android.os.Environment.getExternalStorageDirectory(), "Download"), name);
+            long deadline = System.currentTimeMillis() + waitSec * 1000L;
+            while (System.currentTimeMillis() < deadline) {
+                if (f.exists() && f.length() > 0) {
+                    byte[] b = new byte[(int) f.length()];
+                    java.io.FileInputStream in = new java.io.FileInputStream(f);
+                    in.read(b);
+                    in.close();
+                    String s = new String(b, "UTF-8");
+                    if (s != null && s.trim().length() > 0) return s;
+                }
+                Thread.sleep(1000);
+            }
+            return null;
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     private static String waitReport(String fileName, int waitSec) {
