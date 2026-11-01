@@ -765,7 +765,8 @@ public final class RhExchange {
 
                         if (exch) {
                             long t = nextTimeMillis(cfg.exchangeTime, 0);
-                            if (t > 0 && now >= t && now - t < 900_000L && !doneToday("exchange")) {
+                            // v1.3.8 同上: 当天未触发即可触发(补偿)
+        if (t > 0 && now >= t && !doneToday("exchange")) {
                                 markDone("exchange");
                                 final String item = cfg.exchangeItem;
                                 new Thread(new Runnable() {
@@ -915,7 +916,9 @@ public final class RhExchange {
         // v1.3.7 开抢时刻优先取【商品自身 openTime】(每个商店/每件商品时间不同)
         long itemT = resolveItemOpenAt(kind, itemSpec, now);
         if (itemT > 0) t = itemT;
-        if (t <= 0 || now < t - 3000 || now - t >= 900_000L) return;
+        // v1.3.8 窗口放宽: 只要今天还没触发(标记), 当天任意时刻都可触发一次(补偿抢)
+        //                旧逻辑 15 分钟窗口 -> 错过整天就废(用户反馈"连续几天全错过")
+        if (t <= 0 || now < t - 3000) return;
         final String doneKey = "autograb_" + kind;
         if (doneToday(doneKey)) return;
         markDone(doneKey);
@@ -1405,7 +1408,8 @@ public final class RhExchange {
             w.close();
             log("[exch] " + line);
         } catch (Throwable ignored) {
-        }
+        
+        try { RhDailyLog.append(FishMtopHook.appCtx, "抢购", line); } catch (Throwable ign2) { }}
     }
 
     public static String readReport() {

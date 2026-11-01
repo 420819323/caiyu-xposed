@@ -1,0 +1,1 @@
+{"api":"mtop.cainiao.guoguouser.account.authorized.batch.get.cn","data":{"f0000t0078s000301":{"authorizeKey":"f0000t0078s000301","cancelAuthorizeCount":"0","value":"1"},"f0000t0078s000401":{"authorizeKey":"f0000t0078s000401","cancelAuthorizeCount":"0","value":"1"}},"ret":["SUCCESS::调用成功"],"v":"1.0"}

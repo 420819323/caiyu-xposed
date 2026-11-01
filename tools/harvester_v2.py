@@ -164,6 +164,31 @@ def install(lab, code, h, rows, api):
                % (d, d, code, d, code))
 
 
+
+def sync_daily_logs():
+    """v1.3.8 当天全量动作日志搬运: 引擎 cache 的 rh_log_<date>.txt
+       -> 公共目录 + 各用户菜鱼私有目录(UI 日志页直读, 一天所有动作都在)"""
+    import glob as _g
+    import time as _t
+    day = _t.strftime('%Y%m%d')
+    fname = 'rh_log_%s.txt' % day
+    for base in (CN, IDLE):
+        b = sh('cat %s/%s 2>/dev/null' % (base, fname))
+        if not b or len(b) < 5:
+            continue
+        local = os.path.join(LOCAL, '_dlog_%s.txt' % os.path.basename(base))
+        io.open(local, 'w', encoding='utf-8').write(b)
+        subprocess.run([ADB, '-s', S, 'push', local, '/data/local/tmp/_dlog.txt'],
+                       capture_output=True, text=True, timeout=90)
+        targets = [DL, '/data/data/caiyu.app/files', '/data/user/0/caiyu.app/files']
+        for u in USER_IDS:
+            targets.append('/data/user/%s/caiyu.app/files' % u)
+        for t in targets:
+            sh('mkdir -p %s 2>/dev/null; cp /data/local/tmp/_dlog.txt %s/%s; '
+               'chmod 666 %s/%s' % (t, t, fname, t, fname))
+        print('[dlog] %s <- %s (%d bytes)' % (fname, base, len(b)), flush=True)
+
+
 def sync_logs():
     """菜鸟日志/任务报告搬运:
        只取【菜鸟进程】产出的文件(不掺闲鱼内容) -> 公共目录 + 菜鱼私有目录(UI 直读)"""
@@ -237,6 +262,7 @@ def cycle():
             install(lab, code, h, list(d.values()), api)
             print('[shop] %-8s %d 件 -> %s' % (lab, len(d), code), flush=True)
     sync_logs()
+    sync_daily_logs()
 
 
 if __name__ == '__main__':

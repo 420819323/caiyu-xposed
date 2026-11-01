@@ -36,6 +36,9 @@ public final class RhSliderHelper {
 
     /** 已尝试 poke 次数（>4 则本窗口放弃，等用户） */
     private static volatile int pokes = 0;
+    /** v1.3.8 滑块尝试计数(用于重试与冷却) */
+    private static volatile int trySeq = 0;
+    private static volatile long lastFailAt = 0L;
 
     public static void hook(ClassLoader cl, Context appCtx) {
         if (armed) return;
@@ -310,29 +313,65 @@ public final class RhSliderHelper {
             down.setSource(InputDevice.SOURCE_TOUCHSCREEN);
             wv.dispatchTouchEvent(down);
             down.recycle();
-            int steps = 22;
+            // v1.3.8 拟人增强: 步数/时长随机化 + 过冲回弹(滑过头再回落一点, 真实用户行为)
+            int steps = 20 + (int) (Math.random() * 10);          // 20~29 步
+            long durMs = 520 + (long) (Math.random() * 420);       // 520~940ms
+            float over = 0.02f + (float) (Math.random() * 0.04f); // 过冲 2%~6%
+            float back = 0.015f + (float) (Math.random() * 0.03f);
             float lastX = bx, lastY = by;
-            float ty = by + (float) (Math.random() * 3 - 1.5); // 终点 y 轻抖
+            float ty = by + (float) (Math.random() * 3 - 1.5);     // 终点 y 轻抖
+            float span = ex - bx;
             for (int i = 1; i <= steps; i++) {
-                // 速度起伏：先快后慢再缓势
                 float prog = (float) i / steps;
-                float eased = prog < 0.35f ? prog * 1.7f : 0.595f + (prog - 0.35f) * 0.62f;
+                // 速度曲线: 起步慢 -> 中段快 -> 末端减速(缓入缓出)
+                float eased;
+                if (prog < 0.18f) {
+                    eased = (float) (Math.pow(prog / 0.18, 1.9) * 0.16);     // 缓起
+                } else if (prog < 0.78f) {
+                    eased = (float) (0.16 + Math.pow((prog - 0.18) / 0.60, 1.05) * 0.72);
+                } else {
+                    eased = (float) (0.88 + Math.pow((prog - 0.78) / 0.22, 1.6) * 0.12); // 缓收
+                }
                 if (eased > 1f) eased = 1f;
-                float x = bx + (ex - bx) * eased + (float) (Math.random() * 2 - 1); // 起点抖动，越接近尾自然减少
-                float y = by + (ty - by) * eased + (float) (Math.random() * 2 - 1);
-                long t = base + (long) (620.0 * prog);
+                float x = bx + span * eased + (float) (Math.random() * 2.2 - 1.1);
+                float y = by + (ty - by) * eased + (float) (Math.random() * 2.2 - 1.1);
+                // v1.3.8 每步间隔抖动(设备指纹层面更像人手)
+                long step = (long) (durMs / steps + Math.random() * 26 - 13);
+                if (step < 4) step = 4;
+                long t = base + (long) (durMs * prog);
                 MotionEvent mv = MotionEvent.obtain(base, t, MotionEvent.ACTION_MOVE, x, y, 0);
                 mv.setSource(InputDevice.SOURCE_TOUCHSCREEN);
                 wv.dispatchTouchEvent(mv);
                 mv.recycle();
                 lastX = x; lastY = y;
+                try { Thread.sleep(step); } catch (InterruptedException ignored) { }
             }
-            MotionEvent up = MotionEvent.obtain(base, base + 640,
+            // v1.3.8 过冲再回落(阿里系会看是否回弹)
+            try {
+                float overX = lastX + span * over;
+                long t1 = base + durMs + 40;
+                MotionEvent o1 = MotionEvent.obtain(base, t1, MotionEvent.ACTION_MOVE, overX, lastY, 0);
+                o1.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+                wv.dispatchTouchEvent(o1);
+                o1.recycle();
+                try { Thread.sleep(60); } catch (InterruptedException ignored) { }
+                float backX = overX - span * back;
+                long t2 = base + durMs + 120;
+                MotionEvent o2 = MotionEvent.obtain(base, t2, MotionEvent.ACTION_MOVE, backX, lastY, 0);
+                o2.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+                wv.dispatchTouchEvent(o2);
+                o2.recycle();
+                lastX = backX;
+                try { Thread.sleep(70); } catch (InterruptedException ignored) { }
+            } catch (Throwable ignored) {
+            }
+            MotionEvent up = MotionEvent.obtain(base, base + durMs + 200,
                     MotionEvent.ACTION_UP, lastX, lastY, 0);
             up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
             wv.dispatchTouchEvent(up);
             up.recycle();
-            log("[slider] native swipe injected (" + (int) bx + "," + (int) by + " -> " + (int) lastX + "," + (int) lastY + ")");
+            log("[slider] swipe injected try=" + trySeq + " steps=" + steps + " dur=" + durMs
+                    + "ms (" + (int) bx + "," + (int) by + " -> " + (int) lastX + "," + (int) lastY + ")");
         } catch (Throwable t) {
             log("[slider] applySwipe err " + t);
         }

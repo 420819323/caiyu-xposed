@@ -2106,6 +2106,16 @@ public class MainActivity extends Activity {
      * 广播回传（ACTION_RESULT）作为独立即时通道由 resultReceiver 承担，不在此列。
      * v1.3.0：logKind = "fish"（钓鱼/闲鱼）或 "cainiao"（收菜/菜鸟）——读不同报告文件。
      */
+    /** 当天日期键 yyyyMMdd */
+    private static String dayKeyOf() {
+        try {
+            return new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.CHINA)
+                    .format(new java.util.Date());
+        } catch (Throwable t) {
+            return "00000000";
+        }
+    }
+
     private static ReadResult tryReadReport(String logKind) {
         // v1.3.4 抓包日志：socket 拉引擎内置抓包缓冲（闲鱼主进程 RhPacketCap）
         if ("cap".equals(logKind)) {
@@ -2139,6 +2149,12 @@ public class MainActivity extends Activity {
                 return r;
             }
             diag.append("· socket：服务返回空（收菜日志尚未生成）\n");
+            // v1.3.8 当天全量动作日志(优先): 收割器把菜鸟引擎的 rh_log_<date>.txt 搬到菜鱼私有目录
+            String dayName = "rh_log_" + dayKeyOf() + ".txt";
+            String[] pdl = readViaSu("/data/data/caiyu.app/files/" + dayName);
+            if (pdl[0] != null) { r.text = pdl[0]; r.via = "当天日志 " + dayName; return r; }
+            String[] pdl2 = readPlain("/storage/emulated/0/Download/" + dayName);
+            if (pdl2[0] != null) { r.text = pdl2[0]; r.via = "当天日志 (Download)"; return r; }
             // ② 公共目录(菜鸟进程写的报告, 菜鱼可读)
             String[] pc = readPlain("/storage/emulated/0/Download/rh_cainiao_task.txt");
             if (pc[0] != null) { r.text = pc[0]; r.via = "公共目录 (Download)"; return r; }
@@ -2147,6 +2163,12 @@ public class MainActivity extends Activity {
             r.diag = diag.toString();
             return r;
         } else {
+            // v1.3.8 当天全量动作日志(优先): 引擎 cache/rh_log_<yyyyMMdd>.txt
+            String dayName = "rh_log_" + dayKeyOf() + ".txt";
+            String[] d0 = readPlain("/storage/emulated/0/Android/data/com.taobao.idlefish/cache/" + dayName);
+            if (d0[0] != null) { r.text = d0[0]; r.via = "当天日志 " + dayName; return r; }
+            String[] d1 = readViaSu("/data/data/caiyu.app/files/" + dayName);
+            if (d1[0] != null) { r.text = d1[0]; r.via = "当天日志(私有目录)"; return r; }
             String[] p = readViaSocket();
             if (p[0] != null) { r.text = p[0]; r.via = "socket (127.0.0.1:27715)"; return r; }
             diag.append("· socket：").append(p[1]).append('\n');

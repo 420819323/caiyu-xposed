@@ -68,6 +68,15 @@ public final class FishTaskAuto {
     private static final int REQ_TIMEOUT_S = 30;
     private static final int BROWSE_MAX_STEPS = 60;   // 浏览任务单次最多上报次数保护
     private static final long BROWSE_GAP_MS = 5000;   // 浏览上报基础间隔
+    /** v1.3.8 随机抖动: 固定节奏容易被行为风控识别(同秒批量/等间隔) */
+    private static long rhJitter(long base) {
+        try {
+            long r = (long) (Math.random() * Math.max(1L, base));
+            return base / 2 + r;
+        } catch (Throwable t) {
+            return base;
+        }
+    }
 
     private final ClassLoader cl;
     private final String cacheDir;
@@ -555,7 +564,7 @@ public final class FishTaskAuto {
                 if (abort) break;
                 claimOne(c[0], c[1], claimDone, claimFail);
                 processed.add(c[0]);
-                sleep(1200);
+                sleep(rhJitter(1200));
             }
 
             /* 3.5 激励视频任务：play.ad.event.push 自报 complete（服务端无广告凭证校验，实测有效）
@@ -670,7 +679,7 @@ public final class FishTaskAuto {
                             .append("（云控判定需真实行为，协议跳过）\n");
                     markRejected(tg[0]); // 当日不再重试（探测统计与分桶同步跳过）
                 }
-                sleep(1200);
+                sleep(rhJitter(1200));
             }
 
             /* 5. 浏览任务：nextfresh 拉商品 → 逐个 trigger(implId) */
@@ -1413,7 +1422,7 @@ public final class FishTaskAuto {
                         sleep(400);
                     }
                     used++;
-                    sleep(1200); // 防频控节流
+                    sleep(rhJitter(1200)); // 防频控节流
                 }
                 StringBuilder sb = new StringBuilder("[背包] ").append(name).append(" 使用 ").append(used)
                         .append("/").append(use);
@@ -1827,6 +1836,8 @@ public final class FishTaskAuto {
         report.append("耗时 ").append((System.currentTimeMillis() - t0) / 1000).append("s\n");
         String out = report.toString();
         writeFile(cacheDir + "/rh_tasks_result.txt", out);
+        // v1.3.8 追加到当天日志(一天所有动作都保留, 不再被覆盖)
+        try { RhDailyLog.append(appCtx, "闲鱼任务", out); } catch (Throwable ignored) { }
         log("=== task auto done ===\n" + out);
         notifyDone(out);
         // 收尾气泡：本轮共领多少项
