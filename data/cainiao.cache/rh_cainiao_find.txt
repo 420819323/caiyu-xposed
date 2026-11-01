@@ -1,4 +1,5 @@
-09:10:48 📦 菜鸟找裹酱报告 2026-11-01 09:10:35
-09:10:48 [1] 找裹酱列表无响应 mtop.cainiao.interact.sdk.gateway.dailyRedPacket2024.cn
-09:10:48 耗时 12s
+13:22:07 📦 菜鸟找裹酱报告 2026-11-01 13:22:03
+13:22:07 [1] 可捡收益 0 个 (learn: mtop.com.cainiao.longquan.place.getPageResourceContent.cn)
+13:22:07   暂无可捡裹酱（或接口未下发收益气泡）
+13:22:07 耗时 3s
 

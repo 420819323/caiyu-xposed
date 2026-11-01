@@ -71,6 +71,7 @@ public final class RhCainiao {
      * 每个都给 list/home/index/page 多形态，探测时按顺序命中即止。
      */
     private static final String[] CAND_CAINIAO_FIND = {
+            "mtop.cainiao.guoguo.user.todo.task.expose.cn",
             "mtop.cainiao.pcs.packageservice.querypackagedynlist.cn",
             "mtop.cainiao.cnactivitycenter.v2.feeds.rewardv2.cn", // Observed 实抓（bizCode packageStar）
             "mtop.cainiao.cnactivitycenter.v2.feeds.reward.cn",
@@ -87,6 +88,7 @@ public final class RhCainiao {
 
     /** 找裹酱一键领取候选（collect / receive / reward 三种语义） */
     private static final String[] CAND_CAINIAO_CLAIM = {
+            "mtop.cainiao.guoguo.user.todo.task.click.cn",
             "mtop.cainiao.guoguo.ads.click.reply.cn",
             "mtop.cainiao.cnactivitycenter.v2.reward.collect.cn",
             "mtop.cainiao.guajiang.reward.collect",
@@ -100,6 +102,7 @@ public final class RhCainiao {
 
     /** 赚裹酱任务列表候选 */
     private static final String[] CAND_CAINIAO_TASK = {
+            "mtop.cainiao.cnactivitycenter.common.task.querytaskandprogress.cn",
             "mtop.cnactivitycenter.common.task.querytaskandprogress.cn",
             // v1.3.4 抓包实证（19:38 喂小鸟 H5）：任务完成真身 = stealgj.finishtask.fixedtime
             // （data:{} 回放即触发，SUCCESS result:true）。列表数据由 longquan place 页面承载。
