@@ -34,11 +34,11 @@ public final class RhPacketCap {
             sb.append(api);
             if (version != null && !version.isEmpty()) sb.append(" v").append(version);
             if ("REQ".equals(dir)) {
-                if (data != null && !data.isEmpty()) sb.append("\n    data=").append(oneLine(data, 400));
+                if (data != null && !data.isEmpty()) sb.append("\n    data=").append(oneLine(data, 32768));
             } else {
                 if (ret != null) sb.append("  ret=").append(ret);
                 if (elapsedMs > 0) sb.append("  (").append(elapsedMs).append("ms)");
-                if (data != null && !data.isEmpty()) sb.append("\n    body=").append(oneLine(data, 400));
+                if (data != null && !data.isEmpty()) sb.append("\n    body=").append(oneLine(data, 32768));
             }
             return sb.toString();
         }

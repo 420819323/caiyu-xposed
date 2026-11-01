@@ -463,7 +463,29 @@ public class MainActivity extends Activity {
         if (btnCapClear != null) {
             btnCapClear.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    new Thread(() -> MainActivity.socketCmd("CAP_CLEAR"), "rh-cap-clear").start();
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            MainActivity.socketCmd("CAP_CLEAR");
+                            String r = MainActivity.socketCmd("LOGS_CLEAR");
+                            // 清掉本机缓存, 避免旧内容又被贴回来
+                            lastReportCache = null;
+                            lastReportAt = 0;
+                            try {
+                                getSharedPreferences("config", MODE_PRIVATE)
+                                        .edit().remove("last_report").apply();
+                            } catch (Throwable ignored) { }
+                            final String msg = (r == null || r.isEmpty())
+                                    ? "已清空抓包缓冲（任务日志需引擎在闲鱼进程中运行）" : r;
+                            runOnUiThread(new Runnable() {
+                                @Override
+                                public void run() {
+                                    Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
+                                    refreshLog();
+                                }
+                            });
+                        }
+                    }, "rh-clear-logs").start();
                 }
             });
         }
@@ -542,6 +564,7 @@ public class MainActivity extends Activity {
 
         // 模块状态检测（onResume 统一触发，此处不再重复启动）
         startStateCheck();
+        ensureIdlefishEngine();
 
         // v1.2.1 后台守护：Android 13+ 先请求通知权限（前台服务的可见载体），再按开关启动
         if (Build.VERSION.SDK_INT >= 33
@@ -575,6 +598,28 @@ public class MainActivity extends Activity {
      *   覆盖"闲鱼没跑导致引擎不在"的误报——10-17 用户实锤）；③ 均无 = 未激活
      * - Root = su 试跑（未授权设备首次调用可能触发管理器弹窗，5s 超时判失败）
      */
+
+    /**
+     * v1.3.7 任务/抢购引擎跑在【闲鱼进程】里; 闲鱼没启动 -> 引擎不存在 -> 任务/抢购全不跑。
+     * 这里在菜鱼 App 启动时用 root 后台拉起闲鱼(拉完立即回桌面, 不抢前台)。
+     */
+    private void ensureIdlefishEngine() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Thread.sleep(1500);
+                    String pid = suExec("pidof com.taobao.idlefish");
+                    if (pid != null && pid.trim().length() > 0) return;
+                    suExec("monkey -p com.taobao.idlefish -c android.intent.category.LAUNCHER 1");
+                    Thread.sleep(2500);
+                    suExec("input keyevent KEYCODE_HOME");
+                } catch (Throwable ignored) {
+                }
+            }
+        }, "rh-ensure-engine").start();
+    }
+
     private void startStateCheck() {
         new Thread(new Runnable() {
             @Override
@@ -582,14 +627,20 @@ public class MainActivity extends Activity {
                 boolean ok = socketCmd("PING") != null;
                 if (!ok) {
                     // 闲鱼未运行时引擎必然不在——回查 LSPosed 模块日志留痕
-                    String out = suExec("grep -c piggyhand $(ls -t /data/adb/lspd/log/modules_*.log 2>/dev/null | head -1) 2>/dev/null");
+                    // fix: 包名已由 piggyhand 改为 caiyu, 两边都匹配(旧日志也能命中)
+                    String out = suExec("grep -c -E 'caiyu|piggyhand' $(ls -t /data/adb/lspd/log/modules_*.log 2>/dev/null | head -1) 2>/dev/null");
                     ok = parseIntSafe(out) > 0;
+                }
+                if (!ok) {
+                    // 兜底: 直接查 LSPosed 模块配置库(模块已启用即算激活; 分身未挂载会另提示)
+                    String cfgOut = suExec("grep -c 'caiyu.app' /data/adb/lspd/config/modules_config.db 2>/dev/null");
+                    ok = parseIntSafe(cfgOut) > 0;
                 }
                 final boolean okF = ok;
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        tvLspState.setText(okF ? "LSPosed：已激活" : "LSPosed：未激活");
+                        tvLspState.setText(okF ? "LSPosed：已激活" : "LSPosed：未激活(分身需单独挂载)");
                         tvLspState.setTextColor(okF ? 0xFF0DB85A : 0xFFD32F2F);
                     }
                 });
@@ -1829,7 +1880,76 @@ public class MainActivity extends Activity {
         else if ("cainiao".equals(logKind)) head = "📦 收菜日志（菜鸟·仅菜鸟信息）\n━━━━━━━━━━━━━━━━━━\n";
         else head = "🐟 钓鱼日志（闲鱼·仅闲鱼信息）\n━━━━━━━━━━━━━━━━━━\n";
         tvReport.setText(head + "加载中…");
-        pollReport(0);
+        // v1.3.6 定时刷新：立即读一次, 之后每 10 秒自动重读
+        try { tvReport.removeCallbacks(logPoller); } catch (Throwable ignored) { }
+        logPoller.run();
+    }
+
+    /** v1.3.6 日志定时刷新器：每 10 秒自动重读一次(切换分类立即生效) */
+    private final Runnable logPoller = new Runnable() {
+        @Override
+        public void run() {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    final ReadResult r = tryReadReport(logKind);
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            renderReport(r);
+                            tvReport.postDelayed(logPoller, 10_000L);
+                        }
+                    });
+                }
+            }, "rh-read-report").start();
+        }
+    };
+
+    /** 渲染一次日志读取结果 */
+    private void renderReport(ReadResult r) {
+        if (r == null) return;
+        if (r.text != null) {
+            // v1.3.7 严格分流: 收菜页剔除闲鱼行, 钓鱼页剔除菜鸟行
+            if ("cainiao".equals(logKind)) {
+                StringBuilder cb = new StringBuilder();
+                for (String ln : r.text.split("\n")) {
+                    if (ln.contains("闲鱼") || ln.contains("idlefish") || ln.contains("mtop.taobao.idle")
+                            || ln.contains("鱼塘") || ln.contains("擦亮")) continue;
+                    cb.append(ln).append('\n');
+                }
+                r.text = cb.toString();
+            } else if (!"cap".equals(logKind) && !"cainiao".equals(logKind)) {
+                StringBuilder fb = new StringBuilder();
+                for (String ln : r.text.split("\n")) {
+                    if (ln.contains("菜鸟") || ln.contains("cainiao") || ln.contains("裹酱")
+                            || ln.contains("stealgj") || ln.contains("mtop.cainiao")) continue;
+                    fb.append(ln).append('\n');
+                }
+                r.text = fb.toString();
+            }
+            lastReportCache = r.text;
+            lastReportVia = r.via;
+            lastReportAt = System.currentTimeMillis();
+            if (!"cap".equals(logKind)) cacheReportToPrefs(r.text);
+            String head = logHead();
+            tvReport.setText(head + "· 读取通道: " + r.via + "\n\n" + r.text);
+        } else {
+            StringBuilder sb = new StringBuilder(r.diag == null ? "" : r.diag);
+            if (lastReportCache == null) lastReportCache = readCachedReport();
+            if (lastReportCache != null && lastReportCache.length() > 0) {
+                String ago = lastReportAt > 0
+                        ? Math.max(1, (System.currentTimeMillis() - lastReportAt) / 60000) + " 分钟前"
+                        : "更早时候";
+                sb.append("\n\n━━ 以下为缓存报告（").append(ago).append("成功读取）━━\n\n").append(lastReportCache);
+            }
+            tvReport.setText(sb.append(DIAG_FOOT).toString());
+        }
+    }
+
+    private String logHead() {
+        if ("cap".equals(logKind)) return "🕵️ 抓包日志（实时 mtop + H5 流量）\n━━━━━━━━━━━━━━━━━━\n";
+        if ("cainiao".equals(logKind)) return "📦 收菜日志（菜鸟·仅菜鸟信息）\n━━━━━━━━━━━━━━━━━━\n";
+        return "🐟 钓鱼日志（闲鱼·仅闲鱼信息）\n━━━━━━━━━━━━━━━━━━\n";
     }
 
     /** 轮询读报告（socket 秒回；v1.3.1 重试 6→3 + 缓存兜底） */
@@ -1868,6 +1988,7 @@ public class MainActivity extends Activity {
                                 } else if (attempt >= 1) {
                                     StringBuilder sb = new StringBuilder(r.diag);
                                     // v1.2.1 缓存兜底：最近一次成功读到的报告直接展示，页面不再空白
+                                    // v1.3.7 旧缓存只在"最新文件读不到"时兜底(否则会一直显示昨天日志)
                                     if (lastReportCache == null) lastReportCache = readCachedReport();
                                     if (lastReportCache != null && lastReportCache.length() > 0) {
                                         String ago = lastReportAt > 0
@@ -1943,8 +2064,10 @@ public class MainActivity extends Activity {
             return r;
         }
         boolean cainiao = "cainiao".equals(logKind);
+        // v1.3.6 收菜日志读【菜鱼自身私有目录】(收割器以 root 搬运进去, App 一定有权限;
+        //         公共目录 /sdcard/Download 是 660 root 组权限, App 读不到)
         String path = cainiao
-                ? "/storage/emulated/0/Android/data/com.taobao.idlefish/cache/rh_cainiao_all.txt"
+                ? "/data/data/caiyu.app/files/rh_cainiao_all.txt"
                 : "/storage/emulated/0/Android/data/com.taobao.idlefish/cache/rh_tasks_result.txt";
         String label = cainiao ? "收菜日志" : "钓鱼日志";
         ReadResult r = new ReadResult();
@@ -1958,6 +2081,13 @@ public class MainActivity extends Activity {
                 return r;
             }
             diag.append("· socket：服务返回空（收菜日志尚未生成）\n");
+            // ② 公共目录(菜鸟进程写的报告, 菜鱼可读)
+            String[] pc = readPlain("/storage/emulated/0/Download/rh_cainiao_task.txt");
+            if (pc[0] != null) { r.text = pc[0]; r.via = "公共目录 (Download)"; return r; }
+            String[] pcs = readViaSu("/data/data/caiyu.app/files/rh_cainiao_all.txt");
+            if (pcs[0] != null) { r.text = pcs[0]; r.via = "su 私有目录"; return r; }
+            r.diag = diag.toString();
+            return r;
         } else {
             String[] p = readViaSocket();
             if (p[0] != null) { r.text = p[0]; r.via = "socket (127.0.0.1:27715)"; return r; }

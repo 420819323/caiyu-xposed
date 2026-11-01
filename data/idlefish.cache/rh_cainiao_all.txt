@@ -1,0 +1,67 @@
+===== rh_native_task.txt =====
+
+📋 菜鸟任务报告（进程内直调·反编译接口） 2026-11-01 09:11:01
+
+[余额] 裹酱积分 3529
+
+[步骤 2/5 签到] 状态未知
+
+[步骤 3/5 任务] #1 直调无响应，已挂页面载体
+
+[任务] 共完成 0 次
+
+[进度·签到] 已签=true 连续=41天 今日+9积分
+
+[进度·包裹碎片] 包裹碎片 +115 (code=RP23021555890744152664003)
+
+[进度·领奖] 已领取
+
+[商城] 查询失败
+
+[步骤 5/5 领奖] 自动领取 0 次
+
+
+
+
+
+===== rh_cainiao_find.txt =====
+
+09:10:48 📦 菜鸟找裹酱报告 2026-11-01 09:10:35
+
+09:10:48 [1] 找裹酱列表无响应 mtop.cainiao.interact.sdk.gateway.dailyRedPacket2024.cn
+
+09:10:48 耗时 12s
+
+
+
+
+
+
+
+===== rh_cainiao_task.txt =====
+
+09:09:37 📋 菜鸟赚裹酱任务报告 2026-11-01 09:09:25
+
+09:09:37 [1] 任务完成接口: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+
+09:09:37 [2] 完成任务 0 次，停止/上限 0 次
+
+09:09:37   #1 无响应，中止
+
+09:09:37 耗时 12s
+
+
+
+
+
+
+
+===== rh_native_boot.txt =====
+
+booted 2026-11-01 09:10:58
+
+
+
+===== rh_cn_shop_seckill.txt =====
+
+{"api":"mtop.cncreditmarket.seckill.detail.cn","source":"cainiao-native","items":[]}

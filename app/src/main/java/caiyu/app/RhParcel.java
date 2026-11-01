@@ -153,17 +153,15 @@ public final class RhParcel {
 
     /** 兑换商店列表（三类共用；kind 走请求参数区分 tab） */
     private static final String[] CAND_PARCEL_EXCHANGE_LIST = {
-            // v1.3.4 抓包实证：包裹星球在【闲鱼】APP（planet.parcel.home 抓包实测），
-            // 货架 = pointbank 统一身 + PARCEL_FRAGMENT 码（无需菜鸟借壳）
-            "mtop.taobao.idle.point.pointbank.shoppingmall",   // 积分商城统一身（碎片商城码）
+            "mtop.cainiao.interact.sdk.gateway.packageStar.cn",
+            "mtop.taobao.idle.point.pointbank.shoppingmall",
             "mtop.taobao.idle.parcel.exchange.list",
             "mtop.taobao.idle.planet.parcel.exchange.list",
             "mtop.taobao.idle.parcel.shop.list",
             "mtop.taobao.idle.parcel.store.list",
             "mtop.taobao.idle.parcel.mall.list",
             "mtop.taobao.idle.parcel.goods.list",
-            "mtop.taobao.idle.parcel.fragment.exchange.list",
-    };
+            "mtop.taobao.idle.parcel.fragment.exchange.list",};
 
     /** 兑换动作 */
     private static final String[] CAND_PARCEL_EXCHANGE = {
@@ -189,7 +187,7 @@ public final class RhParcel {
     };
 
     /** 碎片商城码（pointbank shoppingmall 的 pointProductCode；真机抓到以账本模板为准） */
-    private static final String FRAGMENT_PRODUCT_CODE = "PARCEL_FRAGMENT";
+    private static final String FRAGMENT_PRODUCT_CODE = "XIANYU_COIN";
 
     /* ==================== 常量 ==================== */
 

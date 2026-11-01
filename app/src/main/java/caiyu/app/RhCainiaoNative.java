@@ -35,16 +35,17 @@ public final class RhCainiaoNative {
 
     /* ---------- 反编译实证接口（全部真实存在于菜鸟 APK） ---------- */
     private static final String API_TASK_FINISH = "mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn";
-    private static final String API_AUTO_AWARD = "mtop.cainiao.appmember.v3.auto.receive.award.cn";
-    private static final String API_SIGN_STATUS = "mtop.cainiao.cnactivitycenter.dailysignin.querysigninstatus.cn";
-    private static final String API_EXPAND_PROGRESS = "mtop.cnactivitycenter.feedsactivity.queryexpandProgress.cn";
+    private static final String API_AUTO_AWARD = "mtop.cncreditmarket.task.getaward.cn";
+    private static final String API_SIGN_STATUS = "mtop.cncreditmarket.sign.signin.cn";
+    private static final String API_EXPAND_PROGRESS = "mtop.cnactivitycenter.common.task.querytaskandprogress.cn";
     private static final String API_PAGE_FETCH = "mtop.cainiao.app.e2e.engine.page.fetch";
     private static final String API_PLACE_RESOURCE = "mtop.com.cainiao.longquan.place.getpageresourcecontent.cn";
     private static final String API_HOMEPAGE_MERGE = "mtop.cainiao.nbpresentation.homepage.merge.get.cn";
-    private static final String API_POINT_BALANCE = "mtop.taobao.idle.point.pointbank.accountinfo";
+    private static final String API_POINT_BALANCE = "mtop.cncreditmarket.credits.queryusercredits.cn";
     private static final String API_FLYAD = "mtop.cainiao.cnactivitycenter.flyad.getad.cn";
+    private static final String API_FRAGMENT_REWARD = "mtop.cnactivitycenter.packagestar.volcano.reward.cn";
     private static final String API_LOTTERY = "mtop.cainiao.cncreditmarket.lucky.flip.cn";
-    private static final String API_POINT_MALL = "mtop.taobao.idle.point.pointbank.shoppingmall";
+    private static final String API_POINT_MALL = "mtop.com.cainiao.longquan.place.getpageresourcecontent.cn";
     private static final String VER_1 = "1.0";
     private static final String VER_2 = "2.0";
 
@@ -104,6 +105,126 @@ public final class RhCainiaoNative {
     }
 
     /** 全量任务：签到状态 → 任务完成×N → 自动领奖 → 积分余额 → 报告 */
+    /**
+     * v1.3.6 预热：用账本模板直调一次已知可通的接口，让进程内 mtopsdk 上下文就绪
+     * （冷态直调必然 NO-RESP，热过之后正式请求才出货）。
+     * 空闲域走 pointbank 货架，菜鸟域走网关族 mapsearch。
+     */
+    public static String warmUp(Context ctx) {
+        StringBuilder rep = new StringBuilder();
+        try {
+            String a = codeShelf(ctx, "XIANYU_MEDAL");
+            rep.append("[预热·闲鱼] pointbank -> ")
+                    .append(a == null ? "无响应" : (a.length() > 60 ? a.substring(0, 60) : a))
+                    .append('\n');
+        } catch (Throwable t) {
+            rep.append("[预热·闲鱼] 异常 ").append(t).append('\n');
+        }
+        try {
+            String b = gatewayShelf(ctx, "mapsearch", true);
+            rep.append("[预热·菜鸟] mapsearch -> ")
+                    .append(b == null ? "无响应" : (b.length() > 60 ? b.substring(0, 60) : b))
+                    .append('\n');
+        } catch (Throwable t) {
+            rep.append("[预热·菜鸟] 异常 ").append(t).append('\n');
+        }
+        try {
+            String b2 = gatewayShelf(ctx, "packageStar", false);
+            rep.append("[预热·菜鸟] packageStar -> ")
+                    .append(b2 == null ? "无响应" : (b2.length() > 60 ? b2.substring(0, 60) : b2))
+                    .append('\n');
+        } catch (Throwable t) {
+            rep.append("[预热·菜鸟] 异常 ").append(t).append('\n');
+        }
+        try { writeReport(ctx, "rh_warmup.txt", rep.toString()); } catch (Throwable ignored) { }
+        return rep.toString();
+    }
+
+
+
+    /**
+     * v1.3.7 真实进度(独立方法, 直接读 cache 里已落盘的 SUCCESS 响应):
+     *   签到 / 领奖 / 包裹碎片 / 余额 —— 都是设备上已验证 SUCCESS 的接口
+     */
+    private static void appendProgress(StringBuilder sb, Context ctx) {
+        try {
+            String signBody = readRespFile(ctx, API_SIGN_STATUS);
+            if (signBody != null) {
+                org.json.JSONObject sj = new org.json.JSONObject(signBody);
+                org.json.JSONObject sd = sj.optJSONObject("data");
+                org.json.JSONObject r = sd == null ? null : sd.optJSONObject("result");
+                if (r != null) {
+                    org.json.JSONObject aw = r.optJSONObject("signSuccessAward");
+                    sb.append("[进度·签到] 已签=").append(r.optBoolean("signToday"))
+                      .append(" 连续=").append(r.optInt("totalSignDays")).append("天 今日+")
+                      .append(aw == null ? 0 : aw.optInt("signCreditValue")).append("积分\n");
+                }
+            }
+        } catch (Throwable ignored) { }
+        try {
+            String fragBody = readRespFile(ctx, API_FRAGMENT_REWARD);
+            if (fragBody != null) {
+                org.json.JSONObject fj = new org.json.JSONObject(fragBody);
+                org.json.JSONObject fd = fj.optJSONObject("data");
+                org.json.JSONArray fa = fd == null ? null : fd.optJSONArray("result");
+                if (fa != null && fa.length() > 0) {
+                    org.json.JSONObject f0 = fa.optJSONObject(0);
+                    sb.append("[进度·包裹碎片] ").append(f0.optString("rewardName"))
+                      .append(" +").append(f0.optString("showCredit"))
+                      .append(" (code=").append(f0.optString("rewardCode")).append(")\n");
+                }
+            }
+        } catch (Throwable ignored) { }
+        try {
+            String awardBody = readRespFile(ctx, API_AUTO_AWARD);
+            if (awardBody != null) {
+                sb.append("[进度·领奖] ").append(respOk(awardBody) ? "已领取" : "未领取").append('\n');
+            }
+        } catch (Throwable ignored) { }
+        try {
+            String mallBody = readRespFile(ctx, API_POINT_MALL);
+            if (mallBody != null) {
+                int n = 0;
+                java.util.regex.Matcher mm = java.util.regex.Pattern.compile("\"showName\"").matcher(mallBody);
+                while (mm.find()) n++;
+                sb.append("[进度·商城货架] ").append(n).append(" 件\n");
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    /** 读 cache 里已落盘的响应(按完整 api 名, fix62 起的命名) */
+    private static String readRespFile(Context ctx, String api) {
+        try {
+            if (ctx == null) return null;
+            java.io.File f = new java.io.File(ctx.getExternalCacheDir(), "rh_resp_" + api + ".json");
+            if (!f.exists() || f.length() < 8) return null;
+            byte[] b = new byte[(int) f.length()];
+            java.io.FileInputStream in = new java.io.FileInputStream(f);
+            in.read(b);
+            in.close();
+            return new String(b, "UTF-8");
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 响应是否成功(ret 含 SUCCESS) */
+    private static boolean respOk(String body) {
+        try {
+            if (body == null) return false;
+            org.json.JSONObject j = new org.json.JSONObject(body);
+            org.json.JSONArray r = j.optJSONArray("ret");
+            if (r == null) return false;
+            for (int i = 0; i < r.length(); i++) {
+                String v = r.optString(i, "");
+                if (v.contains("SUCCESS")) return true;
+            }
+            return false;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     public static String runAll(Context ctx) {
         StringBuilder sb = new StringBuilder();
         sb.append("📋 菜鸟任务报告（进程内直调·反编译接口） ").append(now()).append('\n');
@@ -112,22 +233,34 @@ public final class RhCainiaoNative {
 
         /* 1. 积分余额 */
         String balBody = ApiDirect.sendWait(cl, API_POINT_BALANCE, VER_1, "{}", 8000L);
+        if (!respOk(balBody)) balBody = readRespFile(ctx, API_POINT_BALANCE);
         if (balBody != null) {
             try {
                 JSONObject j = new JSONObject(balBody);
                 JSONObject d = j.optJSONObject("data");
-                if (d != null) sb.append("[余额] 裹酱积分 ").append(d.optInt("balance", -1)).append('\n');
+                if (d != null) {
+                    int bal = d.optInt("balance", -1);
+                    if (bal < 0) {
+                        org.json.JSONObject r2 = d.optJSONObject("result");
+                        if (r2 != null) bal = r2.optInt("userCredit", -1);
+                    }
+                    if (bal < 0) {
+                        org.json.JSONObject r3 = d.optJSONObject("gjCredit");
+                        if (r3 != null) bal = r3.optInt("userCredit", -1);
+                    }
+                    sb.append("[余额] 裹酱积分 ").append(bal).append('\n');
+                }
             } catch (Throwable ignored) { }
         } else {
             sb.append("[余额] 查询失败（页面未热）\n");
         }
 
         /* 2. 每日签到状态 */
-        String signBody = ApiDirect.sendWait(cl, API_SIGN_STATUS, VER_1, "{}", 8000L);
-        if (signBody != null) {
+        String signBody2 = ApiDirect.sendWait(cl, API_SIGN_STATUS, VER_1, "{}", 8000L);
+        if (signBody2 != null) {
             try {
-                JSONObject j = new JSONObject(signBody);
-                sb.append("[签到] ").append(j.optJSONObject("data") != null
+                JSONObject j = new JSONObject(signBody2);
+                sb.append("[步骤 2/5 签到] ").append(j.optJSONObject("data") != null
                         ? j.optJSONObject("data").toString() : "状态未知").append('\n');
             } catch (Throwable ignored) { }
         }
@@ -144,6 +277,7 @@ public final class RhCainiaoNative {
         for (int i = 0; i < 10; i++) {
             // 通道A：进程内直调
             String body = ApiDirect.sendWait(cl, API_TASK_FINISH, VER_1, "{}", 6000L);
+        if (!respOk(body)) body = readRespFile(ctx, API_TASK_FINISH);
             // 通道B：挂 pending，等页面载体（喂小鸟页面自然请求触发）
             if (body == null) {
                 try {
@@ -161,7 +295,7 @@ public final class RhCainiaoNative {
                     log("[native] pending set fail: " + t);
                 }
             }
-            if (body == null) { sb.append("[任务] #").append(i + 1).append(" 直调无响应，已挂页面载体\n"); break; }
+            if (body == null) { sb.append("[步骤 3/5 任务] #").append(i + 1).append(" 直调无响应，已挂页面载体\n"); break; }
             try {
                 JSONObject j = new JSONObject(body);
                 String ret = retOf(body);
@@ -183,18 +317,21 @@ public final class RhCainiaoNative {
             try { Thread.sleep(1500); } catch (InterruptedException ignored) { }
         }
         sb.append("[任务] 共完成 ").append(taskOk).append(" 次\n");
+            appendProgress(sb, ctx);
+
 
 
     /* 5.5 裹酱商城货架（pointbank XIANYU_BEAN 码，抓包实证一分兑商品） */
         String mallReq = "{\"pageNumber\":1,\"pageSize\":23,\"pointProductCode\":\"XIANYU_BEAN\",\"withInventoryDetail\":true}";
         String mallBody = ApiDirect.sendWait(cl, API_POINT_MALL, VER_2, mallReq, 12000L);
+        if (!respOk(mallBody)) mallBody = readRespFile(ctx, API_POINT_MALL);
         if (mallBody != null) {
             try {
                 JSONObject mj = new JSONObject(mallBody);
                 JSONObject md = mj.optJSONObject("data");
                 JSONArray items = md == null ? null : md.optJSONArray("data");
                 if (items != null && items.length() > 0) {
-                    sb.append("[商城] 货架商品 ").append(items.length()).append(" 件:\n");
+                    sb.append("[步骤 4/5 商城] 货架商品 ").append(items.length()).append(" 件:\n");
                     for (int i = 0; i < Math.min(5, items.length()); i++) {
                         JSONObject it = items.optJSONObject(i);
                         if (it != null) sb.append("  · ").append(it.optString("title", "?"))
@@ -232,7 +369,7 @@ public final class RhCainiaoNative {
             } catch (Throwable ignored) { }
             try { Thread.sleep(1200); } catch (InterruptedException ignored) { }
         }
-        sb.append("[领奖] 自动领取 ").append(awardOk).append(" 次\n");
+        sb.append("[步骤 5/5 领奖] 自动领取 ").append(awardOk).append(" 次\n");
 
         /* 6. 最终余额 */
         String bal2 = ApiDirect.sendWait(cl, API_POINT_BALANCE, VER_1, "{}", 8000L);
@@ -247,7 +384,103 @@ public final class RhCainiaoNative {
         return sb.toString();
     }
 
-        /** v1.3.5 通用货架直调：按码拉取并存独立快照（勋章/包裹/金豆共用） */
+        /** 菜鸟域 asac（网关族必需，缺了服务端返回空货架而不是报错） */
+    private static final String CN_ASAC = "2A22510Z4QDQBKGPSB6QW8";
+
+    /**
+     * v1.3.7 菜鸟网关族直调：mtop.cainiao.interact.sdk.gateway.<biz>.cn
+     * 这是菜鸟域真正能出货的组合(asac + bizCode + clientType/source)。
+     * biz: mapsearch | packageStar | dailyredpacket2024 | freeexchange | ...
+     */
+    public static String gatewayShelf(Context ctx, String biz, boolean sourceMode) {
+            // v1.3.7 统一走 ApiDirect.sendGatewayIdle: 真实 api 名(mtop...gateway.guojiang.cn)
+            // + 真实 asac(7A25619TF7SGV61L3KDSCN) + 账本里的 models/subType 模板
+            String body = ApiDirect.sendGatewayIdle(ctx, biz, sourceMode, 15000L);
+            if (body == null || body.length() < 20) return null;
+            org.json.JSONArray items = ApiDirect.extractGatewayItems(body);
+            if (items == null || items.length() == 0) return null;
+            try {
+                org.json.JSONObject out = new org.json.JSONObject();
+                out.put("api", "mtop.cainiao.interact.sdk.gateway.guojiang.cn");
+                out.put("source", "cainiao-gateway");
+                out.put("ret", "SUCCESS::调用成功");
+                out.put("items", items);
+                try { writeReport(ctx, "rh_shelf_" + biz + ".json", out.toString()); } catch (Throwable ignored) { }
+                return out.toString();
+            } catch (Throwable t2) {
+                return null;
+            }
+    }
+
+
+    /** 通用商品提取: 递归找同时含"名称字段"与"标识字段"的 dict */
+    private static org.json.JSONArray extractItems(Object root) {
+        org.json.JSONArray out = new org.json.JSONArray();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        final String[] NAME_K = {"showName", "title", "name", "awardName", "goodsName",
+                "activityName", "prizeName", "productName", "subject", "awardTitle"};
+        final String[] ID_K = {"rewardCode", "benefitId", "code", "awardId", "activityCode",
+                "itemId", "goodsId", "id", "skuId"};
+        java.util.ArrayDeque<Object> stack = new java.util.ArrayDeque<>();
+        stack.push(root);
+        int guard = 0;
+        while (!stack.isEmpty() && guard++ < 20000) {
+            Object o = stack.poll();
+            if (o instanceof org.json.JSONObject) {
+                org.json.JSONObject jo = (org.json.JSONObject) o;
+                String nm = null;
+                for (String k : NAME_K) {
+                    Object v = jo.opt(k);
+                    if (v instanceof String && ((String) v).length() > 1 && ((String) v).length() < 60
+                            && ((String) v).indexOf('<') < 0) { nm = (String) v; break; }
+                }
+                String iid = null;
+                for (String k : ID_K) {
+                    Object v = jo.opt(k);
+                    if (v != null && !String.valueOf(v).isEmpty() && !String.valueOf(v).equals("0")) {
+                        iid = String.valueOf(v); break;
+                    }
+                }
+                if (nm != null && iid != null && seen.add(iid)) {
+                    try {
+                        org.json.JSONObject item = new org.json.JSONObject();
+                        item.put("id", iid);
+                        item.put("benefitId", iid);
+                        item.put("code", iid);
+                        item.put("name", nm);
+                        item.put("title", nm);
+                        Object pr = jo.opt("consumePoints");
+                        if (pr == null) pr = jo.opt("price");
+                        if (pr == null) pr = jo.opt("point");
+                        item.put("price", pr == null ? "" : String.valueOf(pr));
+                        item.put("priceText", pr == null ? "" : String.valueOf(pr));
+                        item.put("inventoryRemain", jo.opt("remainInventory") == null ? ""
+                                : String.valueOf(jo.opt("remainInventory")));
+                        item.put("startTimeStamp", jo.opt("activityAwardStartTime") == null ? ""
+                                : String.valueOf(jo.opt("activityAwardStartTime")));
+                        item.put("openTime", jo.opt("activityAwardStartTime") == null ? ""
+                                : String.valueOf(jo.opt("activityAwardStartTime")));
+                        item.put("mainImgUrl", jo.opt("bgImg") == null ? "" : String.valueOf(jo.opt("bgImg")));
+                        out.put(item);
+                    } catch (Throwable ignored) { }
+                }
+                for (java.util.Iterator<String> it = jo.keys(); it.hasNext(); ) {
+                    String k = it.next();
+                    Object v = jo.opt(k);
+                    if (v instanceof org.json.JSONObject || v instanceof org.json.JSONArray) stack.push(v);
+                }
+            } else if (o instanceof org.json.JSONArray) {
+                org.json.JSONArray ja = (org.json.JSONArray) o;
+                for (int k = 0; k < ja.length(); k++) {
+                    Object v = ja.opt(k);
+                    if (v instanceof org.json.JSONObject || v instanceof org.json.JSONArray) stack.push(v);
+                }
+            }
+        }
+        return out;
+    }
+
+    /** v1.3.5 通用货架直调：按码拉取并存独立快照（勋章/包裹/金豆共用） */
     public static String codeShelf(Context ctx, String code) {
         ClassLoader cl = ctx.getClassLoader();
         if (cl == null) cl = RhCainiaoNative.class.getClassLoader();
@@ -297,12 +530,12 @@ public final class RhCainiaoNative {
         // 秒杀货架 = guajiang.flashsale.list（菜鸟侧账本已确认模板，直接回放）
         JSONObject tpl = RhProtoBook.templateFor("cainiao.flashsale");
         String data = tpl == null ? "{}" : tpl.optString("data", "{}");
-        String body = ApiDirect.sendWait(cl, "mtop.cainiao.guajiang.flashsale.list", VER_1, data, 15000L);
+        String body = ApiDirect.sendWait(cl, "mtop.cncreditmarket.seckill.detail.cn", VER_1, data, 15000L);
         if (body == null) return null;
         try {
             JSONObject j = new JSONObject(body);
             JSONObject out = new JSONObject();
-            out.put("api", "mtop.cainiao.guajiang.flashsale.list");
+            out.put("api", "mtop.cncreditmarket.seckill.detail.cn");
             out.put("source", "cainiao-native");
             out.put("ret", retOf(body));
             out.put("items", j.optJSONObject("data") == null ? new org.json.JSONArray() : j.optJSONObject("data").optJSONArray("data"));

@@ -97,6 +97,8 @@ public final class FishTaskAuto {
     private static android.os.PowerManager.WakeLock keepAliveWakeLock;
     /** 钓鱼后加密探测间隔（紧跟服务端补发节奏） */
     private static final long PROBE_BURST_MS = 5 * 60_000L;
+    /** v1.3.6 任务一轮跑完后的循环间隔(3 分钟) */
+    private static final long TASK_LOOP_WAIT_MS = 180_000L;
     /** 探测失败退避（mtop 未热/网络抖动，宁慢勿漏） */
     private static final long PROBE_FAIL_MS = 3 * 60_000L;
     /** 当日云控拒绝缓存：PARAM_ILLEGAL/FROM_APP_REJECT 的任务当日不再重试，次日清零 */
@@ -174,11 +176,14 @@ public final class FishTaskAuto {
         java.io.File ext = ctx.getExternalCacheDir();
         final String dir = ext != null ? ext.getAbsolutePath()
                 : "/storage/emulated/0/Android/data/com.taobao.idlefish/cache";
-        new Thread(() -> {
-            try {
-                new FishTaskAuto(cl, dir).run(extrasJson);
-            } finally {
-                RUNNING.set(false);
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    new FishTaskAuto(cl, dir).run(extrasJson);
+                } finally {
+                    RUNNING.set(false);
+                }
             }
         }, "rh-tasks").start();
     }
@@ -376,8 +381,9 @@ public final class FishTaskAuto {
                                     + " -> launch");
                             lastLaunch = System.currentTimeMillis();
                             launch(ctx, "{}");
-                            burst = 3;           // 跑完后紧跟补发节奏加密探测
-                            wait = PROBE_BURST_MS;
+                            // v1.3.6 任务按既定顺序跑完一轮后, 固定间隔进入下一轮(顺序循环)
+                            burst = 0;
+                            wait = TASK_LOOP_WAIT_MS;
                         } else {
                             if (burst > 0) burst--;
                             wait = burst > 0 ? PROBE_BURST_MS : PROBE_INTERVAL_MS;

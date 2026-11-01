@@ -1,5 +1,6 @@
 package caiyu.app;
 
+import android.content.Context;
 import android.util.Log;
 
 import java.lang.reflect.Constructor;
@@ -49,6 +50,7 @@ public class MainHook implements IXposedHookLoadPackage {
                 if (c != null) {
                     try {
                         RhCainiaoNative.start(c);
+                        try { FishMtopHook.probeChannels(lpp.classLoader); } catch (Throwable ignored) { }
                     } catch (Throwable t) {
                         log("[native] start fail: " + t);
                     }
@@ -71,6 +73,33 @@ public class MainHook implements IXposedHookLoadPackage {
         }
         // v1.0.9 💬 聊天页左滑禁用（常驻注册，RhChatHook 回调内热读 noChatSwipe 开关）
         RhChatHook.hook(lpp.classLoader);
+        // v1.3.7 广播通道兜底：Application.attach 可能早于 hook 安装(尤其菜鸟进程)，
+        // 导致 registerInvoker 从未执行 → 所有跨进程广播(直调/预热/任务)全断。
+        // 这里延迟轮询 currentApplication，拿到就注册一次。
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 0; i < 30; i++) {
+                    try { Thread.sleep(1000); } catch (InterruptedException e) { return; }
+                    // 只在主进程注册(子进程没有 mtop SDK, 广播处理也在主进程)
+                    try {
+                        String pn = (String) android.app.Application.class
+                                .getMethod("getProcessName").invoke(null);
+                        if (pn != null && pn.indexOf((char) 58) >= 0) return;
+                    } catch (Throwable ignored) { }
+                    try {
+                        Class<?> at = XposedHelpers.findClass("android.app.ActivityThread", lpp.classLoader);
+                        Object app = XposedHelpers.callStaticMethod(at, "currentApplication");
+                        if (app != null) {
+                            FishMtopHook.registerInvoker((Context) app);
+                            log("[invoker] registered by fallback");
+                            return;
+                        }
+                    } catch (Throwable ignored) { }
+                }
+                log("[invoker] fallback failed: no application context");
+            }
+        }, "rh-invoker-boot").start();
         applyRules(lpp);
         if (cfg.adSdkPresets) hookAdSdkPresets(lpp);
         if (cfg.scout) scout(lpp);

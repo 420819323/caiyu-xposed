@@ -1,0 +1,57 @@
+===== rh_native_task.txt =====
+
+📋 菜鸟任务报告（进程内直调·反编译接口） 2026-10-31 10:05:31
+
+[余额] 查询失败（页面未热）
+
+[签到] {"result":{"placeContentMap":{"1152001":{"contentList":[{"data":{"currentProgress":"1","bizType":"packageStar","needSendReward":false,"sendRewardFinish":false,"canReceivedUserDelayReward":{"id":852348216,"joinEndTime":"2026-10-31 00:00:00","joinStartTime":"2026-10-30 00:00:00","rewardSendEndTime":"2026-11-01 00:00:00","rewardSendStartTime":"2026-10-31 00:00:00","status":1,"templateCode":"DR23051055827491653628166"},"currentProgressType":1,"proceedUserDelayReward":{"id":852548317,"joinEndTime":"2026-11-01 00:00:00","joinStartTime":"2026-10-31 00:00:00","rewardSendEndTime":"2026-11-02 00:00:00","rewardSendStartTime":"2026-11-01 00:00:00","status":0,"templateCode":"DR23051055827491653628166"},"timedRefreshSecond":60},"entityCode":"userDelayRewardShowConfig","recallContentId":1400001,"resourceId":999001}],"placeName":"延迟奖励展示","traceId":"213e00c617934123468918930e0aac"}}}}
+
+[任务] #1 直调无响应，已挂页面载体
+
+[任务] 共完成 0 次
+
+[商城] 查询失败
+
+[领奖] 自动领取 0 次
+
+
+
+
+
+===== rh_cainiao_find.txt =====
+
+09:47:15 📦 菜鸟找裹酱报告 2026-10-31 09:47:02
+
+09:47:15 [1] 找裹酱列表无响应 mtop.cainiao.pcs.package.check.cn
+
+09:47:15 耗时 12s
+
+
+
+
+
+
+
+===== rh_cainiao_task.txt =====
+
+09:48:30 📋 菜鸟赚裹酱任务报告 2026-10-31 09:47:20
+
+09:48:30 [1] 任务完成接口未解析（先在菜鸟 APP 打开一次喂小鸟/赚裹酱页让模块学会）
+
+09:48:30 耗时 70s
+
+
+
+
+
+
+
+===== rh_native_boot.txt =====
+
+booted 2026-10-31 10:07:29
+
+
+
+===== rh_cn_shop_seckill.txt =====
+
+{"api":"mtop.cncreditmarket.seckill.detail.cn","source":"cainiao-native","ret":"SUCCESS::接口调用成功"}

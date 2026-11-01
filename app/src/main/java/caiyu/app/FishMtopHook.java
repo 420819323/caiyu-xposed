@@ -104,6 +104,8 @@ public final class FishMtopHook {
     }
 
     public static void hook(final ClassLoader cl) {
+        // HOOK_MTOPWRAPPER_ENTRY v1.3.7 真借壳入口
+        try { log("[hijack-rpc] hook() enter"); hookMtopWrapper(cl); } catch (Throwable t) { log("[hijack-rpc] arm fail: " + t); }
         hostCl = cl;
         /* ---------- 1. 请求侧侦察 ---------- */
         try {
@@ -416,7 +418,232 @@ public final class FishMtopHook {
         }
     }
 
-    private static void registerInvoker(final Context ctx) {
+    /**
+     * v1.3.7 通道探测：菜鸟域接口不响应, 先弄清菜鸟到底用哪条请求通道。
+     * 打印候选入口的调用(类名#方法 + 可能的 api 字符串), 只记日志不改行为。
+     */
+    public static void probeChannels(final ClassLoader cl) {
+        try {
+            final String[] classes = {
+                    "mtopsdk.mtop.domain.MtopRequest",
+                    "mtopsdk.mtop.domain.MtopBuilder",
+                    "mtopsdk.mtop.common.Mtop",
+                    "mtopsdk.mtop.intf.Mtop",
+                    "mtopsdk.mtop.domain.MtopResponse",
+                    "com.cainiao.wireless.network.CNMtopBusinessUtils",
+                    "com.cainiao.wireless.mtop.combine.a",
+                    "com.cainiao.wireless.mtop.combine.b",
+                    "com.cainiao.wireless.mtop.combine.c",
+                    "com.cainiao.wireless.mtop.combine.config.BaseCombineConfig",
+                    "com.cainiao.wireless.mvp.model.impl.mtop.common.ECNMtopRequestType",
+                    "com.cainiao.wireless.mvp.model.impl.mtop.AppVersionAPIAtlasImpl",
+                    "com.cainiao.wireless.mtop.response.MtopResponse",
+                    "com.cainiao.wireless.components.hybrid.helper.ProtocolHelper",
+                    "com.alibaba.wireless.security.openplatform.ANet",
+                    "com.alibaba.wireless.security.aliopsec.SecBody",
+                    "com.alibaba.wireless.security.openplatform.ISecComponent",
+                    "com.cainiao.wireless.protocol.PApiContext",
+                    "com.taobao.idlefish.xmc.XModuleCenter" };
+            final String[] methods = {"setApiName", "setApi", "setRequestApi", "setUrl", "setData",
+                    "executeRequest", "syncRequest", "sendRequest", "asyncRequest", "build",
+                    "request", "send", "execute", "commit", "performRequest", "post"};
+            for (final String cn : classes) {
+                Class<?> cc = null;
+                try { cc = Reflect.findClassIfExists(cn, cl); } catch (Throwable ignored) { }
+                if (cc == null) continue;
+                final Class<?> c = cc;
+                // v1.3.7 全方法模式: 把该类所有方法都挂上探针, 任何调用都打印(只在真被调用时输出)
+                final java.util.Set<String> hooked = new java.util.HashSet<>();
+                try {
+                    for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
+                        if (m.isSynthetic() || m.isBridge()) continue;
+                        String mn = m.getName();
+                        if (!hooked.add(mn)) continue;
+                        try {
+                            XposedBridge.hookMethod(m, new XC_MethodHook() {
+                                @Override
+                                protected void beforeHookedMethod(MethodHookParam param) {
+                                    try {
+                                        StringBuilder sb = new StringBuilder("[probe] ");
+                                        sb.append(c.getName()).append('#').append(mn);
+                                        for (Object a : param.args) {
+                                            if (a == null) continue;
+                                            String v = String.valueOf(a);
+                                            if (v.length() > 100) v = v.substring(0, 100);
+                                            if (v.contains("mtop") || v.contains("cainiao")
+                                                    || (v.length() > 10 && v.indexOf('.') > 3)) {
+                                                sb.append(" arg=").append(v);
+                                            }
+                                        }
+                                        log(sb.toString());
+                                    } catch (Throwable ignored) { }
+                                }
+                            });
+                        } catch (Throwable ignored) { }
+                    }
+                } catch (Throwable ignored) { }
+                log("[probe] armed " + cn);
+            }
+        } catch (Throwable t) {
+            log("[probe] fail: " + t);
+        }
+    }
+
+
+    /**
+     * v1.3.7 真借壳：改写菜鸟/淘宝自己发出的 RpcRequest(target/version/paramNames/paramValues)。
+     * 菜鸟的 mtop 最终走 com.ali.user.open.mtop.rpc.MTOPWrapper#buildMtopRequest,
+     * 这里把 api 名与 data 换成我们要的, 由 App 自己的请求通道发出去 → 响应必然回来。
+     */
+    private static void hijackRpcRequest(Object req) {
+        try {
+            java.lang.reflect.Field ft = req.getClass().getField("target");
+            Object tv = ft.get(req);
+            if (tv != null && String.valueOf(tv).startsWith("mtop.")) {
+                captureRpcTemplate(String.valueOf(tv), req);
+            }
+        } catch (Throwable ignored) { }
+        try {
+            String[] pend = pendingInvoke;
+            if (pend == null || pend[0] == null) return;
+            String api = pend[0];
+            String ver = pend[1] == null ? "1.0" : pend[1];
+            String data = pend[2] == null ? "{}" : pend[2];
+            Class<?> rc = req.getClass();
+            java.lang.reflect.Field fTarget = rc.getField("target");
+            java.lang.reflect.Field fVer = rc.getField("version");
+            java.lang.reflect.Field fNames = rc.getField("paramNames");
+            java.lang.reflect.Field fValues = rc.getField("paramValues");
+            fTarget.set(req, api);
+            fVer.set(req, ver);
+            // data 的键值 -> paramNames/paramValues
+            java.util.ArrayList<String> names = new java.util.ArrayList<>();
+            java.util.ArrayList<String> values = new java.util.ArrayList<>();
+            try {
+                org.json.JSONObject jo = new org.json.JSONObject(data);
+                java.util.Iterator<String> it = jo.keys();
+                while (it.hasNext()) {
+                    String k = it.next();
+                    names.add(k);
+                    values.add(jo.opt(k) == null ? "" : String.valueOf(jo.opt(k)));
+                }
+            } catch (Throwable ignored) {
+            }
+            if (!names.isEmpty()) {
+                fNames.set(req, names);
+                fValues.set(req, values);
+            }
+            pendingInvoke = null;   // 只改写一次
+            log("[hijack-rpc] rewritten -> " + api + " v" + ver + " data=" + data);
+        } catch (Throwable t) {
+            log("[hijack-rpc] fail: " + t);
+        }
+    }
+
+
+    /** 捕获到的真实 RpcRequest 模板(菜鸟域直调用, 解决 401/406) */
+    private static final java.util.concurrent.ConcurrentHashMap<String, String> RPC_TPL =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** 记录一次真实请求的模板字段(target/version/实例名/编码开关/data) */
+    private static void captureRpcTemplate(String api, Object req) {
+        try {
+            if (req == null || api == null) return;
+            Class<?> c = req.getClass();
+            org.json.JSONObject t = new org.json.JSONObject();
+            String[] fs = {"target", "version", "mtopInstanceName", "mtopInstanceType",
+                    "NEED_ECODE", "NEED_SESSION", "SHOW_LOGIN_UI"};
+            for (String f : fs) {
+                try {
+                    java.lang.reflect.Field fl = c.getField(f);
+                    Object v = fl.get(req);
+                    if (v != null) t.put(f, v instanceof String ? v : String.valueOf(v));
+                } catch (Throwable ignored) { }
+            }
+            try {
+                java.lang.reflect.Field fl = c.getField("paramNames");
+                java.lang.reflect.Field fv = c.getField("paramValues");
+                Object ns = fl.get(req);
+                Object vs = fv.get(req);
+                if (ns instanceof java.util.List && vs instanceof java.util.List) {
+                    org.json.JSONObject data = new org.json.JSONObject();
+                    java.util.List<?> nl = (java.util.List<?>) ns;
+                    java.util.List<?> vl = (java.util.List<?>) vs;
+                    for (int i = 0; i < nl.size() && i < vl.size(); i++) {
+                        data.put(String.valueOf(nl.get(i)), String.valueOf(vl.get(i)));
+                    }
+                    t.put("data", data);
+                }
+            } catch (Throwable ignored) { }
+            java.io.File dir = FishMtopHook.appCtx.getFilesDir();
+            java.io.File f = new java.io.File(dir, "rh_rpc_tpl.json");
+            org.json.JSONObject all = new org.json.JSONObject();
+            try {
+                if (f.exists()) {
+                    byte[] b = new byte[(int) f.length()];
+                    java.io.FileInputStream in = new java.io.FileInputStream(f);
+                    in.read(b);
+                    in.close();
+                    all = new org.json.JSONObject(new String(b, "UTF-8"));
+                }
+            } catch (Throwable ignored) { }
+            all.put(api, t.toString());
+            java.io.FileWriter w = new java.io.FileWriter(f, false);
+            w.write(all.toString());
+            w.close();
+            log("[rpc-tpl] captured " + api + " -> " + t.toString());
+        } catch (Throwable t) {
+            log("[rpc-tpl] fail: " + t);
+        }
+    }
+
+    /** 挂上 MTOPWrapper 借壳钩子(两个实现: open / mobile) */
+    public static void hookMtopWrapper(final ClassLoader cl) {
+        for (final String cn : new String[]{
+                "com.ali.user.open.mtop.rpc.MTOPWrapper",
+                "com.ali.user.mobile.rpc.impl.MTOPWrapper"}) {
+            try {
+                Class<?> c = Reflect.findClassIfExists(cn, cl);
+                if (c == null) { log("[hijack-rpc] class not found: " + cn); continue; }
+                log("[hijack-rpc] class found: " + cn);
+                for (final java.lang.reflect.Method m : c.getDeclaredMethods()) {
+                    if (!m.getName().equals("buildMtopRequest")) continue;
+                    log("[hijack-rpc] hook method " + cn + "#buildMtopRequest");
+                    if (m.getParameterCount() != 1) continue;
+                    XposedBridge.hookMethod(m, new XC_MethodHook() {
+                        @Override
+                        protected void beforeHookedMethod(MethodHookParam param) {
+                            try {
+                                hijackRpcRequest(param.args[0]);
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    });
+                }
+                log("[hijack-rpc] armed " + cn);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    /** 写公共目录报告：/sdcard/Download/<name>（跨 App 可读，菜鱼 UI 直接读） */
+    static void writePublicReport(String name, String content) {
+        try {
+            java.io.File dir = new java.io.File(
+                    android.os.Environment.getExternalStorageDirectory(), "Download");
+            if (!dir.exists()) dir.mkdirs();
+            java.io.FileWriter w = new java.io.FileWriter(new java.io.File(dir, name), false);
+            w.write(content == null ? "" : content);
+            w.close();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 广播接收器是否已注册(防重复注册导致广播多次触发) */
+    private static volatile boolean invokerRegistered = false;
+
+    public static synchronized void registerInvoker(final Context ctx) {
+        if (invokerRegistered) return;
         try {
             appCtx = ctx.getApplicationContext() != null ? ctx.getApplicationContext() : ctx;
             RhFileLog.init(appCtx); // B 类运行日志就绪（Application 上下文最早可用点）
@@ -436,6 +663,127 @@ public final class FishMtopHook {
                     // 进程包名判定：闲鱼主进程跑完整引擎+Socket；菜鸟主进程只做借壳中继
                     boolean isIdle = "com.taobao.idlefish".equals(appCtx.getPackageName());
                     boolean isCainiao = "com.cainiao.wireless".equals(appCtx.getPackageName());
+                    // v1.3.6 预热：任意目标进程内直调一次已知接口，把 mtopsdk 上下文热起来
+                    if ("__WARM_UP__".equals(api)) {
+                        new Thread(new Runnable() {
+                            @Override
+                            public void run() {
+                                try {
+                                    if (isCainiao) {
+                                        String rep = RhCainiaoNative.warmUp(appCtx);
+                                        log("[warmup] cainiao done");
+                                    } else {
+                                        // 空闲域: 用 RhMedal.shopList 直调一次即可预热
+                                        String rep = RhMedal.shopList(appCtx, "XIANYU_MEDAL");
+                                        log("[warmup] idle done: "
+                                                + (rep == null ? "null" : String.valueOf(rep.length())));
+                                    }
+                                } catch (Throwable t) {
+                                    log("[warmup] fail: " + t);
+                                }
+                            }
+                        }, "rh-warmup").start();
+                        return;
+                    }
+                    // v1.3.7 找裹酱 / 赚裹酱任务: 必须在【菜鸟进程】内执行
+                    //   (在闲鱼进程发菜鸟域接口必然失败 —— 协议栈不匹配)
+                    if (isCainiao && ("__CAINIAO_FIND__".equals(api) || "__CAINIAO_TASK__".equals(api))) {
+                        final boolean isFind = "__CAINIAO_FIND__".equals(api);
+                        pendingInvoke = null;   // 清掉旧 pending, 避免 pending busy 拦掉本次任务
+                        pendingAt = 0;
+                        new Thread(new Runnable() {
+                            @Override
+                            public void run() {
+                                try {
+                                    String rep = isFind
+                                            ? RhCainiao.findAndClaim(appCtx)
+                                            : RhCainiao.runTasks(appCtx);
+                                    writePublicReport(isFind ? "rh_cainiao_find.txt" : "rh_cainiao_task.txt", rep);
+                                    Intent back = new Intent("caiyu.RESULT");
+                                    back.setPackage("caiyu");
+                                    back.putExtra("report", rep == null ? "" : rep);
+                                    appCtx.sendBroadcast(back);
+                                    log("[cainiao-task] " + (isFind ? "find" : "task") + " done");
+                                } catch (Throwable t) {
+                                    log("[cainiao-task] fail: " + t);
+                                }
+                            }
+                        }, "rh-cn-task-" + api).start();
+                        return;
+                    }
+                    // v1.3.6 菜鸟任务入口：菜鸟主进程执行(菜鸟域接口必须由菜鸟进程发)
+                    if (isCainiao && "__CAINIAO_TASKS__".equals(api)) {
+                        new Thread(new Runnable() {
+                            @Override
+                            public void run() {
+                                try {
+                                    // v1.3.7 借壳顺序修正:
+                                    //   ① 先把目标 api 挂进 pending
+                                    //   ② 再让菜鸟 App 自己发请求(被 setApiName/setData hook 改写成目标 api)
+                                    //   ③ 等响应落盘, 逐个目标推进
+                                    final String[] borrowTargets = {
+                                            "mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn",
+                                            "mtop.cainiao.cncreditmarket.breed.selectandinitcredit.cn",
+                                            "mtop.cainiao.interact.sdk.gateway.mapsearch.cn",
+                                            "mtop.cainiao.pcs.package.check.cn" };
+                                    StringBuilder prog = new StringBuilder();
+                                    prog.append("📋 菜鸟任务(借壳执行) ")
+                                            .append(new java.text.SimpleDateFormat("MM-dd HH:mm:ss")
+                                                    .format(new java.util.Date())).append('\n');
+                                    for (String tgt : borrowTargets) {
+                                        String tpl = "{}";
+                                        try {
+                                            org.json.JSONObject tj = RhProtoBook.templateByApiAny(tgt);
+                                            if (tj != null) {
+                                                String v = tj.optString("data", "");
+                                                if (v != null && v.length() > 2) tpl = v;
+                                            }
+                                        } catch (Throwable ignored) { }
+                                        // v1.3.7 借壳: 持续重挂 pending(每 2.5s 一次), 只要 App 在前台发请求就会命中
+                                        boolean hit = false;
+                                        String got = null;
+                                        for (int round = 0; round < 24 && !hit; round++) {
+                                            pendingInvoke = new String[]{tgt, "1.0", tpl};
+                                            pendingAt = System.currentTimeMillis();
+                                            if (round == 0) log("[borrow] pending=" + tgt + " data=" + tpl);
+                                            // 唤醒原生页(首页), 让 App 自身产生 mtop 请求
+                                            if (round == 0) {
+                                                try {
+                                                    Intent w = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
+                                                            "https://page.cainiao.com/mcn/cainiao-score/web/index.html"));
+                                                    w.setComponent(new android.content.ComponentName("com.cainiao.wireless",
+                                                            "com.cainiao.wireless.thirdroute.OpenGuoGuoUrlActivity"));
+                                                    w.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                                    appCtx.startActivity(w);
+                                                } catch (Throwable ignored) { }
+                                            }
+                                            Thread.sleep(2500);
+                                            String f = readCacheFile("rh_resp_" + tgt + ".json");
+                                            if (f != null && f.length() > 40) { got = f; hit = true; }
+                                        }
+                                        pendingInvoke = null;
+                                        prog.append("· ").append(tgt.substring(tgt.lastIndexOf('.') + 1))
+                                                .append(" -> ")
+                                                .append(got == null ? "未命中(App 未在前台发请求)" : ("已回 " + got.length() + " 字节"))
+                                                .append('\n');
+                                    }
+                                    pendingInvoke = null;
+                                    String rep = prog.toString();
+                                    try { rep += "\n" + RhCainiaoNative.runAll(appCtx); } catch (Throwable ignored) { }
+                                    writePublicReport("rh_cainiao_task.txt", rep);
+                                    // 回传给菜鱼 App(它读不到别的 App 的 Android/data)
+                                    Intent back = new Intent("caiyu.RESULT");
+                                    back.setPackage("caiyu");
+                                    back.putExtra("report", rep == null ? "" : rep);
+                                    appCtx.sendBroadcast(back);
+                                    log("[cainiao-tasks] done (" + (rep == null ? 0 : rep.length()) + " chars)");
+                                } catch (Throwable t) {
+                                    log("[cainiao-tasks] fail: " + t);
+                                }
+                            }
+                        }, "rh-cainiao-tasks").start();
+                        return;
+                    }
                     // 全自动任务引擎入口（仅闲鱼主进程；菜鸟不跑闲鱼任务）
                     if (isIdle && "__RUN_TASKS__".equals(api)) {
                         FishTaskAuto.launch(appCtx, intent.getStringExtra("extras"));
@@ -501,6 +849,7 @@ public final class FishMtopHook {
                     }
                 }
             };
+            invokerRegistered = true;
             IntentFilter filter = new IntentFilter(FishMtopHook.ACTION_MTOP_CALL);
             try {
                 // Android 13+ 动态 receiver 需要导出 flag（RECEIVER_EXPORTED = 2）
@@ -629,13 +978,14 @@ public final class FishMtopHook {
                                             final String cVer = jo.optString("version", "1.0");
                                             Object dObj = jo.opt("data");
                                             final String cData = dObj == null ? "{}" : String.valueOf(dObj);
-                                            final String tail = cApi.lastIndexOf('.') >= 0
-                                                    ? cApi.substring(cApi.lastIndexOf('.') + 1) : cApi;
+                                            // fix62: 完整 api 名做文件名(否则所有 .cn 接口写同一个 rh_resp_cn.json 互相覆盖)
+                                            final String tail = cApi;
                                             final long t0 = System.currentTimeMillis();
                                             // 先删旧响应文件再轮询 exists()：部分 ROM（Android 10 sdcardfs）
                                             // lastModified 有缓存延迟，mtime 判断会漏掉新响应（MIX3 实测）
                                             try {
-                                                java.io.File f0 = cacheFile("rh_resp_" + tail + ".json");
+                                                java.io.File f0 = cacheFile("rh_resp_" + cApi + ".json");
+            if (!f0.exists()) f0 = cacheFile("rh_resp_" + cApi.substring(cApi.lastIndexOf('.') + 1) + ".json");
                                                 if (f0 != null && f0.exists()) f0.delete();
                                             } catch (Throwable ignored) {
                                             }
@@ -644,9 +994,11 @@ public final class FishMtopHook {
                                                 body = "NO_RESP";
                                                 for (int i = 0; i < 16; i++) {
                                                     Thread.sleep(250);
-                                                    java.io.File f = cacheFile("rh_resp_" + tail + ".json");
+                                                    java.io.File f = cacheFile("rh_resp_" + cApi + ".json");
+            if (!f.exists()) f = cacheFile("rh_resp_" + cApi.substring(cApi.lastIndexOf('.') + 1) + ".json");
                                                     if (f != null && f.exists()) {
-                                                        body = readCacheFile("rh_resp_" + tail + ".json");
+                                                        body = readCacheFile("rh_resp_" + cApi + ".json");
+            if (body == null || body.length() < 4) body = readCacheFile("rh_resp_" + cApi.substring(cApi.lastIndexOf('.') + 1) + ".json");
                                                         break;
                                                     }
                                                 }
@@ -699,6 +1051,23 @@ public final class FishMtopHook {
                                     } else if (req != null && req.startsWith("CAP_CLEAR")) {
                                         RhPacketCap.clear();
                                         body = "OK cap cleared";
+                                    } else if (req != null && req.startsWith("LOGS_CLEAR")) {
+                                        // v1.3.6 清空任务/收菜日志(各报告文件)
+                                        String[] logs = {
+                                                "rh_tasks_result.txt", "rh_cainiao_run.txt",
+                                                "rh_cainiao_find.txt", "rh_cainiao_task.txt",
+                                                "rh_cainiao_lottery.txt", "rh_cainiao_seckill.txt",
+                                                "rh_treasure_report.txt", "rh_redpacket_run.txt",
+                                                "rh_parcel_run.txt", "rh_medal_run.txt",
+                                                "rh_native_task.txt", "rh_tasks_pond.txt" };
+                                        int n = 0;
+                                        for (String lg : logs) {
+                                            try {
+                                                java.io.File f = cacheFile(lg);
+                                                if (f != null && f.exists() && f.delete()) n++;
+                                            } catch (Throwable ignored) { }
+                                        }
+                                        body = "OK logs cleared (" + n + " files)";
                                     } else if (req != null && req.startsWith("SHOP_LIST")) {
                                         // v1.2.0 礼品店列表（同步执行，UI 长超时读取）
                                         body = RhExchange.shopListNow();
@@ -1179,10 +1548,18 @@ public final class FishMtopHook {
                 }
             } catch (Throwable ignored) { }
         }
+        // v1.3.6 防风控: 命中验证类响应 → 冷静期(暂停列表刷新), 避免持续请求把滑块越打越凶
+        try {
+            String b = body == null ? "" : body;
+            if (b.contains("USER_VALIDATE") || b.contains("VALIDATE") || b.contains("captcha")
+                    || b.contains("punish") || b.contains("\u9a8c\u8bc1\u7801") || b.contains("\u6ed1\u5757")) {
+                RhListCache.enterCooldown(30);
+                logLimit("[cooldown] verify response detected -> list refresh paused 30min");
+            }
+        } catch (Throwable ignored) { }
         writeCacheFile("rh_resp.json", body);
+        // fix62: 完整 api 名做文件名(所有 .cn 接口写同一个 rh_resp_cn.json 会互相覆盖)
         String last = api == null ? "unknown" : api;
-        int dot = last.lastIndexOf('.');
-        if (dot >= 0) last = last.substring(dot + 1);
         writeCacheFile("rh_resp_" + last + ".json", body);
         // v1.3.5 页面货架快照：pointbank 响应且 items 非空 → 存独立快照（RhListCache 读取显示）
         if (api != null && api.contains("point.pointbank.shoppingmall") && body.contains("\"data\":[{")) {

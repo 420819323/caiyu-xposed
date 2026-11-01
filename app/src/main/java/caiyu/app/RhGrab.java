@@ -21,11 +21,11 @@ public final class RhGrab {
     private RhGrab() {}
 
     /** 默认抢购并发线程数（过多易触发频控，4 实测稳） */
-    public static final int DEFAULT_THREADS = 4;
+    public static final int DEFAULT_THREADS = 6;
     /** 单目标最多连发次数（到点后窗口内） */
-    private static final int MAX_TRY = 30;
+    private static final int MAX_TRY = 60;
     /** 连发间隔（ms）——多线程下每线程各自节流，避免自家人打满频控 */
-    private static final long GAP_MS = 350;
+    private static final long GAP_MS = 150;
 
     /* ==================== 北京时间 ==================== */
 

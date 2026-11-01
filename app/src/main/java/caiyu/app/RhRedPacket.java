@@ -90,14 +90,13 @@ public final class RhRedPacket {
 
     /** 金豆兑换商品列表（两类共用；kind 走请求参数区分红包/实物） */
     private static final String[] CAND_BEAN_EXCHANGE_LIST = {
-            // v1.3.3 金豆兑换（天天领红包）是【菜鸟】玩法：菜鸟域候选（借壳中继；真名待学习）
+            "mtop.cainiao.interact.sdk.gateway.packageStar.cn",
             "mtop.cainiao.redpacket.exchange.list.cn",
             "mtop.cainiao.hongbao.exchange.list.cn",
             "mtop.cainiao.redpacket.goods.list.cn",
             "mtop.cainiao.bean.exchange.list.cn",
             "mtop.cainiao.guajiang.redpacket.list.cn",
             "mtop.cainiao.cnactivitycenter.v2.redpacket.list.cn",
-            // 闲鱼域候选（历史兼容）
             "mtop.taobao.idle.bean.exchange.list",
             "mtop.taobao.idle.coin.exchange.list",
             "mtop.taobao.idle.bean.shop.list",
@@ -105,8 +104,7 @@ public final class RhRedPacket {
             "mtop.taobao.idle.bean.mall.list",
             "mtop.taobao.idle.bean.goods.list",
             "mtop.taobao.idle.redpacket.exchange.list",
-            "mtop.taobao.idle.point.pointbank.shoppingmall",   // 积分商城统一身（金豆商城码）
-    };
+            "mtop.taobao.idle.point.pointbank.shoppingmall",};
 
     /** 金豆兑换动作 */
     private static final String[] CAND_BEAN_EXCHANGE = {
@@ -151,7 +149,7 @@ public final class RhRedPacket {
     };
 
     /** 金豆商城码（pointbank shoppingmall 的 pointProductCode；真机抓到以账本模板为准） */
-    private static final String BEAN_PRODUCT_CODE = "XIANYU_BEAN";
+    private static final String BEAN_PRODUCT_CODE = "XIANYU_COIN";
 
     /* ==================== 常量 ==================== */
 

@@ -33,25 +33,67 @@ public final class ApiDirect {
      * 菜鸟进程内直调任务接口用（响应经全局 MtopFinishEvent hook 落盘 rh_resp_<尾段>.json）。
      */
     public static String sendWait(ClassLoader hostCl, String api, String version, String jsonParams, long timeoutMs) {
-        String tail = api.substring(api.lastIndexOf('.') + 1);
+        String tail = api;   // fix62: 完整 api 名
+        // v1.3.7 菜鸟域接口: 优先用菜鸟自己的 MTOPWrapper 发(带完整 session/asac/ttid),
+        // 失败再回落原有 mtopsdk / 借壳 逻辑
+        try {
+            String low = api == null ? "" : api.toLowerCase();
+            boolean cainiaoApi = low.contains("cainiao") || low.contains("cncreditmarket")
+                    || low.contains("interact.sdk");
+            if (cainiaoApi) {
+                // v1.3.7 优先【Mtop.instance + asyncRequest + listener】(实测能出货的路径),
+                // MTOPWrapper 作为兜底(能拿到服务端错误码便于诊断)
+                Context c = FishMtopHook.appCtx;
+                if (c != null && "com.cainiao.wireless".equals(c.getPackageName())) {
+                    String r = sendViaMtopsdkNow(c.getClassLoader(), api,
+                            version == null ? "1.0" : version, jsonParams, timeoutMs);
+                    if (r != null && r.length() > 4) return r;
+                    String r2 = sendViaCainiaoRpc(c, api, version == null ? "1.0" : version,
+                            jsonParams, 6000L);
+                    if (r2 != null && r2.length() > 4) return r2;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        // v1.3.7 发送前先清掉旧响应文件(否则会把上次的响应当本次结果)
+        try {
+            File old = new File(respFilePath(api));
+            if (old.exists()) old.delete();
+        } catch (Throwable ignored) {
+        }
         String path = sendInternal(hostCl, api, version, jsonParams);
         if (path == null) return null;
         // 轮询响应文件（全局 hook 已落盘）
         long deadline = System.currentTimeMillis() + timeoutMs;
         File f = new File(path);
         try {
-            long fp0 = f.exists() ? f.length() + f.lastModified() : -1;
+            long fp0 = f.exists() ? f.length() + f.lastModified() : -2L;
+            String last = null;
             while (System.currentTimeMillis() < deadline) {
-                Thread.sleep(350);
-                long fp = f.exists() ? f.length() + f.lastModified() : -1;
-                if (fp >= 0 && fp != fp0) {
-                    byte[] b = new byte[(int) f.length()];
-                    java.io.FileInputStream in = new java.io.FileInputStream(f);
-                    in.read(b);
-                    in.close();
-                    return new String(b, "UTF-8");
-                }
+                Thread.sleep(300);
+                if (!f.exists()) continue;
+                long fp = f.length() + f.lastModified();
+                // 关键修复: 文件原本不存在时(fp0=-2)新建即命中；存在时按 size/mtime 变化判定
+                boolean changed = (fp0 < 0) || (fp != fp0);
+                if (!changed) continue;
+                byte[] b = new byte[(int) f.length()];
+                java.io.FileInputStream in = new java.io.FileInputStream(f);
+                in.read(b);
+                in.close();
+                String body = new String(b, "UTF-8");
+                if (body == null || body.length() < 8) continue;
+                // 校验是本次 api 的响应(避免读到别的接口)
+                try {
+                    org.json.JSONObject j = new org.json.JSONObject(body);
+                    String a2 = j.optString("api", "");
+                    if (a2.length() > 0 && !a2.equalsIgnoreCase(api)) {
+                        last = body;
+                        continue;
+                    }
+                } catch (Throwable ignored) { }
+                return body;
             }
+            if (last != null) return last;
         } catch (Throwable ignored) {
         }
         return null;
@@ -177,10 +219,334 @@ public final class ApiDirect {
         }
     }
 
+
+
+
+    /** 网关族响应 -> 统一商品数组(通用递归: 名称字段 + 标识字段) */
+    public static org.json.JSONArray extractGatewayItems(String body) {
+        org.json.JSONArray out = new org.json.JSONArray();
+        try {
+            Object root = new org.json.JSONObject(body);
+            final String[] NAME_K = {"showName", "title", "name", "awardName", "goodsName",
+                    "activityName", "prizeName", "productName", "subject", "awardTitle"};
+            final String[] ID_K = {"rewardCode", "benefitId", "code", "awardId", "activityCode",
+                    "itemId", "goodsId", "id", "skuId"};
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            java.util.ArrayDeque<Object> stack = new java.util.ArrayDeque<>();
+            stack.push(root);
+            int guard = 0;
+            while (!stack.isEmpty() && guard++ < 20000) {
+                Object o = stack.poll();
+                if (o instanceof org.json.JSONObject) {
+                    org.json.JSONObject jo = (org.json.JSONObject) o;
+                    String nm = null;
+                    for (String k : NAME_K) {
+                        Object v = jo.opt(k);
+                        if (v instanceof String && ((String) v).length() > 1 && ((String) v).length() < 60
+                                && ((String) v).indexOf('<') < 0) { nm = (String) v; break; }
+                    }
+                    String iid = null;
+                    for (String k : ID_K) {
+                        Object v = jo.opt(k);
+                        if (v != null && !String.valueOf(v).isEmpty() && !String.valueOf(v).equals("0")) {
+                            iid = String.valueOf(v); break;
+                        }
+                    }
+                    if (nm != null && iid != null && seen.add(iid)) {
+                        org.json.JSONObject item = new org.json.JSONObject();
+                        item.put("id", iid);
+                        item.put("benefitId", iid);
+                        item.put("code", iid);
+                        item.put("name", nm);
+                        item.put("title", nm);
+                        Object pr = jo.opt("consumePoints");
+                        if (pr == null) pr = jo.opt("price");
+                        if (pr == null) pr = jo.opt("point");
+                        item.put("price", pr == null ? "" : String.valueOf(pr));
+                        item.put("priceText", pr == null ? "" : String.valueOf(pr));
+                        item.put("inventoryRemain", jo.opt("remainInventory") == null ? ""
+                                : String.valueOf(jo.opt("remainInventory")));
+                        item.put("startTimeStamp", jo.opt("activityAwardStartTime") == null ? ""
+                                : String.valueOf(jo.opt("activityAwardStartTime")));
+                        item.put("openTime", jo.opt("activityAwardStartTime") == null ? ""
+                                : String.valueOf(jo.opt("activityAwardStartTime")));
+                        item.put("mainImgUrl", jo.opt("image") == null ? "" : String.valueOf(jo.opt("image")));
+                        out.put(item);
+                    }
+                    for (java.util.Iterator<String> it = jo.keys(); it.hasNext(); ) {
+                        Object v = jo.opt(it.next());
+                        if (v instanceof org.json.JSONObject || v instanceof org.json.JSONArray) stack.push(v);
+                    }
+                } else if (o instanceof org.json.JSONArray) {
+                    org.json.JSONArray ja = (org.json.JSONArray) o;
+                    for (int k = 0; k < ja.length(); k++) {
+                        Object v = ja.opt(k);
+                        if (v instanceof org.json.JSONObject || v instanceof org.json.JSONArray) stack.push(v);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+
+    /**
+     * v1.3.7 统一响应文件定位: 写入用【完整 api 名】(fix62), 读取先找完整名, 回退旧尾段名。
+     * 返回 null 表示还没有响应文件。
+     */
+    public static java.io.File respFile(Context ctx, String api) {
+        try {
+            if (ctx == null || api == null) return null;
+            java.io.File dir = ctx.getExternalCacheDir();
+            if (dir == null) return null;
+            java.io.File f = new java.io.File(dir, "rh_resp_" + api + ".json");
+            if (f.exists()) return f;
+            String tail = api.substring(api.lastIndexOf('.') + 1);
+            java.io.File f2 = new java.io.File(dir, "rh_resp_" + tail + ".json");
+            if (f2.exists()) return f2;
+            return null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 读取响应文本(没有则 null) */
+    public static String readResp(Context ctx, String api) {
+        try {
+            java.io.File f = respFile(ctx, api);
+            if (f == null || f.length() < 4) return null;
+            byte[] b = new byte[(int) f.length()];
+            java.io.FileInputStream in = new java.io.FileInputStream(f);
+            in.read(b);
+            in.close();
+            return new String(b, "UTF-8");
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 闲鱼 asac（网关族必需，与菜鸟 asac 不同） */
+    public static final String IDLE_ASAC = "2A24A15RJ6Q2Z171J4TFXC";
+
+    /**
+     * v1.3.7 闲鱼侧网关族直调：mtop.cainiao.interact.sdk.gateway.<biz>.cn + 闲鱼 asac。
+     * 实测：同一接口在菜鸟进程发 → 401；在闲鱼进程发 → 出货。
+     */
+    public static String sendGatewayIdle(final Context ctx, final String biz, final boolean sourceMode,
+                                         long timeoutMs) {
+        try {
+            ClassLoader cl = ctx != null ? ctx.getClassLoader() : ApiDirect.class.getClassLoader();
+            // v1.3.7 菜鸟网关族的真实 api 名与 asac(反编译自 MtopCainiaoInteractSdkGatewayGuojiangCnRequest)
+            // v1.3.7 修正: 网关族 api 名就是 <biz>.cn(账本里的 key), 不是 guojiang.cn
+            String api = "mtop.cainiao.interact.sdk.gateway." + biz + ".cn";
+            String cnAsac = "7A25619TF7SGV61L3KDSCN";
+            // 优先用账本里学到的完整模板(含 models/subType/exParams), 否则用最小结构
+            String tpl = null;
+            try {
+                org.json.JSONObject v = RhProtoBook.templateByApiAny("mtop.cainiao.interact.sdk.gateway." + biz + ".cn");
+                if (v != null && v.length() > 10) tpl = v.toString();
+            } catch (Throwable ignored) { }
+            if (tpl == null) {
+                try {
+                    org.json.JSONObject v = RhProtoBook.templateByApiAny("mtop.cainiao.interact.sdk.gateway.guojiang.cn");
+                    if (v != null && v.length() > 10) tpl = v.toString();
+                } catch (Throwable ignored) { }
+            }
+            String data;
+            if (tpl != null) {
+                // 模板原样使用(其 bizCode/asac/models/domain 都是服务端真实值)
+                data = tpl;
+                try {
+                    org.json.JSONObject jo = new org.json.JSONObject(tpl);
+                    if (!jo.has("asac")) jo.put("asac", cnAsac);
+                    data = jo.toString();
+                } catch (Throwable t2) {
+                    data = tpl;
+                }
+            } else {
+                data = "{\"asac\":\"" + cnAsac + "\",\"bizCode\":\"" + biz
+                        + "\",\"domain\":\"TB\",\"models\":\"[{\"domainCode\":\"task\","
+                        + "\"abilityCode\":\"getAward\",\"subType\":\"\",\"exParams\":{}}]\"}";
+            }
+            // v1.3.7 网关族必须在【菜鸟进程】发(闲鱼 XModuleCenter 只处理淘系, 发不出菜鸟域)
+            String body = null;
+            Context c = FishMtopHook.appCtx;
+            if (c != null && "com.cainiao.wireless".equals(c.getPackageName())) {
+                body = sendViaCainiaoRpc(c, api, "1.0", data, timeoutMs);
+                if (body == null) body = sendWait(cl, api, "1.0", data, 8000L);
+            } else {
+                body = sendWait(cl, api, "1.0", data, timeoutMs);
+            }
+            if (body != null && body.length() > 20) {
+                log("[gw-idle] " + biz + " -> " + body.length() + " bytes : "
+                        + (body.length() > 160 ? body.substring(0, 160) : body));
+                return body;
+            }
+            log("[gw-idle] " + biz + " -> 无响应");
+            return null;
+        } catch (Throwable t) {
+            log("[gw-idle] fail: " + t);
+            return null;
+        }
+    }
+
+    /**
+     * v1.3.7 菜鸟域直调：用菜鸟自己的 MTOPWrapper 发请求(它带完整 session/asac/ttid)。
+     * 之前用 mtopsdk.Mtop.instance 直调一直无响应, 因为缺菜鸟的请求上下文。
+     */
+    public static String sendViaCainiaoRpc(final Context ctx, final String api, final String version,
+                                            final String data, final long timeoutMs) {
+        final java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(1);
+        final String[] holder = new String[]{null};
+        final String[] err = new String[]{null};
+        try {
+            ClassLoader cl = ctx != null ? ctx.getClassLoader() : ApiDirect.class.getClassLoader();
+            Class<?> reqCls = Reflect.findClass("com.ali.user.open.core.model.RpcRequest", cl);
+            Class<?> cbCls = Reflect.findClass("com.ali.user.open.core.model.RpcRequestCallbackWithCode", cl);
+            Class<?> wrapperCls = Reflect.findClass("com.ali.user.open.mtop.rpc.MTOPWrapper", cl);
+            Object req = Reflect.newInstance(reqCls);
+            // target / version
+            try {
+                java.lang.reflect.Field f = reqCls.getField("target");
+                f.set(req, api);
+            } catch (Throwable ignored) { }
+            try {
+                java.lang.reflect.Field f = reqCls.getField("version");
+                f.set(req, version);
+            } catch (Throwable ignored) { }
+            // data(JSON) -> paramNames / paramValues
+            java.util.ArrayList<String> names = new java.util.ArrayList<>();
+            java.util.ArrayList<String> values = new java.util.ArrayList<>();
+            try {
+                org.json.JSONObject jo = new org.json.JSONObject(data == null ? "{}" : data);
+                java.util.Iterator<String> it = jo.keys();
+                while (it.hasNext()) {
+                    String k = it.next();
+                    names.add(k);
+                    values.add(jo.opt(k) == null ? "" : String.valueOf(jo.opt(k)));
+                }
+            } catch (Throwable ignored) { }
+            if (!names.isEmpty()) {
+                try {
+                    java.lang.reflect.Field f = reqCls.getField("paramNames");
+                    f.set(req, names);
+                    java.lang.reflect.Field f2 = reqCls.getField("paramValues");
+                    f2.set(req, values);
+                } catch (Throwable ignored) { }
+            }
+            // 回调
+            Object callback = java.lang.reflect.Proxy.newProxyInstance(
+                    cl, new Class<?>[]{cbCls}, new java.lang.reflect.InvocationHandler() {
+                        @Override
+                        public Object invoke(Object proxy, java.lang.reflect.Method m, Object[] a) {
+                            try {
+                                String mn = m.getName();
+                                if ("onSuccess".equals(mn)) {
+                                    Object resp = a != null && a.length > 0 ? a[0] : null;
+                                    holder[0] = respToJson(resp);
+                                } else if ("onError".equals(mn) || "onSystemError".equals(mn)) {
+                                    err[0] = (a != null && a.length > 0 && a[0] != null)
+                                            ? String.valueOf(a[0]) : mn;
+                                    if (a != null && a.length > 1 && a[1] != null) {
+                                        holder[0] = respToJson(a[1]);
+                                    }
+                                }
+                                latch.countDown();
+                            } catch (Throwable ignored) {
+                            }
+                            return null;
+                        }
+                    });
+            Object wrapper = Reflect.callStaticMethod(wrapperCls, "getInstance");
+            if (wrapper == null) {
+                log("[mtsdk-rpc] getInstance fail");
+                return null;
+            }
+            java.lang.reflect.Method m = null;
+            for (java.lang.reflect.Method mm : wrapperCls.getMethods()) {
+                if ("remoteBusiness".equals(mm.getName()) && mm.getParameterCount() == 3) { m = mm; break; }
+            }
+            if (m == null) { log("[mtsdk-rpc] remoteBusiness not found"); return null; }
+            m.invoke(wrapper, req, null, callback);
+            latch.await(timeoutMs, java.util.concurrent.TimeUnit.MILLISECONDS);
+            if (holder[0] != null && holder[0].length() > 4) {
+                log("[mtsdk-rpc] " + api + " -> " + holder[0].length() + " bytes : "
+                        + (holder[0].length() > 240 ? holder[0].substring(0, 240) : holder[0]));
+                return holder[0];
+            }
+            log("[mtsdk-rpc] " + api + " -> 无响应" + (err[0] != null ? (" err=" + err[0]) : ""));
+            return null;
+        } catch (Throwable t) {
+            log("[mtsdk-rpc] fail: " + t);
+            return null;
+        }
+    }
+
+    /** RpcResponse -> JSON 字符串(优先取 returnValue, 它就是响应体) */
+    private static String respToJson(Object resp) {
+        try {
+            if (resp == null) return null;
+            Class<?> c = resp.getClass();
+            try {
+                java.lang.reflect.Field f = c.getField("success");
+                boolean ok = Boolean.TRUE.equals(f.get(resp));
+                java.lang.reflect.Field fc = c.getField("code");
+                Object code = fc.get(resp);
+                java.lang.reflect.Field fr = c.getField("returnValue");
+                Object rv = fr.get(resp);
+                org.json.JSONObject o = new org.json.JSONObject();
+                o.put("success", ok);
+                o.put("code", code);
+                if (rv != null) {
+                    if (rv instanceof String) {
+                        try { o.put("data", new org.json.JSONObject((String) rv)); }
+                        catch (Throwable t2) { o.put("data", rv); }
+                    } else if (rv instanceof org.json.JSONObject) {
+                        o.put("data", rv);
+                    } else {
+                        o.put("data", rv);
+                    }
+                }
+                return o.toString();
+            } catch (Throwable ignored) {
+                return String.valueOf(resp);
+            }
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     /**
      * v1.3.5 菜鸟进程内直调：mtopsdk 通用栈（Mtop.instance）。菜鸟进程内 mtopsdk 完整存在，
      * 全局 MtopFinishEvent hook 已挂 → 响应自动落盘 rh_resp_<尾段>.json。
      */
+    public static String sendViaMtopsdkNow(ClassLoader hostCl, String api, String version, String jsonParams, long timeoutMs) {
+        try {
+            String path = sendViaMtopsdk(hostCl, api, version, jsonParams);
+            if (path == null) return null;
+            File f = new File(path);
+            long deadline = System.currentTimeMillis() + timeoutMs;
+            // 关键: 先取"发送前"的指纹, 之后只在指纹变化时才算新响应
+            long fp0 = f.exists() ? (f.length() * 31 + f.lastModified()) : -1L;
+            while (System.currentTimeMillis() < deadline) {
+                Thread.sleep(300);
+                if (!f.exists()) continue;
+                long fp = f.length() * 31 + f.lastModified();
+                if (fp == fp0) continue;
+                byte[] b = new byte[(int) f.length()];
+                java.io.FileInputStream in = new java.io.FileInputStream(f);
+                in.read(b);
+                in.close();
+                String s = new String(b, "UTF-8");
+                if (s != null && s.length() > 8) return s;
+            }
+            return null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private static String sendViaMtopsdk(ClassLoader hostCl, String api, String version, String jsonParams) {
         String respPath = respFilePath(api);
         try {
@@ -211,13 +577,17 @@ public final class ApiDirect {
             // new MtopRequest() + setApiName/setVersion/setData
             Class<?> reqCls = Reflect.findClass("mtopsdk.mtop.domain.MtopRequest", hostCl);
             Object mreq = Reflect.newInstance(reqCls);
-            Reflect.callMethod(mreq, "setApiName", api);
-            Reflect.callMethod(mreq, "setVersion", version);
+            // v1.3.7 逐项容错: 任一 setter 缺失/异常都不应让整次直调失败
+            try { Reflect.callMethod(mreq, "setApiName", api); }
+            catch (Throwable e1) { log("[mtsdk] setApiName fail: " + e1); }
+            try { Reflect.callMethod(mreq, "setVersion", version); }
+            catch (Throwable e1) { log("[mtsdk] setVersion fail: " + e1); }
             if (jsonParams != null && jsonParams.length() > 2) {
-                Reflect.callMethod(mreq, "setData", jsonParams);
+                try { Reflect.callMethod(mreq, "setData", jsonParams); }
+                catch (Throwable e1) { log("[mtsdk] setData fail: " + e1); }
             }
-            Reflect.callMethod(mreq, "setNeedEcode", Boolean.FALSE);
-            Reflect.callMethod(mreq, "setNeedSession", Boolean.FALSE);
+            try { Reflect.callMethod(mreq, "setNeedEcode", Boolean.FALSE); } catch (Throwable ignored) { }
+            try { Reflect.callMethod(mreq, "setNeedSession", Boolean.FALSE); } catch (Throwable ignored) { }
             // new MtopBuilder(mtopRequest, ttid)
             Object builder = null;
             for (java.lang.reflect.Constructor<?> c : buildCls.getDeclaredConstructors()) {
@@ -246,8 +616,10 @@ public final class ApiDirect {
                 Class<?> finLsnCls = Reflect.findClass("mtopsdk.mtop.common.MtopCallback$MtopFinishListener", hostCl);
                 Object listener = java.lang.reflect.Proxy.newProxyInstance(
                         hostCl, new Class<?>[]{finLsnCls},
-                        (proxy, mth, args) -> {
-                            try {
+                        new java.lang.reflect.InvocationHandler() {
+                            @Override
+                            public Object invoke(Object proxy, java.lang.reflect.Method mth, Object[] args) {
+                                try {
                                 log("[mtsdk-async] onFinished called, args=" + (args == null ? 0 : args.length));
                                 if (args != null && args.length >= 1 && args[0] != null) {
                                     // v1.3.5 签名：onFinished(MtopFinishEvent, Object) → event.getMtopResponse()
@@ -276,6 +648,7 @@ public final class ApiDirect {
                                 }
                             } catch (Throwable t1) { log("[mtsdk-async] cb fail: " + t1); }
                             return null;
+                            }
                         });                // addListener(listener) 链式返回 builder
                 Method addLsn = null;
                 for (Method m : buildCls.getMethods()) {
@@ -319,9 +692,10 @@ public final class ApiDirect {
         try {
             Context ctx = FishMtopHook.appCtx;
             if (ctx == null) return null;
-            String tail = api.substring(api.lastIndexOf('.') + 1);
-            return new java.io.File(ctx.getExternalCacheDir(), "rh_resp_" + tail + ".json")
-                    .getAbsolutePath();
+            String tail = api;   // fix62: 完整 api 名
+            java.io.File f0 = new java.io.File(ctx.getExternalCacheDir(), "rh_resp_" + api + ".json");
+            if (f0.exists()) return f0.getAbsolutePath();
+            return new java.io.File(ctx.getExternalCacheDir(), "rh_resp_" + tail + ".json").getAbsolutePath();
         } catch (Throwable t) {
             return null;
         }

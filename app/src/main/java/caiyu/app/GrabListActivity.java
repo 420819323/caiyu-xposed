@@ -1,6 +1,7 @@
 package caiyu.app;
 
 import android.app.Activity;
+import android.os.Handler;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -112,6 +113,26 @@ public class GrabListActivity extends Activity {
 
         // 打开即显示缓存（零等待），后台刷新
         fetch(true);
+        // v1.3.6 打开后每 60 秒自动刷新一次商品(到点前货架会变), 用户无需手点
+        autoRefreshHandler.postDelayed(autoRefreshRunnable(), 60_000L);
+    }
+
+    private final Handler autoRefreshHandler = new Handler(android.os.Looper.getMainLooper());
+
+    private Runnable autoRefreshRunnable() {
+        return new Runnable() {
+            @Override
+            public void run() {
+                fetch(false);
+                autoRefreshHandler.postDelayed(this, 60_000L);
+            }
+        };
+    }
+
+    @Override
+    protected void onDestroy() {
+        try { autoRefreshHandler.removeCallbacksAndMessages(null); } catch (Throwable ignored) { }
+        super.onDestroy();
     }
 
     /** v1.3.5 本地离线缓存文件（App files 目录，跨进程持久，打开秒显） */

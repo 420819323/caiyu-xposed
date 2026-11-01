@@ -25,6 +25,8 @@ public class RhGuardService extends Service {
     private static final int NOTI_ID = 1003;
     private static final String FISH_PKG = "com.taobao.idlefish";
     private static volatile boolean running = false;
+    /** 同一场抢购只蹲一次(避免每轮重复拉起) */
+    private volatile long lastWarmKey = 0L;
     private static Thread loop;
     private static PowerManager.WakeLock wl;
 
@@ -74,7 +76,7 @@ public class RhGuardService extends Service {
             while (running) {
                 try {
                     ConfigManager cfg = ConfigManager.load();
-                    long interval = cfg == null ? 15 : Math.max(5, cfg.guardIntervalMin);
+                    long interval = cfg == null ? 5 : Math.max(3, cfg.guardIntervalMin);
                     if (cfg != null && !cfg.guard) {
                         // 开关关闭：停止守护
                         running = false;
@@ -84,6 +86,10 @@ public class RhGuardService extends Service {
                     Thread.sleep(interval * 60_000L);
                     // v1.3.5 每轮同时保活菜鸟引擎（进程内直调任务+商城货架）
                     try { wakeCainiao(); } catch (Throwable ignored) { }
+                    // 到点抢购预热: 提前 90 秒拉起引擎所在进程(不依赖 App 在前台)
+                    try { wakeForSchedule(); } catch (Throwable ignored) { }
+                    // 上下文保温: 进程在但上下文冷 → 每轮补一次预热
+                    try { warmIfCold(); } catch (Throwable ignored) { }
                     boolean alive = pingFish();
                     if (alive) {
                         fail = 0;
@@ -107,19 +113,88 @@ public class RhGuardService extends Service {
         loop.start();
     }
 
+    /** 上下文保温：给闲鱼/菜鸟各发一次预热广播（幂等、代价小） */
+    private void warmIfCold() {
+        try {
+            execSu("am broadcast -a caiyu.MTOP_CALL --es api __WARM_UP__ -p com.taobao.idlefish");
+            execSu("am broadcast -a caiyu.MTOP_CALL --es api __WARM_UP__ -p com.cainiao.wireless");
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** v1.3.5 拉起菜鸟引擎进程 */
     private boolean wakeCainiao() {
         try {
-            android.content.pm.PackageManager pm = getPackageManager();
-            if (pm == null) return false;
-            Intent i = pm.getLaunchIntentForPackage("com.cainiao.wireless");
-            if (i == null) return false;
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(i);
+            if (hasSu()) {
+                execSu("monkey -p com.cainiao.wireless -c android.intent.category.LAUNCHER 1");
+                backHome();
+            } else {
+                android.content.pm.PackageManager pm = getPackageManager();
+                if (pm == null) return false;
+                Intent i = pm.getLaunchIntentForPackage("com.cainiao.wireless");
+                if (i == null) return false;
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+            }
             de.robv.android.xposed.XposedBridge.log("[RewardHook] [guard] cainiao woken");
             return true;
         } catch (Throwable t) {
             return false;
+        }
+    }
+
+    /**
+     * 到点抢购预热：读取配置里的抢购时刻(到点前 90 秒内)，
+     * 主动拉起目标 App —— 引擎随进程启动即可执行到点抢购(不再依赖 App 恰在前台)。
+     */
+    private void wakeForSchedule() {
+        try {
+            ConfigManager cfg = ConfigManager.load();
+            if (cfg == null) return;
+            long now = System.currentTimeMillis();
+            String[] times = new String[]{cfg.rushTime, cfg.medalTime, cfg.parcelTime,
+                    cfg.beanTime, cfg.oneCentTime};
+            for (String hhmm : times) {
+                if (hhmm == null || hhmm.trim().isEmpty()) continue;
+                long at = todayAt(hhmm.trim());
+                if (at <= 0) continue;
+                long delta = at - now;
+                // v1.3.7 提前 10 分钟蹲点(拉起+预热, 应用回后台, 引擎留在后台常驻)
+                if (delta > 0 && delta <= 600_000L) {
+                    long key = at / 60000L;
+                    if (key == lastWarmKey) return;     // 同一场只蹲一次
+                    lastWarmKey = key;
+                    // 三段式：拉起进程 → 预热(把 mtopsdk 上下文热起来) → 到点执行
+                    wakeFish();
+                    wakeCainiao();
+                    try { execSu("input keyevent KEYCODE_HOME"); } catch (Throwable ignored) { }
+                    // 预热：给两个进程各发一次 __WARM_UP__（定向广播，进程在后台也能收到）
+                    try { execSu("am broadcast -a caiyu.MTOP_CALL --es api __WARM_UP__ -p com.taobao.idlefish"); } catch (Throwable ignored) { }
+                    try { execSu("am broadcast -a caiyu.MTOP_CALL --es api __WARM_UP__ -p com.cainiao.wireless"); } catch (Throwable ignored) { }
+                    updateNoti("抢购蹲点 · 已拉起并预热 " + hhmm + "（应用在后台，引擎常驻）");
+                    return;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 今天的 HH:mm 毫秒时间戳(北京时区), 非法返回 0 */
+    private long todayAt(String hhmm) {
+        try {
+            String[] p = hhmm.split(":");
+            if (p.length < 2) return 0;
+            int h = Integer.parseInt(p[0].trim());
+            int m = Integer.parseInt(p[1].trim());
+            java.util.Calendar c = java.util.Calendar.getInstance(
+                    java.util.TimeZone.getTimeZone("Asia/Shanghai"));
+            c.set(java.util.Calendar.HOUR_OF_DAY, h);
+            c.set(java.util.Calendar.MINUTE, m);
+            c.set(java.util.Calendar.SECOND, 0);
+            c.set(java.util.Calendar.MILLISECOND, 0);
+            return c.getTimeInMillis();
+        } catch (Throwable t) {
+            return 0;
         }
     }
 

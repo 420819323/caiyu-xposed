@@ -19,11 +19,31 @@ public final class RhListCache {
 
     /** label -> 列表 JSON（最近一次成功拉取） */
     private static final ConcurrentHashMap<String, String> CACHE = new ConcurrentHashMap<>();
+    /** 防风控冷静期：检测到验证(滑块)响应后，暂停列表刷新，避免持续请求加重风控 */
+    private static volatile long cooldownUntil = 0L;
+
+    /** 进入冷静期（分钟），期间不再自动刷新商店列表 */
+    public static void enterCooldown(long minutes) {
+        try {
+            long until = System.currentTimeMillis() + Math.max(1, minutes) * 60_000L;
+            if (until > cooldownUntil) {
+                cooldownUntil = until;
+                XposedLog("[list-cache] cooldown " + minutes + "min (风控冷静期)");
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 冷静期中? */
+    public static boolean inCooldown() {
+        return System.currentTimeMillis() < cooldownUntil;
+    }
     private static volatile boolean running = false;
 
     /** 8 个商店：label -> 拉取动作 */
     private static void refreshOne(final String label) {
         try {
+            if (inCooldown()) return;   // 风控冷静期：不发任何列表请求
             Context ctx = FishMtopHook.appCtx;
             if (ctx == null) return;
             String json;
@@ -35,12 +55,13 @@ public final class RhListCache {
                 // v1.3.5 一分兑：页面快照优先（rh_shelf_snapshot.json = 页面真实响应存档），快照无数据才直调
                 case "每日一分兑":
                     json = readPageSnapshot();
-                    if (json == null) json = RhMedal.shopListPages(ctx, "XIANYU_MEDAL", 2);
+                    if (json == null) json = RhMedal.shopListPages(ctx, "XIANYU_BEAN", 2);
                     break;
                 case "鱼塘礼品店":   json = RhMedal.shopList(ctx, "FISH_POND_ANT_ENERGY"); break;
-                case "勋章商店":     json = RhMedal.shopList(ctx, "XIANYU_COIN"); break;
-                case "包裹星球兑换": json = RhParcel.exchangeList(ctx, "normal"); break;
-                case "金豆兑换":     json = RhRedPacket.exchangeList(ctx, "redpacket"); break;
+                // v1.3.7 网关族(勋章/包裹星球/金豆)走【闲鱼进程 + 闲鱼 asac】直调(实测出货)
+                case "勋章商店":     json = gatewayIdle(ctx, "mapsearch", true); break;
+                case "包裹星球兑换": json = gatewayIdle(ctx, "packageStar", false); break;
+                case "金豆兑换":     json = gatewayIdle(ctx, "dailyredpacket2024", false); break;
                 case "裹酱商城":     json = RhCainiao.mallList(ctx); break;
                 case "菜鸟秒杀":     json = RhCainiao.seckillList(ctx); break;
                 default: return;
@@ -65,10 +86,16 @@ public final class RhListCache {
                     Context c2 = FishMtopHook.appCtx;
                     if (c2 != null) {
                         // v1.3.5 标签→货架码映射（与页面真实请求一致）
+                        // 标签 → 货架码(与各商店真实接口一致, 避免串架)
                         String code = "XIANYU_MEDAL";
-                        if (label.contains("一分兑")) code = "XIANYU_MEDAL";
+                        if (label.contains("金豆")) code = "BEAN";
+                        else if (label.contains("包裹星球")) code = "PACKAGE_STAR";
+                        else if (label.contains("一分兑")) code = "XIANYU_BEAN";
                         else if (label.contains("礼品店")) code = "FISH_POND_ANT_ENERGY";
-                        java.io.File sf = new java.io.File(c2.getExternalCacheDir(), "rh_shelf_" + code + ".json");
+                        // fix55: 档案放公共目录(模块不删), 文件名前缀 caiyu_shelf_
+                        java.io.File sf = new java.io.File(
+                                new java.io.File(android.os.Environment.getExternalStorageDirectory(), "Download"),
+                                "caiyu_shelf_" + code + ".json");
                         if (sf.exists() && sf.length() > 500) {
                             byte[] bb = new byte[(int) sf.length()];
                             java.io.FileInputStream fin = new java.io.FileInputStream(sf);
@@ -100,6 +127,12 @@ public final class RhListCache {
                 if (hasItems) {
                     // 有货结果永远覆盖（包括覆盖之前的空/错误缓存）
                     CACHE.put(label, json);
+                    // v1.3.7 同步写公共目录档案(抢购到点直接取)
+                    String acode = label.contains("金豆") ? "BEAN"
+                            : (label.contains("包裹星球") ? "PACKAGE_STAR"
+                            : (label.contains("一分兑") ? "XIANYU_BEAN"
+                            : (label.contains("礼品店") ? "FISH_POND_ANT_ENERGY" : "XIANYU_MEDAL")));
+                    writeShelfArchive(acode, json);
                     EMPTY_STREAK.remove(label);
                 } else {
                     // 空/错误结果：只在缓存里还没有"好数据"时才写入（避免好缓存被空结果冲掉）
@@ -116,6 +149,58 @@ public final class RhListCache {
     /** 连续空结果计数（空商店下轮提前重试） */
     private static final java.util.concurrent.ConcurrentHashMap<String, Integer> EMPTY_STREAK =
             new java.util.concurrent.ConcurrentHashMap<>();
+
+
+    /** 闲鱼侧网关族直调 + 商品提取(名称/编码/积分/库存) */
+    private static String gatewayIdle(Context ctx, String biz, boolean sourceMode) {
+        try {
+            // v1.3.7 菜鸟域接口只能在【菜鸟进程】发; 在闲鱼进程直接读公共目录档案(收割器持续写入)
+            String pkg = ctx != null ? ctx.getPackageName() : "";
+            if (!"com.cainiao.wireless".equals(pkg)) {
+                String acode = "mapsearch".equals(biz) ? "XIANYU_MEDAL"
+                        : ("packageStar".equals(biz) ? "PACKAGE_STAR" : "BEAN");
+                java.io.File af = new java.io.File(
+                        new java.io.File(android.os.Environment.getExternalStorageDirectory(), "Download"),
+                        "caiyu_shelf_" + acode + ".json");
+                if (af.exists() && af.length() > 100) {
+                    byte[] ab = new byte[(int) af.length()];
+                    java.io.FileInputStream ain = new java.io.FileInputStream(af);
+                    ain.read(ab);
+                    ain.close();
+                    String as = new String(ab, "UTF-8");
+                    if (as.contains("\"items\":[")) return as;
+                }
+                return null;
+            }
+            String body = ApiDirect.sendGatewayIdle(ctx, biz, sourceMode, 15000L);
+            if (body == null || body.length() < 20) return null;
+            org.json.JSONArray items = ApiDirect.extractGatewayItems(body);
+            if (items == null || items.length() == 0) return null;
+            org.json.JSONObject out = new org.json.JSONObject();
+            out.put("api", "mtop.cainiao.interact.sdk.gateway." + biz + ".cn");
+            out.put("source", "idle-gateway");
+            out.put("ret", "SUCCESS::调用成功");
+            out.put("items", items);
+            return out.toString();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+
+    /** 把拉到的列表写进公共目录(caiyu_shelf_<code>.json), 供抢购到点直接取, 不再现拉超时 */
+    private static void writeShelfArchive(String code, String json) {
+        try {
+            if (json == null || !json.contains("\"items\":[")) return;
+            java.io.File dir = new java.io.File(
+                    android.os.Environment.getExternalStorageDirectory(), "Download");
+            if (!dir.exists()) dir.mkdirs();
+            java.io.FileWriter w = new java.io.FileWriter(new java.io.File(dir, "caiyu_shelf_" + code + ".json"), false);
+            w.write(json);
+            w.close();
+        } catch (Throwable ignored) {
+        }
+    }
 
     /** 取缓存（UI 秒回路径） */
     public static String get(String label) {
@@ -138,11 +223,11 @@ public final class RhListCache {
                 while (true) {
                     // v1.3.4 防风控（实测 5min 高频轮询触发闲鱼滑块验证）：
                     // 周期放宽到 15 分钟 + 每商店错开 5s + 仅刷有勾选/开抢临近的商店
-                    try { Thread.sleep(900_000L); } catch (InterruptedException e) { return; }
+                    try { Thread.sleep(480_000L); } catch (InterruptedException e) { return; }
                     for (String label : new String[]{"每日一分兑", "鱼塘礼品店",
                             "勋章商店", "包裹星球兑换", "金豆兑换", "裹酱商城", "菜鸟秒杀"}) {
                         refreshOne(label);
-                        try { Thread.sleep(5000); } catch (InterruptedException ignored) { }
+                        try { Thread.sleep(8000); } catch (InterruptedException ignored) { }
                     }
                 }
             }

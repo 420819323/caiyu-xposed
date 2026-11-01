@@ -71,6 +71,7 @@ public final class RhCainiao {
      * 每个都给 list/home/index/page 多形态，探测时按顺序命中即止。
      */
     private static final String[] CAND_CAINIAO_FIND = {
+            "mtop.cainiao.pcs.packageservice.querypackagedynlist.cn",
             "mtop.cainiao.cnactivitycenter.v2.feeds.rewardv2.cn", // Observed 实抓（bizCode packageStar）
             "mtop.cainiao.cnactivitycenter.v2.feeds.reward.cn",
             "mtop.cainiao.guajiang.pick.list",        // 裹酱收益气泡/可捡列表
@@ -86,6 +87,7 @@ public final class RhCainiao {
 
     /** 找裹酱一键领取候选（collect / receive / reward 三种语义） */
     private static final String[] CAND_CAINIAO_CLAIM = {
+            "mtop.cainiao.guoguo.ads.click.reply.cn",
             "mtop.cainiao.cnactivitycenter.v2.reward.collect.cn",
             "mtop.cainiao.guajiang.reward.collect",
             "mtop.cainiao.guajiang.pick.collect",
@@ -98,6 +100,7 @@ public final class RhCainiao {
 
     /** 赚裹酱任务列表候选 */
     private static final String[] CAND_CAINIAO_TASK = {
+            "mtop.cnactivitycenter.common.task.querytaskandprogress.cn",
             // v1.3.4 抓包实证（19:38 喂小鸟 H5）：任务完成真身 = stealgj.finishtask.fixedtime
             // （data:{} 回放即触发，SUCCESS result:true）。列表数据由 longquan place 页面承载。
             "mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn",
@@ -113,6 +116,7 @@ public final class RhCainiao {
 
     /** 赚裹酱任务完成（触发推进）候选 */
     private static final String[] CAND_CAINIAO_TASK_TRIGGER = {
+            "mtop.cainiao.interact.sdk.gateway.guojiang.cn",
             "mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn",
             "mtop.cainiao.cnactivitycenter.v2.task.trigger.cn",
             "mtop.cainiao.guajiang.task.trigger",
@@ -125,6 +129,7 @@ public final class RhCainiao {
 
     /** 赚裹酱任务领奖候选 */
     private static final String[] CAND_CAINIAO_TASK_AWARD = {
+            "mtop.cncreditmarket.task.getaward.cn",
             "mtop.cainiao.cnactivitycenter.v2.task.award.cn",
             "mtop.cainiao.guajiang.task.award",
             "mtop.cainiao.cc.task.award",
@@ -157,6 +162,7 @@ public final class RhCainiao {
 
     /** 裹酱商城商品列表候选 */
     private static final String[] CAND_CAINIAO_MALL = {
+            "mtop.com.cainiao.longquan.place.getpageresourcecontent.cn",
             "mtop.cainiao.cnactivitycenter.v2.mall.goods.list.cn",
             "mtop.cainiao.guajiang.mall.goods.list",
             "mtop.cainiao.cc.mall.goods.list",
@@ -168,6 +174,7 @@ public final class RhCainiao {
 
     /** 今日秒杀列表候选 */
     private static final String[] CAND_CAINIAO_SECKILL = {
+            "mtop.cncreditmarket.seckill.detail.cn",
             "mtop.cainiao.cnactivitycenter.v2.seckill.list.cn",
             "mtop.cainiao.guajiang.seckill.list",
             "mtop.cainiao.cc.seckill.list",
@@ -663,20 +670,43 @@ public final class RhCainiao {
      * 5. 汇总四个落盘报告（找裹酱 / 赚裹酱任务 / 夺宝 / 秒杀抢购）为一段文本，
      * 同时写 rh_cainiao_all.txt 供 UI 一键查看。
      */
+    /** su cat 菜鸟进程的 cache 文件(菜鱼 App 读不到别的 App 的 Android/data) */
+    private static String readCainiaoCache(String name) {
+        try {
+            Process p = Runtime.getRuntime().exec(new String[]{
+                    "su", "-c",
+                    "cat /storage/emulated/0/Android/data/com.cainiao.wireless/cache/" + name});
+            java.io.BufferedReader r = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(p.getInputStream(), "UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            String ln;
+            while ((ln = r.readLine()) != null) sb.append(ln).append('\n');
+            p.waitFor();
+            String s = sb.toString();
+            return s.trim().isEmpty() ? null : s;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     public static String readAllReports() {
         StringBuilder sb = new StringBuilder();
         try {
             sb.append("📚 菜鸟模块报告汇总 ").append(now()).append('\n');
+            // v1.3.6 只取菜鸟进程产出的报告(闲鱼进程写的同名文件混了闲鱼内容)
             String[] names = {
                     "rh_cainiao_find.txt",
                     "rh_cainiao_task.txt",
                     "rh_cainiao_lottery.txt",
                     "rh_cainiao_seckill.txt",
             };
+            boolean cainiaoProc = "com.cainiao.wireless".equals(
+                    FishMtopHook.appCtx == null ? "" : FishMtopHook.appCtx.getPackageName());
             String[] labels = {"找裹酱", "赚裹酱任务", "裹酱夺宝", "秒杀抢购"};
             int any = 0;
             for (int i = 0; i < names.length; i++) {
-                String body = readCacheFile(names[i]);
+                String body = cainiaoProc ? readCacheFile(names[i])
+                        : readCainiaoCache(names[i]);
                 sb.append("──────── ").append(labels[i]).append(" ────────\n");
                 if (body == null || body.trim().isEmpty()) {
                     sb.append("（暂无记录）\n\n");
@@ -709,9 +739,19 @@ public final class RhCainiao {
             }
             sb.append('\n');
             if (any == 0) sb.append("尚无任何菜鸟功能运行记录\n");
-            // 汇总落盘
+            // 汇总落盘(进程内 cache + 公共目录, 菜鱼 App 读公共目录那份)
             try {
                 writeCache(FishMtopHook.appCtx, "rh_cainiao_all.txt", sb.toString());
+            } catch (Throwable ignored) {
+            }
+            try {
+                java.io.File dir = new java.io.File(
+                        android.os.Environment.getExternalStorageDirectory(), "Download");
+                if (!dir.exists()) dir.mkdirs();
+                java.io.FileWriter w = new java.io.FileWriter(
+                        new java.io.File(dir, "rh_cainiao_all.txt"), false);
+                w.write(sb.toString());
+                w.close();
             } catch (Throwable ignored) {
             }
         } catch (Throwable t) {
@@ -870,7 +910,7 @@ public final class RhCainiao {
             }
             if (ctx == null) return null;
             final String tail = api.substring(api.lastIndexOf('.') + 1);
-            final String cainiaoRespPath = CAINIAO_CACHE_DIR + "/rh_resp_" + tail + ".json";
+            final String cainiaoRespPath = CAINIAO_CACHE_DIR + "/rh_resp_" + api + ".json";
 
             // 1) 清掉菜鸟侧旧响应，避免读到上一轮残留
             execSu("rm -f '" + cainiaoRespPath + "'");

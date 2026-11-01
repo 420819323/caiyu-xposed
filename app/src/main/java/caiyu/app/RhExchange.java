@@ -732,6 +732,11 @@ public final class RhExchange {
     /* ==================== 定时调度器 ==================== */
 
     private static Thread scheduler;
+    /** 商品自身开抢时刻缓存: kind -> 毫秒时间戳(按所选商品的最小 openTime) */
+    private static final java.util.concurrent.ConcurrentHashMap<String, Long> ITEM_OPEN_AT =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    /** 商品开抢时刻的解析结果时间戳(>0 有效) */
+    private static long lastItemOpenScan = 0L;
 
     /** 主进程启动定时调度（闲鱼存活即生效；配置开关热读，改配置无需重启） */
     public static synchronized void startScheduler(final Context ctx) {
@@ -857,6 +862,40 @@ public final class RhExchange {
         scheduler.start();
     }
 
+
+    /**
+     * v1.3.7 缓存货架列表(蹲点预热时已抓好): 优先公共目录档案 + RhListCache 内存缓存,
+     * 到点直接用, 避免"到点现拉"超时导致整场抢不到。
+     */
+    public static String cachedShopList(String kind, String code) {
+        try {
+            // ① 公共目录档案(收割器持续写入)
+            java.io.File f = new java.io.File(
+                    new java.io.File(android.os.Environment.getExternalStorageDirectory(), "Download"),
+                    "caiyu_shelf_" + code + ".json");
+            if (f.exists() && f.length() > 100) {
+                byte[] b = new byte[(int) f.length()];
+                java.io.FileInputStream in = new java.io.FileInputStream(f);
+                in.read(b);
+                in.close();
+                String s = new String(b, "UTF-8");
+                if (s.contains("\"items\":[{")) return s;
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            // ② 引擎内存缓存(列表刷新线程维护)
+            String label = "XIANYU_MEDAL".equals(code) ? "勋章商店"
+                    : ("PACKAGE_STAR".equals(code) ? "包裹星球兑换"
+                    : ("BEAN".equals(code) ? "金豆兑换"
+                    : ("XIANYU_BEAN".equals(code) ? "每日一分兑" : "鱼塘礼品店")));
+            String c = MainActivity.socketCmd("LIST_CACHE " + label);
+            if (c != null && c.contains("\"items\":[")) return c;
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
     /**
      * 单商店到点自动抢：kind = medal|parcel|bean。
      * 到点（±15min 窗口，当日未跑）→ 后台拉最新列表（实时抓包自取）→ 按配置勾选 id 多线程抢。
@@ -873,6 +912,9 @@ public final class RhExchange {
         }
         if (!on || time == null || time.isEmpty() || itemSpec == null || itemSpec.isEmpty()) return;
         long t = nextTimeMillis(time, 0);
+        // v1.3.7 开抢时刻优先取【商品自身 openTime】(每个商店/每件商品时间不同)
+        long itemT = resolveItemOpenAt(kind, itemSpec, now);
+        if (itemT > 0) t = itemT;
         if (t <= 0 || now < t - 3000 || now - t >= 900_000L) return;
         final String doneKey = "autograb_" + kind;
         if (doneToday(doneKey)) return;
@@ -891,14 +933,18 @@ public final class RhExchange {
                     }
                     if (ids.isEmpty()) return;
                     // 引擎侧实时拉最新列表（顺带校准北京时间），按勾选 id 组货
+                    // v1.3.7 缓存优先(蹲点预热已抓好), 现拉仅兜底, 避免到点超时
                     if ("medal".equals(fKind)) {
-                        String lj = RhMedal.shopList(FishMtopHook.appCtx);
+                        String lj = cachedShopList(fKind, "XIANYU_MEDAL");
+                        if (lj == null) lj = RhMedal.shopList(FishMtopHook.appCtx);
                         targets = RhGrab.pickChecked(lj, ids);
                     } else if ("parcel".equals(fKind)) {
-                        String lj = RhParcel.exchangeList(FishMtopHook.appCtx, "normal");
+                        String lj = cachedShopList(fKind, "PACKAGE_STAR");
+                        if (lj == null) lj = RhParcel.exchangeList(FishMtopHook.appCtx, "normal");
                         targets = RhGrab.pickChecked(lj, ids);
                     } else {
-                        String lj = RhRedPacket.exchangeList(FishMtopHook.appCtx, "redpacket");
+                        String lj = cachedShopList(fKind, "BEAN");
+                        if (lj == null) lj = RhRedPacket.exchangeList(FishMtopHook.appCtx, "redpacket");
                         targets = RhGrab.pickChecked(lj, ids);
                     }
                     if (targets.isEmpty()) targets = RhGrab.buildItems(ids, null);
@@ -919,6 +965,60 @@ public final class RhExchange {
                 }
             }
         }, "rh-autograb-" + kind).start();
+    }
+
+    /**
+     * v1.3.7 解析所选商品的自身开抢时间(取最小 openTime)。
+     * 每 5 分钟刷新一次商品时间表；解析不到时回落到配置的固定时刻。
+     */
+    private static long resolveItemOpenAt(final String kind, final String itemSpec, long now) {
+        Long cached = ITEM_OPEN_AT.get(kind);
+        if (cached != null && cached > 0 && now - lastItemOpenScan < 300_000L) return cached;
+        lastItemOpenScan = now;
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try {
+                    String lj;
+                    if ("medal".equals(kind)) lj = RhMedal.shopList(FishMtopHook.appCtx);
+                    else if ("parcel".equals(kind)) lj = RhParcel.exchangeList(FishMtopHook.appCtx, "normal");
+                    else lj = RhRedPacket.exchangeList(FishMtopHook.appCtx, "redpacket");
+                    if (lj == null || lj.length() < 40) return;
+                    java.util.Set<String> want = new java.util.HashSet<>();
+                    for (String p : itemSpec.split("[,\uff0c]")) {
+                        String id = p.trim();
+                        if (id.length() > 0) want.add(id);
+                    }
+                    long best = 0L;
+                    try {
+                        org.json.JSONObject o = new org.json.JSONObject(lj);
+                        org.json.JSONArray arr = o.optJSONArray("items");
+                        if (arr == null) {
+                            org.json.JSONObject d = o.optJSONObject("data");
+                            if (d != null) arr = d.optJSONArray("data");
+                        }
+                        if (arr != null) {
+                            for (int i = 0; i < arr.length(); i++) {
+                                org.json.JSONObject it = arr.optJSONObject(i);
+                                if (it == null) continue;
+                                String id = it.optString("id", it.optString("benefitId", ""));
+                                if (!want.isEmpty() && !want.contains(id)) continue;
+                                String ot = it.optString("openTime", it.optString("startTime", ""));
+                                if (ot == null || ot.length() == 0) continue;
+                                long ms = RhGrab.parseOpenTime(ot);
+                                if (ms > 0 && (best == 0 || ms < best)) best = ms;
+                            }
+                        }
+                    } catch (Throwable ignored) { }
+                    if (best > 0) {
+                        ITEM_OPEN_AT.put(kind, best);
+                        appendReport("[定时] " + kind + " 商品开抢时刻 " + best
+                                + " (" + new java.text.SimpleDateFormat("MM-dd HH:mm:ss").format(
+                                new java.util.Date(best)) + ")");
+                    }
+                } catch (Throwable ignored) { }
+            }
+        }, "rh-item-open-" + kind).start();
+        return cached == null ? 0L : cached;
     }
 
     /**
@@ -1030,10 +1130,15 @@ public final class RhExchange {
 
     /* 每日完成标记（external cache rh_exch_done.json） */
 
+    /** v1.3.7 进程内完成标记(优先, 防止文件写失败导致每轮重复触发) */
+    private static final java.util.Set<String> DONE_MEM = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
     private static boolean doneToday(String key) {
         try {
-            JSONObject j = new JSONObject(readCache("rh_exch_done.json"));
             String today = new java.text.SimpleDateFormat("yyyyMMdd", Locale.US).format(new java.util.Date());
+            if (DONE_MEM.contains(key + "@" + today)) return true;
+            String raw = readCache("rh_exch_done.json");
+            JSONObject j = (raw == null || raw.trim().isEmpty()) ? new JSONObject() : new JSONObject(raw);
             return today.equals(j.optString(key, ""));
         } catch (Throwable t) {
             return false;
@@ -1042,8 +1147,11 @@ public final class RhExchange {
 
     private static void markDone(String key) {
         try {
-            JSONObject j = new JSONObject(readCache("rh_exch_done.json"));
-            j.put(key, new java.text.SimpleDateFormat("yyyyMMdd", Locale.US).format(new java.util.Date()));
+            String today = new java.text.SimpleDateFormat("yyyyMMdd", Locale.US).format(new java.util.Date());
+            DONE_MEM.add(key + "@" + today);
+            String raw = readCache("rh_exch_done.json");
+            JSONObject j = (raw == null || raw.trim().isEmpty()) ? new JSONObject() : new JSONObject(raw);
+            j.put(key, today);
             writeCache("rh_exch_done.json", j.toString());
         } catch (Throwable ignored) {
         }
@@ -1068,7 +1176,9 @@ public final class RhExchange {
             Context ctx = FishMtopHook.appCtx;
             if (ctx == null) return null;
             String tail = api.substring(api.lastIndexOf('.') + 1);
-            File f = new File(ctx.getExternalCacheDir(), "rh_resp_" + tail + ".json");
+            // v1.3.7 模块按【完整 api 名】落盘(fix62), 旧版才是尾段名 —— 两个都读
+            File f = new File(ctx.getExternalCacheDir(), "rh_resp_" + api + ".json");
+            if (!f.exists()) f = new File(ctx.getExternalCacheDir(), "rh_resp_" + tail + ".json");
             org.json.JSONObject last = null;
             // v1.3.0：发前删旧响应 + 最多重试 2 次，规避大响应落盘竞态（40002 偶发超时）
             for (int attempt = 0; attempt < 3; attempt++) {
