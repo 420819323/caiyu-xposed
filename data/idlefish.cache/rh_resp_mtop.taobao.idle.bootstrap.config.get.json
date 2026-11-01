@@ -1,1 +1,1 @@
-{"api":"mtop.taobao.idle.bootstrap.config.get","data":{"myTabNewAlert":"false","needDecryptKeys":[],"needDecryptKeysV2":[],"serverDecryptKeys":[],"serverTime":"2026-11-01 15:04:36"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+{"api":"mtop.taobao.idle.bootstrap.config.get","data":{"myTabNewAlert":"false","needDecryptKeys":[],"needDecryptKeysV2":[],"serverDecryptKeys":[],"serverTime":"2026-11-01 15:47:19"},"ret":["SUCCESS::调用成功"],"v":"1.0"}

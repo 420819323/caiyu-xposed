@@ -141,15 +141,56 @@ public class GrabListActivity extends Activity {
     }
 
     private String readOffline() {
+        // v1.3.7 多路径回退(根治分身空白):
+        //   ① 当前用户 files/shelf_<hash>.json
+        //   ② 公共目录 Download/caiyu_shelf_<code>.json  <- 所有用户可读, 分身靠它
+        //   ③ 引擎 cache / external files 同名文件
+        String r = readFileSafe(offlineFile());
+        if (r != null) return r;
+        String code = archiveCodeOf(label);
+        if (code != null) {
+            try {
+                java.io.File dl = new java.io.File(
+                        android.os.Environment.getExternalStorageDirectory(), "Download");
+                r = readFileSafe(new java.io.File(dl, "caiyu_shelf_" + code + ".json"));
+                if (r != null) return r;
+                r = readFileSafe(new java.io.File(getExternalCacheDir(), "caiyu_shelf_" + code + ".json"));
+                if (r != null) return r;
+                r = readFileSafe(new java.io.File(getExternalFilesDir(null),
+                        "caiyu_shelf_" + code + ".json"));
+                if (r != null) return r;
+            } catch (Throwable ignored) {
+            }
+        }
+        return null;
+    }
+
+    /** 标签 -> 公共档案 code */
+    private static String archiveCodeOf(String label) {
+        if (label == null) return null;
+        if (label.contains("金豆")) return "BEAN";
+        if (label.contains("包裹星球")) return "PACKAGE_STAR";
+        if (label.contains("一分兑")) return "XIANYU_BEAN";
+        if (label.contains("礼品店")) return "FISH_POND_ANT_ENERGY";
+        if (label.contains("勋章")) return "XIANYU_MEDAL";
+        if (label.contains("裹酱商城")) return "MALL";
+        if (label.contains("秒杀")) return "SECKILL";
+        return null;
+    }
+
+    private static String readFileSafe(java.io.File f) {
         try {
-            java.io.File f = offlineFile();
-            if (!f.exists() || f.length() == 0) return null;
+            if (f == null || !f.exists() || f.length() < 20) return null;
             byte[] b = new byte[(int) f.length()];
             java.io.FileInputStream in = new java.io.FileInputStream(f);
-            in.read(b); in.close();
-            String s = new String(b, "UTF-8");
-            return s.contains("\"items\":[{") ? s : null;
-        } catch (Throwable t) { return null; }
+            int n = in.read(b);
+            in.close();
+            if (n <= 0) return null;
+            String s = new String(b, 0, n, "UTF-8");
+            return s.contains("\"items\":[") ? s : null;
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     private void saveOffline(String json) {

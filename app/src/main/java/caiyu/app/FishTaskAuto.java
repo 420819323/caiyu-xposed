@@ -30,6 +30,10 @@ public final class FishTaskAuto {
     private static final String TASK_LIST_API = "mtop.taobao.idle.task.queryolivertasklist";
     private static final String TASK_BENEFIT_API = "mtop.taobao.idle.task.getolivertaskbenefit";
     private static final String TASK_TRIGGER_API = "mtop.taobao.idle.task.uploadolivertasktrigger";
+    // v1.3.8 每日币余额(用于算今日获得 = 任务前后差值)
+    private static final String COIN_BALANCE_API = "mtop.taobao.idle.coin.signin";
+    /** v1.3.8 任务起始币余额(用于算今日获得, 跨方法共享) */
+    private double coinBefore = -1;
     private static final String NEXT_FRESH_API = "mtop.taobao.idlehome.idle.coin.nextfresh";
     private static final String SEARCH_API = "mtop.taobao.idlemtopsearch.search";
     private static final String AD_QUERY_API = "mtop.taobao.idle.play.ad.query";
@@ -512,7 +516,14 @@ public final class FishTaskAuto {
                     // T1 打法：did+fromToken+groupId（10-14 实测外跳 7 任务破防，纯 did 则 ILLEGAL）
                     // 10-15 扩容：VISIT/SYSTEM_SWITCH 也收——昨日 attack_outjump 全量扫 SUCCESS 组
                     // 大量 VISIT（99053/103086/93949/81424），旧分桶漏掉导致 VISIT 任务空转
-                    triggerList.add(new String[]{did, title, str(t, "fromToken"), str(t, "groupId")});
+                    // v1.3.7 带上服务端给的 trackParams 原文(触发任务必须用它, 自拼会"参数不合法")
+                    String track = "";
+                    try {
+                        org.json.JSONObject tp = t.optJSONObject("trackParams");
+                        if (tp != null) track = tp.toString();
+                    } catch (Throwable ignored) {
+                    }
+                    triggerList.add(new String[]{did, title, str(t, "fromToken"), str(t, "groupId"), track});
                 } else if ("ACCEPTED".equals(status) && "idleCoinFeesAnchor".equals(actionType)) {
                     browseTask = new String[]{did, scene == null ? "496" : scene};
                 }
@@ -524,6 +535,20 @@ public final class FishTaskAuto {
                     .append(" ecMall:").append(ecMallList.size())
                     .append(" 夺宝:").append(treasureList.size())
                     .append(" 浏览:").append(browseTask != null ? 1 : 0).append('\n');
+
+            /* 2.9 v1.3.8 记录起始币余额(用于算今日获得) */
+            coinBefore = -1;
+            try {
+                org.json.JSONObject cb = callApi(COIN_BALANCE_API, "1.0", "{}", "币余额(起始)");
+                if (cb != null) {
+                    double v = pickNum(cb, "idleCoinAmount");
+                    if (v > 0) {
+                        coinBefore = v;
+                        report.append("[基准] 起始币余额 ").append((long) v).append('\n');
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
 
             /* 3. 先领已完成的 */
             for (String[] c : claimList) {
@@ -571,14 +596,24 @@ public final class FishTaskAuto {
             for (String[] tg : triggerList) {
                 if (abort || claimOnly) break;
                 org.json.JSONObject p = new org.json.JSONObject();
-                try {
-                    p.put("sceneId", 496);
-                    p.put("deliveryId", tg[0]);
-                    if (tg[2] != null && tg[2].length() > 0) p.put("fromToken", tg[2]);
-                    if (tg[3] != null && tg[3].length() > 0) {
-                        try { p.put("groupId", Long.parseLong(tg[3])); } catch (Throwable e) { p.put("groupId", tg[3]); }
+                // v1.3.7 优先用列表里的 trackParams 原文; 没有再退回旧拼法
+                if (tg.length > 4 && tg[4] != null && tg[4].length() > 2) {
+                    try {
+                        org.json.JSONObject tp = new org.json.JSONObject(tg[4]);
+                        p = tp;
+                    } catch (Throwable ignored) {
                     }
-                } catch (Throwable ignored) {
+                }
+                if (p.length() == 0) {
+                    try {
+                        p.put("sceneId", 496);
+                        p.put("deliveryId", tg[0]);
+                        if (tg[2] != null && tg[2].length() > 0) p.put("fromToken", tg[2]);
+                        if (tg[3] != null && tg[3].length() > 0) {
+                            try { p.put("groupId", Long.parseLong(tg[3])); } catch (Throwable e) { p.put("groupId", tg[3]); }
+                        }
+                    } catch (Throwable ignored) {
+                    }
                 }
                 org.json.JSONObject tr = callApi(TASK_TRIGGER_API, "1.0", p.toString(),
                         "触发任务 " + tg[1]);
@@ -1605,6 +1640,24 @@ public final class FishTaskAuto {
         }
     }
 
+    /** 从响应里取数值字段(优先顶层, 再嵌套) */
+    private static double pickNum(org.json.JSONObject j, String key) {
+        try {
+            if (j == null) return 0;
+            if (j.opt(key) != null) return Double.parseDouble(String.valueOf(j.opt(key)));
+            org.json.JSONObject d = j.optJSONObject("data");
+            if (d != null) {
+                if (d.opt(key) != null) return Double.parseDouble(String.valueOf(d.opt(key)));
+                org.json.JSONObject r = d.optJSONObject("result");
+                if (r != null && r.opt(key) != null) return Double.parseDouble(String.valueOf(r.opt(key)));
+            }
+            org.json.JSONObject r2 = j.optJSONObject("result");
+            if (r2 != null && r2.opt(key) != null) return Double.parseDouble(String.valueOf(r2.opt(key)));
+        } catch (Throwable ignored) {
+        }
+        return 0;
+    }
+
     /* ============================ 请求与文件通道 ============================ */
 
     /** direct 发请求 + 轮询响应分文件。返回解析后的 JSON 或 null */
@@ -1755,6 +1808,22 @@ public final class FishTaskAuto {
         // 收尾补掷：主流程前段的掷骰覆盖不到浏览/游戏任务执行期间新入账的步数
         //（10-17 实测：开头掷到 remain=0，跑完任务后步数池又剩 13），收口处再掷一次
         doMapRoll();
+        // v1.3.8 结束前再查一次币余额 -> 今日获得 = 差值
+        try {
+            org.json.JSONObject cb = callApi(COIN_BALANCE_API, "1.0", "{}", "币余额(结束)");
+            if (cb != null) {
+                double v = pickNum(cb, "idleCoinAmount");
+                if (v > 0 && coinBefore > 0) {
+                    double delta = v - coinBefore;
+                    report.append("[今日币变化] ").append(delta >= 0 ? "+" : "")
+                          .append((long) delta).append("  (").append((long) coinBefore)
+                          .append(" -> ").append((long) v).append(")\n");
+                } else if (v > 0) {
+                    report.append("[当前币余额] ").append((long) v).append('\n');
+                }
+            }
+        } catch (Throwable ignored) {
+        }
         report.append("耗时 ").append((System.currentTimeMillis() - t0) / 1000).append("s\n");
         String out = report.toString();
         writeFile(cacheDir + "/rh_tasks_result.txt", out);

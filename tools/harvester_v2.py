@@ -118,6 +118,15 @@ def items_of(body):
     return rows
 
 
+def ensure_user_dirs():
+    """确保每个用户(含分身)都有 caiyu.app/files 且有档案 —— 分身商品显示的根治点"""
+    users = sh('ls /data/user 2>/dev/null').split()
+    for u in users:
+        d = '/data/user/%s/caiyu.app/files' % u
+        sh('mkdir -p %s 2>/dev/null' % d)
+    return users
+
+
 def install(lab, code, h, rows, api):
     # v1.3.7 空结果不覆盖已有档案(曾把 MALL 的 31 件覆盖成 0 件)
     if not rows:
@@ -212,7 +221,8 @@ def cycle():
             rows = items_of(body)
             if not rows:
                 continue
-            for lab, code, h, fn in SHOPS:
+            ensure_user_dirs()
+    for lab, code, h, fn in SHOPS:
                 if fn(api.lower()):
                     pool.setdefault((lab, code, h), {})
                     for r in rows:

@@ -369,6 +369,29 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        // 长按「购物券」-> 每日代币/积分统计
+        try {
+            findViewById(R.id.btnRefresh).setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View v) {
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            final String st = socketCmd("TOKEN_STAT");
+                            runUi(new Runnable() {
+                                @Override public void run() {
+                                    showTextDialog(MainActivity.this, "每日代币/积分统计",
+                                            st == null || st.length() == 0
+                                                    ? "统计失败（引擎进程未运行？）" : st);
+                                }
+                            });
+                        }
+                    }, "rh-token-stat-ui").start();
+                    return true;
+                }
+            });
+        } catch (Throwable ignored) {
+        }
         findViewById(R.id.btnFish).setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {

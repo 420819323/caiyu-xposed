@@ -943,7 +943,14 @@ public final class FishMtopHook {
                                     } else if (req != null && req.trim().equals("REPORT")) {
                                         body = readCacheFile("rh_tasks_result.txt");
                                         if (body == null) body = "";
-                                    } else if (req != null && req.startsWith("PLAN_LIST")) {
+                                    } else if (req != null && req.startsWith("TOKEN_STAT")) {
+            // v1.3.7 每日代币/积分统计(从任务报告汇总)
+            try {
+                body = RhTokenStat.build(appCtx);
+            } catch (Throwable t) {
+                body = "TOKEN_STAT fail: " + t;
+            }
+        } else if (req != null && req.startsWith("PLAN_LIST")) {
             // v1.3.7 任务计划表清单
             body = RhTaskPlan.list();
         } else if (req != null && req.startsWith("PLAN_RUN ")) {
@@ -961,12 +968,24 @@ public final class FishMtopHook {
             // v1.3.7 各商店商品数统计(来自公共目录档案)
             try {
                 StringBuilder sb = new StringBuilder();
-                java.io.File dl = new java.io.File(
-                        android.os.Environment.getExternalStorageDirectory(), "Download");
+                // v1.3.7 公共目录(/sdcard/Download)别的 App 读不到(EACCES), 改读引擎自己的 cache
+                java.io.File[] dirs = new java.io.File[]{
+                        appCtx.getExternalCacheDir(),
+                        appCtx.getFilesDir(),
+                        appCtx.getExternalFilesDir(null)};
                 String[] codes = {"XIANYU_MEDAL", "BEAN", "PACKAGE_STAR", "MALL", "SECKILL",
                         "XIANYU_BEAN", "FISH_POND_ANT_ENERGY"};
                 for (String c : codes) {
-                    java.io.File f = new java.io.File(dl, "caiyu_shelf_" + c + ".json");
+                    java.io.File f = null;
+                    for (java.io.File d : dirs) {
+                        if (d == null) continue;
+                        java.io.File t = new java.io.File(d, "caiyu_shelf_" + c + ".json");
+                        if (t.exists() && t.length() > 100) {
+                            f = t;
+                            break;
+                        }
+                    }
+                    if (f == null) continue;
                     int n = 0;
                     if (f.exists() && f.length() > 100) {
                         byte[] b = new byte[(int) f.length()];
