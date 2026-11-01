@@ -25,11 +25,12 @@ public final class RhAutoFlow {
 
     /** 待办/任务列表候选（用于取 taskKey） */
     private static final String[] TASK_LIST_APIS = {
+            // v1.3.7 实测可用: 任务列表返回 taskList[].taskId (即 taskKey)
+            "mtop.cnactivitycenter.common.task.querytasklist.cn",
+            "mtop.cnactivitycenter.common.task.querytaskandprogress.cn",
             "mtop.cainiao.guoguo.user.todo.task.expose.cn",
-            "mtop.cnactivitycenter.common.task.get",
             "mtop.cainiao.guoguo.user.todo.task.list.cn",
             "mtop.cainiao.guoguo.user.todo.query.cn",
-            "mtop.cainiao.guoguouser.br.cache.page.query.cn",
             "mtop.cainiao.app.e2e.engine.page.fetch",
     };
 
@@ -86,6 +87,67 @@ public final class RhAutoFlow {
         return sb.toString();
     }
 
+    /** 从任务列表响应里取 taskId -> rewardCode 映射(用于领奖) */
+    public static java.util.Map<String, String> taskRewards() {
+        java.util.Map<String, String> m = new java.util.HashMap<>();
+        try {
+            String body = ApiDirect.sendWait(FishMtopHook.appCtx.getClassLoader(),
+                    "mtop.cnactivitycenter.common.task.querytasklist.cn", "1.0", "{}", 12000L);
+            if (body == null) return m;
+            Object root = new org.json.JSONObject(body);
+            java.util.ArrayDeque<Object> st = new java.util.ArrayDeque<>();
+            st.push(root);
+            int guard = 0;
+            while (!st.isEmpty() && guard++ < 20000) {
+                Object o = st.poll();
+                if (o instanceof org.json.JSONObject) {
+                    org.json.JSONObject jo = (org.json.JSONObject) o;
+                    Object tid = jo.opt("taskId");
+                    if (tid == null) tid = jo.opt("taskKey");
+                    if (tid != null) {
+                        String t = String.valueOf(tid);
+                        String rc = null;
+                        Object bt = jo.opt("bonusTicket");
+                        if (bt instanceof org.json.JSONObject) {
+                            Object bl = ((org.json.JSONObject) bt).opt("bonusSendLadderRuleList");
+                            if (bl instanceof org.json.JSONArray) {
+                                org.json.JSONArray arr = (org.json.JSONArray) bl;
+                                for (int i = 0; i < arr.length() && rc == null; i++) {
+                                    org.json.JSONObject o2 = arr.optJSONObject(i);
+                                    if (o2 == null) continue;
+                                    Object bi = o2.opt("bonusInfoList");
+                                    if (bi instanceof org.json.JSONArray) {
+                                        org.json.JSONArray a2 = (org.json.JSONArray) bi;
+                                        for (int k = 0; k < a2.length() && rc == null; k++) {
+                                            org.json.JSONObject o3 = a2.optJSONObject(k);
+                                            if (o3 != null && o3.optString("rewardCode", "").length() > 2) {
+                                                rc = o3.optString("rewardCode");
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (rc == null) rc = jo.optString("rewardCode", "");
+                        if (rc != null && rc.length() > 2) m.put(t, rc);
+                    }
+                    for (java.util.Iterator<String> it = jo.keys(); it.hasNext(); ) {
+                        Object v = jo.opt(it.next());
+                        if (v instanceof org.json.JSONObject || v instanceof org.json.JSONArray) st.push(v);
+                    }
+                } else if (o instanceof org.json.JSONArray) {
+                    org.json.JSONArray ja = (org.json.JSONArray) o;
+                    for (int i = 0; i < ja.length(); i++) {
+                        Object v = ja.opt(i);
+                        if (v instanceof org.json.JSONObject || v instanceof org.json.JSONArray) st.push(v);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return m;
+    }
+
     /** 从响应里递归提取 taskKey 候选 */
     private static List<String> extractKeys(String body) {
         List<String> out = new ArrayList<>();
@@ -102,7 +164,7 @@ public final class RhAutoFlow {
                         String k = it.next();
                         Object v = jo.opt(k);
                         if ((k.equals("taskKey") || k.equals("taskId") || k.equals("taskCode")
-                                || k.equals("key") || k.equals("todoKey"))
+                                || k.equals("key") || k.equals("todoKey") || k.equals("instanceId"))
                                 && v != null) {
                             String s = String.valueOf(v);
                             if (s.length() > 1 && s.length() < 120 && !out.contains(s)) out.add(s);

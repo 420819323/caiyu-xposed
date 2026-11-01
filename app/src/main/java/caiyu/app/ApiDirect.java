@@ -529,6 +529,15 @@ public final class ApiDirect {
             long deadline = System.currentTimeMillis() + timeoutMs;
             // 关键: 先取"发送前"的指纹, 之后只在指纹变化时才算新响应
             long fp0 = f.exists() ? (f.length() * 31 + f.lastModified()) : -1L;
+            // v1.3.7 不再删除旧响应(App 自己落的是唯一数据源), 改用备份, 直调失败时恢复
+            java.io.File bak = null;
+            try {
+                if (f.exists() && f.length() > 0) {
+                    bak = new java.io.File(f.getParentFile(), f.getName() + ".bak");
+                    f.renameTo(bak);
+                }
+            } catch (Throwable ignored) {
+            }
             while (System.currentTimeMillis() < deadline) {
                 Thread.sleep(300);
                 if (!f.exists()) continue;
@@ -540,6 +549,13 @@ public final class ApiDirect {
                 in.close();
                 String s = new String(b, "UTF-8");
                 if (s != null && s.length() > 8) return s;
+            }
+            // v1.3.7 无新响应 -> 恢复备份(别把 App 落的原始响应弄丢)
+            try {
+                if (bak != null && bak.exists() && (!f.exists() || f.length() < 4)) {
+                    bak.renameTo(f);
+                }
+            } catch (Throwable ignored) {
             }
             return null;
         } catch (Throwable t) {

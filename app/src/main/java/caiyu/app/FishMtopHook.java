@@ -1033,7 +1033,15 @@ public final class FishMtopHook {
                                             try {
                                                 java.io.File f0 = cacheFile("rh_resp_" + cApi + ".json");
             if (!f0.exists()) f0 = cacheFile("rh_resp_" + cApi.substring(cApi.lastIndexOf('.') + 1) + ".json");
-                                                if (f0 != null && f0.exists()) f0.delete();
+                                                // v1.3.7 不删除 App 落的响应(唯一数据源), 改名备份
+                                                if (f0 != null && f0.exists() && f0.length() > 0) {
+                                                    try {
+                                                        java.io.File bk = new java.io.File(f0.getParentFile(),
+                                                                f0.getName() + ".bak");
+                                                        f0.renameTo(bk);
+                                                    } catch (Throwable ignored) {
+                                                    }
+                                                }
                                             } catch (Throwable ignored) {
                                             }
                                             boolean ok = ApiDirect.send(appCtx.getClassLoader(), cApi, cVer, cData);

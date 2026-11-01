@@ -119,6 +119,9 @@ def items_of(body):
 
 
 def install(lab, code, h, rows, api):
+    # v1.3.7 空结果不覆盖已有档案(曾把 MALL 的 31 件覆盖成 0 件)
+    if not rows:
+        return
     arch = json.dumps({'api': api, 'ret': ['SUCCESS::调用成功'],
                        'data': {'currentPage': '1', 'data': rows}}, ensure_ascii=False, separators=(',', ':'))
     ui = json.dumps({'api': api, 'source': 'capture', 'ret': 'SUCCESS::调用成功',
