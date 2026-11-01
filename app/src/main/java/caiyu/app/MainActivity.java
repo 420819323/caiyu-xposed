@@ -346,7 +346,6 @@ public class MainActivity extends Activity {
 
         // ===== v1.3.9 新拟物(soft UI)交互 =====
         applyNeumorphism();
-        applyNeumorphicWallpaper();
 
         // ===== v1.3.7 长按入口: 接口能力表 / 任务计划表 =====
         findViewById(R.id.rowPondTask).setOnLongClickListener(new View.OnLongClickListener() {
@@ -997,22 +996,6 @@ public class MainActivity extends Activity {
     /* ==================== v1.3.9 新拟物交互 + 代币数据表 ==================== */
 
 
-    /** v1.3.9 主背景: 模糊透出桌面壁纸(暖米白叠加, 保留新拟物质感) */
-    private void applyNeumorphicWallpaper() {
-        try {
-            android.view.View w = findViewById(R.id.neuWallpaper);
-            if (w == null) return;
-            android.graphics.drawable.Drawable dw = android.app.WallpaperManager.getInstance(this).getDrawable();
-            if (dw != null) w.setBackground(dw);
-            if (android.os.Build.VERSION.SDK_INT >= 31) {
-                try {
-                    w.setRenderEffect(android.graphics.RenderEffect.createBlurEffect(48f, 48f, android.graphics.Shader.TileMode.CLAMP));
-                } catch (Throwable ignored) {
-                }
-            }
-        } catch (Throwable ignored) {
-        }
-    }
 
     private void applyNeumorphism() {
         try {
