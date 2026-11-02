@@ -499,14 +499,11 @@ public final class RhUiMatrix {
         card.setLayoutParams(lp);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(act, 12), dp(act, 12), dp(act, 12), dp(act, 12));
-        glassify(act, card, 18, 8);
-        try {
-            android.graphics.drawable.GradientDrawable g2 = new android.graphics.drawable.GradientDrawable();
-            g2.setColor(0xFFF2E8E0);
-            g2.setCornerRadius(dp(act, 16));
-            card.setBackground(g2);
-        } catch (Throwable ignored) {
-        }
+        // v1.3.11 主题统一背板: 与磁贴同款 neuCard(纯色暖米白+OutlineProvider圆角)
+        //   glassify 深色玻璃 + GradientDrawable 在本机不生效(实测), 导致补给区磁贴是黑背板
+        neuCard(card, act, 16);
+        try { card.setElevation(3f * act.getResources().getDisplayMetrics().density); }
+        catch (Throwable ignored) { }
 
         // —— 头部（图标 + 文案 + 开关 + 展开箭头）——
         final LinearLayout head = new LinearLayout(act);
