@@ -178,6 +178,18 @@ public final class FishMtopHook {
                         RhApiLearner.note(appCtx, String.valueOf(param.args[0]), null);
                     } catch (Throwable ignored) {
                     }
+                    // v1.3.9 学习【协议栈 api 名】: 直调要用 apiNameAndVersion(协议栈名),
+                    //   传 mtop 名会 FAIL_SYS_API_NOT_FOUNDED(实测 api 字段为空)
+                    try {
+                        Object proto = Reflect.callMethod(param.thisObject, "getApiName");
+                        if (proto != null) {
+                            String ps = String.valueOf(proto);
+                            if (ps.length() > 2 && !ps.startsWith("mtop.")) {
+                                RhApiLearner.noteProto(appCtx, String.valueOf(param.args[0]), ps);
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                    }
                     // v1.3.7 记录最近一次原生请求时间(供风控自愈判定"长时间无请求")
                     try { RhGuardService.noteMtopRequest(); } catch (Throwable ignored) { }
                 }
@@ -1179,6 +1191,9 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "ERR " + t;
                                         }
+                                    } else if (req != null && req.startsWith("LIST_REFRESH")) {
+                                        // v1.3.9 立即刷新全部商店列表(引擎侧异步执行)
+                                        body = RhListCache.refreshAllNow();
                                     } else if (req != null && req.startsWith("LIST_CACHE ")) {
                                         // v1.3.3 秒回商店列表缓存（RhListCache 常驻刷新）；未命中回空 JSON
                                         String lbl = req.substring(11).trim();

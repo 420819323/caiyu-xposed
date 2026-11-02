@@ -25,6 +25,52 @@ public final class ApiDirect {
 
     /** 尝试直调；成功返回 true（响应由全局监听落盘），失败返回 false（调用方回落借壳） */
     public static boolean send(ClassLoader hostCl, String api, String version, String jsonParams) {
+        // v1.3.9 若传入的是 mtop 名(如 mtop.taobao.idle.medal.goods.list),
+        //   换成学习到的【协议栈 api 名】, 否则 apiNameAndVersion 找不到 -> FAIL_SYS_API_NOT_FOUNDED
+        try {
+            String proto = RhApiLearner.protoOf(FishMtopHook.appCtx, api);
+            if (proto != null && proto.length() > 1 && !proto.equals(api)) {
+                log("[direct] proto api: " + api + " -> " + proto);
+                api = proto;
+            }
+        } catch (Throwable ignored) {
+        }
+        // v1.3.9 参数优先用【协议账本模板 RhProtoBook】(现成机制, 记录过真实请求的 api/version/data)
+        //   手拼 data 缺场次/session/位置参数 -> 必然空货架或 FAIL_SYS_API_NOT_FOUNDED
+        try {
+            boolean empty = (jsonParams == null || jsonParams.length() < 4
+                    || jsonParams.equals("{}") || jsonParams.equals("{\"data\":{}}"));
+            if (empty) {
+                org.json.JSONObject tpl = RhProtoBook.templateByApiAny(api);
+                if (tpl != null) {
+                    String d = tpl.optString("data", null);
+                    if (d != null && d.length() > 4) {
+                        jsonParams = RhProtoBook.replayData(d, null);
+                        if (version == null || "1.0".equals(version)) {
+                            String v = tpl.optString("version", null);
+                            if (v != null && v.length() > 1) version = v;
+                        }
+                        log("[direct] use proto-book template: " + api
+                                + " data=" + jsonParams.substring(0, Math.min(90, jsonParams.length())));
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        // v1.3.9 兜底: 用接口自学习器记下的真实请求参数
+        try {
+            String learned = RhApiLearner.lastData(FishMtopHook.appCtx, api);
+            if (learned != null && learned.length() > 4) {
+                String lp = learned.toLowerCase();
+                boolean learnedEmpty = lp.contains("\"data\":{}") || lp.equals("{}");
+                if (learnedEmpty && (jsonParams == null || jsonParams.length() < 4
+                        || jsonParams.equals("{}"))) {
+                    jsonParams = learned;
+                    log("[direct] use learned data: " + learned.substring(0, Math.min(90, learned.length())));
+                }
+            }
+        } catch (Throwable ignored) {
+        }
         return sendInternal(hostCl, api, version, jsonParams) != null;
     }
 

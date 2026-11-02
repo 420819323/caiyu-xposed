@@ -17,6 +17,28 @@ public final class RhListCache {
 
     private RhListCache() {}
 
+    /** v1.3.9 立即刷新全部商店列表(供 socket 指令 LIST_REFRESH 触发) */
+    public static String refreshAllNow() {
+        try {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        String[] labels = {"勋章商店", "包裹星球兑换", "金豆兑换", "每日一分兑",
+                                "鱼塘礼品店", "裹酱商城", "菜鸟秒杀"};
+                        for (String lb : labels) {
+                            try { refreshOne(lb); } catch (Throwable ignored) { }
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }, "rh-list-refresh").start();
+            return "REFRESHING";
+        } catch (Throwable t) {
+            return "ERR " + t;
+        }
+    }
+
     /** label -> 列表 JSON（最近一次成功拉取） */
     private static final ConcurrentHashMap<String, String> CACHE = new ConcurrentHashMap<>();
     /** 防风控冷静期：检测到验证(滑块)响应后，暂停列表刷新，避免持续请求加重风控 */
@@ -40,14 +62,121 @@ public final class RhListCache {
     }
     private static volatile boolean running = false;
 
+
+    /**
+     * v1.3.9 扫【引擎自己 cache】里已捕获的响应文件, 取含该货架关键字且带 items 的那份
+     *   解决: 兜底档案在 /Download(660 root) 引擎读不到; 但引擎 cache 里的响应自己读得到
+     *   关键字映射: 勋章→medal.shop/mall/store, 包裹星球→packagestar, 金豆→bean/dailyredpacket,
+     *             一分兑→XIANYU_BEAN, 礼品店→fishpond/antenergy
+     */
+    private static String scanCacheResponses(Context ctx, String label) {
+        try {
+            if (ctx == null) return null;
+            // v1.3.9 引擎写的响应在【外部 cache】(/storage/emulated/0/Android/data/<pkg>/cache)
+            java.io.File dir = ctx.getExternalCacheDir();
+            if (dir == null || !dir.exists()) dir = ctx.getCacheDir();
+            if (dir == null) return null;
+            String[] keys = keysFor(label);
+            java.io.File[] fs = dir.listFiles();
+            if (fs == null) return null;
+            java.util.Arrays.sort(fs);   // 旧文件在前, 新的覆盖
+            String best = null;
+            long bestAt = 0;
+            for (java.io.File f : fs) {
+                String nm = f.getName();
+                boolean isSnapshot = nm.startsWith("rh_shelf_snapshot");
+                if (!isSnapshot && !(nm.startsWith("rh_resp_") && nm.endsWith(".json"))) continue;
+                if (!isSnapshot) {
+                    // 响应文件必须命中该商店的关键字
+                    boolean hit = false;
+                    for (String k : keys) {
+                        if (nm.toLowerCase().contains(k.toLowerCase())) { hit = true; break; }
+                    }
+                    if (!hit) continue;
+                }
+                if (f.length() < 200) continue;
+                String body = readAll(f);
+                if (body == null || body.length() < 100) continue;
+                if (body.contains("FAIL_SYS_API_NOT_FOUNDED") || body.contains("\"api\":\"\"")) continue;
+                // 解析出 items
+                org.json.JSONArray arr = extractItems(body);
+                if (arr == null || arr.length() == 0) continue;
+                long at = f.lastModified();
+                if (at >= bestAt) {
+                    bestAt = at;
+                    best = body;
+                }
+            }
+            if (best != null) {
+                XposedLog("[list-cache] cache-resp hit for " + label + " at " + bestAt);
+            }
+            return best;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 标签 -> 响应文件名关键字 */
+    private static String[] keysFor(String label) {
+        if (label == null) return new String[0];
+        if (label.contains("勋章")) return new String[]{"medal.shop", "medal.mall", "medal.store", "medal.goods"};
+        if (label.contains("包裹星球")) return new String[]{"packagestar", "package.star", "packageservice"};
+        if (label.contains("金豆")) return new String[]{"dailyredpacket", "bean", "pointbank"};
+        if (label.contains("一分兑")) return new String[]{"pointbank.shoppingmall", "shoppingmall", "xianyu.bean"};
+        if (label.contains("礼品店")) return new String[]{"fishpond", "antenergy", "fish_pond"};
+        if (label.contains("裹酱")) return new String[]{"guajiang", "mall", "shop.goods"};
+        if (label.contains("秒杀")) return new String[]{"seckill", "goods.list"};
+        return new String[0];
+    }
+
+    /** 从 mtop 原始响应里抽出商品数组 */
+    private static org.json.JSONArray extractItems(String body) {
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(body);
+            org.json.JSONArray a = o.optJSONArray("items");
+            if (a != null && a.length() > 0) return a;
+            org.json.JSONObject d = o.optJSONObject("data");
+            if (d != null) {
+                org.json.JSONArray a2 = d.optJSONArray("data");
+                if (a2 != null && a2.length() > 0) return a2;
+                a2 = d.optJSONArray("items");
+                if (a2 != null && a2.length() > 0) return a2;
+                org.json.JSONObject d2 = d.optJSONObject("data");
+                if (d2 != null) {
+                    a2 = d2.optJSONArray("items");
+                    if (a2 != null && a2.length() > 0) return a2;
+                    a2 = d2.optJSONArray("list");
+                    if (a2 != null && a2.length() > 0) return a2;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static String readAll(java.io.File f) {
+        try {
+            byte[] b = new byte[(int) f.length()];
+            java.io.FileInputStream in = new java.io.FileInputStream(f);
+            int n = in.read(b);
+            in.close();
+            return n > 0 ? new String(b, 0, n, "UTF-8") : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     /** 8 个商店：label -> 拉取动作 */
     private static void refreshOne(final String label) {
         try {
-            if (inCooldown()) return;   // 风控冷静期：不发任何列表请求
             Context ctx = FishMtopHook.appCtx;
             if (ctx == null) return;
-            String json;
-            switch (label) {
+            // v1.3.9 风控冷静期只挡【发新请求】, 不挡【读已捕获的缓存/快照】
+            //   原实现开头直接 return -> 冷却期内列表永远空 -> 商店一个都不显示
+            boolean cool = inCooldown();
+            String json = null;
+            if (!cool) {
+                switch (label) {
                 // v1.3.5 实测定版：medal 路径（账本模板 + 40001 全量货架 + 空回退）是唯一稳定有货的调用链，
                 // rush/onecent/shopListNow 手拼 data 全部超时/空 → 统一切到 medal 同款调用，场次差异由 UI 层过滤
                 // v1.3.5 货架码定版（抓包实证）：rush/onecent=XIANYU_BEAN（真实抢购货架），
@@ -65,7 +194,8 @@ public final class RhListCache {
                 case "裹酱商城":     json = RhCainiao.mallList(ctx); break;
                 case "菜鸟秒杀":     json = RhCainiao.seckillList(ctx); break;
                 default: return;
-            }
+                }
+                }   // v1.3.9 冷却期只跳过直调, 下面的缓存兜底照常执行
             boolean isCainiaoLabel = label.contains("裹酱") || label.contains("秒杀");
             // v1.3.5 终极兜底（优先级递减，菜鸟标签不参与闲鱼兜底防串架）：
             //  1) 页面快照 rh_shelf_page.json（ANET 截获的页面真实货架，最权威）
@@ -80,6 +210,23 @@ public final class RhListCache {
                 } catch (Throwable t) {
                     jsonEmpty = true;
                 }
+            }
+            // v1.3.9 第一兜底: 扫引擎自己 cache 里已捕获的商品响应(不依赖外部目录权限)
+            if (json == null || jsonEmpty) {
+                try {
+                    String scanned = scanCacheResponses(FishMtopHook.appCtx, label);
+                    if (scanned != null) {
+                        org.json.JSONArray sa = extractItems(scanned);
+                        if (sa != null && sa.length() > 0) {
+                            org.json.JSONObject out = new org.json.JSONObject();
+                            out.put("api", "cache-resp");
+                            out.put("source", "engine-cache");
+                            out.put("ret", "SUCCESS::缓存响应");
+                            out.put("items", sa);
+                            json = out.toString();
+                        }
+                    }
+                } catch (Throwable ignored) { }
             }
             if ((json == null || jsonEmpty) && !isCainiaoLabel) {
                 try {

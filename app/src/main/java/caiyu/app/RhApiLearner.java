@@ -124,6 +124,47 @@ public final class RhApiLearner {
 
 
     /**
+     * 记录 mtop api 名 -> 协议栈 api 名 的映射
+     *   直调必须用协议栈名(apiNameAndVersion 的枚举值), 传 mtop 名会 FAIL_SYS_API_NOT_FOUNDED
+     */
+    public static synchronized void noteProto(Context ctx, String mtopApi, String protoApi) {
+        try {
+            if (ctx == null || mtopApi == null || protoApi == null) return;
+            File f = new File(ctx.getFilesDir(), "rh_apis_learned.json");
+            JSONObject root;
+            if (f.exists() && f.length() > 8) {
+                root = new JSONObject(read(f));
+            } else {
+                root = new JSONObject();
+            }
+            JSONObject map = root.optJSONObject("proto");
+            if (map == null) {
+                map = new JSONObject();
+                root.put("proto", map);
+            }
+            map.put(mtopApi, protoApi);
+            write(f, root.toString());
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 取某 mtop api 对应的协议栈 api 名(没有则返回 null) */
+    public static synchronized String protoOf(Context ctx, String mtopApi) {
+        try {
+            if (ctx == null || mtopApi == null) return null;
+            File f = new File(ctx.getFilesDir(), "rh_apis_learned.json");
+            if (!f.exists() || f.length() < 8) return null;
+            JSONObject root = new JSONObject(read(f));
+            JSONObject map = root.optJSONObject("proto");
+            if (map == null) return null;
+            String v = map.optString(mtopApi, null);
+            return (v != null && v.length() > 1) ? v : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
      * 取某个 api 最近一次【真实请求参数】(学习器记下的), 用来给直调补 session/cookie 等字段
      * 返回 null 表示没学到过
      */

@@ -1160,8 +1160,12 @@ public class MainActivity extends Activity {
             if (b != null) {
                 b.setOnClickListener(new View.OnClickListener() {
                     @Override public void onClick(View v) {
-                        setIndex(1);
-                        Toast.makeText(MainActivity.this, "日志页", Toast.LENGTH_SHORT).show();
+                        // v1.3.9 独立日志页(页内切页在部分机型点击不响应)
+                        try {
+                            startActivity(new Intent(MainActivity.this, LogActivity.class));
+                        } catch (Throwable t) {
+                            setIndex(1);
+                        }
                     }
                 });
             }
