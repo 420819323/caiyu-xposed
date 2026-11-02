@@ -25,6 +25,52 @@ public final class NeuTaskPanel {
 
     private NeuTaskPanel() { }
 
+
+    /** v1.3.11 代币统计网格(商店页/日志页同一数据源) */
+    private static void countsGrid(LinearLayout box, JSONObject o, float dp) {
+        try {
+            JSONObject c = o.optJSONObject("counts");
+            if (c == null) return;
+            String[][] items = {{"coin", "🪙 闲鱼币"}, {"medal", "🏅 勋章"},
+                    {"fragment", "🧩 碎片"}, {"bean", "🫘 金豆"},
+                    {"guojiang", "🥫 菜鸟裹酱"}, {"fishpond", "🎣 鱼塘进度"}};
+            TextView sec = new TextView(box.getContext());
+            sec.setText("各商店代币统计");
+            sec.setTextSize(11.5f);
+            sec.setTypeface(Typeface.DEFAULT_BOLD);
+            sec.setTextColor(0xFF57504A);
+            sec.setPadding((int) (4 * dp), (int) (12 * dp), 0, (int) (4 * dp));
+            box.addView(sec);
+            for (String[] it : items) {
+                String v = c.optString(it[0], "");
+                if (v.length() == 0 || "-1".equals(v) || "null".equals(v)) continue;
+                LinearLayout r = new LinearLayout(box.getContext());
+                r.setOrientation(LinearLayout.HORIZONTAL);
+                r.setGravity(Gravity.CENTER_VERTICAL);
+                r.setBackgroundResource(R.drawable.bg_neu_inset);
+                r.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
+                TextView nm = new TextView(box.getContext());
+                nm.setText(it[1]);
+                nm.setTextSize(11f);
+                nm.setTextColor(0xFF23201D);
+                nm.setLayoutParams(new LinearLayout.LayoutParams(0,
+                        LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+                r.addView(nm);
+                TextView vv = new TextView(box.getContext());
+                vv.setText(v);
+                vv.setTextSize(11.5f);
+                vv.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+                vv.setTextColor(0xFF2F4BD0);
+                r.addView(vv);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                lp.topMargin = (int) (5 * dp);
+                box.addView(r, lp);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** 渲染到容器 */
     public static void render(LinearLayout box, String statsJson) {
         try {
@@ -59,6 +105,7 @@ public final class NeuTaskPanel {
             head.addView(t2);
             head.addView(t3);
             box.addView(head, lp(box, 0));
+            countsGrid(box, o, dp);
 
             // ② 已完成任务 + 代币数
             if (done != null && done.length() > 0) {

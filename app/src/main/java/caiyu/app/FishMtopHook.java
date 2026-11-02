@@ -219,6 +219,8 @@ public final class FishMtopHook {
                     log("[mtop-req] data = " + d);
                     // v1.3.9 参数学习: 记下真实请求参数(用于学 session/token 字段结构)
                     try { RhApiLearner.note(appCtx, lastApiName, d); } catch (Throwable ignored) { }
+                    // v1.3.11 pointbank 货架配对: 用完整请求体提取 pointProductCode
+                    try { noteShelfCode(lastApiName, raw); } catch (Throwable ignored) { }
                 }
             });
             // v1.3.2 协议账本学习走 setter 层（SDK 无关）：菜鸟的请求不经过
@@ -1214,6 +1216,37 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "";
                                         }
+                                    } else if (req != null && req.startsWith("SHOP_COUNTS")) {
+                                        // v1.3.11 各商店代币数量汇总(商店页/日志页共用)
+                                        try {
+                                            org.json.JSONObject c = new org.json.JSONObject();
+                                            c.put("coin", String.valueOf(repNum("起始币余额") + repNum2()));
+                                            c.put("medal", callNum("RhMedal", "medalCount"));
+                                            c.put("fragment", callNum("RhParcel", "fragmentCount"));
+                                            c.put("bean", callNum("RhRedPacket", "beanCount"));
+                                            c.put("guojiang", callNum("RhCainiao", "guojiangCount"));
+                                            try {
+                                                String fp = readCacheFile("rh_resp_mtop.taobao.idle.oliver.show.json");
+                                                if (fp != null && fp.length() > 20) {
+                                                    org.json.JSONObject fo = new org.json.JSONObject(fp);
+                                                    org.json.JSONObject fd = fo.optJSONObject("data");
+                                                    org.json.JSONArray tl = fd == null ? null : fd.optJSONArray("taskList");
+                                                    if (tl != null) {
+                                                        int tt = 0, cc = 0;
+                                                        for (int i = 0; i < tl.length(); i++) {
+                                                            org.json.JSONObject it = tl.optJSONObject(i);
+                                                            if (it == null) continue;
+                                                            tt++;
+                                                            if ("COMPLETE".equals(it.optString("idleTaskStatus"))) cc++;
+                                                        }
+                                                        c.put("fishpond", cc + "/" + tt);
+                                                    }
+                                                }
+                                            } catch (Throwable ignored) { }
+                                            body = c.toString();
+                                        } catch (Throwable t) {
+                                            body = "{\"error\":\"" + t.getClass().getSimpleName() + "\"}";
+                                        }
                                     } else if (req != null && req.startsWith("POINT_BALANCE")) {
                                         // v1.3.10 抢购代币余额(按钮后显示)
                                         body = String.valueOf(RhXhyScenes.pointBalance(appCtx));
@@ -1747,6 +1780,82 @@ public final class FishMtopHook {
      *   coins     : 今日代币总量
      *   next      : 后续计划(到点时间 + 任务名)
      */
+
+    /** v1.3.11 pointbank 系商店配对: api 相同, 靠请求参数 pointProductCode 区分货架 */
+    private static final java.util.HashMap<String, String> sShelfCodeByApi =
+            new java.util.HashMap<>();
+
+    private static void noteShelfCode(String api, String data) {
+        try {
+            if (api == null || !api.contains("pointbank")) return;
+            String code = "";
+            if (data != null) {
+                org.json.JSONObject d = new org.json.JSONObject(data);
+                code = d.optString("pointProductCode", "");
+            }
+            if (code.length() > 0) sShelfCodeByApi.put(api, code);
+        } catch (Throwable ignored) {
+        }
+    }
+
+
+    /** v1.3.11 反射调引擎计数器, 解析出数字(无则 -1) */
+    private static long callNum(String cls, String method) {
+        try {
+            Class<?> c = Class.forName("caiyu." + cls);
+            Object v;
+            try {
+                v = c.getMethod(method).invoke(null);
+            } catch (NoSuchMethodException nsme) {
+                v = c.getMethod(method, Context.class).invoke(null, appCtx);
+            }
+            if (v == null) return -1;
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d+)")
+                    .matcher(String.valueOf(v));
+            return m.find() ? Long.parseLong(m.group(1)) : -1;
+        } catch (Throwable ignored) {
+            return -1;
+        }
+    }
+
+    private static long repNum(String key) {
+        String t = readCacheFile("rh_tasks_result.txt");
+        if (t == null) return 0;
+        int i = t.indexOf(key);
+        if (i < 0) return 0;
+        return digitsAt(t, i + key.length());
+    }
+
+    private static long repNum2() {
+        String t = readCacheFile("rh_tasks_result.txt");
+        if (t == null) return 0;
+        int i = t.indexOf("今日币变化");
+        if (i < 0) return 0;
+        return digitsAt(t, i + 5);
+    }
+
+    /** 从 from 起跳过非数字, 取第一段连续数字 */
+    private static long digitsAt(String s, int from) {
+        try {
+            int i = Math.max(0, Math.min(from, s.length()));
+            while (i < s.length()) {
+                char ch = s.charAt(i);
+                if (ch >= '0' && ch <= '9') break;
+                i++;
+            }
+            int j = i;
+            while (j < s.length()) {
+                char ch = s.charAt(j);
+                if (ch < '0' || ch > '9') break;
+                j++;
+            }
+            if (j <= i) return 0;
+            return Long.parseLong(s.substring(i, j));
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
     private static String buildTaskStats() {
         try {
             org.json.JSONObject out = new org.json.JSONObject();
@@ -2008,6 +2117,14 @@ public final class FishMtopHook {
         writeCacheFile("rh_resp_" + last + ".json", body);
         // v1.3.9 回退: 页面货架快照只对 pointbank.shoppingmall(原实现)
         //   泛化到所有含 items 的响应会存进表情包/分类等无关接口, 反而把商店列表弄乱
+        if (api != null && api.contains("pointbank")) {
+            // v1.3.11 按请求参数 pointProductCode 写 per-code 货架档案(根治一分兑/勋章/金豆/鱼塘串档)
+            String code = sShelfCodeByApi.get(api);
+            if (code != null && code.length() > 0 && body.contains("\"data\":[{")) {
+                writeCacheFile("rh_shelf_" + code + ".json", body);
+                logLimit("[shelf] per-code archive " + code);
+            }
+        }
         if (api != null && api.contains("point.pointbank.shoppingmall")
                 && body.contains("\"data\":[{")) {
             try {

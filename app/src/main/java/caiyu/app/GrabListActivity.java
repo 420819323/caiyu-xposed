@@ -37,6 +37,7 @@ public class GrabListActivity extends Activity {
     private String swKey;      // 磁贴开关键（sel_ 持久化 + 引擎配置路由）
     private LinearLayout listBox;
     private TextView statusTv;
+    private TextView tokenLine;
     private final List<JSONObject> itemsRef = new ArrayList<>();
 
     @Override
@@ -82,11 +83,17 @@ public class GrabListActivity extends Activity {
 
         // —— 状态行（数量/刷新中/来源）——
         statusTv = new TextView(this);
+        tokenLine = new TextView(this);
+        tokenLine.setTextSize(11.5f);
+        tokenLine.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        tokenLine.setTextColor(0xFF2F4BD0);
+        tokenLine.setVisibility(android.view.View.GONE);
         statusTv.setTextColor(textSub);
         statusTv.setTextSize(11f);
         statusTv.setPadding(dp(4), dp(6), dp(4), dp(6));
         statusTv.setText("加载中…");
         root.addView(statusTv);
+        root.addView(tokenLine);
 
         // —— 按钮行：刷新 / 立即抢购 / 预约到点抢 ——
         LinearLayout btnRow = new LinearLayout(this);
@@ -141,6 +148,58 @@ public class GrabListActivity extends Activity {
     /** v1.3.5 本地离线缓存文件（App files 目录，跨进程持久，打开秒显） */
     private java.io.File offlineFile() {
         return new java.io.File(getFilesDir(), "shelf_" + label.hashCode() + ".json");
+    }
+
+
+    /** v1.3.11 头部代币行: 按商店显示对应代币数量 */
+    private void refreshShopTokenLine() {
+        try {
+            if (tokenLine == null) return;
+            final String lab = label == null ? "" : label;
+            final String key;
+            if (lab.contains("一分兑") || lab.contains("闲鱼币")) key = "coin";
+            else if (lab.contains("鱼塘")) key = "fishpond";
+            else if (lab.contains("勋章")) key = "medal";
+            else if (lab.contains("包裹星球")) key = "fragment";
+            else if (lab.contains("金豆")) key = "bean";
+            else if (lab.contains("秒杀") || lab.contains("裹酱")) key = "guojiang";
+            else key = "";
+            if (key.length() == 0) { tokenLine.setVisibility(android.view.View.GONE); return; }
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    String r = MainActivity.socketCmd("SHOP_COUNTS");
+                    String val = "";
+                    String name = "";
+                    try {
+                        org.json.JSONObject o = new org.json.JSONObject(r == null ? "{}" : r);
+                        val = String.valueOf(o.optString(key, ""));
+                        if ("coin".equals(key)) name = "🪙 闲鱼币";
+                        else if ("medal".equals(key)) name = "🏅 勋章";
+                        else if ("fragment".equals(key)) name = "🧩 碎片";
+                        else if ("bean".equals(key)) name = "🫘 金豆";
+                        else if ("guojiang".equals(key)) name = "🥫 菜鸟裹酱";
+                        else if ("fishpond".equals(key)) name = "🎣 鱼塘任务进度";
+                    } catch (Throwable ignored) { }
+                    final String out = (val.length() == 0 || "-1".equals(val) || "null".equals(val))
+                            ? "" : (name + "  " + val);
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                if (out.length() == 0) {
+                                    tokenLine.setVisibility(android.view.View.GONE);
+                                } else {
+                                    tokenLine.setText(out);
+                                    tokenLine.setVisibility(android.view.View.VISIBLE);
+                                }
+                            } catch (Throwable ignored) { }
+                        }
+                    });
+                }
+            }, "rh-shop-token").start();
+        } catch (Throwable ignored) {
+        }
     }
 
     private String readOffline() {
@@ -255,6 +314,7 @@ public class GrabListActivity extends Activity {
             runOnUiThread(() -> {
                 if (j != null) {
                     render(parseItems(j), fromCache);
+                    refreshShopTokenLine();
                     if (emptyShelf) statusTv.setText("本场次暂无商品（10:00/20:00 场次开抢前自动上架，引擎到点自动抢）");
                 } else {
                     statusTv.setText("列表获取失败——点「刷新列表」重试");

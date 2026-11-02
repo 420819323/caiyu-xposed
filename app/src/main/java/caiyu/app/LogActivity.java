@@ -80,9 +80,18 @@ public class LogActivity extends android.app.Activity {
                     try { Thread.sleep(1200L); } catch (InterruptedException ignored) { }
                 }
                 final String report = rep;
-                final String stats = (report != null && report.trim().length() > 5)
+                String stats = (report != null && report.trim().length() > 5)
                         ? NeuTaskPanel.parseReport(report).toString()
                         : MainActivity.socketCmd("TASK_STATS");
+                // v1.3.11 各商店代币统计(与商店页同源)
+                try {
+                    String cnt = MainActivity.socketCmd("SHOP_COUNTS");
+                    org.json.JSONObject so = new org.json.JSONObject(stats == null ? "{}" : stats);
+                    org.json.JSONObject co = new org.json.JSONObject(cnt == null ? "{}" : cnt);
+                    so.put("counts", co);
+                    stats = so.toString();
+                } catch (Throwable ignored) { }
+                final String statsF = stats;
                 h.post(new Runnable() {
                     @Override public void run() {
                         try {
@@ -92,7 +101,7 @@ public class LogActivity extends android.app.Activity {
                             if (box != null) RhTokenTable.render(box, rows);
                         } catch (Throwable ignored) { }
                         try {
-                            if (statBox != null) NeuTaskPanel.render(statBox, stats);
+                            if (statBox != null) NeuTaskPanel.render(statBox, statsF);
                         } catch (Throwable ignored) { }
                     }
                 });
