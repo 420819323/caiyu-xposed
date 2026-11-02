@@ -1870,28 +1870,9 @@ public final class FishMtopHook {
                         RhXhyScenes.Scene[] scenes = RhXhyScenes.scenes();
                         for (RhXhyScenes.Scene sc : scenes) {
                             try {
-                                String r = RhXhyScenes.queryScene(ctx, sc);
-                                if (r != null && r.length() > 4) {
-                                    int items = 0;
-                                    try {
-                                        org.json.JSONObject o = new org.json.JSONObject(r);
-                                        org.json.JSONArray a = o.optJSONArray("items");
-                                        if (a == null) {
-                                            org.json.JSONObject d = o.optJSONObject("data");
-                                            if (d != null) {
-                                                a = d.optJSONArray("taskList");
-                                                if (a == null) a = d.optJSONArray("data");
-                                                if (a == null) a = d.optJSONArray("list");
-                                            }
-                                        }
-                                        if (a != null) items = a.length();
-                                    } catch (Throwable ignored) { }
-                                    boolean ok = r.contains("SUCCESS");
-                                    lines.add(sc.name + " -> " + (ok ? "SUCCESS" : "FAIL")
-                                            + " 任务数=" + items + " api=" + sc.api);
-                                } else {
-                                    lines.add(sc.name + " -> 无响应 api=" + sc.api);
-                                }
+                                // v1.3.9 真正执行场景任务(查询->触发->取奖励), 不再只查列表
+                                String rep = RhXhyScenes.runSceneTasks(ctx, sc);
+                                lines.add(rep == null ? (sc.name + " -> 无响应") : rep.trim());
                             } catch (Throwable t) {
                                 lines.add(sc.name + " -> 异常 " + t.getClass().getSimpleName());
                             }

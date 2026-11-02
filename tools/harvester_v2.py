@@ -253,6 +253,34 @@ def CAINIAO_SHELF_SYNC():
     if made:
         print('[cshelf] made %d cainiao archives' % made, flush=True)
 
+
+# v1.3.9 货架码 <- 接口名 映射(之前按固定顺序写, 导致"鱼塘礼品店"里装的是一分兑的商品)
+SHELF_CODE_BY_API = [
+    ("pointbank.shoppingmall", "XIANYU_BEAN"),
+    ("medal.shop.goods.list", "XIANYU_MEDAL"),
+    ("medal.goods.list", "XIANYU_MEDAL"),
+    ("medal.mall.list", "XIANYU_MEDAL"),
+    ("medal.store.list", "XIANYU_MEDAL"),
+    ("medal.exchange.list", "XIANYU_MEDAL"),
+    ("packagestar", "PACKAGE_STAR"),
+    ("packageservice", "PACKAGE_STAR"),
+    ("dailyredpacket", "BEAN"),
+    ("coin.exchange.list", "BEAN"),
+    ("coin.goods.exchange", "BEAN"),
+    ("coin.exchange.page", "BEAN"),
+    ("fishpond", "FISH_POND_ANT_ENERGY"),
+    ("antenergy", "FISH_POND_ANT_ENERGY"),
+    ("mall.goods.list", "MALL"),
+]
+
+
+def shelf_code_of(api):
+    low = (api or "").lower()
+    for k, v in SHELF_CODE_BY_API:
+        if k in low:
+            return v
+    return None
+
 def CAIYU_SHELF_SYNC():
     """v1.3.9 把商品档案(caiyu_shelf_*.json)搬进【菜鱼私有目录】
        公共目录 /sdcard/Download 是 660 root 组权限 -> 菜鱼 App 读不到(EACCES)

@@ -279,7 +279,7 @@ public class GrabListActivity extends Activity {
                 + "共 " + items.size() + " 件（" + src + "）");
         if (items.isEmpty()) {
             TextView empty = new TextView(this);
-            empty.setText("当前无商品（场次未开/接口待学习）——稍后点「刷新列表」重试");
+            empty.setText("当前无商品（场次未开或候选接口无响应）——稍后点「刷新列表」重试");
             empty.setTextColor(textMain);
             empty.setTextSize(12f);
             empty.setPadding(dp(4), dp(16), dp(4), dp(4));

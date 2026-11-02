@@ -1,6 +1,83 @@
 【场景任务】(小黄鱼 v1.2.7 移植)
-闲鱼币 -> SUCCESS 任务数=50 api=mtop.taobao.idle.task.queryolivertasklist
-闲鱼游戏 -> SUCCESS 任务数=0 api=mtop.taobao.idle.mini.game.task.channel.query
-现金签到 -> SUCCESS 任务数=0 api=mtop.taobao.pentaprism.scene.query
-闲鱼会员 -> SUCCESS 任务数=4 api=mtop.taobao.idle.oliver.show
-鱼塘任务 -> SUCCESS 任务数=23 api=mtop.taobao.idle.oliver.show
+[领取] 任务0 -> FAIL
+[领取] 任务1 -> FAIL
+[领取] 任务2 -> FAIL
+[领取] 任务3 -> FAIL
+[领取] 任务4 -> FAIL
+[领取] 任务5 -> FAIL
+[领取] 任务6 -> FAIL
+[领取] 任务7 -> FAIL
+[领取] 任务8 -> FAIL
+[领取] 任务9 -> FAIL
+[领取] 任务10 -> FAIL
+[领取] 任务11 -> FAIL
+[领取] 任务12 -> FAIL
+[领取] 任务13 -> FAIL
+[领取] 任务14 -> FAIL
+[领取] 任务15 -> FAIL
+[领取] 任务16 -> FAIL
+[领取] 任务17 -> FAIL
+[领取] 任务18 -> FAIL
+[领取] 任务19 -> FAIL
+[领取] 任务20 -> FAIL
+[领取] 任务21 -> FAIL
+[领取] 任务22 -> FAIL
+[领取] 任务23 -> FAIL
+[领取] 任务24 -> FAIL
+[领取] 任务25 -> FAIL
+[领取] 任务26 -> FAIL
+[领取] 任务27 -> FAIL
+[领取] 任务28 -> FAIL
+[领取] 任务29 -> FAIL
+[领取] 任务30 -> FAIL
+[领取] 任务31 -> FAIL
+[领取] 任务32 -> FAIL
+[领取] 任务33 -> FAIL
+[领取] 任务34 -> FAIL
+[领取] 任务35 -> FAIL
+[领取] 任务36 -> FAIL
+[领取] 任务37 -> FAIL
+[领取] 任务38 -> FAIL
+[领取] 任务39 -> FAIL
+[领取] 任务40 -> FAIL
+[领取] 任务41 -> FAIL
+[领取] 任务42 -> FAIL
+[领取] 任务43 -> FAIL
+[领取] 任务44 -> FAIL
+[领取] 任务45 -> FAIL
+[领取] 任务46 -> FAIL
+[领取] 任务47 -> FAIL
+[领取] 任务48 -> FAIL
+[领取] 任务49 -> FAIL
+闲鱼币 -> 共50个, 领取成功0, 失败50
+闲鱼游戏 -> 共0个, 领取成功0, 失败0
+现金签到 -> 共0个, 领取成功0, 失败0
+[领取] 任务0 -> FAIL
+[领取] 任务1 -> FAIL
+[领取] 任务2 -> FAIL
+[领取] 任务3 -> FAIL
+闲鱼会员 -> 共4个, 领取成功0, 失败4
+[领取] 任务0 -> FAIL
+[领取] 任务1 -> FAIL
+[领取] 任务2 -> FAIL
+[领取] 任务3 -> FAIL
+[领取] 任务4 -> FAIL
+[领取] 任务5 -> FAIL
+[领取] 任务6 -> FAIL
+[领取] 任务7 -> FAIL
+[领取] 任务8 -> FAIL
+[领取] 任务9 -> FAIL
+[领取] 任务10 -> FAIL
+[领取] 任务11 -> FAIL
+[领取] 任务12 -> FAIL
+[领取] 任务13 -> FAIL
+[领取] 任务14 -> FAIL
+[领取] 任务15 -> FAIL
+[领取] 任务16 -> FAIL
+[领取] 任务17 -> FAIL
+[领取] 任务18 -> FAIL
+[领取] 任务19 -> FAIL
+[领取] 任务20 -> FAIL
+[领取] 任务21 -> FAIL
+[领取] 任务22 -> FAIL
+鱼塘任务 -> 共23个, 领取成功0, 失败23

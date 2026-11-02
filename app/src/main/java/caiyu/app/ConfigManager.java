@@ -67,6 +67,8 @@ public class ConfigManager {
 
     public boolean enabled = true;
     /** v1.3.9 移植功能开关(默认关, 稳定优先) */
+    /** v1.3.9 字体配色: 0=高对比深色(默认) 1=自动七彩 */
+    public int fontColorMode = 0;
     public boolean portSplashAd = false;
 
     /** v1.3.9 移植功能开关(默认关, 稳定优先) */

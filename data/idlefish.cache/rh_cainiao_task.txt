@@ -1,6 +1,12 @@
-15:29:41 📋 菜鸟赚裹酱任务报告 2026-11-02 15:29:28
-15:29:41 [1] 任务完成接口: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
-15:29:41 [2] 完成任务 0 次，停止/上限 0 次
-15:29:41   #1 无响应，中止
-15:29:41 耗时 12s
+15:59:54 📋 菜鸟赚裹酱任务报告 2026-11-02 15:59:00
+15:59:54 [1] 任务完成接口: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+15:59:54 [2] 完成任务 0 次，停止/上限 6 次
+15:59:54   #1 FAIL_SYS_SESSION_EXPIRED::Session过期
+15:59:54   #2 FAIL_SYS_SESSION_EXPIRED::Session过期
+15:59:54   #3 FAIL_SYS_SESSION_EXPIRED::Session过期
+15:59:54   #4 FAIL_SYS_SESSION_EXPIRED::Session过期
+15:59:54   #5 FAIL_SYS_SESSION_EXPIRED::Session过期
+15:59:54   #6 FAIL_SYS_SESSION_EXPIRED::Session过期
+15:59:54   #7 无响应，中止
+15:59:54 耗时 53s
 

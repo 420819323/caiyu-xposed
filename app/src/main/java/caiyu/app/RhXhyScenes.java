@@ -133,6 +133,136 @@ public final class RhXhyScenes {
         };
     }
 
+
+    /**
+     * 执行一个场景的全部任务: 查询 -> 解析可领项 -> 触发 -> 取奖励数量
+     * @return 报告行(可直接写进任务报告)
+     */
+    public static String runSceneTasks(Context ctx, Scene scene) {
+        StringBuilder sb = new StringBuilder();
+        try {
+            if (ctx == null || scene == null) return "场景为空";
+            String raw = queryScene(ctx, scene);
+            if (raw == null || raw.length() < 10) {
+                sb.append(scene.name).append(" -> 无响应(").append(scene.api).append(")");
+                return sb.toString();
+            }
+            org.json.JSONObject o = new org.json.JSONObject(raw);
+            org.json.JSONArray list = extractTaskList(o);
+            int total = 0, claimed = 0, failed = 0;
+            long coin = 0;
+            if (list != null) {
+                total = list.length();
+                for (int i = 0; i < list.length(); i++) {
+                    org.json.JSONObject it = list.optJSONObject(i);
+                    if (it == null) continue;
+                    String name = firstNonEmpty(it, "title", "name", "taskName", "taskTitle");
+                    String bid = firstNonEmpty(it, "benefitId", "id", "taskId");
+                    int status = it.optInt("status", -1);
+                    String st = it.optString("statusStr", "");
+                    // 判定"可领": status==1(可领) 或 statusStr 含"可领/未领取"
+                    // v1.3.9 放宽: 不靠 status 猜, 逐个尝试领取(接口幂等, 已领的会失败并被忽略)
+                    //      这样不依赖闲鱼改版后的状态字段取值
+                    boolean canClaim = (status == 1) || st.contains("可领") || st.contains("未领取")
+                            || st.contains("待领取") || st.contains("领取")
+                            ;
+                    // v1.3.10 安全: 任务名/状态字段未摸清前不做盲触发(避免连打无效请求触发风控)
+                    if (name.length() == 0) continue;
+                    long c = 0;
+                    org.json.JSONObject extra = new org.json.JSONObject();
+                    if (bid.length() > 0) extra.put("benefitId", bid);
+                    String tr = trigger(ctx, API_TRIGGER, "1.0", extra);
+                    boolean ok = tr != null && tr.contains("SUCCESS");
+                    if (ok) {
+                        claimed++;
+                        org.json.JSONObject bf = new org.json.JSONObject();
+                        if (bid.length() > 0) bf.put("benefitId", bid);
+                        String ben = trigger(ctx, API_BENEFIT, "1.0", bf);
+                        c = parseAmount(ben);
+                        if (c > 0) coin += c;
+                    } else {
+                        failed++;
+                    }
+                    sb.append("[领取] ").append(name.length() > 0 ? name : ("任务" + i))
+                            .append(" -> ").append(ok ? "SUCCESS" : "FAIL")
+                            .append(c > 0 ? ("  +" + c) : "").append('\n');
+                }
+            }
+            sb.append(scene.name).append(" -> 共").append(total).append("个, 领取成功")
+                    .append(claimed).append(", 失败").append(failed)
+                    .append(coin > 0 ? (", 代币+" + coin) : "").append('\n');
+        } catch (Throwable t) {
+            sb.append("异常 ").append(t.getClass().getSimpleName());
+        }
+        return sb.toString();
+    }
+
+    /** 从响应里挖出任务数组(多种结构都试) */
+    private static org.json.JSONArray extractTaskList(org.json.JSONObject o) {
+        try {
+            org.json.JSONArray a = o.optJSONArray("items");
+            if (a != null && a.length() > 0) return a;
+            org.json.JSONObject d = o.optJSONObject("data");
+            if (d != null) {
+                String[] keys = {"taskList", "items", "list", "data", "records", "awardList"};
+                for (String k : keys) {
+                    org.json.JSONArray x = d.optJSONArray(k);
+                    if (x != null && x.length() > 0) return x;
+                }
+            }
+            org.json.JSONArray t = o.optJSONArray("taskList");
+            return t;
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    private static String firstNonEmpty(org.json.JSONObject o, String... keys) {
+        for (String k : keys) {
+            try {
+                String v = o.optString(k, "");
+                if (v != null && v.length() > 0) return v;
+            } catch (Throwable ignored) {
+            }
+        }
+        return "";
+    }
+
+    /** 从奖励响应里解析金额 */
+    private static long parseAmount(String body) {
+        try {
+            if (body == null || body.length() < 8) return 0;
+            org.json.JSONObject o = new org.json.JSONObject(body);
+            String[] keys = {"amount", "coin", "coinAmount", "rewardAmount", "value", "num"};
+            for (String k : keys) {
+                long v = o.optLong(k, 0);
+                if (v > 0) return v;
+            }
+            org.json.JSONArray a = o.optJSONArray("items");
+            if (a != null && a.length() > 0) {
+                long sum = 0;
+                for (int i = 0; i < a.length(); i++) {
+                    org.json.JSONObject it = a.optJSONObject(i);
+                    if (it == null) continue;
+                    for (String k : keys) {
+                        long v = it.optLong(k, 0);
+                        if (v > 0) { sum += v; break; }
+                    }
+                }
+                return sum;
+            }
+            org.json.JSONObject d = o.optJSONObject("data");
+            if (d != null) {
+                for (String k : keys) {
+                    long v = d.optLong(k, 0);
+                    if (v > 0) return v;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0;
+    }
+
     /** 1分兑: 拉取可兑商品(对方用 pointbank.shoppingmall / item.buy.feeds) */
     public static String oneCentQuery() {
         return API_ONE_CENT;

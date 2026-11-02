@@ -348,6 +348,7 @@ public class MainActivity extends Activity {
         applyNeumorphism();
         bindTokenTableButton();
         bindPortSwitches();
+        applyFontColorMode();
         bindApiTableButton();
         bindOpenLogButton();
         bindBorrowModeButton();
@@ -1295,6 +1296,28 @@ public class MainActivity extends Activity {
         return sb.toString();
     }
 
+
+    /** v1.3.9 字体配色模式: 0=高对比深色 1=自动七彩(标题/分组标题循环上色) */
+    private void applyFontColorMode() {
+        try {
+            int mode = 0;
+            try {
+                org.json.JSONObject o = currentConfig();
+                mode = o.optInt("fontColorMode", 0);
+            } catch (Throwable ignored) { }
+            if (mode != 1) return;
+            int[] palette = {0xFF2F4BD0, 0xFF0F8A5F, 0xFFB4690E, 0xFF9B2C8F, 0xFF0B7285, 0xFFC2410C, 0xFF1D4ED8};
+            // 标题与分组标题上七彩
+            View[] targets = {tvVersion, tvStatus, tvGhVal, tvCoinToday};
+            for (int i = 0; i < targets.length; i++) {
+                if (targets[i] instanceof TextView) {
+                    ((TextView) targets[i]).setTextColor(palette[i % palette.length]);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** 绑定【今日代币数据表】按钮(按需渲染, 不再进页就跑 socket) */
     private void bindTokenTableButton() {
         try {
@@ -2054,7 +2077,7 @@ public class MainActivity extends Activity {
 
     /** 拉列表 → 弹窗选择 → 回填物品输入框。v1.2.2：socket null 时实探连通性区分「闲鱼没跑」与「引擎列表超时」 */
     private void fetchListDialog(final String listCmd, final EditText et, final String itemKey, final String label) {
-        Toast.makeText(this, "拉取" + label + "…（首次需先在闲鱼打开对应页面让模块学会）", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "正在直调候选接口拉取" + label + "…", Toast.LENGTH_SHORT).show();
         new Thread(new Runnable() {
             @Override public void run() {
                 final String r = socketCmdLong(listCmd, 90000);
@@ -2064,7 +2087,7 @@ public class MainActivity extends Activity {
                             // 区分真实原因：先 PING 探引擎报告服务是否在听
                             boolean pingable = socketCmd("PING") != null;
                             Toast.makeText(MainActivity.this, pingable
-                                    ? "拉取失败：引擎在跑但列表接口超时/异常——先在闲鱼里打开对应页面让模块学会，再拉一次"
+                                    ? "拉取失败：引擎在跑但列表接口无响应——可先在闲鱼打开对应商店页让模块捕获真实参数，再拉一次"
                                     : "拉取失败：闲鱼未运行（引擎报告服务不可达）——请先打开闲鱼",
                                     Toast.LENGTH_LONG).show();
                             return;
@@ -2876,7 +2899,7 @@ public class MainActivity extends Activity {
                 if (items.isEmpty()) {
                     TextView empty = new TextView(act);
                     empty.setText(parseFail
-                            ? "列表暂未获取到（接口未解析或无响应）\n可在下方输入商品 ID 到点抢购，或稍后点列表重试"
+                            ? "列表暂未获取到（候选接口无响应）\n可在下方输入商品 ID 到点抢购，或稍后点列表重试"
                             : "当前场次暂无在售/有库存商品（开放时段会自动出列表）\n可先输入商品 ID 预约到点抢购");
                     empty.setTextSize(11);
                     empty.setTextColor(0xFF6E655E);
