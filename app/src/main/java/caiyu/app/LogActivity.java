@@ -24,6 +24,7 @@ public class LogActivity extends android.app.Activity {
 
     private TextView tvLog;
     private LinearLayout box;
+    private LinearLayout statBox;
     private final Handler h = new Handler(Looper.getMainLooper());
 
     @Override
@@ -33,6 +34,14 @@ public class LogActivity extends android.app.Activity {
             setContentView(R.layout.activity_log);
             tvLog = findViewById(R.id.logTv);
             box = findViewById(R.id.logTokenBox);
+            statBox = findViewById(R.id.neuTaskStats);
+            View rf = findViewById(R.id.logRefresh);
+            if (rf != null) rf.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    android.widget.Toast.makeText(LogActivity.this, "正在刷新…", android.widget.Toast.LENGTH_SHORT).show();
+                    reload();
+                }
+            });
             View back = findViewById(R.id.logBack);
             if (back != null) back.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { finish(); }
@@ -61,7 +70,19 @@ public class LogActivity extends android.app.Activity {
             public void run() {
                 final String txt = readLog();
                 final List<RhTokenTable.Row> rows = RhTokenTable.build(LogActivity.this);
-                final String api = RhApiLearner.dump(LogActivity.this);
+                // v1.3.9 多次重试: 引擎报告可能尚未落盘(首次进入时通常还没跑完)
+                String rep = null;
+                for (int i = 0; i < 3; i++) {
+                    try {
+                        String r = MainActivity.socketCmd("REPORT");
+                        if (r != null && r.trim().length() > 20) { rep = r; break; }
+                    } catch (Throwable ignored) { }
+                    try { Thread.sleep(1200L); } catch (InterruptedException ignored) { }
+                }
+                final String report = rep;
+                final String stats = (report != null && report.trim().length() > 5)
+                        ? NeuTaskPanel.parseReport(report).toString()
+                        : MainActivity.socketCmd("TASK_STATS");
                 h.post(new Runnable() {
                     @Override public void run() {
                         try {
@@ -69,6 +90,9 @@ public class LogActivity extends android.app.Activity {
                         } catch (Throwable ignored) { }
                         try {
                             if (box != null) RhTokenTable.render(box, rows);
+                        } catch (Throwable ignored) { }
+                        try {
+                            if (statBox != null) NeuTaskPanel.render(statBox, stats);
                         } catch (Throwable ignored) { }
                     }
                 });

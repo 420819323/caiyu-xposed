@@ -868,9 +868,34 @@ public final class RhExchange {
      * v1.3.7 缓存货架列表(蹲点预热时已抓好): 优先公共目录档案 + RhListCache 内存缓存,
      * 到点直接用, 避免"到点现拉"超时导致整场抢不到。
      */
-    public static String cachedShopList(String kind, String code) {
+    /** 读普通文本文件(无异常抛出) */
+    private static String readPlainFile(String path) {
         try {
-            // ① 公共目录档案(收割器持续写入)
+            java.io.File f = new java.io.File(path);
+            if (!f.exists() || f.length() < 100) return null;
+            byte[] b = new byte[(int) f.length()];
+            java.io.FileInputStream in = new java.io.FileInputStream(f);
+            int n = in.read(b);
+            in.close();
+            return n > 0 ? new String(b, 0, n, "UTF-8") : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    public static String cachedShopList(String kind, String code) {
+        // ① 菜鱼私有目录档案(收割器搬运, App 一定有权限) —— 公共目录 660 root 读不到
+        try {
+            String[] priv = {"/data/user/0/caiyu.app/files/caiyu_shelf_" + code + ".json",
+                    "/data/data/caiyu.app/files/caiyu_shelf_" + code + ".json"};
+            for (String pp : priv) {
+                String s = readPlainFile(pp);
+                if (s != null && s.contains("\"items\":[{")) return s;
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            // ② 公共目录档案(收割器持续写入; 部分机型 App 可读)
             java.io.File f = new java.io.File(
                     new java.io.File(android.os.Environment.getExternalStorageDirectory(), "Download"),
                     "caiyu_shelf_" + code + ".json");

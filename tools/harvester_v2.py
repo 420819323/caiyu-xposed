@@ -210,12 +210,36 @@ def sync_daily_logs():
         print('[dlog] %s <- %s (%d bytes)' % (fname, base, len(b)), flush=True)
 
 
+
+def CAIYU_SHELF_SYNC():
+    """v1.3.9 把商品档案(caiyu_shelf_*.json)搬进【菜鱼私有目录】
+       公共目录 /sdcard/Download 是 660 root 组权限 -> 菜鱼 App 读不到(EACCES)
+       -> 商品列表在 UI 里一直是空的。搬进私有目录(chown 给菜鱼 uid)后 App 就能读。"""
+    dl = '/storage/emulated/0/Download'
+    names = sh('ls %s/caiyu_shelf_*.json 2>/dev/null' % dl).split()
+    if not names:
+        return
+    uid = app_uid()
+    targets = ['/data/user/0/caiyu.app/files']
+    for u in USER_IDS:
+        targets.append('/data/user/%s/caiyu.app/files' % u)
+    for n in names:
+        base = os.path.basename(n)
+        for t in targets:
+            sh('mkdir -p %s 2>/dev/null; cp %s/%s %s/%s 2>/dev/null; chmod 666 %s/%s 2>/dev/null'
+               % (t, dl, base, t, base, t, base))
+            if uid:
+                sh('chown %s:%s %s/%s 2>/dev/null' % (uid, uid, t, base))
+    print('[shelf] synced %d archives into %d dirs' % (len(names), len(targets)), flush=True)
+
 def sync_logs():
     """菜鸟日志/任务报告搬运:
        只取【菜鸟进程】产出的文件(不掺闲鱼内容) -> 公共目录 + 菜鱼私有目录(UI 直读)"""
     names = ('rh_native_task.txt', 'rh_cainiao_find.txt', 'rh_cainiao_task.txt',
              'rh_cainiao_lottery.txt', 'rh_cainiao_seckill.txt', 'rh_native_boot.txt',
-             'rh_cn_shop_mall.txt', 'rh_cn_shop_seckill.txt')
+             'rh_cn_shop_mall.txt', 'rh_cn_shop_seckill.txt',
+             # v1.3.9 补: 菜鸟主运行日志(之前没搬 -> 日志页"菜鸟一直是空"的直接原因)
+             'rh_cap_cainiao.txt', 'rh_cainiao_run.txt', 'rh_cn_all.txt')
     parts = []
     # 菜鸟日志在 sdcard 的 Android/data 目录(所有用户共用同一路径)
     for base in (CN,):

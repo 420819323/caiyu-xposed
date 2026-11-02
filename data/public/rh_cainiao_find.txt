@@ -1,4 +1,6 @@
-📦 菜鸟找裹酱报告 2026-11-01 13:22:03
-[1] 可捡收益 0 个 (learn: mtop.com.cainiao.longquan.place.getPageResourceContent.cn)
-  暂无可捡裹酱（或接口未下发收益气泡）
-耗时 3s
+📦 找裹酱（自动链路）
+[1] mtop.cainiao.guoguo.user.todo.task.expose.cn -> 有响应但无 taskKey (?)
+[1] mtop.cainiao.guoguo.user.todo.task.list.cn -> 有响应但无 taskKey (?)
+[1] mtop.cainiao.guoguo.user.todo.query.cn -> 有响应但无 taskKey (?)
+[1] mtop.cainiao.app.e2e.engine.page.fetch -> 有响应但无 taskKey (?)
+[1] 未能取得 taskKey（服务端要求 taskKey；需 App 原生发一次待办请求让模块学到）

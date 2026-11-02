@@ -63,71 +63,8 @@ public final class RhListCache {
     private static volatile boolean running = false;
 
 
-    /**
-     * v1.3.9 扫【引擎自己 cache】里已捕获的响应文件, 取含该货架关键字且带 items 的那份
-     *   解决: 兜底档案在 /Download(660 root) 引擎读不到; 但引擎 cache 里的响应自己读得到
-     *   关键字映射: 勋章→medal.shop/mall/store, 包裹星球→packagestar, 金豆→bean/dailyredpacket,
-     *             一分兑→XIANYU_BEAN, 礼品店→fishpond/antenergy
-     */
-    private static String scanCacheResponses(Context ctx, String label) {
-        try {
-            if (ctx == null) return null;
-            // v1.3.9 引擎写的响应在【外部 cache】(/storage/emulated/0/Android/data/<pkg>/cache)
-            java.io.File dir = ctx.getExternalCacheDir();
-            if (dir == null || !dir.exists()) dir = ctx.getCacheDir();
-            if (dir == null) return null;
-            String[] keys = keysFor(label);
-            java.io.File[] fs = dir.listFiles();
-            if (fs == null) return null;
-            java.util.Arrays.sort(fs);   // 旧文件在前, 新的覆盖
-            String best = null;
-            long bestAt = 0;
-            for (java.io.File f : fs) {
-                String nm = f.getName();
-                boolean isSnapshot = nm.startsWith("rh_shelf_snapshot");
-                if (!isSnapshot && !(nm.startsWith("rh_resp_") && nm.endsWith(".json"))) continue;
-                if (!isSnapshot) {
-                    // 响应文件必须命中该商店的关键字
-                    boolean hit = false;
-                    for (String k : keys) {
-                        if (nm.toLowerCase().contains(k.toLowerCase())) { hit = true; break; }
-                    }
-                    if (!hit) continue;
-                }
-                if (f.length() < 200) continue;
-                String body = readAll(f);
-                if (body == null || body.length() < 100) continue;
-                if (body.contains("FAIL_SYS_API_NOT_FOUNDED") || body.contains("\"api\":\"\"")) continue;
-                // 解析出 items
-                org.json.JSONArray arr = extractItems(body);
-                if (arr == null || arr.length() == 0) continue;
-                long at = f.lastModified();
-                if (at >= bestAt) {
-                    bestAt = at;
-                    best = body;
-                }
-            }
-            if (best != null) {
-                XposedLog("[list-cache] cache-resp hit for " + label + " at " + bestAt);
-            }
-            return best;
-        } catch (Throwable t) {
-            return null;
-        }
-    }
 
-    /** 标签 -> 响应文件名关键字 */
-    private static String[] keysFor(String label) {
-        if (label == null) return new String[0];
-        if (label.contains("勋章")) return new String[]{"medal.shop", "medal.mall", "medal.store", "medal.goods"};
-        if (label.contains("包裹星球")) return new String[]{"packagestar", "package.star", "packageservice"};
-        if (label.contains("金豆")) return new String[]{"dailyredpacket", "bean", "pointbank"};
-        if (label.contains("一分兑")) return new String[]{"pointbank.shoppingmall", "shoppingmall", "xianyu.bean"};
-        if (label.contains("礼品店")) return new String[]{"fishpond", "antenergy", "fish_pond"};
-        if (label.contains("裹酱")) return new String[]{"guajiang", "mall", "shop.goods"};
-        if (label.contains("秒杀")) return new String[]{"seckill", "goods.list"};
-        return new String[0];
-    }
+
 
     /** 从 mtop 原始响应里抽出商品数组 */
     private static org.json.JSONArray extractItems(String body) {
@@ -210,23 +147,6 @@ public final class RhListCache {
                 } catch (Throwable t) {
                     jsonEmpty = true;
                 }
-            }
-            // v1.3.9 第一兜底: 扫引擎自己 cache 里已捕获的商品响应(不依赖外部目录权限)
-            if (json == null || jsonEmpty) {
-                try {
-                    String scanned = scanCacheResponses(FishMtopHook.appCtx, label);
-                    if (scanned != null) {
-                        org.json.JSONArray sa = extractItems(scanned);
-                        if (sa != null && sa.length() > 0) {
-                            org.json.JSONObject out = new org.json.JSONObject();
-                            out.put("api", "cache-resp");
-                            out.put("source", "engine-cache");
-                            out.put("ret", "SUCCESS::缓存响应");
-                            out.put("items", sa);
-                            json = out.toString();
-                        }
-                    }
-                } catch (Throwable ignored) { }
             }
             if ((json == null || jsonEmpty) && !isCainiaoLabel) {
                 try {

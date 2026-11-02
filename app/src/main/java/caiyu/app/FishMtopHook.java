@@ -1191,6 +1191,9 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "ERR " + t;
                                         }
+                                    } else if (req != null && req.startsWith("TASK_STATS")) {
+                                        // v1.3.9 结构化任务统计(完成数/代币数/剩余/后续计划)
+                                        body = buildTaskStats();
                                     } else if (req != null && req.startsWith("LIST_REFRESH")) {
                                         // v1.3.9 立即刷新全部商店列表(引擎侧异步执行)
                                         body = RhListCache.refreshAllNow();
@@ -1694,6 +1697,147 @@ public final class FishMtopHook {
 
     /* ---------------- 文件通道 ---------------- */
 
+
+    /**
+     * v1.3.9 结构化任务统计(供日志页展示)
+     *   done      : 已完成任务 + 每个任务获得的代币数
+     *   total     : 今日任务总数
+     *   remaining : 还能领的数量
+     *   coins     : 今日代币总量
+     *   next      : 后续计划(到点时间 + 任务名)
+     */
+    private static String buildTaskStats() {
+        try {
+            org.json.JSONObject out = new org.json.JSONObject();
+            org.json.JSONArray done = new org.json.JSONArray();
+            int total = 0, remain = 0;
+            long coins = 0;
+            String unit = "金币";
+            // ① 任务报告(外部 cache 优先; 内部 cache 兜底 —— 引擎两处都可能写)
+            String rep = readCacheFile("rh_tasks_result.txt");
+            if (rep == null || rep.length() < 10) {
+                try {
+                    if (FishMtopHook.appCtx != null) {
+                        java.io.File in = new java.io.File(
+                                FishMtopHook.appCtx.getCacheDir(), "rh_tasks_result.txt");
+                        if (in.exists() && in.length() > 10) {
+                            byte[] bb = new byte[(int) in.length()];
+                            java.io.FileInputStream fi = new java.io.FileInputStream(in);
+                            int n = fi.read(bb);
+                            fi.close();
+                            if (n > 0) rep = new String(bb, 0, n, "UTF-8");
+                        }
+                    }
+                } catch (Throwable ignored) { }
+            }
+            if (rep == null || rep.length() < 10) rep = readCacheFile("rh_tasks_result.json");
+            // ② 代币明细(每个 benefitId 的奖励)
+            java.util.HashMap<String, Long> benefit = new java.util.HashMap<>();
+            try {
+                java.io.File bf = cacheFile("rh_resp_mtop.taobao.idle.task.getolivertaskbenefit.json");
+                if (bf != null && bf.exists() && bf.length() > 20) {
+                    String bb = readCacheFile("rh_resp_mtop.taobao.idle.task.getolivertaskbenefit.json");
+                    org.json.JSONObject jo = new org.json.JSONObject(bb);
+                    org.json.JSONArray arr = jo.optJSONArray("items");
+                    if (arr == null) {
+                        org.json.JSONObject dd = jo.optJSONObject("data");
+                        if (dd != null) arr = dd.optJSONArray("data");
+                    }
+                    if (arr != null) {
+                        for (int i = 0; i < arr.length(); i++) {
+                            org.json.JSONObject it = arr.optJSONObject(i);
+                            if (it == null) continue;
+                            String bid = it.optString("benefitId", it.optString("id", ""));
+                            long v = 0;
+                            String[] vk = {"amount", "coin", "coinAmount", "rewardAmount", "value"};
+                            for (String k : vk) {
+                                if (it.has(k)) { v += it.optLong(k); }
+                            }
+                            if (bid.length() > 0 && v > 0) benefit.put(bid, v);
+                        }
+                    }
+                }
+            } catch (Throwable ignored) { }
+            // ③ 解析报告
+            if (rep != null) {
+                for (String line : rep.split("\n")) {
+                    String l = line.trim();
+                    java.util.regex.Matcher mt = java.util.regex.Pattern.compile("任务总数\\s*[:：]?\\s*(\\d+)").matcher(l);
+                    if (mt.find()) { try { total = Integer.parseInt(mt.group(1)); } catch (Throwable ignored) { } }
+                    java.util.regex.Matcher mr = java.util.regex.Pattern.compile("可领\\s*[:：]?\\s*(\\d+)").matcher(l);
+                    if (mr.find()) { try { remain = Integer.parseInt(mr.group(1)); } catch (Throwable ignored) { } }
+                    java.util.regex.Matcher mc = java.util.regex.Pattern.compile("今日币变化\\s*\\+(\\d+)").matcher(l);
+                    if (mc.find()) { try { coins = Long.parseLong(mc.group(1)); } catch (Throwable ignored) { } }
+                    // [领取] 任务名 -> SUCCESS ...
+                    java.util.regex.Matcher mg = java.util.regex.Pattern.compile("^\\[领取\\]\\s*(.+?)\\s*->\\s*SUCCESS").matcher(l);
+                    if (mg.find()) {
+                        String name = mg.group(1).trim();
+                        long c = 0;
+                        java.util.regex.Matcher mi = java.util.regex.Pattern.compile("\\((\\d+)\\)").matcher(name);
+                        if (mi.find()) {
+                            Long v = benefit.get(mi.group(1));
+                            if (v != null) c = v;
+                        }
+                        org.json.JSONObject o = new org.json.JSONObject();
+                        o.put("name", name);
+                        o.put("coin", c);
+                        done.put(o);
+                    }
+                }
+            }
+            out.put("done", done);
+            out.put("total", total);
+            out.put("remaining", remain);
+            out.put("coins", coins);
+            out.put("coinUnit", unit);
+            // ④ 后续计划(配置里的固定场次)
+            org.json.JSONArray next = new org.json.JSONArray();
+            try {
+                ConfigManager cfg = ConfigManager.load();
+                if (cfg != null) {
+                    String[][] slots = {{cfg.rushTime, "抢购·闲鱼币/一分兑"},
+                            {cfg.medalTime, "抢购·勋章"}, {cfg.parcelTime, "抢购·包裹星球"},
+                            {cfg.beanTime, "抢购·金豆"}, {cfg.oneCentTime, "抢购·一分兑"}};
+                    java.util.Calendar cal = java.util.Calendar.getInstance();
+                    for (String[] sl : slots) {
+                        if (sl[0] == null || sl[0].trim().isEmpty()) continue;
+                        String t = sl[0].trim();
+                        try {
+                            String[] hm = t.split(":");
+                            int hh = Integer.parseInt(hm[0]), mm = Integer.parseInt(hm[1]);
+                            java.util.Calendar c2 = java.util.Calendar.getInstance();
+                            c2.set(java.util.Calendar.HOUR_OF_DAY, hh);
+                            c2.set(java.util.Calendar.MINUTE, mm);
+                            c2.set(java.util.Calendar.SECOND, 0);
+                            if (c2.getTimeInMillis() <= cal.getTimeInMillis()) {
+                                c2.add(java.util.Calendar.DAY_OF_YEAR, 1);
+                            }
+                            org.json.JSONObject o = new org.json.JSONObject();
+                            o.put("time", t);
+                            o.put("name", sl[1]);
+                            o.put("at", c2.getTimeInMillis());
+                            next.put(o);
+                        } catch (Throwable ignored) { }
+                    }
+                }
+            } catch (Throwable ignored) { }
+            out.put("next", next);
+            return out.toString();
+        } catch (Throwable t) {
+            // v1.3.9 带出异常详情(便于定位, 不再静默吞掉)
+            try {
+                org.json.JSONObject e = new org.json.JSONObject();
+                e.put("error", t.getClass().getName() + ": " + t.getMessage());
+                if (t.getStackTrace().length > 0) {
+                    e.put("at", t.getStackTrace()[0].toString());
+                }
+                return e.toString();
+            } catch (Throwable ignored) {
+                return "{\"error\":\"unknown\"}";
+            }
+        }
+    }
+
     /** 任务响应落盘：rh_resp.json 总线 + rh_resp_<api尾段>.json 分文件（避免 PC 端清空竞争）
      *  内容校验：非 { [ 开头（对象 toString/空串等坏内容）一律丢弃不落盘——
      *  坏文件被 callApi 读到会 parse fail 报「无响应」，宁缺勿坏让轮询等好内容。
@@ -1714,25 +1858,58 @@ public final class FishMtopHook {
                     + " (len=" + (body == null ? -1 : body.length()) + " head=" + head + ")");
             return false;
         }
-        // v1.3.5 pointbank 货架响应保护：页面非空响应先写，引擎空响应不覆盖（避免覆盖好数据）
-        boolean isShelf = api != null && api.contains("point.pointbank.shoppingmall");
-        if (isShelf) {
-            try {
-                org.json.JSONObject jc = new org.json.JSONObject(body);
-                org.json.JSONObject dc = jc.optJSONObject("data");
-                org.json.JSONArray ic = dc == null ? null : dc.optJSONArray("data");
-                java.io.File existing = cacheFile("rh_resp_shoppingmall.json");
-                if ((ic == null || ic.length() == 0) && existing != null && existing.length() > 500) {
-                    byte[] ob = new byte[(int) existing.length()];
-                    java.io.FileInputStream oin = new java.io.FileInputStream(existing);
-                    oin.read(ob); oin.close();
-                    String os = new String(ob, "UTF-8");
-                    if (os.contains("\"data\":[{")) {
-                        logLimit("[shelf] engine empty resp, keep existing page data");
-                        return true;   // 保留页面非空数据，不覆盖
+        // v1.3.9 货架响应保护(泛化到所有商店接口):
+        //   直调失败/空响应 不得覆盖 用户真实请求拿到的成功响应
+        //   (此前只保护 pointbank.shoppingmall, 导致 medal.goods.list / medal.shop.goods.list
+        //    等被直调的 FAIL_SYS_API_NOT_FOUNDED 覆盖 -> 商店一直空)
+        {
+            String apiLower = api == null ? "" : api.toLowerCase();
+            boolean shelfLike = apiLower.contains("goods.list") || apiLower.contains("shop.goods")
+                    || apiLower.contains("shoppingmall") || apiLower.contains("medal.")
+                    || apiLower.contains("packagestar") || apiLower.contains("package.star")
+                    || apiLower.contains("dailyredpacket") || apiLower.contains("pointbank")
+                    || apiLower.contains("antenergy") || apiLower.contains("fishpond")
+                    || apiLower.contains("guajiang") || apiLower.contains("seckill")
+                    || apiLower.contains("mall.list") || apiLower.contains("store.list");
+            if (shelfLike) {
+                try {
+                    org.json.JSONObject jc = new org.json.JSONObject(body);
+                    boolean respHasItems = false;
+                    org.json.JSONObject dc = jc.optJSONObject("data");
+                    if (dc != null) {
+                        org.json.JSONArray ic = dc.optJSONArray("data");
+                        if (ic != null && ic.length() > 0) respHasItems = true;
+                        org.json.JSONArray ic2 = dc.optJSONArray("items");
+                        if (ic2 != null && ic2.length() > 0) respHasItems = true;
                     }
-                }
-            } catch (Throwable ignored) { }
+                    org.json.JSONArray top = jc.optJSONArray("items");
+                    if (top != null && top.length() > 0) respHasItems = true;
+                    // 本次响应本身是错误(FAIL_SYS_*) 或 空
+                    boolean bad = body.contains("FAIL_SYS_") || body.contains("SESSION_EXPIRED")
+                            || body.contains("\"api\":\"\"") || !respHasItems;
+                    if (bad) {
+                        java.io.File existing = cacheFile("rh_resp_" + api + ".json");
+                        if (existing == null || !existing.exists()) {
+                            existing = cacheFile("rh_resp_" + api.substring(api.lastIndexOf('.') + 1) + ".json");
+                        }
+                        if (existing != null && existing.exists() && existing.length() > 400) {
+                            byte[] ob = new byte[(int) existing.length()];
+                            java.io.FileInputStream oin = new java.io.FileInputStream(existing);
+                            int on = oin.read(ob);
+                            oin.close();
+                            if (on > 0) {
+                                String os = new String(ob, 0, on, "UTF-8");
+                                if (os.contains("\"data\":[{") || os.contains("\"items\":[{")
+                                        || os.contains("\"items\": [ {")) {
+                                    logLimit("[shelf] empty/err resp for " + api
+                                            + " -> keep existing good data");
+                                    return true;   // 保留好数据, 不覆盖
+                                }
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) { }
+            }
         }
         // v1.3.6 防风控: 命中验证类响应 → 冷静期(暂停列表刷新), 避免持续请求把滑块越打越凶
         try {
@@ -1747,8 +1924,10 @@ public final class FishMtopHook {
         // fix62: 完整 api 名做文件名(所有 .cn 接口写同一个 rh_resp_cn.json 会互相覆盖)
         String last = api == null ? "unknown" : api;
         writeCacheFile("rh_resp_" + last + ".json", body);
-        // v1.3.5 页面货架快照：pointbank 响应且 items 非空 → 存独立快照（RhListCache 读取显示）
-        if (api != null && api.contains("point.pointbank.shoppingmall") && body.contains("\"data\":[{")) {
+        // v1.3.9 回退: 页面货架快照只对 pointbank.shoppingmall(原实现)
+        //   泛化到所有含 items 的响应会存进表情包/分类等无关接口, 反而把商店列表弄乱
+        if (api != null && api.contains("point.pointbank.shoppingmall")
+                && body.contains("\"data\":[{")) {
             try {
                 org.json.JSONObject j = new org.json.JSONObject(body);
                 org.json.JSONObject d = j.optJSONObject("data");
