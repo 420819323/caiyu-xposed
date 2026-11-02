@@ -69,8 +69,10 @@ public final class RhCainiaoNative {
                             String req = br.readLine();
                             String body = "";
                             if (req != null && req.contains("seckill")) {
-                                // v1.3.11 优先回放自己 cache 里【真实 App 发过】的响应(最真实)
-                                body = readOwnResp(app, "seckill");
+                                // v1.3.11 菜鸟秒杀=每日单件(detail 接口): 从真实响应合成单件货架
+                                body = synthesizeSeckill(app);
+                                if (body == null || body.length() < 30)
+                                    body = readOwnResp(app, "seckill");
                                 if (body == null || body.length() < 60)
                                     body = safe(() -> seckillShelf(app));
                             } else if (req != null && req.contains("mall")) {
@@ -96,6 +98,46 @@ public final class RhCainiaoNative {
 
 
     /** v1.3.11 读自己 cache 里最新且带商品数组的真实响应(关键词过滤) */
+
+    /** v1.3.11 秒杀单件货架: 读最新 seckill.detail 真实响应 -> 合成 items */
+    private static String synthesizeSeckill(Context ctx) {
+        try {
+            java.io.File dir = ctx.getExternalCacheDir();
+            if (dir == null) dir = new java.io.File(
+                    "/storage/emulated/0/Android/data/com.cainiao.wireless/cache");
+            java.io.File f = new java.io.File(dir,
+                    "rh_resp_mtop.cncreditmarket.seckill.detail.cn.json");
+            if (!f.exists() || f.length() < 60) return null;
+            byte[] b = new byte[(int) f.length()];
+            java.io.FileInputStream in = new java.io.FileInputStream(f);
+            int rd = in.read(b);
+            in.close();
+            if (rd < 60) return null;
+            org.json.JSONObject o = new org.json.JSONObject(new String(b, 0, rd, "UTF-8"));
+            if (String.valueOf(o.optJSONArray("ret")).contains("FAIL")) return null;
+            org.json.JSONObject d = o.optJSONObject("data");
+            org.json.JSONObject r = d == null ? null : d.optJSONObject("result");
+            if (r == null) return null;
+            org.json.JSONObject it = new org.json.JSONObject();
+            it.put("title", r.optString("showName", "今日秒杀商品"));
+            it.put("price", r.optString("consumePoints", ""));
+            it.put("originPrice", r.optString("originPrice", ""));
+            it.put("inventory", r.optString("seckillUsedInventory", "") + "/"
+                    + r.optString("seckillTotalInventory", ""));
+            it.put("status", r.optString("notJoinReasonCode", ""));
+            it.put("statusText", r.optString("notJoinReason", ""));
+            it.put("bootUrl", r.optString("bootUrl", ""));
+            org.json.JSONArray arr = new org.json.JSONArray();
+            arr.put(it);
+            org.json.JSONObject out = new org.json.JSONObject();
+            out.put("items", arr);
+            out.put("source", "cainiao-native");
+            return out.toString();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private static String readOwnResp(Context ctx, String keyword) {
         try {
             java.io.File dir = ctx.getExternalCacheDir();

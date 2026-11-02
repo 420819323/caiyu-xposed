@@ -1,1 +1,1 @@
-{"api":"mtop.cncreditmarket.credits.queryusercredits.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+{"api":"mtop.cncreditmarket.credits.queryusercredits.cn","data":{"result":{"accountType":"cainiao_toc","freezeCredit":0,"userCredit":3640,"willExpireCredit":0}},"ret":["SUCCESS::调用成功"],"traceId":"215046ec17936210920762302e0c51","v":"1.0"}

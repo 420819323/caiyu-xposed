@@ -1220,6 +1220,11 @@ public final class FishMtopHook {
                                         // v1.3.11 逐店直调: 学习器 pointbank 参数 + 指定 pointProductCode
                                         try {
                                             String code = req.substring("SHELF ".length()).trim();
+                                            if (code.startsWith("CN_")) {
+                                                // v1.3.11 菜鸟货架: 代理到菜鸟进程 27716(菜鸟自己栈直调)
+                                                body = cnProxy("CNLIST " +
+                                                        ("CN_SECKILL".equals(code) ? "seckill" : "mall"));
+                                            } else {
                                             String tpl = RhApiLearner.lastData(
                                                     appCtx, "mtop.taobao.idle.point.pointbank.shoppingmall");
                                             org.json.JSONObject d = new org.json.JSONObject(
@@ -1252,9 +1257,20 @@ public final class FishMtopHook {
                                                     body = out.toString();
                                                 }
                                             } catch (Throwable ignored) { }
+                                            }
                                         } catch (Throwable t) {
                                             body = "";
                                         }
+                                        // 菜鸟响应也规范化成 {"items":[...]}
+                                        try {
+                                            org.json.JSONObject ro = new org.json.JSONObject(body);
+                                            org.json.JSONArray ra = firstArray(ro, 0);
+                                            if (ra != null) {
+                                                org.json.JSONObject out = new org.json.JSONObject();
+                                                out.put("items", ra);
+                                                body = out.toString();
+                                            }
+                                        } catch (Throwable ignored) { }
                                     } else if (req != null && req.startsWith("SHOP_COUNTS")) {
                                         // v1.3.11 各商店代币数量汇总(商店页/日志页共用)
                                         try {
@@ -1893,6 +1909,56 @@ public final class FishMtopHook {
         } catch (Throwable ignored) {
             return 0;
         }
+    }
+
+
+    /** v1.3.11 代理到菜鸟进程 27716 */
+    private static String cnProxy(String line) {
+        try {
+            java.net.Socket sk = new java.net.Socket();
+            sk.connect(new java.net.InetSocketAddress("127.0.0.1", 27716), 4000);
+            sk.setSoTimeout(40000);
+            java.io.OutputStream os = sk.getOutputStream();
+            os.write((line + "\n").getBytes("UTF-8"));
+            os.flush();
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            java.io.InputStream is = sk.getInputStream();
+            byte[] bb = new byte[8192];
+            int n;
+            while ((n = is.read(bb)) > 0) {
+                bo.write(bb, 0, n);
+                if (bo.size() > 600000) break;
+            }
+            sk.close();
+            return bo.toString("UTF-8");
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    /** 递归找第一个非空数组(限 3 层): data.data / data.items / items / 任意 list */
+    private static org.json.JSONArray firstArray(org.json.JSONObject o, int depth) {
+        try {
+            if (o == null || depth > 3) return null;
+            java.util.Iterator<String> it = o.keys();
+            while (it.hasNext()) {
+                String k = it.next();
+                Object v = o.opt(k);
+                if (v instanceof org.json.JSONArray && ((org.json.JSONArray) v).length() > 0) {
+                    return (org.json.JSONArray) v;
+                }
+            }
+            it = o.keys();
+            while (it.hasNext()) {
+                Object v = o.opt(it.next());
+                if (v instanceof org.json.JSONObject) {
+                    org.json.JSONArray r = firstArray((org.json.JSONObject) v, depth + 1);
+                    if (r != null) return r;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
     }
 
     private static String buildTaskStats() {
