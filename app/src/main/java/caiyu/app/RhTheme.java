@@ -47,11 +47,12 @@ public final class RhTheme {
     }
 
     /* 深色模式色板（对比度对齐 WCAG AA：正文 ≥4.5:1） */
-    static final int DARK_PAGE_BG = 0xFF121316;
+    // v1.3.9 模块统一浅色新拟物: 背景已改暖米白, 深色色板的浅字会看不清
+    static final int DARK_PAGE_BG = 0xFFF2E8E0;
     static final int DARK_GLASS_FILL = 0xB21E2126;   // 深色玻璃面
     static final int DARK_GLASS_STROKE = 0x33FFFFFF; // 暗发丝描边
-    static final int DARK_TEXT_MAIN = 0xFFF2F3F5;
-    static final int DARK_TEXT_SUB = 0xFF9AA0A8;
+    static final int DARK_TEXT_MAIN = 0xFF23201D;
+    static final int DARK_TEXT_SUB = 0xFF6E655E;
     static final int DARK_CARD_DIALOG = 0xFF1E2126;
     // v1.3.5 纯黑高对比主题（BLACK）：
     static final int BLACK_PAGE_BG = 0xFF000000;       // 纯黑页

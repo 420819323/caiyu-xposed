@@ -47,10 +47,10 @@ public class GrabListActivity extends Activity {
         swKey = getIntent() == null || getIntent().getStringExtra("swKey") == null
                 ? "" : getIntent().getStringExtra("swKey");
 
-        boolean dark = RhTheme.isDark(this);
-        int bg = dark ? RhTheme.DARK_PAGE_BG : 0xFFF4F6FA;
-        int textMain = dark ? RhTheme.DARK_TEXT_MAIN : 0xFF17181C;
-        int textSub = dark ? RhTheme.DARK_TEXT_SUB : 0xFF8A8B92;
+        boolean dark = false;   // v1.3.9 强制浅色新拟物(背景已改暖米白, 配色必须同步, 否则浅字压浅底看不清)
+        int bg = dark ? 0xFFF2E8E0 : 0xFFF4F6FA;
+        int textMain = dark ? 0xFF23201D : 0xFF23201D;
+        int textSub = dark ? 0xFF6E655E : 0xFF6E655E;
 
         LinearLayout root = new LinearLayout(this);
         root.setId(View.generateViewId());
@@ -270,8 +270,8 @@ public class GrabListActivity extends Activity {
     private void render(List<JSONObject> items, boolean fromCache) {
         itemsRef.clear();
         itemsRef.addAll(items);
-        boolean dark = RhTheme.isDark(this);
-        int textMain = dark ? RhTheme.DARK_TEXT_MAIN : 0xFF17181C;
+        boolean dark = false;   // v1.3.9 强制浅色新拟物(背景已改暖米白, 配色必须同步, 否则浅字压浅底看不清)
+        int textMain = dark ? 0xFF23201D : 0xFF23201D;
         listBox.removeAllViews();
         String cnt = MainActivity.liveCountOf(label);
         String src = fromCache ? "缓存" : "实时";

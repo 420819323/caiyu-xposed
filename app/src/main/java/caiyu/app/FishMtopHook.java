@@ -1191,6 +1191,18 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "ERR " + t;
                                         }
+                                    } else if (req != null && req.startsWith("CN_SHOPS")) {
+                                        // v1.3.9 主动拉菜鸟商城/秒杀商品(写档案 + 回传)
+                                        try {
+                                            String mall = RhCainiao.mallList(appCtx);
+                                            String sec = RhCainiao.seckillList(appCtx);
+                                            org.json.JSONObject o = new org.json.JSONObject();
+                                            o.put("mall", mall);
+                                            o.put("seckill", sec);
+                                            body = o.toString();
+                                        } catch (Throwable t) {
+                                            body = "{\"error\":\"" + t.getClass().getSimpleName() + "\"}";
+                                        }
                                     } else if (req != null && req.startsWith("SCENES_RUN")) {
                                         // v1.3.9 场景任务(小黄鱼移植)
                                         body = runXhyScenes();

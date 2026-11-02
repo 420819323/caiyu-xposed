@@ -35,6 +35,27 @@ import java.util.concurrent.TimeUnit;
  */
 public final class RhCainiao {
 
+    /** v1.3.9 菜鸟商品接口兜底候选(不依赖协议账本是否学到) */
+    public static final String[] FALLBACK_MALL_APIS = {
+            "mtop.cainiao.cc.mall.goods.list",
+            "mtop.cainiao.cnactivitycenter.v2.mall.goods.list.cn" };
+    public static final String[] FALLBACK_SECKILL_APIS = {
+            "mtop.cainiao.cc.seckill.list",
+            "mtop.cainiao.cnactivitycenter.v2.seckill.list.cn" };
+
+    /** v1.3.9 菜鸟商品接口两套(原生 cc 栈 / 活动中心 cn 栈), 一套失败自动换另一套 */
+    /** 依次尝试两个接口名, 取先成功的 */
+    private static String tryShopApis(Context ctx, String api1, String api2, String data) {
+        String r = null;
+        try { r = ApiDirect.sendWait(ctx.getClassLoader(), api1, "1.0", data, 12000L); } catch (Throwable ignored) { }
+        if (r != null && r.length() > 40 && !r.contains("FAIL_SYS") && r.contains("\"items\"")) return r;
+        try { r = ApiDirect.sendWait(ctx.getClassLoader(), api2, "1.0", data, 12000L); } catch (Throwable ignored) { }
+        return r;
+    }
+
+    public static final String ALT_MALL_GOODS_API = "mtop.cainiao.cnactivitycenter.v2.mall.goods.list.cn";
+    public static final String ALT_SECKILL_LIST_API = "mtop.cainiao.cnactivitycenter.v2.seckill.list.cn";
+
     private RhCainiao() {}
 
     private static final long REQ_TIMEOUT_MS = 15000;
@@ -536,6 +557,22 @@ public final class RhCainiao {
     public static String mallList(Context ctx) {
         try {
             JSONObject rs = resolve(ctx, TAG_CAINIAO_MALL, CAND_CAINIAO_MALL, "{}");
+            if (rs == null) {
+                // v1.3.9 账本未学到时用候选接口兜底
+                for (String cand : FALLBACK_MALL_APIS) {
+                    try {
+                        String raw = ApiDirect.sendWait(ctx.getClassLoader(), cand, "1.0", "{}", 12000L);
+                        if (raw != null && raw.length() > 40 && raw.contains("\"items\"")) {
+                            JSONObject o = new JSONObject();
+                            o.put("api", cand);
+                            o.put("version", "1.0");
+                            o.put("data", "{}");
+                            rs = o;
+                            break;
+                        }
+                    } catch (Throwable ignored) { }
+                }
+            }
             if (rs == null) return errJson("裹酱商城接口未解析（先在菜鸟 APP 打开一次裹酱商城让模块学会）");
             String data = RhProtoBook.replayData(rs.optString("data", "{}"), null);
             JSONObject resp = callApi(ctx, rs.optString("api"), rs.optString("version", "1.0"),
@@ -567,6 +604,22 @@ public final class RhCainiao {
     public static String seckillList(Context ctx) {
         try {
             JSONObject rs = resolve(ctx, TAG_CAINIAO_SECKILL, CAND_CAINIAO_SECKILL, "{}");
+            if (rs == null) {
+                // v1.3.9 账本未学到时用候选接口兜底
+                for (String cand : FALLBACK_SECKILL_APIS) {
+                    try {
+                        String raw = ApiDirect.sendWait(ctx.getClassLoader(), cand, "1.0", "{}", 12000L);
+                        if (raw != null && raw.length() > 40 && raw.contains("\"items\"")) {
+                            JSONObject o = new JSONObject();
+                            o.put("api", cand);
+                            o.put("version", "1.0");
+                            o.put("data", "{}");
+                            rs = o;
+                            break;
+                        }
+                    } catch (Throwable ignored) { }
+                }
+            }
             if (rs == null) return errJson("秒杀接口未解析（先在菜鸟 APP 打开一次今日秒杀让模块学会）");
             String data = RhProtoBook.replayData(rs.optString("data", "{}"), null);
             JSONObject resp = callApi(ctx, rs.optString("api"), rs.optString("version", "1.0"),

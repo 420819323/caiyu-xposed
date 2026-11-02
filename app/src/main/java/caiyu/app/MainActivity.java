@@ -347,6 +347,7 @@ public class MainActivity extends Activity {
         // ===== v1.3.9 新拟物(soft UI)交互 =====
         applyNeumorphism();
         bindTokenTableButton();
+        bindPortSwitches();
         bindApiTableButton();
         bindOpenLogButton();
         bindBorrowModeButton();
@@ -1315,6 +1316,60 @@ public class MainActivity extends Activity {
         }
     }
 
+
+    /** 移植功能开关: 一次点击循环切换三项(去开屏广告 / 显示更多商品 / 响应进化) */
+    private void bindPortSwitches() {
+        try {
+            final TextView tv = findViewById(R.id.tvPortState);
+            if (tv == null) return;
+            final boolean[] st = readPortFlags();
+            paintPortState(tv, st);
+            tv.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    st[0] = !st[0];
+                    st[1] = !st[1];
+                    st[2] = !st[2];
+                    try {
+                        org.json.JSONObject o = currentConfig();
+                        o.put("portSplashAd", st[0]);
+                        o.put("portUiScale", st[1]);
+                        o.put("portFeedCols", st[2]);
+                        getSharedPreferences("config", Context.MODE_PRIVATE).edit()
+                                .putString("config_json", o.toString()).apply();
+                        persistSilent(o);
+                    } catch (Throwable ignored) {
+                    }
+                    paintPortState(tv, st);
+                    Toast.makeText(MainActivity.this,
+                            "移植功能已切换(需重启闲鱼/菜鸟生效)", Toast.LENGTH_SHORT).show();
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private boolean[] readPortFlags() {
+        boolean[] r = new boolean[3];
+        try {
+            org.json.JSONObject o = currentConfig();
+            r[0] = o.optBoolean("portSplashAd", false);
+            r[1] = o.optBoolean("portUiScale", false);
+            r[2] = o.optBoolean("portFeedCols", false);
+        } catch (Throwable ignored) {
+        }
+        return r;
+    }
+
+    private void paintPortState(TextView tv, boolean[] st) {
+        try {
+            tv.setText((st[0] ? "✅" : "🚫") + "去开屏广告   "
+                    + (st[1] ? "✅" : "🔍") + "显示更多商品   "
+                    + (st[2] ? "✅" : "🧬") + "响应进化   （点击切换）");
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** 渲染【今日代币数据表】(来源 / 数量 / 所属软件) */
     private void renderTokenTable() {
         try {
@@ -1844,7 +1899,7 @@ public class MainActivity extends Activity {
             TextView sub = new TextView(this);
             sub.setText("0 = 打开闲鱼即跑 · 最大 1440（24 小时）");
             sub.setTextSize(10.5f);
-            sub.setTextColor(0xFF8A8F99);
+            sub.setTextColor(0xFF57504A);
             sub.setPadding(dp(24), 0, dp(24), dp(10));
             card.addView(sub);
 
@@ -1871,7 +1926,7 @@ public class MainActivity extends Activity {
             TextView cancel = new TextView(this);
             cancel.setText("取消");
             cancel.setTextSize(14);
-            cancel.setTextColor(0xFF8A8F99);
+            cancel.setTextColor(0xFF57504A);
             cancel.setGravity(Gravity.CENTER);
             cancel.setPadding(0, dp(14), 0, dp(14));
             cancel.setOnClickListener(new View.OnClickListener() {

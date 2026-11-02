@@ -211,6 +211,48 @@ def sync_daily_logs():
 
 
 
+
+def CAINIAO_SHELF_SYNC():
+    """v1.3.9 菜鸟商店档案: 扫菜鸟 cache 里含 items 的响应, 存成 caiyu_shelf_CN_*.json
+       菜鸟商城/菜鸟秒杀 之前没有任何档案 -> 列表空白"""
+    import re as _re
+    cbase = '/storage/emulated/0/Android/data/com.cainiao.wireless/cache'
+    names = sh('ls -t %s/rh_resp_*.json 2>/dev/null' % cbase).split()
+    uid = app_uid()
+    targets = ['/data/user/0/caiyu.app/files']
+    for u in USER_IDS:
+        targets.append('/data/user/%s/caiyu.app/files' % u)
+    made = 0
+    for n in names[:80]:
+        b = sh('cat %s/%s 2>/dev/null' % (cbase, n))
+        if not b or '"items"' not in b:
+            continue
+        if 'FAIL_SYS' in b or len(b) < 300:
+            continue
+        api = n[len('rh_resp_'):-len('.json')]
+        # 归类: 商城 / 秒杀 / 其它
+        low = api.lower()
+        if 'seckill' in low or 'miaosha' in low:
+            code = 'CN_SECKILL'
+        elif 'mall' in low or 'shop' in low or 'guoguo' in low:
+            code = 'CN_MALL'
+        else:
+            code = 'CN_OTHER'
+        out = '/data/local/tmp/_cshelf.json'
+        subprocess.run([ADB, '-s', S, 'shell', 'su', '-c',
+                        'cat > %s' % out], input=b.encode('utf-8'),
+                       capture_output=True, timeout=120)
+        for t in targets:
+            sh('mkdir -p %s 2>/dev/null; cp %s %s/caiyu_shelf_%s.json 2>/dev/null; '
+               'chmod 666 %s/caiyu_shelf_%s.json 2>/dev/null' % (t, out, t, code, t, code))
+            if uid:
+                sh('chown %s:%s %s/caiyu_shelf_%s.json 2>/dev/null' % (uid, uid, t, code))
+        made += 1
+        if made >= 8:
+            break
+    if made:
+        print('[cshelf] made %d cainiao archives' % made, flush=True)
+
 def CAIYU_SHELF_SYNC():
     """v1.3.9 把商品档案(caiyu_shelf_*.json)搬进【菜鱼私有目录】
        公共目录 /sdcard/Download 是 660 root 组权限 -> 菜鱼 App 读不到(EACCES)
