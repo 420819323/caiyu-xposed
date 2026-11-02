@@ -202,7 +202,42 @@ public class GrabListActivity extends Activity {
         }
     }
 
+
+    /** v1.3.11 引擎逐店直调(最优先): pointbank 系按 pointProductCode 拉本店真实商品 */
+    private String shelfFromEngine() {
+        try {
+            String code = shelfCodeOfLabel(label);
+            if (code == null || code.length() == 0) return null;
+            String r = MainActivity.socketCmd("SHELF " + code);
+            if (r == null || r.length() < 100 || !r.contains("\"items\"")) return null;
+            if (r.contains("FAIL_SYS_")) return null;
+            // 成功: 存进自己的私有目录当缓存(App 可写自己的目录)
+            try {
+                java.io.File f = new java.io.File(getFilesDir(), "caiyu_shelf_" + code + ".json");
+                java.io.FileWriter w = new java.io.FileWriter(f, false);
+                w.write(r);
+                w.close();
+            } catch (Throwable ignored) { }
+            return r;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    /** 标签 -> pointProductCode */
+    private String shelfCodeOfLabel(String lab) {
+        if (lab == null) return null;
+        if (lab.contains("一分兑") || lab.contains("闲鱼币")) return "XIANYU_COIN";
+        if (lab.contains("鱼塘")) return "FISH_POND_ANT_ENERGY";
+        if (lab.contains("勋章")) return "XIANYU_MEDAL";
+        if (lab.contains("金豆")) return "XIANYU_BEAN";
+        return null;
+    }
+
     private String readOffline() {
+        // v1.3.11 最优先: 引擎逐店直调(数据源真实, 不依赖可能串档的档案)
+        String live = shelfFromEngine();
+        if (live != null) return live;
         // v1.3.7 多路径回退(根治分身空白):
         //   ① 当前用户 files/shelf_<hash>.json
         //   ② 公共目录 Download/caiyu_shelf_<code>.json  <- 所有用户可读, 分身靠它

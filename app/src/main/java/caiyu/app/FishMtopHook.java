@@ -1216,6 +1216,45 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "";
                                         }
+                                    } else if (req != null && req.startsWith("SHELF ")) {
+                                        // v1.3.11 逐店直调: 学习器 pointbank 参数 + 指定 pointProductCode
+                                        try {
+                                            String code = req.substring("SHELF ".length()).trim();
+                                            String tpl = RhApiLearner.lastData(
+                                                    appCtx, "mtop.taobao.idle.point.pointbank.shoppingmall");
+                                            org.json.JSONObject d = new org.json.JSONObject(
+                                                    tpl == null || tpl.length() < 3 ? "{}" : tpl);
+                                            d.put("pointProductCode", code);
+                                            d.put("pageNumber", 1);
+                                            d.put("pageSize", 30);
+                                            d.put("withInventoryDetail", true);
+                                            body = ApiDirect.sendWait(appCtx.getClassLoader(),
+                                                    "mtop.taobao.idle.point.pointbank.shoppingmall",
+                                                    "1.0", d.toString(), 15000L);
+                                            // v1.3.11 规范化: pointbank 数组在 data.data -> 统一 {"items":[...]}
+                                            try {
+                                                org.json.JSONObject ro = new org.json.JSONObject(body);
+                                                org.json.JSONObject rd = ro.optJSONObject("data");
+                                                org.json.JSONArray ra = null;
+                                                if (rd != null) {
+                                                    ra = rd.optJSONArray("data");
+                                                    if (ra == null) ra = rd.optJSONArray("items");
+                                                    if (ra == null) {
+                                                        org.json.JSONObject rd2 = rd.optJSONObject("data");
+                                                        if (rd2 != null) ra = rd2.optJSONArray("data");
+                                                    }
+                                                }
+                                                if (ra == null) ra = ro.optJSONArray("items");
+                                                if (ra != null) {
+                                                    org.json.JSONObject out = new org.json.JSONObject();
+                                                    out.put("items", ra);
+                                                    out.put("ret", ro.optJSONArray("ret"));
+                                                    body = out.toString();
+                                                }
+                                            } catch (Throwable ignored) { }
+                                        } catch (Throwable t) {
+                                            body = "";
+                                        }
                                     } else if (req != null && req.startsWith("SHOP_COUNTS")) {
                                         // v1.3.11 各商店代币数量汇总(商店页/日志页共用)
                                         try {

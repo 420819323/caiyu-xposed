@@ -236,3 +236,849 @@
     body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
 18:44:48.897 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
     body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+18:59:49.018 RESP[菜鸟] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+18:59:54.199 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+18:59:54.283 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+18:59:54.372 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+18:59:54.377 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+18:59:54.462 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+18:59:54.544 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+18:59:54.552 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+18:59:54.560 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+18:59:54.572 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+18:59:54.576 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+18:59:54.611 REQ[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+    data={"pointProductCode":"XIANYU_MEDAL","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+18:59:54.637 RESP[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"XIANYU_MEDAL\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:00:09.726 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:00:09.749 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:09.752 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:09.754 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:09.875 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:09.899 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:09.907 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:09.912 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:09.919 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:09.924 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:25.042 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:00:25.065 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:25.068 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:25.070 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:25.143 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:25.164 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:25.169 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:25.174 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:25.179 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:25.183 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:25.202 REQ[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+    data={"pointProductCode":"XIANYU_MEDAL","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+19:00:25.225 RESP[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"XIANYU_MEDAL\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:00:40.309 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:00:40.333 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:40.340 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:40.342 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:40.420 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:40.445 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:40.451 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:40.456 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:40.462 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:40.467 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:40.496 REQ[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+    data={"pointProductCode":"PARCEL_FRAGMENT","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+19:00:40.523 RESP[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"PARCEL_FRAGMENT\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:00:55.616 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:00:55.639 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:55.642 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:55.646 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:00:55.711 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:55.735 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:55.742 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:55.748 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:55.755 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:55.760 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:00:55.788 REQ[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+    data={"pointProductCode":"XIANYU_COIN","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+19:00:55.814 RESP[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"XIANYU_COIN\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:01:10.908 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:01:10.934 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:10.937 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:10.939 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:11.007 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:11.066 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:11.073 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:11.078 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:11.085 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:11.090 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:11.128 RESP[菜鸟] mtop.cainiao.cnactivitycenter.flyad.getad.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.cainiao.cnactivitycenter.flyad.getad.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:01:19.312 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:01:19.333 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:19.343 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:19.345 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:19.428 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:19.466 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:19.476 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:19.481 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:19.498 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:19.503 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:19.550 RESP[菜鸟] mtop.cainiao.cncreditmarket.lucky.flip.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.lucky.flip.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:01:27.722 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:01:27.747 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:27.757 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:27.760 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:27.827 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:27.856 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:27.861 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:27.864 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:27.870 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:27.873 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:36.070 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:01:36.092 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:36.095 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:36.103 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:36.189 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:36.213 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:36.223 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:36.231 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:36.239 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:36.243 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:44.437 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:01:44.460 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:44.464 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:44.466 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:44.545 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:44.580 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:44.593 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:44.601 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:44.610 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:44.613 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:44.659 RESP[菜鸟] mtop.cnactivitycenter.common.task.querytaskandprogress.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.cnactivitycenter.common.task.querytaskandprogress.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:01:52.832 RESP[菜鸟] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:01:58.889 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:01:58.916 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:58.920 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:58.922 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:01:58.989 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:59.016 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:59.023 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:59.027 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:59.033 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:59.037 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:01:59.071 REQ[菜鸟] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+    data={}
+19:01:59.106 RESP[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:02:11.180 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:02:11.206 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:11.209 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:11.211 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:11.322 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:11.350 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:11.356 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:11.361 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:11.368 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:11.372 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:19.563 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:02:19.600 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:19.608 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:19.613 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:19.732 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:19.768 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:19.776 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:19.780 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:19.788 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:19.792 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:29.202 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:02:29.228 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:29.232 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:29.234 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:29.391 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:29.420 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:29.429 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:29.435 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:29.443 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:29.448 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:38.847 REQ[菜鸟] mtop.cncreditmarket.task.getaward.cn v1.0
+    data={}
+19:02:38.872 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:02:38.878 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:02:38.880 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:02:38.950 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=SETTER
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:02:38.954 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=null
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:02:39.067 REQ[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin v1.0
+    data={"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cncreditmarket.task.getaward.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\\\":\\\"1.0\\\"}\"}","userId":"680568076","tokenInfo":"{\"appName\":\"23050477\",\"appVersion\":\"android_8.11.605\",\"deviceId\":\"ApPA3XTGmJLZho3WLRnjv4YAaTMuBJx9un2fouRsCBGh\",\"deviceName\":\"Xiaomi(Redmi K20 Pro)\",\"deviceTokenKey\":\"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514\",\"deviceTokenSign\":\"a8e64c70d7ab02277e7da51564b1ee3da53ee65f\",\"locale\":\"zh_CN\",\"sdkVersion\":\"android_5.3.2.18\",\"site\":78,\"t\":1793617358994,\"token\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"ttid\":\"700159@cainiao_android_8.11.605\",\"useAcitonType\":true,\"useDeviceToken\":true}","riskControlInfo":"{\"appStore\":\"700159@cainiao_android_8.11.605\",\"deviceBrand\":\"Xiaomi\",\"deviceModel\":\"Redmi K20 Pro\",\"deviceName\":\"Redmi K20 Pro\",\"osName\":\"android\",\"osVersion\":\"17\",\"screenSize\":\"0x0\",\"t\":\"1793617359019\",\"umidToken\":\"55YBxC9LPHx1ygKhmsIXlFrCRU212RLt\",\"wua\":\"0VV2_jVwvXpiUnETeZzGfS3tTAwn72RyqHho+uZunV9AVaQUvUG3a1WyxaCS9+dbNUPBVllzHHDUJ+tQRC2Wr2BepC9tsugcwcH7aateTkvEmXuy0hDcPDqGRgZ2LTZDCRV0lgKYr7MVoAzpn0qr+alkcpvt0j\/JHcaQkhR8PXUSZX04P0IuOEG69HeVre0M1uUT\/pyQ8\/MMie1A6vnb\/VXm6PEA6KCBrtpSyVkf+AYUxymjG4Q\/qByMWpz1SQOBJ2+GVtfd1vX0BeqqUJt0yNzwXOH8IXqPlsHUs06sU4390oq6JAi1EOb9jVmzWnXjonGZ56nmmBFu8SpIMBjpi9cr7rL+ca\/mv1PR1ptADpX3NaeD1AjPWUQZJoBJ7WrhbhOIyZSMT67n0okCNkJSyirOjOiCC8XJ3f3xSqJxHjm0s98XCqvHVF2uqPkAXG05dWxRf8xMb26Y8x+lcsLJR\/bGFnjRySEY0E5b4BlnVVxm++6Q=\"}"}
+19:02:39.104 RESP[菜鸟] [ANET] cn-acs.m.cainiao.com  ret=URL
+    body=url=https://cn-acs.m.cainiao.com/gw/com.taobao.mtop.mloginunitservice.autologin/1.0/
+19:02:39.131 RESP[菜鸟] [ANET] cn-acs.m.cainiao.com  ret=URL
+    body=url=https://cn-acs.m.cainiao.com/gw/com.taobao.mtop.mloginunitservice.autologin/1.0/
+19:02:39.133 RESP[菜鸟] [ANET] cn-acs.m.cainiao.com  ret=URL
+    body=url=https://cn-acs.m.cainiao.com/gw/com.taobao.mtop.mloginunitservice.autologin/1.0/
+19:02:39.267 RESP[菜鸟] com.taobao.mtop.mloginunitservice.autologin  ret=SETTER
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.276 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=null
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.278 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.281 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.285 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.288 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.294 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.296 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.299 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.329 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.337 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793703158,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;HttpOnly\",\"csg=54a72e68;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"t=60069cb8b049bf9127adf2cf175f0c89;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:02:38 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:02:38 GMT;\",\"sgcookie=W100rlvqOdchMBAAc4Cd9Az875PQbCW%2FFc6ITgm2xv3q0Uk3QJAvD6h9PW9Axxf6EH%2BBWrXz%2ByIMYSR2k11eCrXdyMNyLUWnDYFg%2BgJVTlp2CJkqS1LSjqF4A8NSe%2BBfUQqO; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:02:38 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1TgjBHHiorxvrEbEdyZgxKsdLmcyYMPMY-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793617358,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:02:39.925 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:02:39.928 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:02:39.931 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:02:39.996 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=SETTER
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:02:40.001 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=null
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:02:40.005 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=FAIL_SYS_SESSION_EXPIRED
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:02:40.008 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=FAIL_SYS_SESSION_EXPIRED
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:02:40.011 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=FAIL_SYS_SESSION_EXPIRED
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:02:49.400 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:02:49.427 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:49.430 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:49.432 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:02:49.502 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:49.527 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:49.535 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:49.541 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:49.548 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:02:49.552 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:16:24.143 REQ[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn v1.0
+    data={"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.573603\",\"longitude\":\"114.025848\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\"}}","appName":"GUOGUO","pit":"2538","account":"0"}
+19:16:24.371 RESP[菜鸟] [ANET] netflow-mtop.cainiao.com  ret=URL
+    body=url=https://netflow-mtop.cainiao.com/gw/mtop.cainiao.guoguo.nbnetflow.ads.show.cn/1.0/?wua=0VV2_vMAZXL6TrsDt%2BTgwUrekcN%2FNmh3ZE9XXBNB0NDtbYA7enzjC%2B8iCoiaZ4mIIBZk8W4UQ9ysiKRWDZ4SK44zesuxcCTz53AoujR8HZSNyZf8fXtM6m9LLW434LFiUqjb5yeqBTyZlTXDecZ2q4FU%2F0m%2BPs0ZswBwjbUWh1FBH0TOz%2F4FSTcDly2H6AtZUczeP7eSSfr9i6Wg1eBw%2BLU6TDxj5PQlxIrE2SD5AyafrqMoQcNJ2w%2FsIn0rb3pMyZ7IGZjnW043fOEic1scjZUXR8xDRyKpJnEZBDZwn4iF%2B5ztrJWZQQm9oR6rTuA04QD8kZCdp8nGvawuPfkgxFK%2BKY565t971iYgCaf0UkRNJo5iNywSawHBPoIKxL4GnChZBaNQ4XB4fUANTrcCE6QiTpw9U%2BDgqzdItjbDrK4j5CZHOhe3omCzDjFsJllyEMzLtgnqjNx%2FQae0ERgJ1DoT0iw%3D%3D&data=%7B%22condition%22%3A%22%7B%5C%22option%5C%22%3A%7B%5C%22androidId%5C%22%3A%5C%220e98f67482eb2610%5C%22%2C%5C%22channel%5C%22%3A%5C%22ORIGINAL%5C%22%2C%5C%22deviceModel%5C%22%3A%5C%22Redmi+K20+Pro%5C%22%2C%5C%22latitude%5C%22%3A%5C%2230.573603%5C%22%2C%5C%22longitude%5C%22%3A%5C%22114.025848%5C%22%2C%5C%22oaid%5C%22%3A%5C%226c95ab28b99a9167%5C%22%2C%5C%22operator%5C%22%3A%5C%22Other%5C%22%7D%7D%22%2C%22appName%22%3A%22GUOGUO%22%2C%22pit%22%3A%222538%22%2C%22account%22%3A%220%22%7D
+19:16:24.468 RESP[菜鸟] [ANET] netflow-mtop.cainiao.com  ret=URL
+    body=url=https://netflow-mtop.cainiao.com/gw/mtop.cainiao.guoguo.nbnetflow.ads.show.cn/1.0/?wua=0VV2_vMAZXL6TrsDt%2BTgwUrekcN%2FNmh3ZE9XXBNB0NDtbYA7enzjC%2B8iCoiaZ4mIIBZk8W4UQ9ysiKRWDZ4SK44zesuxcCTz53AoujR8HZSNyZf8fXtM6m9LLW434LFiUqjb5yeqBTyZlTXDecZ2q4FU%2F0m%2BPs0ZswBwjbUWh1FBH0TOz%2F4FSTcDly2H6AtZUczeP7eSSfr9i6Wg1eBw%2BLU6TDxj5PQlxIrE2SD5AyafrqMoQcNJ2w%2FsIn0rb3pMyZ7IGZjnW043fOEic1scjZUXR8xDRyKpJnEZBDZwn4iF%2B5ztrJWZQQm9oR6rTuA04QD8kZCdp8nGvawuPfkgxFK%2BKY565t971iYgCaf0UkRNJo5iNywSawHBPoIKxL4GnChZBaNQ4XB4fUANTrcCE6QiTpw9U%2BDgqzdItjbDrK4j5CZHOhe3omCzDjFsJllyEMzLtgnqjNx%2FQae0ERgJ1DoT0iw%3D%3D&data=%7B%22condition%22%3A%22%7B%5C%22option%5C%22%3A%7B%5C%22androidId%5C%22%3A%5C%220e98f67482eb2610%5C%22%2C%5C%22channel%5C%22%3A%5C%22ORIGINAL%5C%22%2C%5C%22deviceModel%5C%22%3A%5C%22Redmi+K20+Pro%5C%22%2C%5C%22latitude%5C%22%3A%5C%2230.573603%5C%22%2C%5C%22longitude%5C%22%3A%5C%22114.025848%5C%22%2C%5C%22oaid%5C%22%3A%5C%226c95ab28b99a9167%5C%22%2C%5C%22operator%5C%22%3A%5C%22Other%5C%22%7D%7D%22%2C%22appName%22%3A%22GUOGUO%22%2C%22pit%22%3A%222538%22%2C%22account%22%3A%220%22%7D
+19:16:24.472 RESP[菜鸟] [ANET] netflow-mtop.cainiao.com  ret=URL
+    body=url=https://netflow-mtop.cainiao.com/gw/mtop.cainiao.guoguo.nbnetflow.ads.show.cn/1.0/?wua=0VV2_vMAZXL6TrsDt%2BTgwUrekcN%2FNmh3ZE9XXBNB0NDtbYA7enzjC%2B8iCoiaZ4mIIBZk8W4UQ9ysiKRWDZ4SK44zesuxcCTz53AoujR8HZSNyZf8fXtM6m9LLW434LFiUqjb5yeqBTyZlTXDecZ2q4FU%2F0m%2BPs0ZswBwjbUWh1FBH0TOz%2F4FSTcDly2H6AtZUczeP7eSSfr9i6Wg1eBw%2BLU6TDxj5PQlxIrE2SD5AyafrqMoQcNJ2w%2FsIn0rb3pMyZ7IGZjnW043fOEic1scjZUXR8xDRyKpJnEZBDZwn4iF%2B5ztrJWZQQm9oR6rTuA04QD8kZCdp8nGvawuPfkgxFK%2BKY565t971iYgCaf0UkRNJo5iNywSawHBPoIKxL4GnChZBaNQ4XB4fUANTrcCE6QiTpw9U%2BDgqzdItjbDrK4j5CZHOhe3omCzDjFsJllyEMzLtgnqjNx%2FQae0ERgJ1DoT0iw%3D%3D&data=%7B%22condition%22%3A%22%7B%5C%22option%5C%22%3A%7B%5C%22androidId%5C%22%3A%5C%220e98f67482eb2610%5C%22%2C%5C%22channel%5C%22%3A%5C%22ORIGINAL%5C%22%2C%5C%22deviceModel%5C%22%3A%5C%22Redmi+K20+Pro%5C%22%2C%5C%22latitude%5C%22%3A%5C%2230.573603%5C%22%2C%5C%22longitude%5C%22%3A%5C%22114.025848%5C%22%2C%5C%22oaid%5C%22%3A%5C%226c95ab28b99a9167%5C%22%2C%5C%22operator%5C%22%3A%5C%22Other%5C%22%7D%7D%22%2C%22appName%22%3A%22GUOGUO%22%2C%22pit%22%3A%222538%22%2C%22account%22%3A%220%22%7D
+19:16:24.602 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SETTER
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.611 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=null
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.617 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.622 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.626 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.629 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS::调用成功
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.639 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.643 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.649 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.649 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.652 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.654 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.655 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.658 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:24.664 RESP[菜鸟] mtop.cainiao.guoguo.nbnetflow.ads.show.cn  ret=SUCCESS
+    body={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#","adsBizParameter":"","adsPlanEndHhMm":"0","adsPlanStartHhMm":"0","boothId":"0","currTimestamp":"1793618184076","endTimestamp":"7258089599000","id":"60615","materialContentMapper":{"CAMPUS":"Home202510","HOMETOWN":"Home202510","ORIGINAL":"Home202510","advRecGmtModifiedTime":"1767081177000"},"materialContentMapperMD5":"c2d75b593e72ddff2f4878346f5e98cd","materialId":"121001","newVer":"0","pitId":"2538","reportId":"def_ads:60615","showPos":"0","startTimestamp":"1766028529000","utLdArgs":"2538#60615#121001#a0a7b41f-4c10-4e64-b294-6ecfe69139a8#0|-1|platformPrincipal#null#false#-1#-1#2#[60615,62268]#NORMAL#"}]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:25.998 RESP[菜鸟] [ANET] msgacs.m.taobao.com  ret=URL
+    body=url=https://msgacs.m.taobao.com/accs/auth?&1=ai%2BWKeEH87wDAKpuBeShH0j6&2=7c6232471e067e5d96e03a68a7eecfdb5c8f685d&3=23050477&5=1&6=wifi&7=null&8=1.1.2&9=1793618185997&10=1&11=37&12=com.cainiao.wireless&13=8.11.605&14=700159@cainiao_android_8.11.605&15=Redmi+K20+Pro&16=Xiaomi&17=221&19=1&20=
+19:16:26.034 RESP[菜鸟] [ANET] msgacs.m.taobao.com  ret=URL
+    body=url=https://msgacs.m.taobao.com/accs/auth?&1=ai%2BWKeEH87wDAKpuBeShH0j6&2=7c6232471e067e5d96e03a68a7eecfdb5c8f685d&3=23050477&5=1&6=wifi&7=null&8=1.1.2&9=1793618185997&10=1&11=37&12=com.cainiao.wireless&13=8.11.605&14=700159@cainiao_android_8.11.605&15=Redmi+K20+Pro&16=Xiaomi&17=221&19=1&20=
+19:16:26.022 REQ[菜鸟] mtop.client.mudp.update v1.0
+    data={"dexpatchVersion":"0","identifier":"cainiao4android","appVersion":"8.11.605","isYunos":"false","patchVersion":"0","updateTypes":"[\"main\",\"dynamic\",\"instantpatch\",\"bundles\",\"andfix\",\"dexpatch\"]","model":"Redmi K20 Pro","apiLevel":"37","brand":"Xiaomi"}
+19:16:26.255 RESP[菜鸟] [ANET] cn-acs.m.cainiao.com  ret=URL
+    body=url=https://cn-acs.m.cainiao.com/gw/mtop.client.mudp.update/1.0/?data=%7B%22dexpatchVersion%22%3A%220%22%2C%22identifier%22%3A%22cainiao4android%22%2C%22appVersion%22%3A%228.11.605%22%2C%22isYunos%22%3A%22false%22%2C%22patchVersion%22%3A%220%22%2C%22updateTypes%22%3A%22%5B%5C%22main%5C%22%2C%5C%22dynamic%5C%22%2C%5C%22instantpatch%5C%22%2C%5C%22bundles%5C%22%2C%5C%22andfix%5C%22%2C%5C%22dexpatch%5C%22%5D%22%2C%22model%22%3A%22Redmi+K20+Pro%22%2C%22apiLevel%22%3A%2237%22%2C%22brand%22%3A%22Xiaomi%22%7D
+19:16:26.800 RESP[菜鸟] [ANET] cn-acs.m.cainiao.com  ret=URL
+    body=url=https://cn-acs.m.cainiao.com/gw/mtop.client.mudp.update/1.0/?data=%7B%22dexpatchVersion%22%3A%220%22%2C%22identifier%22%3A%22cainiao4android%22%2C%22appVersion%22%3A%228.11.605%22%2C%22isYunos%22%3A%22false%22%2C%22patchVersion%22%3A%220%22%2C%22updateTypes%22%3A%22%5B%5C%22main%5C%22%2C%5C%22dynamic%5C%22%2C%5C%22instantpatch%5C%22%2C%5C%22bundles%5C%22%2C%5C%22andfix%5C%22%2C%5C%22dexpatch%5C%22%5D%22%2C%22model%22%3A%22Redmi+K20+Pro%22%2C%22apiLevel%22%3A%2237%22%2C%22brand%22%3A%22Xiaomi%22%7D
+19:16:26.802 RESP[菜鸟] [ANET] cn-acs.m.cainiao.com  ret=URL
+    body=url=https://cn-acs.m.cainiao.com/gw/mtop.client.mudp.update/1.0/?data=%7B%22dexpatchVersion%22%3A%220%22%2C%22identifier%22%3A%22cainiao4android%22%2C%22appVersion%22%3A%228.11.605%22%2C%22isYunos%22%3A%22false%22%2C%22patchVersion%22%3A%220%22%2C%22updateTypes%22%3A%22%5B%5C%22main%5C%22%2C%5C%22dynamic%5C%22%2C%5C%22instantpatch%5C%22%2C%5C%22bundles%5C%22%2C%5C%22andfix%5C%22%2C%5C%22dexpatch%5C%22%5D%22%2C%22model%22%3A%22Redmi+K20+Pro%22%2C%22apiLevel%22%3A%2237%22%2C%22brand%22%3A%22Xiaomi%22%7D
+19:16:27.037 RESP[菜鸟] mtop.client.mudp.update  ret=SETTER
+    body={"api":"mtop.client.mudp.update","data":{"hasUpdate":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:27.066 RESP[菜鸟] mtop.client.mudp.update  ret=null
+    body={"api":"mtop.client.mudp.update","data":{"hasUpdate":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:27.221 RESP[菜鸟] mtop.client.mudp.update  ret=SUCCESS
+    body={"api":"mtop.client.mudp.update","data":{"hasUpdate":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:27.334 RESP[菜鸟] mtop.client.mudp.update  ret=SUCCESS
+    body={"api":"mtop.client.mudp.update","data":{"hasUpdate":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:27.403 RESP[菜鸟] mtop.client.mudp.update  ret=SUCCESS
+    body={"api":"mtop.client.mudp.update","data":{"hasUpdate":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:27.406 RESP[菜鸟] mtop.client.mudp.update  ret=SUCCESS
+    body={"api":"mtop.client.mudp.update","data":{"hasUpdate":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:27.403 RESP[菜鸟] mtop.client.mudp.update  ret=SUCCESS
+    body={"api":"mtop.client.mudp.update","data":{"hasUpdate":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:27.450 RESP[菜鸟] mtop.client.mudp.update  ret=SUCCESS
+    body={"api":"mtop.client.mudp.update","data":{"hasUpdate":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:27.450 RESP[菜鸟] mtop.client.mudp.update  ret=SUCCESS
+    body={"api":"mtop.client.mudp.update","data":{"hasUpdate":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:27.532 RESP[菜鸟] mtop.client.mudp.update  ret=SUCCESS
+    body={"api":"mtop.client.mudp.update","data":{"hasUpdate":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+19:16:39.610 RESP[菜鸟] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"asac":"2A24A15RJ6Q2Z171J4TFXC"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:16:44.923 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:16:45.197 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:16:45.332 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:16:45.364 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:16:45.749 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:16:46.341 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:16:46.355 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:16:46.371 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:16:46.385 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:16:46.391 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:16:46.466 REQ[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+    data={"pointProductCode":"XIANYU_MEDAL","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+19:16:46.509 RESP[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"XIANYU_MEDAL\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:17:01.656 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:17:01.748 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:01.754 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:01.762 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:01.877 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:01.969 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:01.984 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:01.992 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:02.005 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:02.013 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:17.170 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:17:17.208 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:17.214 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:17.217 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:17.307 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:17.423 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:17.433 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:17.442 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:17.451 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:17.457 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:17.488 REQ[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+    data={"pointProductCode":"XIANYU_MEDAL","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+19:17:17.518 RESP[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"XIANYU_MEDAL\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:17:32.618 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:17:32.671 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:32.675 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:32.678 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:32.774 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:32.842 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:32.849 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:32.854 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:32.860 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:32.864 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:32.893 REQ[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+    data={"pointProductCode":"PARCEL_FRAGMENT","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+19:17:32.925 RESP[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"PARCEL_FRAGMENT\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:17:48.029 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:17:48.060 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:48.064 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:48.067 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:17:48.184 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:48.227 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:48.234 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:48.240 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:48.249 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:48.253 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:17:48.283 REQ[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+    data={"pointProductCode":"XIANYU_COIN","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+19:17:48.310 RESP[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"XIANYU_COIN\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:18:03.409 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:18:03.434 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:03.437 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:03.439 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:03.550 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:03.593 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:03.603 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:03.611 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:03.619 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:03.625 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:03.675 RESP[菜鸟] mtop.cainiao.cnactivitycenter.flyad.getad.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.cainiao.cnactivitycenter.flyad.getad.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:18:11.826 REQ[菜鸟] mtop.cainiao.cnactivitycenter.flyad.getad.cn v1.0
+    data={}
+19:18:11.848 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.cnactivitycenter.flyad.getad.cn/1.0/
+19:18:11.851 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.cnactivitycenter.flyad.getad.cn/1.0/
+19:18:11.853 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.cnactivitycenter.flyad.getad.cn/1.0/
+19:18:11.925 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:11.959 RESP[菜鸟] mtop.cainiao.cnactivitycenter.flyad.getad.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:11.977 RESP[菜鸟] mtop.cainiao.cnactivitycenter.flyad.getad.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:11.984 RESP[菜鸟] mtop.cainiao.cnactivitycenter.flyad.getad.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:12.002 RESP[菜鸟] mtop.cainiao.cnactivitycenter.flyad.getad.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:12.006 RESP[菜鸟] mtop.cainiao.cnactivitycenter.flyad.getad.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:12.046 RESP[菜鸟] mtop.cainiao.cncreditmarket.lucky.flip.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.lucky.flip.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:18:20.211 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:18:20.241 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:20.245 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:20.247 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:20.372 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:20.408 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:20.417 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:20.423 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:20.431 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:20.437 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:28.632 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:18:28.654 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:28.661 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:28.663 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:28.747 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:28.835 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:28.894 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:28.904 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:28.911 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:28.915 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:37.180 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:18:37.251 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:37.262 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:37.268 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:37.451 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:37.771 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:37.816 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:37.847 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:37.866 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:37.879 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:38.013 RESP[菜鸟] mtop.cnactivitycenter.common.task.querytaskandprogress.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.cnactivitycenter.common.task.querytaskandprogress.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:18:46.219 RESP[菜鸟] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:18:52.309 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:18:52.395 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:52.401 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:52.407 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:18:52.483 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:52.606 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:52.616 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:52.634 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:52.642 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:52.649 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:18:52.682 REQ[菜鸟] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+    data={}
+19:18:52.708 RESP[菜鸟] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn  ret=null
+    body=MtopResponse[ api=null,v=null,retCode=ANDROID_SYS_MTOPCONTEXT_INIT_ERROR,retMsg=mtopRequest is invalid. MtopRequest [apiName=null, version=null, data={"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}, needEcode=false, needSession=false],mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=0,headerFields=null,bytedata=null]
+19:19:04.825 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:19:04.899 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:04.904 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:04.910 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:04.981 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:05.080 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:05.091 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:05.096 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:05.106 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:05.110 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:13.325 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+19:19:13.353 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:13.358 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:13.362 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:13.447 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:13.501 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:13.509 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:13.517 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:13.523 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:13.527 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:22.944 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:19:22.973 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:22.976 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:22.979 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:23.076 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:23.115 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:23.125 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:23.139 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:23.148 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:23.153 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:32.553 REQ[菜鸟] mtop.cncreditmarket.task.getaward.cn v1.0
+    data={}
+19:19:32.583 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:19:32.586 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:19:32.588 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:19:32.643 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=SETTER
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:19:32.647 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=null
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:19:32.892 REQ[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin v1.0
+    data={"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cncreditmarket.task.getaward.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\\\":\\\"1.0\\\"}\"}","userId":"680568076","tokenInfo":"{\"appName\":\"23050477\",\"appVersion\":\"android_8.11.605\",\"deviceId\":\"ApPA3XTGmJLZho3WLRnjv4YAaTMuBJx9un2fouRsCBGh\",\"deviceName\":\"Xiaomi(Redmi K20 Pro)\",\"deviceTokenKey\":\"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514\",\"deviceTokenSign\":\"87ea0a27debd537633a9ab0fe2224b2fac7b795d\",\"locale\":\"zh_CN\",\"sdkVersion\":\"android_5.3.2.18\",\"site\":78,\"t\":1793618372784,\"token\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"ttid\":\"700159@cainiao_android_8.11.605\",\"useAcitonType\":true,\"useDeviceToken\":true}","riskControlInfo":"{\"appStore\":\"700159@cainiao_android_8.11.605\",\"deviceBrand\":\"Xiaomi\",\"deviceModel\":\"Redmi K20 Pro\",\"deviceName\":\"Redmi K20 Pro\",\"osName\":\"android\",\"osVersion\":\"17\",\"screenSize\":\"0x0\",\"t\":\"1793618372844\",\"umidToken\":\"55YBxC9LPHx1ygKhmsIXlFrCRU212RLt\",\"wua\":\"0VV2_9N7RDy7AQCLYlLf2csD+ux61yX7tEJ1B7tGhX3AcpCr\/9ye5vF3i53OsZ\/G\/jVovsQWoCZ+ZWPnXOp1rwxGIeh\/Vwry4gsrcPbpiCjqHbZDQAOjsthDluvBNdin3vgm\/8CYpDU5kHdvujySZ5frg0Gjk8HeI2ymVQn3XtrwBW5O\/e9MWhKiM03V6MTk7OaTuUD9O9CTjhZRtHfOkLUGwzhW6Un+Q6HYB0T+IJzi50ZI+tRCfay5gWCRmGSWoSKAM7GQNn1vFS+GzdH0oIoG1JrTPoCC89bvLoovmrCqe9oOrUeS6kOL2wt1nNrrQis6F61wTz+4MXVJN\/9HqpGJH\/X\/pxTbnqsxnqQ+J8JYnzc3iFxjZePi2nM8RTf4\/9g3O6dc2EEgtopjaATYiUQyVCQ\/Mq06VYgrBfNUGZZpBc3FJhQtasVHNa8UNNgagAxPvZcYGSDcCKwxNr3W+EZJ4SFRA7xbyJ7gXp2sOhSyp2F8=\"}"}
+19:19:32.933 RESP[菜鸟] [ANET] cn-acs.m.cainiao.com  ret=URL
+    body=url=https://cn-acs.m.cainiao.com/gw/com.taobao.mtop.mloginunitservice.autologin/1.0/
+19:19:32.964 RESP[菜鸟] [ANET] cn-acs.m.cainiao.com  ret=URL
+    body=url=https://cn-acs.m.cainiao.com/gw/com.taobao.mtop.mloginunitservice.autologin/1.0/
+19:19:32.967 RESP[菜鸟] [ANET] cn-acs.m.cainiao.com  ret=URL
+    body=url=https://cn-acs.m.cainiao.com/gw/com.taobao.mtop.mloginunitservice.autologin/1.0/
+19:19:33.209 RESP[菜鸟] com.taobao.mtop.mloginunitservice.autologin  ret=SETTER
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.215 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=null
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.218 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.220 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.232 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.232 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.236 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.238 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.241 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.368 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.371 RESP[菜鸟] com.taobao.mtop.mLoginUnitService.autoLogin  ret=SUCCESS
+    body={"api":"com.taobao.mtop.mloginunitservice.autologin","data":{"actionType":"SUCCESS","code":"3000","codeGroup":"other","message":"成功","returnValue":{"data":"{\"autoLoginToken\":\"1_idc_1_1480c045d69ec861769c83df39a7477bd3d3cdd8e28460ee710495ed98d1ec367966a026ce2fbbb2bc5d93e34dd12f14fb2a4040aa98335fa068d9c6a7d2014c\",\"expires\":1793704172,\"havanaSsoTokenExpiredTime\":900,\"uidDigest\":\"184aa848decaba977c06d9a9074a79b6\",\"userId\":680568076,\"cookies\":[\"munb=680568076;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"_nk_=%5Cu4F4E%5Cu8C03%5Cu9ED8%5Cu604B;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"cookie2=20651bac5c6bf948b0395ff81d720727;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;HttpOnly\",\"csg=2777fbc5;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"t=587aafc5b6723eb3165136498993134b;Domain=.cainiao.com;Path=/;Expires=Sun, 31-Jan-2027 11:19:32 GMT;\",\"_tb_token_=750be03b05e37;Domain=.cainiao.com;Path=/;Expires=Mon, 09-Nov-2026 11:19:32 GMT;\",\"sgcookie=W100kvxSTjPVhL1uYWLID73h6vfGj7nNpImQuxi7RVxybM5U9HUkLYEMFdr9v61DNvtfH%2FgXA2I9FnL6grCcTetIdxlyZYFuekMGZPq70w5Zpofxwh0954HeC52UZBftNMZ2; Domain=.cainiao.com; Expires=Tue, 02-Nov-2027 11:19:32 GMT; Path=/; HttpOnly\"],\"sid\":\"20651bac5c6bf948b0395ff81d720727\",\"havanaSsoToken\":\"o2_t4_t__havana_1DsYfdRZkDVtZplmMTCqhOWnjkYTXjnDi-30fecd5ade13f84f54296274e84c7db3\",\"nick\":\"低调默恋\",\"autoLoginToken_expire_in\":31536000,\"loginTime\":1793618372,\"phone\":\"15717152013\",\"loginSite\":\"cainiao2c\",\"headPicLink\":\"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao\",\"loginPhone\":\"15717152013\",\"email\":\"shunlin1313@sina.com\"}","deviceToken":{"key":"idc11_V1_1792636746249_122ce564d0b25287b8a966c1064fc5166e8907bfd5aa7e1003afc88e8786a4f247822f339faf8d4339309ff0e7f03f85960eb892a0ba5efb9900276d350bac401034bf281ecb9cfdc659b68400f522a651587bc7ef15525306681f9edfa5c1e9556af79bd846387af4b7fd7284c9c78b16a76dbd6faff26d8561ca537e4b7514","salt":"23050477&kyEP+X89YdNBz+60pOlORXdOiyn0l7jkZj6/WwSfE04="},"displayNick":"低调默恋","email":"shunlin1313@sina.com","extMap":{"headPicLink":"https://wwc.alicdn.com/avatar/getAvatar.do?userIdStrV2=ZFW36pBu8qeH29DYAYcW5QTT&type=taobao","rootLoginType":"autoLogin"},"hid":"680568076","mobile":"15717152013","showLoginId":"低调默恋","sid":"20651bac5c6bf948b0395ff81d720727","site":"78","taobaoNick":"低调默恋","transparent":"false"}},"ret":["SUCCESS::成功"],"v":"1.0"}
+19:19:33.922 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:19:33.926 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:19:33.928 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cncreditmarket.task.getaward.cn/1.0/
+19:19:33.998 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=SETTER
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:19:34.003 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=null
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:19:34.006 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=FAIL_SYS_SESSION_EXPIRED
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:19:34.010 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=FAIL_SYS_SESSION_EXPIRED
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:19:34.012 RESP[菜鸟] mtop.cncreditmarket.task.getaward.cn  ret=FAIL_SYS_SESSION_EXPIRED
+    body={"api":"mtop.cncreditmarket.task.getaward.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+19:19:43.408 REQ[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0
+    data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+19:19:43.444 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:43.447 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:43.453 RESP[菜鸟] [ANET] acs.m.taobao.com  ret=URL
+    body=url=https://acs.m.taobao.com/gw/mtop.cainiao.interact.sdk.gateway.packagestar.cn/1.0/
+19:19:43.609 RESP[菜鸟] mtop.unknown  ret=SETTER
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:43.712 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:43.720 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:43.726 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:43.733 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
+19:19:43.737 RESP[菜鸟] mtop.cainiao.interact.sdk.gateway.packageStar.cn  ret=ANDROID_SYS_API_41X_ANTI_ATTACK
+    body={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}
