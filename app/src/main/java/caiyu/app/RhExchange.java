@@ -614,7 +614,7 @@ public final class RhExchange {
                             "1.0", d.toString(), 15000L);
                     if (body == null || body.length() < 60 || body.contains("FAIL_SYS_")) continue;
                     org.json.JSONObject ro = new org.json.JSONObject(body);
-                    org.json.JSONArray ra = firstArray(ro, 0);
+                    org.json.JSONArray ra = FishMtopHook.firstArray(ro, 0);
                     if (ra == null || ra.length() == 0) continue;
                     // 规范化存档(引擎 cache, 分身收割同步源)
                     org.json.JSONObject out = new org.json.JSONObject();

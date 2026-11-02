@@ -1941,13 +1941,14 @@ public final class FishMtopHook {
         }
     }
 
-    /** 递归找第一个非空数组(限 3 层): data.data / data.items / items / 任意 list */
-    private static org.json.JSONArray firstArray(org.json.JSONObject o, int depth) {
+    /** 递归找第一个非空数组(限 3 层): data.data / data.items / items / 任意 list; 跳过 ret/api/v */
+    public static org.json.JSONArray firstArray(org.json.JSONObject o, int depth) {
         try {
             if (o == null || depth > 3) return null;
             java.util.Iterator<String> it = o.keys();
             while (it.hasNext()) {
                 String k = it.next();
+                if ("ret".equals(k) || "api".equals(k) || "v".equals(k)) continue;
                 Object v = o.opt(k);
                 if (v instanceof org.json.JSONArray && ((org.json.JSONArray) v).length() > 0) {
                     return (org.json.JSONArray) v;
