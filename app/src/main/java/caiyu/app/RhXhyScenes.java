@@ -175,6 +175,27 @@ public final class RhXhyScenes {
                     long pointNum = ext == null ? 0 : ext.optLong("pointNum", 0);
                     if ("COMPLETE".equals(status)) {
                         can++;
+                        // v1.3.11 快路径: 闲鱼币任务条目自带 deliveryId/groupId/sceneId
+                        //   真实触发参数(实机抓包): {deliveryId, groupId, idleTaskStatus, sceneId}
+                        String dv0 = it.optString("deliveryId", "");
+                        String gp0 = it.optString("groupId", "");
+                        if (dv0.length() > 0 && gp0.length() > 0) {
+                            org.json.JSONObject ex0 = new org.json.JSONObject();
+                            ex0.put("deliveryId", dv0);
+                            ex0.put("groupId", gp0);
+                            String sv0 = it.optString("sceneId", "");
+                            if (sv0.length() > 0) ex0.put("sceneId", sv0);
+                            String stv = it.optString("idleTaskStatusValue", "");
+                            if (stv.length() == 0) stv = "2";
+                            ex0.put("idleTaskStatus", stv);
+                            String tr0 = trigger(ctx, API_TRIGGER, "1.0", ex0);
+                            boolean ok0 = tr0 != null && tr0.contains("SUCCESS");
+                            if (ok0) { done++; coin += pointNum; } else { fail++; }
+                            sb.append("[领取] ").append(name).append(" -> ")
+                                    .append(ok0 ? "SUCCESS" : "FAIL")
+                                    .append(pointNum > 0 ? ("  +" + pointNum) : "").append('\n');
+                            continue;
+                        }
                         // v1.3.10 真实领取链:
                         //   ① 先 getolivertaskbenefit 拿 deliveryId/groupId/implId/extra
                         //   ② 再 uploadolivertasktrigger, 参数用上面这些

@@ -1,1 +1,7 @@
-11-02 16:26:43 [会员签到] mtop.taobao.idle.membersign.in -> 无响应
+11-02 16:52:32 [parcel] 定时自动抢 目标 6 项，6 线程
+11-02 16:53:17 [会员签到] mtop.taobao.idle.membersign.in -> 无响应
+11-02 16:54:03 [抢购 RP26103055697445174566014] mtop.taobao.idle.parcel.exchange.do {skuId:RP26103055697445174566014} -> 无响应
+11-02 16:54:05 [抢购 RP26082055414059973584002] mtop.taobao.idle.parcel.exchange.do {skuId:RP26082055414059973584002} -> FAIL_SYS_API_NOT_FOUNDED::请求API不存在
+11-02 16:54:07 [抢购 RP26103055417079774538013] mtop.taobao.idle.parcel.exchange.do {skuId:RP26103055417079774538013} -> FAIL_SYS_API_NOT_FOUNDED::请求API不存在
+11-02 16:54:08 [抢购 RP26103055647825574608001] mtop.taobao.idle.parcel.exchange.do {skuId:RP26103055647825574608001} -> FAIL_SYS_API_NOT_FOUNDED::请求API不存在
+11-02 16:54:10 [抢购 RP26102955762342374614007] mtop.taobao.idle.parcel.exchange.do {skuId:RP26102955762342374614007} -> FAIL_SYS_API_NOT_FOUNDED::请求API不存在
