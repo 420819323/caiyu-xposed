@@ -1306,34 +1306,22 @@ public final class RhCainiao {
      */
     private static boolean ensureCainiaoAlive() {
         if (isCainiaoAlive()) return true;
-        log("[cainiao-wake] cainiao dead, relaunching...");
+        log("[cainiao-wake] cainiao dead, broadcasting engine-on...");
         boolean launched = false;
-        // 1) su monkey
+        // v1.3.9 只发广播唤起引擎, 绝不把菜鸟 App 拉到前台
+        // (拉前台会触发 MIUI"后台弹出界面"权限页, 且用户可见)
         try {
-            Runtime.getRuntime().exec(new String[]{"su", "-c",
-                    "monkey -p " + CAINIAO_PKG + " -c android.intent.category.LAUNCHER 1"});
-            launched = true;
-        } catch (Throwable t) {
-            log("[cainiao-wake] su relaunch unavailable (" + t.getClass().getSimpleName()
-                    + "), fallback to startActivity");
-        }
-        // 2) 引擎进程 startActivity（FLAG_ACTIVITY_NEW_TASK；闲鱼近期有过前台窗口时合法）
-        if (!launched) {
-            try {
-                Context c = FishMtopHook.appCtx;
-                if (c != null) {
-                    android.content.Intent it = c.getPackageManager()
-                            .getLaunchIntentForPackage(CAINIAO_PKG);
-                    if (it != null) {
-                        it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                        c.startActivity(it);
-                        launched = true;
-                        log("[cainiao-wake] relaunch via startActivity");
-                    }
-                }
-            } catch (Throwable t) {
-                log("[cainiao-wake] startActivity relaunch fail: " + t);
+            Context c = FishMtopHook.appCtx;
+            if (c != null) {
+                android.content.Intent it = new android.content.Intent("caiyu.MTOP_CALL");
+                it.setPackage(CAINIAO_PKG);
+                it.putExtra("api", "__ENGINE_ON__");
+                c.getApplicationContext().sendBroadcast(it);
+                launched = true;
+                log("[cainiao-wake] broadcast engine-on sent");
             }
+        } catch (Throwable t) {
+            log("[cainiao-wake] broadcast fail: " + t);
         }
         if (!launched) return false;
         // 等进程出现并稳定（Application hook 注册借壳 receiver 需要几秒）

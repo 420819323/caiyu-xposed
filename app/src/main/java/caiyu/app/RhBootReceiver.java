@@ -15,14 +15,19 @@ public class RhBootReceiver extends BroadcastReceiver {
                 Intent i = new Intent(context, RhGuardService.class);
                 if (android.os.Build.VERSION.SDK_INT >= 26) context.startForegroundService(i);
                 else context.startService(i);
-                // v1.3.5 开机同时拉起两个引擎进程（不依赖用户手动打开）
+                // v1.3.9 开机只启动守护服务 + 广播唤起引擎, 不再把闲鱼/菜鸟拉到前台
+                // (拉前台会触发 MIUI"后台弹出界面"权限页, 且开机时弹窗很打扰)
                 try {
-                    Intent f = context.getPackageManager().getLaunchIntentForPackage("com.taobao.idlefish");
-                    if (f != null) { f.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); context.startActivity(f); }
+                    Intent b = new Intent("caiyu.MTOP_CALL");
+                    b.setPackage("com.taobao.idlefish");
+                    b.putExtra("api", "__ENGINE_ON__");
+                    context.getApplicationContext().sendBroadcast(b);
                 } catch (Throwable ignored) { }
                 try {
-                    Intent c = context.getPackageManager().getLaunchIntentForPackage("com.cainiao.wireless");
-                    if (c != null) { c.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); context.startActivity(c); }
+                    Intent b2 = new Intent("caiyu.MTOP_CALL");
+                    b2.setPackage("com.cainiao.wireless");
+                    b2.putExtra("api", "__ENGINE_ON__");
+                    context.getApplicationContext().sendBroadcast(b2);
                 } catch (Throwable ignored) { }
             }
         } catch (Throwable ignored) {

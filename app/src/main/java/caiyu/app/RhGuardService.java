@@ -137,15 +137,11 @@ public class RhGuardService extends Service {
                 getApplicationContext().sendBroadcast(i);
             } catch (Throwable ignored) {
             }
-            // 兜底: 若闲鱼进程不在, 才用 startActivity 拉起(且加 NEW_TASK 但不带动画)
+            // v1.3.9 不再拉前台: 闲鱼进程不在时只提示用户手动打开
+            // (拉前台会触发 MIUI"后台弹出界面"权限页, 并反制限制本 App 窗口)
             try {
-                boolean idleAlive = pingFish();
-                if (!idleAlive) {
-                    android.content.Intent i2 = new android.content.Intent();
-                    i2.setClassName("com.taobao.idlefish",
-                            "com.taobao.idlefish.appbase.HomeActivity");
-                    i2.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                    getApplicationContext().startActivity(i2);
+                if (!pingFish()) {
+                    updateNoti("闲鱼进程不在 · 请手动打开闲鱼以恢复引擎");
                 }
             } catch (Throwable ignored) {
             }
@@ -163,14 +159,7 @@ public class RhGuardService extends Service {
             } catch (Throwable ignored) {
             }
             try { Thread.sleep(6000); } catch (InterruptedException ignored) { return; }
-            try {
-                android.content.Intent i = new android.content.Intent();
-                i.setClassName("com.taobao.idlefish",
-                        "com.taobao.idlefish.appbase.HomeActivity");
-                i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                getApplicationContext().startActivity(i);
-            } catch (Throwable ignored) {
-            }
+            // v1.3.9 切网后不再拉前台(同上文)
         } catch (Throwable ignored) {
         }
     }
