@@ -8114,3 +8114,257 @@
 20:48:03.804 [hijack] pending set: mtop.cainiao.redpacket.exchange.list.cn data={} (waiting next request)
 20:48:04.448 [hijack] ctx.mtopRequest is null, skip
 20:48:04.543 [mtsdk-rpc] mtop.cncreditmarket.credits.queryusercredits.cn -> 28 bytes : {"success":false,"code":406}
+20:48:12.627 [hijack] pending set: mtop.cainiao.hongbao.exchange.list.cn data={} (waiting next request)
+20:48:21.481 [hijack] pending busy (mtop.cainiao.hongbao.exchange.list.cn), reject new: mtop.cainiao.redpacket.exchange.list.cn
+20:48:30.361 [hijack] pending busy (mtop.cainiao.hongbao.exchange.list.cn), reject new: mtop.cainiao.redpacket.exchange.list.cn
+20:48:39.055 [hijack] pending set: mtop.cainiao.redpacket.goods.list.cn data={} (waiting next request)
+20:48:47.291 [hijack] pending busy (mtop.cainiao.redpacket.goods.list.cn), reject new: mtop.cainiao.hongbao.exchange.list.cn
+20:48:55.973 [hijack] pending busy (mtop.cainiao.redpacket.goods.list.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:49:08.412 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","goodsType":"REDPACKET","kind":"redpacket","pageNumber":1,"pageSize":23} (waiting next request)
+20:49:20.734 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+20:49:33.088 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.hongbao.exchange.list.cn
+20:49:41.784 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","goodsType":"REDPACKET","kind":"redpacket","pageNumber":1,"pageSize":23} (waiting next request)
+20:49:54.093 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:50:06.440 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.bean.exchange.list.cn
+20:50:15.149 [hijack] pending set: mtop.cainiao.guajiang.redpacket.list.cn data={} (waiting next request)
+20:50:23.868 [hijack] pending busy (mtop.cainiao.guajiang.redpacket.list.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:50:36.317 [hijack] pending busy (mtop.cainiao.guajiang.redpacket.list.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:50:48.660 [hijack] pending set: mtop.cainiao.redpacket.goods.list.cn data={} (waiting next request)
+20:50:57.359 [hijack] pending busy (mtop.cainiao.redpacket.goods.list.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:51:09.810 [hijack] pending busy (mtop.cainiao.redpacket.goods.list.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:51:22.184 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+20:51:34.550 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:51:46.915 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:51:59.277 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","goodsType":"REDPACKET","kind":"redpacket","pageNumber":1,"pageSize":23} (waiting next request)
+20:52:11.648 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:52:24.003 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:52:36.370 [hijack] pending set: mtop.cainiao.redpacket.goods.list.cn data={} (waiting next request)
+20:52:45.063 [hijack] pending busy (mtop.cainiao.redpacket.goods.list.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:52:57.384 [hijack] pending busy (mtop.cainiao.redpacket.goods.list.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:53:09.833 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","goodsType":"REDPACKET","kind":"redpacket","pageNumber":1,"pageSize":23} (waiting next request)
+20:53:22.205 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:53:34.669 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:53:47.019 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+20:53:59.501 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:54:11.843 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:54:24.296 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+20:54:36.753 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:54:49.090 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:55:01.415 [hijack] pending set: mtop.cainiao.cnactivitycenter.v2.redpacket.list.cn data={} (waiting next request)
+20:55:10.242 [hijack] pending busy (mtop.cainiao.cnactivitycenter.v2.redpacket.list.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:55:22.598 [hijack] pending busy (mtop.cainiao.cnactivitycenter.v2.redpacket.list.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:55:34.967 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+20:55:47.435 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:55:59.795 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:56:12.170 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+20:56:24.611 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.bean.exchange.list.cn
+20:56:33.328 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:56:45.775 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","goodsType":"REDPACKET","kind":"redpacket","pageNumber":1,"pageSize":23} (waiting next request)
+20:56:58.109 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:57:10.462 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:57:22.942 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+20:57:35.316 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:57:47.662 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:58:00.042 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+20:58:12.386 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:58:24.727 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:58:37.057 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+20:58:49.396 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:59:01.717 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:59:14.054 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","goodsType":"REDPACKET","kind":"redpacket","pageNumber":1,"pageSize":23} (waiting next request)
+20:59:26.416 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:59:38.741 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+20:59:51.092 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+21:00:04.486 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+21:00:21.564 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+21:00:33.137 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+21:00:44.691 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+21:00:53.763 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+21:00:53.771 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+21:00:53.785 [mtop-req] version = 1.0
+21:00:53.789 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+21:00:53.802 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+21:00:54.174 [cooldown] verify response detected -> list refresh paused 30min
+21:00:54.306 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+21:00:54.309 [mtop-req] version = 1.0
+21:00:54.310 [mtop-req] data = {"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.573606\",\"longitude\":\"114.02578\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\"}}","account":"0","scene":"88888916"}
+21:00:54.388 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+21:00:54.391 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+21:00:54.449 [mtop-req] api = mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn
+21:00:54.452 [mtop-req] version = 1.0
+21:00:54.453 [mtop-req] data = {"needCombineOrder":"true","needRefund":true,"terminalSource":0}
+21:00:54.479 [mtop-req] version = 1.0
+21:00:54.480 [mtop-req] api = mtop.cainiao.cnmember.customer.autologin
+21:00:54.487 [mtop-req] data = {"autoLoginRequest":"{\"accountId\":680568076,\"appKey\":\"23050477\",\"refreshToken\":\"be121f97a1f246a19adbc462f9dd8555\",\"sdkVersion\":\"6.0.3.2\",\"tenantId\":78,\"utdid\":\"ai+WKeEH87wDAKpuBeShH0j6\"}"}
+21:00:54.623 [task-resp] captured mtop.cainiao.cnmember.customer.autologin
+21:00:54.631 [pair] UNMATCHED api=mtop.cainiao.cnmember.customer.autologin resp={"api":"mtop.cainiao.cnmember.customer.autologin","data":{"action":"NONE","data":{"cnAccountId":"680568076","ext":{"accountId":"680568076","refreshTokenExpired"...(len=778) (无 pending：跨进程发起 / TTL 超时)
+21:00:54.696 [mtop-build] ttid=700159@cainiao_android_8.11.605
+21:00:54.701 [mtop-req] version = 1.0
+21:00:54.707 [mtop-req] api = mtop.client.mudp.update
+21:00:54.721 [mtop-req] data = {"dexpatchVersion":"0","identifier":"cainiao4android","appVersion":"8.11.605","isYunos":"false","patchVersion":"0","updateTypes":"[\"main\",\"dynamic\",\"instantpatch\",\"bundles\",\"andfix\",\"dexpatch\"]","model":"Redmi K20 Pro","apiLevel":"37","brand":"Xiaomi"}
+21:00:54.781 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+21:00:54.821 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn","data":{"1827":[{"adUtArgs":"1827#36793#100955#83a57adf-2cce-4173-af10-e6cfc3436e7f#0|-1|platformPrincipal#n...(len=23894) (无 pending：跨进程发起 / TTL 超时)
+21:00:55.234 [mtop-req] api = mtop.cainiao.pcs.packageservice.querypackagedynlist.cn
+21:00:55.237 [mtop-req] version = 1.0
+21:00:55.238 [mtop-req] data = {"needDynInfo":"{\"needCommunityHomeDeliveryExtendInfo\":true,\"needFindTemporality\":true,\"needAppointment\":true,\"needStationDlivery\":true,\"needConfirmService\":true,\"isSupportOneClickOrder\":false,\"needStationInfo\":false}","needTemporality":"true","packageIdList":"[\"665549806154598400\",\...(len=903)
+21:00:55.355 [mtop-req] api = mtop.cainiao.cncommunity.my.station.query.cn
+21:00:55.378 [mtop-req] version = 1.0
+21:00:55.380 [mtop-req] data = {"channel":"ORIGINAL","cnFriendOpen":true,"dataVersion":"V8790","homePageStationInfo":"[]","needQueryStationAgent":true,"packageInfoUpgrade":true,"skipMainStation":true,"source":"1","splicingVersion":"SECOND_EDITION"}
+21:00:55.466 [mtop-req] version = 1.0
+21:00:55.468 [mtop-req] api = mtop.cainiao.cboss.cnaccount.base.info.query
+21:00:55.471 [mtop-req] data = {}
+21:00:55.518 [mtop-req] version = 1.0
+21:00:55.551 [mtop-req] version = 1.1
+21:00:55.563 [mtop-req] api = mtop.cnwireless.CNUserService.getUserInfo.cn
+21:00:55.567 [mtop-req] api = mtop.cainiao.dorado.clientRequestService.request.cn
+21:00:55.642 [mtop-req] data = {}
+21:00:55.774 [mtop-req] api = mtop.guoguouser.userverifyservice.queryuserverifystatus.cn
+21:00:55.775 [mtop-req] data = {"utdid":"ai+WKeEH87wDAKpuBeShH0j6","requestContent":"{\"app_version\":\"8.11.605\",\"content\":{\"request_id\":\"guoguo_device_info_upload:6805680761793624455492\",\"request_parameter\":{\"data\":\"{\\\"cex\\\":true,\\\"ttid\\\":\\\"700159@cainiao_android_8.11.605\\\",\\\"user_id\\\":\\\"680568076\...(len=516)
+21:00:55.779 [mtop-req] version = 1.0
+21:00:55.783 [mtop-req] data = {}
+21:00:55.941 [learn] template captured: mtop.cainiao.dorado.clientRequestService.request.cn v1.1 tags=[cainiao.find] data={"utdid":"ai+WKeEH87wDAKpuBeShH0j6","requestContent":"{\"app_version\":\"8.11.605\",\"content\":{\"request_id\":\"guoguo_device_info_upload:68056807617936244554...(len=516)
+21:00:56.032 [task-resp] captured mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn
+21:00:56.037 [pair] UNMATCHED api=mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn resp={"api":"mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn","data":{"total":"0"},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+21:00:56.079 [task-resp] captured mtop.cainiao.pcs.packageservice.querypackagedynlist.cn
+21:00:56.082 [pair] UNMATCHED api=mtop.cainiao.pcs.packageservice.querypackagedynlist.cn resp={"api":"mtop.cainiao.pcs.packageservice.querypackagedynlist.cn","data":{"result":[{"id":"2906653575287097344","packageDynInfo":{},"uuid":"2906653575287097344"},...(len=5432) (无 pending：跨进程发起 / TTL 超时)
+21:00:56.158 [task-resp] captured mtop.cainiao.cboss.cnaccount.base.info.query
+21:00:56.163 [pair] UNMATCHED api=mtop.cainiao.cboss.cnaccount.base.info.query resp={"api":"mtop.cainiao.cboss.cnaccount.base.info.query","data":{"action":"NONE","data":{"accountId":"680568076","auth":"true","avatarFileName":"[cn-wireless-oss]d...(len=575) (无 pending：跨进程发起 / TTL 超时)
+21:00:57.605 [task-resp] captured mtop.cainiao.cncommunity.my.station.query.cn
+21:00:57.623 [pair] UNMATCHED api=mtop.cainiao.cncommunity.my.station.query.cn resp={"api":"mtop.cainiao.cncommunity.my.station.query.cn","data":{"abTestInfo":{"pickupFlowBucket":"old","pickupCodeBucket":"show"},"expandThirdStation":"true","isS...(len=277) (无 pending：跨进程发起 / TTL 超时)
+21:00:58.348 [mtop-req] api = mtop.cainiao.guoguo.init.relation.cn
+21:00:58.354 [mtop-req] version = 1.0
+21:00:58.356 [mtop-req] data = {}
+21:00:58.371 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.show.cn
+21:00:58.373 [mtop-req] version = 1.0
+21:00:58.379 [mtop-req] data = {"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.573606\",\"longitude\":\"114.02578\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\",\"rewardSessionId\":\"57e12a97-2752-48e3-b571-d9bdcc63a1b7\"}}","appNam...(len=339)
+21:00:58.385 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.show.cn v1.0 tags=[cainiao.find] data={"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.573606\",\"longitude\...(len=339)
+21:00:58.412 [mtop-req] api = mtop.cainiao.pcs.app.user.package.sync
+21:00:58.436 [mtop-req] version = 1.0
+21:00:58.459 [mtop-req] api = mtop.cainiao.cncommunity.my.station.query.cn
+21:00:58.460 [mtop-req] data = {"utdid":"ai+WKeEH87wDAKpuBeShH0j6","requestContent":"{\"app_version\":\"8.11.605\",\"content\":{\"request_id\":\"17936244583525836f7ceded6f887461cf16f4f1544b4\",\"request_parameter\":{\"data\":[{\"queryPackageOffset\":{\"STATION_LAUNDRY\":\"0\",\"TCC\":\"0\",\"sms_package_sequence\":\"0\"},\"sequen...(len=516)
+21:00:58.461 [mtop-req] version = 1.0
+21:00:58.467 [mtop-req] data = {"channel":"ORIGINAL","cnFriendOpen":true,"dataVersion":"V8790","homePageStationInfo":"[]","needQueryStationAgent":true,"packageInfoUpgrade":true,"skipMainStation":true,"source":"1","splicingVersion":"SECOND_EDITION"}
+21:00:58.647 [learn] template captured: mtop.cainiao.pcs.app.user.package.sync v1.0 tags=[cainiao.find] data={"utdid":"ai+WKeEH87wDAKpuBeShH0j6","requestContent":"{\"app_version\":\"8.11.605\",\"content\":{\"request_id\":\"17936244583525836f7ceded6f887461cf16f4f1544b4\...(len=516)
+21:00:58.747 [mtop-req] api = mtop.cainiao.app.open.event.upload.cn
+21:00:58.749 [mtop-req] version = 1.0
+21:00:58.750 [mtop-req] data = {"event":{"syncPackageTime":1793624456173,"visit":"0"},"eventType":"package_list_start_warm"}
+21:00:58.760 [learn] template captured: mtop.cainiao.app.open.event.upload.cn v1.0 tags=[cainiao.find] data={"event":{"syncPackageTime":1793624456173,"visit":"0"},"eventType":"package_list_start_warm"}
+21:00:58.859 [mtop-req] api = mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn
+21:00:58.884 [mtop-req] version = 1.0
+21:00:58.885 [mtop-req] data = {"needCombineOrder":"true","needRefund":true,"terminalSource":0}
+21:00:58.886 [task-resp] captured mtop.cainiao.guoguo.init.relation.cn
+21:00:58.903 [pair] UNMATCHED api=mtop.cainiao.guoguo.init.relation.cn resp={"api":"mtop.cainiao.guoguo.init.relation.cn","data":{"result":[{"bindType":"1","desRelationUserBindMobile":"MTU3MTcxNTIwMTM=","desUserId":"NjgwNTY4MDc2","mobil...(len=1308) (无 pending：跨进程发起 / TTL 超时)
+21:00:58.915 [mtop-req] api = mtop.cainiao.cncommunity.station.recommend.index.query.cn
+21:00:58.923 [mtop-req] version = 1.0
+21:00:58.924 [mtop-req] data = {}
+21:00:59.111 [mtop-req] version = 1.0
+21:00:59.112 [mtop-req] api = mtop.cainiao.cboss.cnaccount.base.info.query
+21:00:59.139 [mtop-req] data = {}
+21:00:59.146 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.show.cn
+21:00:59.166 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.show.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2117#43175#107485#23c06560-c51c-4246-833e-8f491637981e#0|-1|platformPrincipal#...(len=3612) (无 pending：跨进程发起 / TTL 超时)
+21:00:59.174 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+21:00:59.177 [mtop-req] version = 1.0
+21:00:59.189 [mtop-req] data = {"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.573606\",\"longitude\":\"114.02578\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\",\"scene\":\"home\"}}","account":"0","scene":"88888909"}
+21:00:59.205 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn v1.0 tags=[cainiao.find] data={"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.573606\",\"longitude\...(len=284)
+21:00:59.541 [task-resp] captured mtop.cainiao.pcs.app.user.package.sync
+21:00:59.547 [pair] UNMATCHED api=mtop.cainiao.pcs.app.user.package.sync resp={"api":"mtop.cainiao.pcs.app.user.package.sync","data":{"result":"{\"content\":{\"requestId\":\"17936244583525836f7ceded6f887461cf16f4f1544b4\",\"response_conte...(len=477) (无 pending：跨进程发起 / TTL 超时)
+21:00:59.681 [mtop-req] api = mtop.cainiao.pcs.packageservice.querypackagedynlist.cn
+21:00:59.688 [mtop-req] version = 1.0
+21:00:59.690 [mtop-req] data = {"needDynInfo":"{\"needCommunityHomeDeliveryExtendInfo\":true,\"needFindTemporality\":true,\"needAppointment\":true,\"needStationDlivery\":true,\"needConfirmService\":true,\"isSupportOneClickOrder\":false,\"needStationInfo\":false}","needTemporality":"true","packageIdList":"[\"665549806154598400\",\...(len=903)
+21:00:59.821 [mtop-req] api = mtop.cainiao.cncommunity.my.station.query.cn
+21:00:59.829 [mtop-req] version = 1.0
+21:00:59.830 [mtop-req] data = {"channel":"ORIGINAL","cnFriendOpen":true,"dataVersion":"V8790","homePageStationInfo":"[]","needQueryStationAgent":true,"packageInfoUpgrade":true,"skipMainStation":true,"source":"1","splicingVersion":"SECOND_EDITION"}
+21:00:59.858 [task-resp] captured mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn
+21:00:59.873 [pair] UNMATCHED api=mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn resp={"api":"mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn","data":{"total":"0"},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+21:00:59.890 [task-resp] captured mtop.cainiao.cboss.cnaccount.base.info.query
+21:00:59.891 [pair] UNMATCHED api=mtop.cainiao.cboss.cnaccount.base.info.query resp={"api":"mtop.cainiao.cboss.cnaccount.base.info.query","data":{"action":"NONE","data":{"accountId":"680568076","auth":"true","avatarFileName":"[cn-wireless-oss]d...(len=575) (无 pending：跨进程发起 / TTL 超时)
+21:00:59.937 [task-resp] captured mtop.cainiao.dorado.clientRequestService.request.cn
+21:00:59.942 [pair] UNMATCHED api=mtop.cainiao.dorado.clientrequestservice.request.cn resp={"api":"mtop.cainiao.dorado.clientrequestservice.request.cn","data":{},"ret":["SUCCESS::调用成功"],"v":"1.1"} (无 pending：跨进程发起 / TTL 超时)
+21:01:00.483 [task-resp] captured mtop.cainiao.pcs.packageservice.querypackagedynlist.cn
+21:01:00.501 [pair] UNMATCHED api=mtop.cainiao.pcs.packageservice.querypackagedynlist.cn resp={"api":"mtop.cainiao.pcs.packageservice.querypackagedynlist.cn","data":{"result":[{"id":"2906653575287097344","packageDynInfo":{},"uuid":"2906653575287097344"},...(len=5432) (无 pending：跨进程发起 / TTL 超时)
+21:01:00.946 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+21:01:00.953 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn","data":{"1410":[],"1411":[],"2188":[],"2189":[{"adUtArgs":"2189#62329#125710#571336a0-9fd3-4a68-ba72-7603fd8...(len=68479) (无 pending：跨进程发起 / TTL 超时)
+21:01:01.368 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.show.cn
+21:01:01.374 [mtop-req] version = 1.0
+21:01:01.378 [mtop-req] data = {"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.573606\",\"longitude\":\"114.02578\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\",\"rewardSessionId\":\"57e12a97-2752-48e3-b571-d9bdcc63a1b7\"}}","appNam...(len=339)
+21:01:01.481 [mtop-req] api = mtop.cainiao.nbpresentation.homepage.merge.get.cn
+21:01:01.483 [mtop-req] version = 1.0
+21:01:01.485 [mtop-req] data = {"params":"{\"mtop.cainiao.cncommunity.my.station.query.cn@0@16950680\":{\"factorName\":\"mtop.cainiao.cncommunity.my.station.query.cn\",\"params\":{\"apiName\":\"mtop.cainiao.cncommunity.my.station.query.cn\",\"channel\":\"ORIGINAL\",\"cnFriendOpen\":true,\"data\":\"{\\\"channel\\\":\\\"ORIGINAL\\\...(len=2795)
+21:01:01.491 [learn] template captured: mtop.cainiao.nbpresentation.homepage.merge.get.cn v1.0 tags=[cainiao.find] data={"params":"{\"mtop.cainiao.cncommunity.my.station.query.cn@0@16950680\":{\"factorName\":\"mtop.cainiao.cncommunity.my.station.query.cn\",\"params\":{\"apiName\"...(len=2795)
+21:01:01.556 [mtop-req] api = mtop.cainiao.guoguo.init.relation.cn
+21:01:01.588 [mtop-req] version = 1.0
+21:01:01.592 [mtop-req] data = {}
+21:01:01.608 [mtop-req] api = mtop.cainiao.pcs.app.user.package.sync
+21:01:01.632 [mtop-req] version = 1.0
+21:01:01.634 [mtop-req] data = {"utdid":"ai+WKeEH87wDAKpuBeShH0j6","requestContent":"{\"app_version\":\"8.11.605\",\"content\":{\"request_id\":\"17936244614125836f7ceded6f887461cf16f4f1544b4\",\"request_parameter\":{\"data\":[{\"queryPackageOffset\":{\"STATION_LAUNDRY\":\"0\",\"TCC\":\"0\",\"sms_package_sequence\":\"0\"},\"sequen...(len=516)
+21:01:01.644 [learn] template captured: mtop.cainiao.pcs.app.user.package.sync v1.0 tags=[cainiao.find] data={"utdid":"ai+WKeEH87wDAKpuBeShH0j6","requestContent":"{\"app_version\":\"8.11.605\",\"content\":{\"request_id\":\"17936244614125836f7ceded6f887461cf16f4f1544b4\...(len=516)
+21:01:01.801 [mtop-req] api = mtop.cainiao.cncommunity.my.station.query.cn
+21:01:01.829 [mtop-req] version = 1.0
+21:01:01.831 [mtop-req] data = {"channel":"ORIGINAL","cnFriendOpen":true,"dataVersion":"V8790","homePageStationInfo":"[]","needQueryStationAgent":true,"packageInfoUpgrade":true,"skipMainStation":true,"source":"1","splicingVersion":"SECOND_EDITION"}
+21:01:01.941 [mtop-req] api = mtop.cainiao.app.open.event.upload.cn
+21:01:01.944 [mtop-req] version = 1.0
+21:01:01.958 [mtop-req] data = {"event":{"syncPackageTime":1793624459872,"visit":"0"},"eventType":"package_list_start_warm"}
+21:01:02.003 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+21:01:02.010 [mtop-req] version = 1.0
+21:01:02.012 [learn] template captured: mtop.cainiao.app.open.event.upload.cn v1.0 tags=[cainiao.find] data={"event":{"syncPackageTime":1793624459872,"visit":"0"},"eventType":"package_list_start_warm"}
+21:01:02.014 [mtop-req] data = {"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.573613763838775\",\"longitude\":\"114.0258276534664\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\",\"scene\":\"home\"}}","account":"0","scene":"88888909"...(len=301)
+21:01:02.029 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn v1.0 tags=[cainiao.find] data={"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.573613763838775\",\"l...(len=301)
+21:01:02.049 [mtop-req] api = mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn
+21:01:02.096 [mtop-req] version = 1.0
+21:01:02.098 [mtop-req] data = {"needCombineOrder":"true","needRefund":true,"terminalSource":0}
+21:01:02.180 [mtop-req] api = mtop.cainiao.cncommunity.station.recommend.index.query.cn
+21:01:02.190 [mtop-req] version = 1.0
+21:01:02.192 [mtop-req] data = {}
+21:01:02.228 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.show.cn
+21:01:02.248 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.show.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2117#43175#107485#ba37c6dc-fd02-4691-bb9e-d535acfac4a6#0|-1|platformPrincipal#...(len=3612) (无 pending：跨进程发起 / TTL 超时)
+21:01:02.366 [mtop-req] version = 1.0
+21:01:02.375 [mtop-req] api = mtop.cainiao.cboss.cnaccount.base.info.query
+21:01:02.483 [mtop-req] data = {}
+21:01:02.494 [task-resp] captured mtop.cainiao.guoguo.init.relation.cn
+21:01:02.556 [pair] UNMATCHED api=mtop.cainiao.guoguo.init.relation.cn resp={"api":"mtop.cainiao.guoguo.init.relation.cn","data":{"result":[{"bindType":"1","desRelationUserBindMobile":"MTU3MTcxNTIwMTM=","desUserId":"NjgwNTY4MDc2","mobil...(len=1308) (无 pending：跨进程发起 / TTL 超时)
+21:01:02.610 [task-resp] captured mtop.cainiao.pcs.app.user.package.sync
+21:01:02.619 [pair] UNMATCHED api=mtop.cainiao.pcs.app.user.package.sync resp={"api":"mtop.cainiao.pcs.app.user.package.sync","data":{"result":"{\"content\":{\"requestId\":\"17936244614125836f7ceded6f887461cf16f4f1544b4\",\"response_conte...(len=477) (无 pending：跨进程发起 / TTL 超时)
+21:01:02.673 [task-resp] captured mtop.cainiao.nbpresentation.homepage.merge.get.cn
+21:01:02.677 [pair] UNMATCHED api=mtop.cainiao.nbpresentation.homepage.merge.get.cn resp={"api":"mtop.cainiao.nbpresentation.homepage.merge.get.cn","data":{"mtop.cainiao.cncommunity.my.station.query.cn@0@16950680":{"data":{"abTestInfo":{"pickupFlowB...(len=1311) (无 pending：跨进程发起 / TTL 超时)
+21:01:02.681 [task-resp] captured mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn
+21:01:02.688 [pair] UNMATCHED api=mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn resp={"api":"mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn","data":{"total":"0"},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+21:01:02.736 [task-resp] captured mtop.cainiao.app.open.event.upload.cn
+21:01:02.738 [pair] UNMATCHED api=mtop.cainiao.app.open.event.upload.cn resp={"api":"mtop.cainiao.app.open.event.upload.cn","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+21:01:02.810 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+21:01:02.887 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn","data":{"1410":[],"1411":[],"2188":[],"2189":[{"adUtArgs":"2189#62329#125710#760045a2-6909-43c2-9b76-f53e962...(len=68479) (无 pending：跨进程发起 / TTL 超时)
+21:01:03.307 [task-resp] captured mtop.cainiao.cboss.cnaccount.base.info.query
+21:01:03.344 [pair] UNMATCHED api=mtop.cainiao.cboss.cnaccount.base.info.query resp={"api":"mtop.cainiao.cboss.cnaccount.base.info.query","data":{"action":"NONE","data":{"accountId":"680568076","auth":"true","avatarFileName":"[cn-wireless-oss]d...(len=575) (无 pending：跨进程发起 / TTL 超时)
+21:01:03.388 [mtop-req] version = 1.0
+21:01:03.389 [mtop-req] api = mtop.taobao.ha.query
+21:01:03.404 [mtop-req] data = {"data":"eyJsb2NhbFNjb3JlIjoiMTYuMCJ9\n","bizid":"1","deviceModel":"Redmi K20 Pro"}
+21:01:03.578 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.show.cn
+21:01:03.587 [mtop-req] version = 1.0
+21:01:03.590 [mtop-req] data = {"condition":"{\"option\":{\"CNUserAgent\":\"Dalvik/2.1.0 (Linux; U; Android 17; Redmi K20 Pro Build/CP2A.260605.016) AliApp(CN/8.11.605) TTID/700159@cainiao_android_8.11.605\",\"androidId\":\"0e98f67482eb2610\",\"app\":{\"bundle\":\"com.cainiao.wireless\",\"name\":\"cainiao\",\"themeVersion\":\"ORI...(len=9788)
+21:01:03.600 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.show.cn v1.0 tags=[cainiao.find] data={"condition":"{\"option\":{\"CNUserAgent\":\"Dalvik/2.1.0 (Linux; U; Android 17; Redmi K20 Pro Build/CP2A.260605.016) AliApp(CN/8.11.605) TTID/700159@cainiao_an...(len=9788)
+21:01:03.616 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn
+21:01:03.619 [mtop-req] version = 1.0
+21:01:03.620 [mtop-req] data = {"appName":"GUOGUO","pitItemList":"[{\"option\":{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"isCold\":\"false\",\"latitude\":\"30.573606\",\"longitude\":\"114.02578\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\",\"scene\":\"home...(len=1193)
+21:01:03.630 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn v1.0 tags=[cainiao.find] data={"appName":"GUOGUO","pitItemList":"[{\"option\":{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"isC...(len=1193)
+21:01:03.847 [mtop-req] api = mtop.cainiao.nbpresentation.homepage.merge.get.cn
+21:01:03.849 [mtop-req] version = 1.0
+21:01:03.852 [mtop-req] data = {"params":"{\"mtop.cainiao.cncommunity.my.station.query.cn@0@154140422\":{\"factorName\":\"mtop.cainiao.cncommunity.my.station.query.cn\",\"params\":{\"apiName\":\"mtop.cainiao.cncommunity.my.station.query.cn\",\"channel\":\"ORIGINAL\",\"cnFriendOpen\":true,\"data\":\"{\\\"channel\\\":\\\"ORIGINAL\\...(len=1621)
+21:01:03.857 [learn] template captured: mtop.cainiao.nbpresentation.homepage.merge.get.cn v1.0 tags=[cainiao.find] data={"params":"{\"mtop.cainiao.cncommunity.my.station.query.cn@0@154140422\":{\"factorName\":\"mtop.cainiao.cncommunity.my.station.query.cn\",\"params\":{\"apiName\...(len=1621)
+21:01:04.174 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn
+21:01:04.177 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn","data":{"1028#9":[],"1137#10":[],"1028#11":[],"1137#8":[]},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+21:01:04.213 [mtop-req] version = 1.0
+21:01:04.215 [mtop-req] api = mtop.cainiao.app.user.identifier.report.cn
+21:01:04.219 [mtop-req] data = {"oaid":"6c95ab28b99a9167"}
+21:01:04.246 [mtop-req] version = 1.0
+21:01:04.268 [mtop-req] api = mtop.cainiao.app.user.identifier.report.cn
+21:01:04.283 [mtop-req] data = {"oaid":"6c95ab28b99a9167"}
+21:01:04.450 [task-resp] captured mtop.cainiao.nbpresentation.homepage.merge.get.cn
+21:01:04.453 [pair] UNMATCHED api=mtop.cainiao.nbpresentation.homepage.merge.get.cn resp={"api":"mtop.cainiao.nbpresentation.homepage.merge.get.cn","data":{"mtop.cainiao.cncommunity.station.recommend.index.query.cn@1@154140422":{"data":{"allowFlag":...(len=915) (无 pending：跨进程发起 / TTL 超时)
+21:01:04.483 [task-resp] captured mtop.cainiao.app.user.identifier.report.cn
+21:01:04.483 [pair] UNMATCHED api=mtop.cainiao.app.user.identifier.report.cn resp={"api":"mtop.cainiao.app.user.identifier.report.cn","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+21:01:04.505 [task-resp] captured mtop.cainiao.app.user.identifier.report.cn
+21:01:04.505 [pair] UNMATCHED api=mtop.cainiao.app.user.identifier.report.cn resp={"api":"mtop.cainiao.app.user.identifier.report.cn","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+21:01:04.874 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.show.cn
+21:01:04.875 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.show.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"553#29524#0#0b3c596f-d64a-41de-bb9b-ade21e4098ce#0|-1|platformPrincipal#null#f...(len=4674) (无 pending：跨进程发起 / TTL 超时)
+21:01:05.386 [task-resp] captured mtop.cainiao.app.open.event.upload.cn
+21:01:05.390 [pair] UNMATCHED api=mtop.cainiao.app.open.event.upload.cn resp={"api":"mtop.cainiao.app.open.event.upload.cn","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+21:01:21.682 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","goodsType":"REDPACKET","kind":"redpacket","pageNumber":1,"pageSize":23} (waiting next request)

@@ -2276,7 +2276,7 @@ public final class FishMtopHook {
         }
     }
 
-    private static void writeCacheFile(String name, String content) {
+    public static void writeCacheFile(String name, String content) {
         try {
             java.io.File f = cacheFile(name);
             if (f == null) return;

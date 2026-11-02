@@ -565,6 +565,105 @@ public final class RhExchange {
      * itemId 优先精确匹配；参数键名依次尝试：模板自带 id 键 / itemId / goodsId。
      * 返回服务端 ret 串。
      */
+    /** v1.3.11 各商店货架码 + 显示名(预刷新/通知用) */
+    private static final String[][] SHELF_CODES = {
+            {"XIANYU_BEAN", "每日一分兑"},
+            {"FISH_POND_ANT_ENERGY", "鱼塘礼品店"},
+            {"XIANYU_MEDAL", "勋章商店"},
+            {"XIANYU_COIN", "包裹星球兑换"} };
+
+    /**
+     * v1.3.11 上新预刷新: 距下一场次 <=10 分钟时逐店直调货架,
+     * 标题集合 hash 与上次比对 -> 有变化发"商品上新"通知; 结果写引擎 cache 供分身同步。
+     */
+    public static void preRefreshShelves(android.content.Context ctx) {
+        try {
+            if (ctx == null) return;
+            ConfigManager cfg = ConfigManager.load();
+            // 场次门: 距下一场 <=10 分钟才刷新(其余时间守护轮只保活)
+            java.util.Calendar now = java.util.Calendar.getInstance();
+            int nowMin = now.get(java.util.Calendar.HOUR_OF_DAY) * 60
+                    + now.get(java.util.Calendar.MINUTE);
+            String[] times = new String[]{cfg.rushTime, cfg.oneCentTime, cfg.medalTime,
+                    cfg.beanTime, cfg.parcelTime};
+            boolean near = false;
+            for (String t : times) {
+                try {
+                    String[] hm = t.trim().split(":");
+                    int m = Integer.parseInt(hm[0]) * 60 + Integer.parseInt(hm[1]);
+                    int diff = m - nowMin;
+                    if (diff < 0) diff += 1440;
+                    if (diff <= 10) { near = true; break; }
+                } catch (Throwable ignored) { }
+            }
+            if (!near) return;
+            for (String[] sc : SHELF_CODES) {
+                try {
+                    String code = sc[0], name = sc[1];
+                    org.json.JSONObject d = new org.json.JSONObject();
+                    d.put("pointProductCode", code);
+                    d.put("pageNumber", 1);
+                    d.put("pageSize", 30);
+                    d.put("withInventoryDetail", true);
+                    if ("FISH_POND_ANT_ENERGY".equals(code)) {
+                        d.put("coinExchangeMall", true);
+                        d.put("categoryId", 140001);
+                    }
+                    String body = ApiDirect.sendWait(ctx.getClassLoader(),
+                            "mtop.taobao.idle.point.pointbank.shoppingmall",
+                            "1.0", d.toString(), 15000L);
+                    if (body == null || body.length() < 60 || body.contains("FAIL_SYS_")) continue;
+                    org.json.JSONObject ro = new org.json.JSONObject(body);
+                    org.json.JSONArray ra = firstArray(ro, 0);
+                    if (ra == null || ra.length() == 0) continue;
+                    // 规范化存档(引擎 cache, 分身收割同步源)
+                    org.json.JSONObject out = new org.json.JSONObject();
+                    out.put("items", ra);
+                    out.put("source", "pre-refresh");
+                    FishMtopHook.writeCacheFile("rh_shelf_" + code + ".json", out.toString());
+                    // 差异比对: 标题集合 hash
+                    java.util.TreeSet<String> titles = new java.util.TreeSet<>();
+                    for (int i = 0; i < ra.length(); i++) {
+                        org.json.JSONObject it = ra.optJSONObject(i);
+                        if (it != null) titles.add(it.optString("title", it.optString("name", "")));
+                    }
+                    String hash = String.valueOf(titles.hashCode());
+                    java.io.File hf = new java.io.File(ctx.getExternalCacheDir(),
+                            "rh_shelfhash_" + code + ".json");
+                    String old = "";
+                    try {
+                        java.io.FileInputStream in = new java.io.FileInputStream(hf);
+                        byte[] b = new byte[(int) hf.length()];
+                        int n = in.read(b);
+                        in.close();
+                        if (n > 0) old = new String(b, 0, n, "UTF-8");
+                    } catch (Throwable ignored) { }
+                    if (old.length() > 2 && !old.equals(hash)) {
+                        // 有变化 -> 通知
+                        String first = titles.isEmpty() ? "" : titles.first();
+                        notifyText(ctx, "🛒 商品上新 · " + name,
+                                "货架有变化, 共 " + ra.length() + " 件, 首件: " + first, 4101 + Math.abs(code.hashCode()) % 500);
+                    }
+                    java.io.FileWriter w = new java.io.FileWriter(hf, false);
+                    w.write(hash);
+                    w.close();
+                } catch (Throwable ignored) { }
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    /** v1.3.11 发一条通知(复用 notifyChannel 通道) */
+    public static void notifyText(android.content.Context ctx, String title, String text, int id) {
+        try {
+            android.app.NotificationManager nm = (android.app.NotificationManager)
+                    ctx.getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+            if (nm != null) {
+                nm.notify(id + 1000, notifyChannel(ctx, text, title, id + 1000));
+            }
+        } catch (Throwable ignored) { }
+    }
+
+
     public static String exchangeNow(String tag, String[] candidates, String itemId, String label) {
         try {
             JSONObject rs = resolve(tag, candidates, "{}");

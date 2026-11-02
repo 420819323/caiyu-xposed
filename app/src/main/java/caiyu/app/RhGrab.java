@@ -218,7 +218,15 @@ public final class RhGrab {
                             }
                         }
                         synchronized (lock) {
-                            if (ret != null && ret.contains("SUCCESS")) r.success++;
+                            if (ret != null && ret.contains("SUCCESS")) {
+       r.success++;
+       // v1.3.11 抢购成功通知(引擎上下文)
+       try {
+           android.content.Context nc = FishMtopHook.appCtx;
+           if (nc != null) RhExchange.notifyText(nc,
+                   "🎉 抢购成功", "商品已提交兑换/下单请求", 4300);
+       } catch (Throwable ignored) { }
+   }
                             else r.fail++;
                             r.detail.add(name + " -> " + (ret == null ? "无响应" : ret));
                             RhExchange.appendReport("[抢购] " + name + " -> " + (ret == null ? "无响应" : ret));
