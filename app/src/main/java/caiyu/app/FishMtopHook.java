@@ -1191,6 +1191,9 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "ERR " + t;
                                         }
+                                    } else if (req != null && req.startsWith("SCENES_RUN")) {
+                                        // v1.3.9 场景任务(小黄鱼移植)
+                                        body = runXhyScenes();
                                     } else if (req != null && req.startsWith("TASK_STATS")) {
                                         // v1.3.9 结构化任务统计(完成数/代币数/剩余/后续计划)
                                         body = buildTaskStats();
@@ -1835,6 +1838,66 @@ public final class FishMtopHook {
             } catch (Throwable ignored) {
                 return "{\"error\":\"unknown\"}";
             }
+        }
+    }
+
+
+    /**
+     * v1.3.9 【小黄鱼移植】按场景跑任务(闲鱼币/闲鱼游戏/现金签到/闲鱼会员/神奇鱼塘)
+     *   场景参数与接口名移植自 小黄鱼 v1.2.7 CoinTaskEngine
+     */
+    private static String runXhyScenes() {
+        try {
+            final java.util.List<String> lines = new java.util.ArrayList<>();
+            final Context ctx = appCtx;
+            if (ctx == null) return "{\"error\":\"no context\"}";
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        RhXhyScenes.Scene[] scenes = RhXhyScenes.scenes();
+                        for (RhXhyScenes.Scene sc : scenes) {
+                            try {
+                                String r = RhXhyScenes.queryScene(ctx, sc);
+                                if (r != null && r.length() > 4) {
+                                    int items = 0;
+                                    try {
+                                        org.json.JSONObject o = new org.json.JSONObject(r);
+                                        org.json.JSONArray a = o.optJSONArray("items");
+                                        if (a == null) {
+                                            org.json.JSONObject d = o.optJSONObject("data");
+                                            if (d != null) {
+                                                a = d.optJSONArray("taskList");
+                                                if (a == null) a = d.optJSONArray("data");
+                                                if (a == null) a = d.optJSONArray("list");
+                                            }
+                                        }
+                                        if (a != null) items = a.length();
+                                    } catch (Throwable ignored) { }
+                                    boolean ok = r.contains("SUCCESS");
+                                    lines.add(sc.name + " -> " + (ok ? "SUCCESS" : "FAIL")
+                                            + " 任务数=" + items + " api=" + sc.api);
+                                } else {
+                                    lines.add(sc.name + " -> 无响应 api=" + sc.api);
+                                }
+                            } catch (Throwable t) {
+                                lines.add(sc.name + " -> 异常 " + t.getClass().getSimpleName());
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    try {
+                        StringBuilder sb = new StringBuilder();
+                        sb.append("【场景任务】(小黄鱼 v1.2.7 移植)\n");
+                        for (String l : lines) sb.append(l).append('\n');
+                        writeCacheFile("rh_scenes_report.txt", sb.toString());
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }, "rh-scenes").start();
+            return "RUNNING";
+        } catch (Throwable t) {
+            return "{\"error\":\"" + t.getClass().getSimpleName() + "\"}";
         }
     }
 
