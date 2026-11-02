@@ -139,10 +139,12 @@ public final class RhUiMatrix {
         // v1.3.2 主题色板：跟随时间/浅色/深色
         boolean dark = darkMode(act);
         boolean mecha = RhTheme.mechaOn(act);   // v1.3.5 机甲风格全局色板
-        sTextMain = mecha ? 0xFFE8F4FF : (dark ? TEXT_MAIN_DARK : TEXT_MAIN);
-        sTextSub  = mecha ? 0xFF9FB8CC : (dark ? TEXT_SUB_DARK : TEXT_SUB);
-        sGlassFill  = mecha ? 0xCC171B22 : (dark ? GLASS_FILL_DARK : GLASS_FILL);
-        sGlassStroke = mecha ? 0x4D4FC3F7 : (dark ? GLASS_STROKE_DARK : GLASS_STROKE);
+        // v1.3.9 新拟物(soft UI): 卡片与背景同色(暖米白), 只靠阴影成形
+        //   文字 主 #23201D / 次 #6E655E; 卡片 #F2E8E0; 无描边
+        sTextMain = 0xFF23201D;
+        sTextSub  = 0xFF6E655E;
+        sGlassFill  = 0xFFF2E8E0;
+        sGlassStroke = 0x00000000;
         container.removeAllViews();
         int pad = dp(act, 12);
         container.setPadding(pad, dp(act, 4), pad, dp(act, 8));
@@ -348,7 +350,7 @@ public final class RhUiMatrix {
 
         TextView tv = new TextView(act);
         tv.setText(text.toUpperCase());
-        tv.setTextColor(0xFF4FC3F7);
+        tv.setTextColor(0xFF2F4BD0);
         tv.setTextSize(12.5f);
         tv.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         tv.setLetterSpacing(0.15f);
@@ -361,7 +363,7 @@ public final class RhUiMatrix {
                 0, dp(act, 1));
         llp.weight = 1;
         line.setLayoutParams(llp);
-        line.setBackgroundColor(0x334FC3F7);
+        line.setBackgroundColor(0x332F4BD0);
         row.addView(line);
         return row;
     }
@@ -418,6 +420,8 @@ public final class RhUiMatrix {
         card.setGravity(Gravity.CENTER_VERTICAL);
         card.setPadding(dp(act, 10), dp(act, 10), dp(act, 10), dp(act, 10));
         glassify(act, card, 18, 8);
+        // v1.3.9 新拟物: 磁贴与页面同色(暖米白), 双阴影靠 drawable 实现
+        try { card.setBackgroundResource(R.drawable.bg_neu_card); } catch (Throwable ignored) { }
         card.setClickable(true);
         card.setFocusable(true);
 
@@ -493,6 +497,7 @@ public final class RhUiMatrix {
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(act, 12), dp(act, 12), dp(act, 12), dp(act, 12));
         glassify(act, card, 18, 8);
+        try { card.setBackgroundResource(R.drawable.bg_neu_card); } catch (Throwable ignored) { }   // v1.3.9
 
         // —— 头部（图标 + 文案 + 开关 + 展开箭头）——
         final LinearLayout head = new LinearLayout(act);
@@ -948,7 +953,7 @@ public final class RhUiMatrix {
         v.setGravity(Gravity.CENTER);
         v.setText(icon);
         v.setTextSize(15f);
-        v.setBackground(roundBg(tintAlpha(tint, 0.14f), dp(act, 12)));
+        v.setBackground(roundBg(tintAlpha(tint, 0.10f), dp(act, 12)));
         return v;
     }
 
@@ -979,7 +984,7 @@ public final class RhUiMatrix {
         lp.setMargins(dp(act, 3), 0, dp(act, 3), 0);
         b.setLayoutParams(lp);
         b.setText(text);
-        b.setTextColor(0xFFFFFFFF);
+        b.setTextColor(0xFF23201D);
         b.setTextSize(11f);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         GradientDrawable d = new GradientDrawable();
@@ -996,11 +1001,11 @@ public final class RhUiMatrix {
         // v1.3.5 机甲面板：小圆角+暗面+钢青描边（原玻璃质感替换）
         int r = dp(act, Math.min(radiusDp, 6));
         GradientDrawable gd = new GradientDrawable();
-        gd.setColor(0xCC171B22);
-        gd.setCornerRadius(r);
-        gd.setStroke(1, 0x4D4FC3F7);
+        // v1.3.9 新拟物: 卡片与背景同色, 只靠阴影成形, 不描边
+        gd.setColor(sGlassFill);
+        gd.setCornerRadius(dp(act, 16));
         v.setBackground(gd);
-        v.setElevation(dp(act, (int) elevationDp) / 2);
+        v.setElevation(dp(act, (int) elevationDp));
         if (Build.VERSION.SDK_INT >= 28) {
             v.setOutlineAmbientShadowColor(0x40000000);
             v.setOutlineSpotShadowColor(0x40000000);

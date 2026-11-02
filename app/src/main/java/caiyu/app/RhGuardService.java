@@ -52,7 +52,7 @@ public class RhGuardService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         try {
             Notification n = RhExchange.notifyChannel(this, "后台守护运行中",
-                    "引擎自动拉活闲鱼，可隐藏此通知", NOTI_ID);
+                    "引擎自动保活闲鱼/菜鸟（后台定时，不弹前台），可隐藏此通知", NOTI_ID);
             if (Build.VERSION.SDK_INT >= 29) {
                 startForeground(NOTI_ID, n,
                         android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
@@ -62,6 +62,15 @@ public class RhGuardService extends Service {
         } catch (Throwable t) {
             try { startForeground(NOTI_ID, RhExchange.notifyChannel(this, "后台守护", "运行中", NOTI_ID)); }
             catch (Throwable ignored) { }
+        }
+        // v1.3.9 AlarmManager 定时回调: 直接跑一轮守护
+        try {
+            String act = intent == null ? null : intent.getAction();
+            if ("caiyu.GUARD_TICK".equals(act)) {
+                runGuardRound();
+                return START_STICKY;
+            }
+        } catch (Throwable ignored) {
         }
         startLoop();
         armAlarm();
@@ -118,13 +127,26 @@ public class RhGuardService extends Service {
             lastHealAt = now;
             healCount++;
             updateNoti("检测到闲鱼无原生请求(疑似风控)，自愈中(" + healCount + "/3)");
-            // ① 重启闲鱼
+            // ① 唤起闲鱼引擎(只用广播, 不拉前台窗口)
+            //    v1.3.9: 原先用 startActivity 拉 HomeActivity, MIUI 会弹"闲鱼"权限管理页
+            //             把菜鱼面板整个挡住 -> 改为广播, 由闲鱼进程内部自处理, 无后台窗口
             try {
-                android.content.Intent i = new android.content.Intent();
-                i.setClassName("com.taobao.idlefish",
-                        "com.taobao.idlefish.appbase.HomeActivity");
-                i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                getApplicationContext().startActivity(i);
+                android.content.Intent i = new android.content.Intent("caiyu.MTOP_CALL");
+                i.setPackage("com.taobao.idlefish");
+                i.putExtra("api", "__ENGINE_ON__");
+                getApplicationContext().sendBroadcast(i);
+            } catch (Throwable ignored) {
+            }
+            // 兜底: 若闲鱼进程不在, 才用 startActivity 拉起(且加 NEW_TASK 但不带动画)
+            try {
+                boolean idleAlive = pingFish();
+                if (!idleAlive) {
+                    android.content.Intent i2 = new android.content.Intent();
+                    i2.setClassName("com.taobao.idlefish",
+                            "com.taobao.idlefish.appbase.HomeActivity");
+                    i2.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                    getApplicationContext().startActivity(i2);
+                }
             } catch (Throwable ignored) {
             }
             try { Thread.sleep(8000); } catch (InterruptedException ignored) { return; }
@@ -169,53 +191,80 @@ public class RhGuardService extends Service {
         }
     }
 
+    /**
+     * v1.3.9 后台定时保活: 改用 AlarmManager 单次调度(无常驻线程, 省内存省电)
+     * 每轮执行完再排下一次; 开关关闭则不再排程。
+     */
     private synchronized void startLoop() {
         if (running) return;
         running = true;
-        loop = new Thread(() -> {
-            int fail = 0;
-            while (running) {
-                try {
-                    ConfigManager cfg = ConfigManager.load();
-                    long interval = cfg == null ? 5 : Math.max(3, cfg.guardIntervalMin);
-                    if (cfg != null && !cfg.guard) {
-                        // 开关关闭：停止守护
-                        running = false;
-                        RhGuardService.this.stopSelf();
-                        return;
-                    }
-                    Thread.sleep(interval * 60_000L);
-                    // v1.3.5 每轮同时保活菜鸟引擎（进程内直调任务+商城货架）
-                    try { wakeCainiao(); } catch (Throwable ignored) { }
-                    // 到点抢购预热: 提前 90 秒拉起引擎所在进程(不依赖 App 在前台)
-                    try { wakeForSchedule(); } catch (Throwable ignored) { }
-                    // 上下文保温: 进程在但上下文冷 → 每轮补一次预热
-                    try { warmIfCold(); } catch (Throwable ignored) { }
-                    // v1.3.7 风控自愈: 进程活着但长时间无原生请求 → 判定被限流, 自动重启/换网
-                    try { healRiskBlock(); } catch (Throwable ignored) { }
-                    // v1.3.8 抢购自检
-                    try { broadcastGrabSelfCheck(); } catch (Throwable ignored) { }
-                    boolean alive = pingFish();
-                    if (alive) {
-                        fail = 0;
-                        updateNoti("闲鱼+菜鸟在线 · 引擎自动运行中");
-                        continue;
-                    }
-                    fail++;
-                    updateNoti("闲鱼失活，正在拉起…(" + fail + ")");
-                    if (fail >= 2 && wakeFish()) {
-                        fail = 0;
-                        updateNoti("已后台拉起闲鱼 · 引擎将自动开始");
-                    }
-                } catch (InterruptedException e) {
-                    return;
-                } catch (Throwable t) {
-                    try { Thread.sleep(60_000L); } catch (InterruptedException ignored) { return; }
-                }
+        scheduleNext(60_000L);   // 启动 1 分钟后再跑第一轮
+    }
+
+    /** 排下一次定时唤醒 */
+    private void scheduleNext(long delayMs) {
+        try {
+            android.app.PendingIntent pi = android.app.PendingIntent.getBroadcast(
+                    this, 7701, new android.content.Intent(this, RhGuardService.class)
+                            .setAction("caiyu.GUARD_TICK"),
+                    android.app.PendingIntent.FLAG_UPDATE_CURRENT
+                            | (android.os.Build.VERSION.SDK_INT >= 23
+                            ? android.app.PendingIntent.FLAG_IMMUTABLE : 0));
+            android.app.AlarmManager am = (android.app.AlarmManager) getSystemService(
+                    android.content.Context.ALARM_SERVICE);
+            if (am == null) return;
+            long intervalMs = 2 * 60_000L;
+            try {
+                ConfigManager cfg = ConfigManager.load();
+                if (cfg != null) intervalMs = Math.max(3, cfg.guardIntervalMin) * 60_000L;
+            } catch (Throwable ignored) {
             }
-        }, "rh-guard");
-        loop.setDaemon(false);
-        loop.start();
+            if (android.os.Build.VERSION.SDK_INT >= 19) {
+                am.setExactAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP,
+                        System.currentTimeMillis() + delayMs, pi);
+            } else {
+                am.set(android.app.AlarmManager.RTC_WAKEUP,
+                        System.currentTimeMillis() + delayMs, pi);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** AlarmManager 回调: 执行一轮守护(后台线程) */
+    private void runGuardRound() {
+        new Thread(() -> {
+            try {
+                ConfigManager cfg = ConfigManager.load();
+                if (cfg != null && !cfg.guard) {
+                    running = false;
+                    RhGuardService.this.stopSelf();
+                    return;
+                }
+                // v1.3.5 每轮同时保活菜鸟引擎（进程内直调任务+商城货架）
+                try { wakeCainiao(); } catch (Throwable ignored) { }
+                // 到点抢购预热: 提前 90 秒拉起引擎所在进程(不依赖 App 在前台)
+                try { wakeForSchedule(); } catch (Throwable ignored) { }
+                // 上下文保温: 进程在但上下文冷 → 每轮补一次预热
+                try { warmIfCold(); } catch (Throwable ignored) { }
+                // v1.3.7 风控自愈: 进程活着但长时间无原生请求 → 判定被限流, 自动重启/换网
+                try { healRiskBlock(); } catch (Throwable ignored) { }
+                // v1.3.8 抢购自检
+                try { broadcastGrabSelfCheck(); } catch (Throwable ignored) { }
+                boolean alive = pingFish();
+                if (alive) {
+                    updateNoti("闲鱼+菜鸟在线 · 引擎自动运行中");
+                } else {
+                    // v1.3.9 不再把闲鱼拉到前台(会触发 MIUI 后台弹窗权限, 并反制限制本 App 窗口)
+                    // 只发广播唤起引擎; 进程确实不在时提示用户手动打开
+                    wakeFish();
+                    updateNoti("闲鱼进程不在 · 已唤醒引擎, 若仍无响应请手动打开闲鱼");
+                }
+            } catch (Throwable t) {
+                // 忽略, 仍排下一次
+            }
+            // 本轮结束: 排下一次(无常驻线程)
+            scheduleNext(0L);
+        }, "rh-guard-round").start();
     }
 
     /** 上下文保温：给闲鱼/菜鸟各发一次预热广播（幂等、代价小） */
@@ -227,21 +276,18 @@ public class RhGuardService extends Service {
         }
     }
 
-    /** v1.3.5 拉起菜鸟引擎进程 */
+    /**
+     * v1.3.9 菜鸟引擎保活: 只发广播唤起引擎, 绝不把菜鸟 App 拉到前台
+     * (拉前台会触发 MIUI"后台弹出界面"权限页, 且用户可见, 违背后台保活要求)
+     */
     private boolean wakeCainiao() {
         try {
-            if (hasSu()) {
-                execSu("monkey -p com.cainiao.wireless -c android.intent.category.LAUNCHER 1");
-                backHome();
-            } else {
-                android.content.pm.PackageManager pm = getPackageManager();
-                if (pm == null) return false;
-                Intent i = pm.getLaunchIntentForPackage("com.cainiao.wireless");
-                if (i == null) return false;
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(i);
-            }
-            de.robv.android.xposed.XposedBridge.log("[RewardHook] [guard] cainiao woken");
+            boolean alive = pingCainiao();
+            android.content.Intent i = new android.content.Intent("caiyu.MTOP_CALL");
+            i.setPackage("com.cainiao.wireless");
+            i.putExtra("api", "__ENGINE_ON__");
+            getApplicationContext().sendBroadcast(i);
+            de.robv.android.xposed.XposedBridge.log("[RewardHook] [guard] cainiao engine woken (alive=" + alive + ")");
             return true;
         } catch (Throwable t) {
             return false;
@@ -304,6 +350,33 @@ public class RhGuardService extends Service {
     }
 
     /** PING 报告服务（闲鱼活着即通） */
+    /** 菜鸟进程是否在(轻量判断, 不发请求) */
+    private boolean pingCainiao() {
+        try {
+            java.io.File d = new java.io.File("/proc");
+            java.io.File[] fs = d.listFiles();
+            if (fs == null) return false;
+            for (java.io.File f : fs) {
+                String n = f.getName();
+                if (!n.matches("\\d+")) continue;
+                try {
+                    java.io.File c = new java.io.File(f, "cmdline");
+                    if (!c.exists()) continue;
+                    java.io.FileInputStream in = new java.io.FileInputStream(c);
+                    byte[] b = new byte[256];
+                    int k = in.read(b);
+                    in.close();
+                    if (k <= 0) continue;
+                    String cl = new String(b, 0, k);
+                    if (cl.contains("com.cainiao.wireless")) return true;
+                } catch (Throwable ignored) {
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
     private boolean pingFish() {
         java.net.Socket s = null;
         try {
@@ -321,26 +394,20 @@ public class RhGuardService extends Service {
     }
 
     /** 失活自动拉起闲鱼（后台保活，不弹前台）。root：su monkey 拉起 → 立即 HOME 回桌面，闲鱼留后台 */
+    /**
+     * v1.3.9 闲鱼引擎保活: 只发广播唤起引擎, 不拉前台
+     */
     private boolean wakeFish() {
-        if (!hasSu()) {
-            updateNoti("闲鱼失活 · 无 root 请手动打开闲鱼");
-            return false;
-        }
         try {
-            execSu("monkey -p " + FISH_PKG + " -c android.intent.category.LAUNCHER 1");
-            backHome();
-            updateNoti("已后台拉起闲鱼 · 引擎将随进程开始");
+            boolean alive = pingFish();
+            android.content.Intent i = new android.content.Intent("caiyu.MTOP_CALL");
+            i.setPackage("com.taobao.idlefish");
+            i.putExtra("api", "__ENGINE_ON__");
+            getApplicationContext().sendBroadcast(i);
+            de.robv.android.xposed.XposedBridge.log("[RewardHook] [guard] idlefish engine woken (alive=" + alive + ")");
             return true;
         } catch (Throwable t) {
-            try {
-                execSu("am start -n " + FISH_PKG + "/com.taobao.idlefish.MainActivity");
-                backHome();
-                updateNoti("已后台拉起闲鱼 · 引擎将随进程开始");
-                return true;
-            } catch (Throwable ignored) {
-                updateNoti("闲鱼失活 · 自动拉起失败，请手动打开");
-                return false;
-            }
+            return false;
         }
     }
 

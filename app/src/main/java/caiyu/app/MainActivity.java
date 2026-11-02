@@ -225,7 +225,7 @@ public class MainActivity extends Activity {
         JSONObject cfg = currentConfig();
         boolean enabled = cfg.optBoolean("enabled", true);
         tvStatus.setText(enabled ? "引擎运行中" : "模块未启用 · 请在 LSPosed 中启用");
-        tvStatus.setTextColor(enabled ? 0xFF17181C : 0xFFB35F00);
+        tvStatus.setTextColor(enabled ? 0xFF23201D : 0xFFB35F00);
         // 间隔分钟制（2026-10-19 UI 改版）：新键 autoRunIntervalMin，旧键 autoRunIntervalHours 兼容换算
         int mins = cfg.optInt("autoRunIntervalMin", -1);
         if (mins < 0) mins = cfg.optInt("autoRunIntervalHours", 4) * 60;
@@ -346,6 +346,9 @@ public class MainActivity extends Activity {
 
         // ===== v1.3.9 新拟物(soft UI)交互 =====
         applyNeumorphism();
+        bindTokenTableButton();
+        applyLiquidGlassBackground();
+        installCrashGuard();
 
         // ===== v1.3.7 长按入口: 接口能力表 / 任务计划表 =====
         findViewById(R.id.rowPondTask).setOnLongClickListener(new View.OnLongClickListener() {
@@ -489,16 +492,15 @@ public class MainActivity extends Activity {
                     segFish.setBackground(fish ? getDrawable(R.drawable.bg_glass_pill) : null);
                     segCainiao.setBackground(cainiao ? getDrawable(R.drawable.bg_glass_pill) : null);
                     if (segCap != null) segCap.setBackground(cap ? getDrawable(R.drawable.bg_glass_pill) : null);
-                    segFish.setTextColor(fish ? 0xFFB35F00 : 0xFF8A8B92);
+                    segFish.setTextColor(fish ? 0xFFB35F00 : 0xFF6E655E);
                     segFish.setTypeface(fish ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-                    segCainiao.setTextColor(cainiao ? 0xFFB35F00 : 0xFF8A8B92);
+                    segCainiao.setTextColor(cainiao ? 0xFFB35F00 : 0xFF6E655E);
                     segCainiao.setTypeface(cainiao ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
                     if (segCap != null) {
-                        segCap.setTextColor(cap ? 0xFFB35F00 : 0xFF8A8B92);
+                        segCap.setTextColor(cap ? 0xFFB35F00 : 0xFF6E655E);
                         segCap.setTypeface(cap ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
                     }
                     refreshLog();
-                    renderTokenTable();
                 }
             };
             segFish.setOnClickListener(segClick);
@@ -674,9 +676,22 @@ public class MainActivity extends Activity {
                     Thread.sleep(1500);
                     String pid = suExec("pidof com.taobao.idlefish");
                     if (pid != null && pid.trim().length() > 0) return;
-                    suExec("monkey -p com.taobao.idlefish -c android.intent.category.LAUNCHER 1");
-                    Thread.sleep(2500);
-                    suExec("input keyevent KEYCODE_HOME");
+                    // v1.3.9 不再后台拉起闲鱼:
+                    //   MIUI 会判定"后台弹出界面"并弹权限管理页, 还会反制限制本 App 的窗口
+                    //   (FrameInsert open fail -> 菜鱼窗口 0x0, 界面空白)
+                    // 现在只提示, 由用户手动打开闲鱼; 引擎由守护服务用广播唤起
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                if (tvStatus != null) {
+                                    tvStatus.setText("闲鱼未运行 · 请手动打开闲鱼以激活引擎");
+                                    tvStatus.setTextColor(0xFFE2552D);
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    });
                 } catch (Throwable ignored) {
                 }
             }
@@ -907,6 +922,7 @@ public class MainActivity extends Activity {
     }
 
     private void setIndex(int i) {
+        try {
         if (i == cur) return;
         final int dir = i > cur ? 1 : -1;
 
@@ -924,6 +940,7 @@ public class MainActivity extends Activity {
         if (i == 1) {
             refreshLog();
         }
+        } catch (Throwable ignored) { }
     }
 
     /** 页面横滑动画：每帧更新各页 translationX，入页带视差偏移 + 透明度渐入 */
@@ -997,6 +1014,59 @@ public class MainActivity extends Activity {
 
 
 
+    /** v1.3.9 全局崩溃兜底: 落盘证据 + 回到首页, 避免"一点就闪退" */
+    private void installCrashGuard() {
+        try {
+            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+                @Override
+                public void uncaughtException(Thread th, Throwable e) {
+                    try {
+                        java.io.File f = new java.io.File(getFilesDir(), "rh_crash.txt");
+                        java.io.FileWriter w = new java.io.FileWriter(f, true);
+                        w.write(new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.CHINA)
+                                .format(new java.util.Date()) + " [" + th.getName() + "] "
+                                + e.getClass().getName() + ": " + e.getMessage() + "\n");
+                        StackTraceElement[] st = e.getStackTrace();
+                        for (int i = 0; i < st.length && i < 24; i++) {
+                            w.write("    at " + st[i].toString() + "\n");
+                        }
+                        w.close();
+                    } catch (Throwable ignored) {
+                    }
+                    try {
+                        Intent i2 = new Intent(MainActivity.this, MainActivity.class);
+                        i2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                        startActivity(i2);
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** v1.3.9 液态玻璃背景: 程序生成柔和径向渐变(不拉伸位图, 杜绝花屏) */
+    private void applyLiquidGlassBackground() {
+        try {
+            View root = findViewById(R.id.neuRoot);
+            if (root == null) return;
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setOrientation(android.graphics.drawable.GradientDrawable.Orientation.TL_BR);
+            g.setColors(new int[]{0xFFF7EFE6, 0xFFF2E8E0, 0xFFEDE6E2, 0xFFF4EDE4});
+            g.setGradientType(android.graphics.drawable.GradientDrawable.RADIAL_GRADIENT);
+            g.setGradientRadius(1200f);
+            root.setBackground(g);
+            View glass = findViewById(R.id.neuGlassLayer);
+            if (glass != null) {
+                android.graphics.drawable.GradientDrawable gg = new android.graphics.drawable.GradientDrawable();
+                gg.setOrientation(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM);
+                gg.setColors(new int[]{0x38FFFFFF, 0x10FFFFFF, 0x00FFFFFF});
+                glass.setBackground(gg);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     private void applyNeumorphism() {
         try {
             int[] keys = {R.id.btnFish, R.id.btnCainiao, R.id.btnRefresh, R.id.btnExportLog};
@@ -1032,6 +1102,28 @@ public class MainActivity extends Activity {
         }
     }
 
+
+    /** 绑定【今日代币数据表】按钮(按需渲染, 不再进页就跑 socket) */
+    private void bindTokenTableButton() {
+        try {
+            View tt = findViewById(R.id.btnTokenTable);
+            if (tt != null) {
+                tt.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        renderTokenTable();
+                        try {
+                            View box = findViewById(R.id.containerTokenTable);
+                            if (box != null) box.requestFocus();
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                });
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** 渲染【今日代币数据表】(来源 / 数量 / 所属软件) */
     private void renderTokenTable() {
         try {
@@ -1043,7 +1135,7 @@ public class MainActivity extends Activity {
                     final java.util.List<RhTokenTable.Row> rows = RhTokenTable.build(MainActivity.this);
                     runUi(new Runnable() {
                         @Override public void run() {
-                            RhTokenTable.render(box, rows);
+                            try { RhTokenTable.render(box, rows); } catch (Throwable t2) { }
                         }
                     });
                 }
@@ -1099,7 +1191,7 @@ public class MainActivity extends Activity {
         updateCheckFailed = false;
         tvGhSub.setVisibility(View.VISIBLE);
         tvGhSub.setText("检查更新中…");
-        tvGhSub.setTextColor(0xFF8A8B92);
+        tvGhSub.setTextColor(0xFF6E655E);
         UpdateChecker.check(this, new UpdateChecker.Callback() {
             @Override
             public void onResult(boolean hasUpdate, String latest, boolean failed) {
@@ -1110,7 +1202,7 @@ public class MainActivity extends Activity {
                     dotOk.setVisibility(View.GONE);
                     tvGhSub.setVisibility(View.VISIBLE);
                     tvGhSub.setText("检查失败 · 点按重试");
-                    tvGhSub.setTextColor(0xFF8A8B92);
+                    tvGhSub.setTextColor(0xFF6E655E);
                     // 主页 banner 版本号恢复默认
                     tvVersion.setTextColor(0xFFB35F00);
                     tvVersion.setText("v" + UpdateChecker.currentVersion(MainActivity.this) + " · LSPosed");
@@ -1162,7 +1254,7 @@ public class MainActivity extends Activity {
         title.setText("选择下载渠道");
         title.setTextSize(13.5f);
         title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextColor(0xFF17181C);
+        title.setTextColor(0xFF23201D);
         card.addView(title);
 
         card.addView(pickRow("GitHub Releases", "国际源 · 需代理环境", RELEASES_URL));
@@ -1174,7 +1266,7 @@ public class MainActivity extends Activity {
         TextView cancel = new TextView(this);
         cancel.setText("取消");
         cancel.setTextSize(11.5f);
-        cancel.setTextColor(0xFF8A8B92);
+        cancel.setTextColor(0xFF6E655E);
         cancel.setGravity(Gravity.CENTER);
         cancel.setPadding(0, dp(10), 0, dp(10));
         cancel.setClickable(true);
@@ -1210,13 +1302,13 @@ public class MainActivity extends Activity {
         TextView t = new TextView(this);
         t.setText(title);
         t.setTextSize(12.5f);
-        t.setTextColor(0xFF17181C);
+        t.setTextColor(0xFF23201D);
         row.addView(t);
 
         TextView s = new TextView(this);
         s.setText(sub);
         s.setTextSize(10f);
-        s.setTextColor(0xFF8A8B92);
+        s.setTextColor(0xFF6E655E);
         s.setPadding(0, dp(2), 0, 0);
         row.addView(s);
 
@@ -1491,7 +1583,7 @@ public class MainActivity extends Activity {
             title.setText("🐟 鱼塘任务报告");
             title.setTextSize(15);
             title.setTypeface(Typeface.DEFAULT_BOLD);
-            title.setTextColor(0xFF17181C);
+            title.setTextColor(0xFF23201D);
             title.setPadding(dp(24), dp(22), dp(24), dp(8));
             card.addView(title);
 
@@ -1554,7 +1646,7 @@ public class MainActivity extends Activity {
             title.setText("自动间隔（分钟）");
             title.setTextSize(15);
             title.setTypeface(Typeface.DEFAULT_BOLD);
-            title.setTextColor(0xFF17181C);
+            title.setTextColor(0xFF23201D);
             title.setPadding(dp(24), dp(22), dp(24), dp(2));
             card.addView(title);
 
@@ -1571,7 +1663,7 @@ public class MainActivity extends Activity {
             et.setText(String.valueOf(cur));
             et.setSelection(et.getText().length());
             et.setTextSize(15);
-            et.setTextColor(0xFF17181C);
+            et.setTextColor(0xFF23201D);
             et.setHintTextColor(0xFFB9BEC7);
             et.setBackground(getDrawable(R.drawable.bg_input));
             et.setPadding(dp(14), dp(11), dp(14), dp(11));
@@ -1763,7 +1855,7 @@ public class MainActivity extends Activity {
             t.setText(title + "（" + items.length() + " 项，点选）");
             t.setTextSize(14);
             t.setTypeface(Typeface.DEFAULT_BOLD);
-            t.setTextColor(0xFF17181C);
+            t.setTextColor(0xFF23201D);
             t.setPadding(dp(24), dp(20), dp(24), dp(6));
             card.addView(t);
 
@@ -1778,7 +1870,7 @@ public class MainActivity extends Activity {
                 String stock = it.has("stock") ? " · 库存" + it.optString("stock") : "";
                 row.setText("· " + it.optString("name") + price + stock + "\n   id=" + it.optString("id"));
                 row.setTextSize(11.5f);
-                row.setTextColor(0xFF17181C);
+                row.setTextColor(0xFF23201D);
                 row.setPadding(dp(22), dp(9), dp(22), dp(9));
                 row.setClickable(true);
                 row.setOnClickListener(new View.OnClickListener() {
@@ -1838,7 +1930,7 @@ public class MainActivity extends Activity {
             t.setText(title);
             t.setTextSize(14);
             t.setTypeface(Typeface.DEFAULT_BOLD);
-            t.setTextColor(0xFF17181C);
+            t.setTextColor(0xFF23201D);
             t.setPadding(dp(24), dp(20), dp(24), dp(6));
             card.addView(t);
 
@@ -1896,12 +1988,12 @@ public class MainActivity extends Activity {
         t.setText(title);
         t.setTextSize(12.5f);
         t.setTypeface(Typeface.DEFAULT_BOLD);
-        t.setTextColor(0xFF17181C);
+        t.setTextColor(0xFF23201D);
         left.addView(t);
         TextView s = new TextView(this);
         s.setText(sub);
         s.setTextSize(9.5f);
-        s.setTextColor(0xFF8A8B92);
+        s.setTextColor(0xFF6E655E);
         s.setPadding(0, dp(2), 0, 0);
         left.addView(s);
         return left;
@@ -2019,12 +2111,12 @@ public class MainActivity extends Activity {
         else if ("cainiao".equals(logKind)) head = "📦 收菜日志（菜鸟·仅菜鸟信息）\n━━━━━━━━━━━━━━━━━━\n";
         else head = "🐟 钓鱼日志（闲鱼·仅闲鱼信息）\n━━━━━━━━━━━━━━━━━━\n";
         tvReport.setText(head + "加载中…");
-        // v1.3.6 定时刷新：立即读一次, 之后每 10 秒自动重读
+        // v1.3.6 定时刷新：立即读一次, 之后每 20 秒自动重读
         try { tvReport.removeCallbacks(logPoller); } catch (Throwable ignored) { }
         logPoller.run();
     }
 
-    /** v1.3.6 日志定时刷新器：每 10 秒自动重读一次(切换分类立即生效) */
+    /** v1.3.6 日志定时刷新器：每 20 秒自动重读一次(切换分类立即生效) */
     private final Runnable logPoller = new Runnable() {
         @Override
         public void run() {
@@ -2036,7 +2128,7 @@ public class MainActivity extends Activity {
                         @Override
                         public void run() {
                             renderReport(r);
-                            tvReport.postDelayed(logPoller, 10_000L);
+                            tvReport.postDelayed(logPoller, 20_000L);
                         }
                     });
                 }
@@ -2431,7 +2523,7 @@ public class MainActivity extends Activity {
                 tv.setText(title);
                 tv.setTextSize(15);
                 tv.setTypeface(Typeface.DEFAULT_BOLD);
-                tv.setTextColor(0xFF17181C);
+                tv.setTextColor(0xFF23201D);
                 tv.setPadding(dp24(act), dp20(act), dp24(act), dp2(act));
                 card.addView(tv);
 
@@ -2517,7 +2609,7 @@ public class MainActivity extends Activity {
                 tv.setText(label + "（可多选）");
                 tv.setTextSize(15);
                 tv.setTypeface(Typeface.DEFAULT_BOLD);
-                tv.setTextColor(0xFF17181C);
+                tv.setTextColor(0xFF23201D);
                 tv.setPadding(dp24(act), dp20(act), dp24(act), dp2(act));
                 card.addView(tv);
 
@@ -2541,7 +2633,7 @@ public class MainActivity extends Activity {
                             ? "列表暂未获取到（接口未解析或无响应）\n可在下方输入商品 ID 到点抢购，或稍后点列表重试"
                             : "当前场次暂无在售/有库存商品（开放时段会自动出列表）\n可先输入商品 ID 预约到点抢购");
                     empty.setTextSize(11);
-                    empty.setTextColor(0xFF8A8B92);
+                    empty.setTextColor(0xFF6E655E);
                     empty.setPadding(dp24(act), dp8(act), dp24(act), dp4(act));
                     card.addView(empty);
                 }

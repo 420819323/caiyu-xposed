@@ -31,10 +31,10 @@ public final class RhTheme {
     public static final String MODE_MECHA = "mecha";   // v1.3.5 机甲风格（灰暗云层+高对比）
 
     // v1.3.5 机甲配色（钢青+琥珀 HUD）
-    static final int MECHA_GLASS_FILL = 0xCC171B22;
+    static final int MECHA_GLASS_FILL = 0xFFF2E8E0;   // v1.3.9 新拟物暖米白
     static final int MECHA_GLASS_STROKE = 0x4D4FC3F7;
-    static final int MECHA_TEXT_MAIN = 0xFFE8F4FF;
-    static final int MECHA_TEXT_SUB = 0xFF9FB8CC;
+    static final int MECHA_TEXT_MAIN = 0xFF23201D;
+    static final int MECHA_TEXT_SUB = 0xFF6E655E;
 
     /** 机甲风格开关（SP mechaOn，默认开=本次改版全局生效） */
     public static boolean mechaOn(Context c) {

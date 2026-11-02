@@ -1,28 +1,10 @@
 ===== rh_native_task.txt =====
 
-📋 菜鸟任务报告（进程内直调·反编译接口） 2026-11-01 17:26:54
+📋 菜鸟任务报告（进程内直调·反编译接口） 2026-11-01 19:11:59
 
 [余额] 裹酱积分 -1
 
-[任务] #1 FAIL_SYS_SESSION_EXPIRED::Session过期
-
-[任务] #2 FAIL_SYS_SESSION_EXPIRED::Session过期
-
-[任务] #3 FAIL_SYS_SESSION_EXPIRED::Session过期
-
-[任务] #4 FAIL_SYS_SESSION_EXPIRED::Session过期
-
-[任务] #5 FAIL_SYS_SESSION_EXPIRED::Session过期
-
-[任务] #6 FAIL_SYS_SESSION_EXPIRED::Session过期
-
-[任务] #7 FAIL_SYS_SESSION_EXPIRED::Session过期
-
-[任务] #8 FAIL_SYS_SESSION_EXPIRED::Session过期
-
-[任务] #9 FAIL_SYS_SESSION_EXPIRED::Session过期
-
-[任务] #10 FAIL_SYS_SESSION_EXPIRED::Session过期
+[步骤 3/5 任务] #1 直调无响应，已挂页面载体
 
 [任务] 共完成 0 次
 
@@ -76,7 +58,7 @@
 
 ===== rh_native_boot.txt =====
 
-booted 2026-11-01 17:26:02
+booted 2026-11-01 20:55:25
 
 
 
