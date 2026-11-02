@@ -348,26 +348,99 @@ public class GrabListActivity extends Activity {
             Toast.makeText(this, "请先勾选要抢购的商品", Toast.LENGTH_SHORT).show();
             return;
         }
-        final android.widget.EditText et = new android.widget.EditText(this);
-        et.setHint("如 20:00（留空按商品自带开抢时间）");
-        et.setSingleLine(true);
-        et.setInputType(android.text.InputType.TYPE_CLASS_DATETIME
-                | android.text.InputType.TYPE_DATETIME_VARIATION_TIME);
+        // ===== 官方上架/开抢时间(从商品字段归纳) =====
+        java.util.LinkedHashSet<String> official = new java.util.LinkedHashSet<>();
+        int onShelf = 0;
+        for (JSONObject it : itemsRef) {
+            String t = it.optString("startTimeStamp", it.optString("openTime", ""));
+            if (t != null && t.length() >= 4) {
+                official.add(t.trim());
+                onShelf++;
+            }
+            if (official.size() >= 3) break;
+        }
+        StringBuilder off = new StringBuilder();
+        if (official.isEmpty()) {
+            off.append("官方场次：每日 10:00 / 20:00（当前档案未带上架时间）");
+        } else {
+            off.append("官方上架/开抢时间（已上架 ").append(onShelf).append(" 件）：");
+            boolean first = true;
+            for (String t : official) {
+                if (!first) off.append("  ·  ");
+                off.append(t);
+                first = false;
+            }
+        }
+        // ===== 视图 =====
         LinearLayout wrap = new LinearLayout(this);
         wrap.setOrientation(LinearLayout.VERTICAL);
         int p = dp(20);
         wrap.setPadding(p, dp(8), p, 0);
-        wrap.addView(et);
+
+        TextView offTv = new TextView(this);
+        offTv.setText(off.toString());
+        offTv.setTextSize(12f);
+        offTv.setTextColor(0xFF2F4BD0);
+        offTv.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        wrap.addView(offTv);
+
+        TextView cap = new TextView(this);
+        cap.setText("自定义抢购时间（点选或手输）：");
+        cap.setTextSize(11.5f);
+        cap.setTextColor(0xFF57504A);
+        cap.setPadding(0, dp(10), 0, dp(4));
+        wrap.addView(cap);
+
+        // 快捷时间选项
+        final String[] opts = {"10:00", "20:00", "21:00", "22:00", "商品自带"};
+        final android.widget.EditText et = new android.widget.EditText(this);
+        et.setHint("如 20:00（留空=按商品自带开抢时间）");
+        et.setSingleLine(true);
+        et.setInputType(android.text.InputType.TYPE_CLASS_DATETIME
+                | android.text.InputType.TYPE_DATETIME_VARIATION_TIME);
+        LinearLayout chipRow = new LinearLayout(this);
+        chipRow.setOrientation(LinearLayout.HORIZONTAL);
+        for (final String o : opts) {
+            TextView c = new TextView(this);
+            c.setText(o);
+            c.setTextSize(12f);
+            c.setPadding(dp(12), dp(6), dp(12), dp(6));
+            c.setOnClickListener(v -> {
+                boolean sel = Boolean.TRUE.equals(c.getTag());
+                for (int i = 0; i < chipRow.getChildCount(); i++) {
+                    TextView other = (TextView) chipRow.getChildAt(i);
+                    other.setTag(Boolean.FALSE);
+                    other.setBackgroundColor(0xFFEBDFD2);
+                    other.setTextColor(0xFF57504A);
+                }
+                if (!sel) {
+                    c.setTag(Boolean.TRUE);
+                    c.setBackgroundColor(0xFF2F4BD0);
+                    c.setTextColor(0xFFFFFFFF);
+                    if (!"商品自带".equals(o)) et.setText(o);
+                    else et.setText("");
+                } else {
+                    et.setText("");
+                }
+            });
+            chipRow.addView(c);
+        }
+        wrap.addView(chipRow);
+        LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        ep.topMargin = dp(10);
+        wrap.addView(et, ep);
+
         new android.app.AlertDialog.Builder(this)
                 .setTitle("预约到点抢 · " + label)
                 .setMessage("确定后写入引擎：到点自动多线程抢购，模块 App 关闭也执行。")
                 .setView(wrap)
                 .setPositiveButton("确定预约", (d, w) -> {
-                    String s = et.getText() == null ? "" : et.getText().toString().trim();
+                    String sv = et.getText() == null ? "" : et.getText().toString().trim();
                     String hhmm = "";
-                    if (!s.isEmpty()) {
+                    if (!sv.isEmpty()) {
                         java.util.regex.Matcher m = java.util.regex.Pattern
-                                .compile("(\\d{1,2}):(\\d{2})").matcher(s);
+                                .compile("(\\d{1,2}):(\\d{2})").matcher(sv);
                         if (!m.find()) {
                             Toast.makeText(this, "格式不对（HH:mm）", Toast.LENGTH_SHORT).show();
                             return;
@@ -377,7 +450,7 @@ public class GrabListActivity extends Activity {
                     }
                     RhUiMatrix.persistReservationBySwKey(this, swKey, ids, hhmm);
                     Toast.makeText(this, hhmm.isEmpty()
-                            ? "已预约 " + ids.size() + " 项（按商品自带时间）"
+                            ? "已预约 " + ids.size() + " 项（按商品自带时间 " + off + "）"
                             : "已预约 " + ids.size() + " 项，" + hhmm + " 自动抢", Toast.LENGTH_LONG).show();
                 })
                 .setNegativeButton("取消", null)
