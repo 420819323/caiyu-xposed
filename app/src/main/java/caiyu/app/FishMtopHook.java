@@ -1233,6 +1233,11 @@ public final class FishMtopHook {
                                             d.put("pageNumber", 1);
                                             d.put("pageSize", 30);
                                             d.put("withInventoryDetail", true);
+                                            // v1.3.11 实锤: 礼品店(鱼塘)必带 coinExchangeMall+categoryId, 其它货架不能带(带=空)
+                                            if ("FISH_POND_ANT_ENERGY".equals(code)) {
+                                                d.put("coinExchangeMall", true);
+                                                d.put("categoryId", 140001);
+                                            }
                                             body = ApiDirect.sendWait(appCtx.getClassLoader(),
                                                     "mtop.taobao.idle.point.pointbank.shoppingmall",
                                                     "1.0", d.toString(), 15000L);
