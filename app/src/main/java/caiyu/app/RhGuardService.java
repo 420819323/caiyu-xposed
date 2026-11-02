@@ -277,6 +277,21 @@ public class RhGuardService extends Service {
             i.putExtra("api", "__ENGINE_ON__");
             getApplicationContext().sendBroadcast(i);
             de.robv.android.xposed.XposedBridge.log("[RewardHook] [guard] cainiao engine woken (alive=" + alive + ")");
+            if (!alive) {
+                // v1.3.9 静默拉起菜鸟(否则进程被杀 -> 菜鸟任务/商店不跑)
+                try {
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            try { execSu("am start -n com.cainiao.wireless/com.cainiao.wireless.thirdroute.OpenGuoGuoUrlActivity --activity-no-animation"); }
+                            catch (Throwable ignored) { }
+                            try { Thread.sleep(900L); } catch (InterruptedException ignored) { return; }
+                            try { execSu("input keyevent KEYCODE_HOME"); } catch (Throwable ignored) { }
+                        }
+                    }, "rh-silent-cn").start();
+                } catch (Throwable ignored) {
+                }
+            }
             return true;
         } catch (Throwable t) {
             return false;
@@ -394,9 +409,32 @@ public class RhGuardService extends Service {
             i.putExtra("api", "__ENGINE_ON__");
             getApplicationContext().sendBroadcast(i);
             de.robv.android.xposed.XposedBridge.log("[RewardHook] [guard] idlefish engine woken (alive=" + alive + ")");
+            // v1.3.9 进程不在时: 静默拉起(拉起后 0.8s 回桌面), 保证引擎进程活着
+            //   完全不拉前台 -> 进程会被 MIUI 杀掉 -> 引擎不在 -> 任务/抢购都不跑
+            if (!alive) {
+                silentBringUp("com.taobao.idlefish", "com.taobao.idlefish.appbase.HomeActivity");
+            }
             return true;
         } catch (Throwable t) {
             return false;
+        }
+    }
+
+    /** 静默拉起目标 App 的首页: root am start --activity-no-animation, 之后立即回桌面 */
+    private void silentBringUp(final String pkg, final String cls) {
+        try {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        execSu("am start -n " + pkg + "/" + cls + " --activity-no-animation");
+                    } catch (Throwable ignored) {
+                    }
+                    try { Thread.sleep(900L); } catch (InterruptedException ignored) { return; }
+                    try { execSu("input keyevent KEYCODE_HOME"); } catch (Throwable ignored) { }
+                }
+            }, "rh-silent-up").start();
+        } catch (Throwable ignored) {
         }
     }
 

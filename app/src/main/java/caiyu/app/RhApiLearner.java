@@ -122,6 +122,76 @@ public final class RhApiLearner {
         return out;
     }
 
+
+    /**
+     * 取某个 api 最近一次【真实请求参数】(学习器记下的), 用来给直调补 session/cookie 等字段
+     * 返回 null 表示没学到过
+     */
+    public static synchronized String lastData(Context ctx, String api) {
+        try {
+            if (ctx == null || api == null) return null;
+            File f = new File(ctx.getFilesDir(), "rh_apis_learned.json");
+            if (!f.exists() || f.length() < 8) return null;
+            JSONObject root = new JSONObject(read(f));
+            JSONObject slots = root.optJSONObject("slots");
+            if (slots == null) return null;
+            java.util.Iterator<String> it = slots.keys();
+            while (it.hasNext()) {
+                JSONArray arr = slots.optJSONArray(it.next());
+                if (arr == null) continue;
+                String best = null;
+                long bestAt = 0;
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject o = arr.optJSONObject(i);
+                    if (o == null) continue;
+                    if (!api.equals(o.optString("api"))) continue;
+                    long at = o.optLong("last");
+                    if (at >= bestAt) {
+                        bestAt = at;
+                        best = o.optString("data", null);
+                    }
+                }
+                if (best != null && best.length() > 2) return best;
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    /**
+     * 用学习到的真实参数补齐待直调 data 里的会话类字段
+     * 补的字段: session / cookie / _ksTS / sign / token / utdid / x-sign
+     * 返回补后的 data(补不到则原样返回)
+     */
+    public static synchronized String fillSession(Context ctx, String api, String data) {
+        try {
+            if (ctx == null || api == null) return data;
+            String tpl = lastData(ctx, api);
+            if (tpl == null || tpl.length() < 4) return data;
+            JSONObject t = new JSONObject(tpl);
+            JSONObject d;
+            try {
+                d = (data == null || data.length() < 2) ? new JSONObject() : new JSONObject(data);
+            } catch (Throwable t2) {
+                return data;
+            }
+            String[] keys = {"session", "cookie", "cookies", "sessionId", "token",
+                    "accessToken", "x-sign", "sign", "utdid", "apiKey"};
+            boolean changed = false;
+            for (String k : keys) {
+                if (d.has(k)) continue;
+                if (t.has(k)) {
+                    d.put(k, t.get(k));
+                    changed = true;
+                }
+            }
+            if (!changed) return data;
+            return d.toString();
+        } catch (Throwable t) {
+            return data;
+        }
+    }
+
     private static String read(File f) {
         try {
             java.io.FileInputStream in = new java.io.FileInputStream(f);

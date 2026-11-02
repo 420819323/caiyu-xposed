@@ -30,19 +30,50 @@ import de.robv.android.xposed.XposedBridge;
  */
 public final class FishMtopHook {
 
-    /** v1.3.9 是否允许"借壳拉前台"(默认不允许, 避免抢前台/触发 MIUI 权限页) */
-    private static boolean borrowForegroundAllowed() {
+    /**
+     * v1.3.9 借壳模式
+     *   0 = 不借壳(纯被动捕获; 商店商品/任务领奖会拿不到响应)
+     *   1 = 静默借壳(默认): 拉起原生页产生请求, 0.8s 后立刻回桌面 -> 只闪一下, 不长期占前台
+     *   2 = 前台借壳(旧行为, 会把用户拽到闲鱼/菜鸟界面)
+     */
+    private static int borrowMode() {
         try {
             Context c = appCtx;
-            if (c == null) return false;
+            if (c == null) return 1;
             android.content.SharedPreferences sp =
                     c.getSharedPreferences("config", android.content.Context.MODE_PRIVATE);
             String raw = sp.getString("config_json", null);
-            if (raw == null || raw.isEmpty()) return false;
+            if (raw == null || raw.isEmpty()) return 1;
             org.json.JSONObject o = new org.json.JSONObject(raw);
-            return o.optBoolean("borrowForeground", false);
+            if (!o.has("borrowMode")) return 1;            // 默认静默借壳
+            return Math.max(0, Math.min(2, o.optInt("borrowMode", 1)));
         } catch (Throwable t) {
-            return false;
+            return 1;
+        }
+    }
+
+    /** 静默借壳: 拉起原生页产生请求, 之后立刻回桌面(只闪一下) */
+    private static void silentBorrow(final String pkg, final String cls) {
+        try {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Process p = Runtime.getRuntime().exec(new String[]{"su", "-c",
+                                "am start -n " + pkg + "/" + cls + " --activity-no-animation"});
+                        p.waitFor();
+                    } catch (Throwable ignored) {
+                    }
+                    try { Thread.sleep(800L); } catch (InterruptedException ignored) { return; }
+                    try {
+                        Process p2 = Runtime.getRuntime().exec(new String[]{"su", "-c",
+                                "input keyevent KEYCODE_HOME"});
+                        p2.waitFor();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }, "rh-silent-borrow").start();
+        } catch (Throwable ignored) {
         }
     }
 
@@ -780,20 +811,18 @@ public final class FishMtopHook {
                                             if (round == 0) log("[borrow] pending=" + tgt + " data=" + tpl);
                                             // 唤醒原生页(首页), 让 App 自身产生 mtop 请求
                                             if (round == 0) {
-                                                // v1.3.9 借壳不再把菜鸟 Activity 拉到前台
-                                                //   (会抢前台 + 触发 MIUI 后台弹窗权限页)
-                                                //   改为: 仅在用户明确开启"借壳拉前台"时才用; 默认被动捕获
+                                                // v1.3.9 借壳三级模式:
+                                                //   0=不借壳(纯被动捕获) 1=静默借壳(默认, 拉起后 0.8s 立刻回桌面)
+                                                //   2=前台借壳(旧行为, 会把用户拽到闲鱼/菜鸟界面)
+                                                // 注: 商店商品列表 / 任务领奖响应都依赖借壳 -> 完全关掉就取不到数据
                                                 try {
-                                                    if (borrowForegroundAllowed()) {
-                                                        Intent w = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
-                                                                "https://page.cainiao.com/mcn/cainiao-score/web/index.html"));
-                                                        w.setComponent(new android.content.ComponentName("com.cainiao.wireless",
-                                                                "com.cainiao.wireless.thirdroute.OpenGuoGuoUrlActivity"));
-                                                        w.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                                        appCtx.startActivity(w);
-                                                        log("[borrow] foreground borrow ON");
+                                                    int mode = borrowMode();
+                                                    if (mode >= 1) {
+                                                        silentBorrow("com.cainiao.wireless",
+                                                                "com.cainiao.wireless.thirdroute.OpenGuoGuoUrlActivity");
+                                                        log("[borrow] mode=" + mode + " (1=静默 2=前台)");
                                                     } else {
-                                                        log("[borrow] foreground borrow OFF (被动捕获)");
+                                                        log("[borrow] off (被动捕获)");
                                                     }
                                                 } catch (Throwable ignored) { }
                                             }
@@ -877,7 +906,14 @@ public final class FishMtopHook {
                         new Thread(new Runnable() {
                             @Override
                             public void run() {
-                                boolean ok = ApiDirect.send(appCtx.getClassLoader(), dApi, dVer, dData);
+                                // v1.3.9 直调前用【学习到的真实请求参数】补会话字段
+                                //   直调缺 session -> FAIL_SYS_SESSION_EXPIRED -> 只能靠借壳
+                                String dData2 = dData;
+                                try {
+                                    dData2 = RhApiLearner.fillSession(appCtx, dApi, dData);
+                                } catch (Throwable ignored) {
+                                }
+                                boolean ok = ApiDirect.send(appCtx.getClassLoader(), dApi, dVer, dData2);
                                 if (ok) {
                                     pendingInvoke = null; // 直调成功，取消借壳
                                     log("[direct] done, hijack cancelled");

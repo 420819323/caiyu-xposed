@@ -349,6 +349,7 @@ public class MainActivity extends Activity {
         bindTokenTableButton();
         bindApiTableButton();
         bindOpenLogButton();
+        bindBorrowModeButton();
         applyLiquidGlassBackground();
         installCrashGuard();
 
@@ -1108,6 +1109,49 @@ public class MainActivity extends Activity {
 
 
 
+
+
+    /** 借壳模式切换: 0=关(被动捕获) 1=静默(默认) 2=前台 */
+    private void bindBorrowModeButton() {
+        try {
+            final TextView b = (TextView) findViewById(R.id.btnBorrowMode);
+            if (b == null) return;
+            try {
+                ConfigManager c0 = ConfigManager.load();
+                int m = 1;
+                try {
+                    org.json.JSONObject o = new org.json.JSONObject(c0 == null ? "{}" : "{}");
+                    m = c0 == null ? 1 : 1;
+                } catch (Throwable ignored) {
+                }
+                android.content.SharedPreferences sp = getSharedPreferences("config", Context.MODE_PRIVATE);
+                String raw = sp.getString("config_json", null);
+                if (raw != null && raw.length() > 2) {
+                    try { m = new org.json.JSONObject(raw).optInt("borrowMode", 1); } catch (Throwable ignored) { }
+                }
+                final int mode = m;
+                b.setText("🔇 借壳模式：" + (mode == 0 ? "关·被动捕获" : mode == 1 ? "静默（推荐）" : "前台"));
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        int nm = (mode + 1) % 3;
+                        try {
+                            org.json.JSONObject o = currentConfig();
+                            o.put("borrowMode", nm);
+                            android.content.SharedPreferences sp2 = getSharedPreferences("config", Context.MODE_PRIVATE);
+                            sp2.edit().putString("config_json", o.toString()).apply();
+                        } catch (Throwable ignored) {
+                        }
+                        Toast.makeText(MainActivity.this,
+                                "借壳模式 -> " + (nm == 0 ? "关(被动捕获)" : nm == 1 ? "静默(推荐)" : "前台"),
+                                Toast.LENGTH_SHORT).show();
+                        try { bindBorrowModeButton(); } catch (Throwable ignored) { }
+                    }
+                });
+            } catch (Throwable ignored) {
+            }
+        } catch (Throwable ignored) {
+        }
+    }
 
     /** 绑定【打开日志页】按钮(顶部, 比底部 tab 更可靠) */
     private void bindOpenLogButton() {
