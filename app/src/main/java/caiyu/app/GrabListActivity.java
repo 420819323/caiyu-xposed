@@ -240,6 +240,16 @@ public class GrabListActivity extends Activity {
         // v1.3.11 最优先: 引擎逐店直调(数据源真实, 不依赖可能串档的档案)
         String live = shelfFromEngine();
         if (live != null) return live;
+        // v1.3.11 实时拉不到(场次间/风控) -> 清掉历史串档旧档, 宁可显示"官方当前无商品"也不显示错商品
+        try {
+            String lc = shelfCodeOfLabel(label);
+            if (lc != null) new java.io.File(getFilesDir(), "caiyu_shelf_" + lc + ".json").delete();
+            // 一次性清理旧收割器写的错码档案(内容全是 pointbank 混杂数据)
+            String[] stale = {"caiyu_shelf_BEAN.json", "caiyu_shelf_MALL.json",
+                    "caiyu_shelf_PACKAGE_STAR.json", "caiyu_shelf_XIANYU_BEAN.json",
+                    "caiyu_shelf_XIANYU_MEDAL.json", "caiyu_shelf_FISH_POND_ANT_ENERGY.json"};
+            for (String sn : stale) new java.io.File(getFilesDir(), sn).delete();
+        } catch (Throwable ignored) { }
         // v1.3.7 多路径回退(根治分身空白):
         //   ① 当前用户 files/shelf_<hash>.json
         //   ② 公共目录 Download/caiyu_shelf_<code>.json  <- 所有用户可读, 分身靠它
