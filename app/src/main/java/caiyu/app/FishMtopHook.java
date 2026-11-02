@@ -1191,6 +1191,29 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "ERR " + t;
                                         }
+                                    } else if (req != null && req.startsWith("DAYLOG")) {
+                                        // v1.3.11 全天日志: 引擎直读自己的 zhushou_run 日志回传(无跨 App 权限问题)
+                                        try {
+                                            String d2 = new java.text.SimpleDateFormat("yyyy.MM.dd")
+                                                    .format(new java.util.Date());
+                                            java.io.File dir = appCtx.getExternalFilesDir(null);
+                                            java.io.File f = dir == null ? null
+                                                    : new java.io.File(dir, "zhushou_run_" + d2 + ".log");
+                                            if (f != null && f.exists() && f.length() > 10) {
+                                                long len = f.length();
+                                                long skip = Math.max(0, len - 140000L);
+                                                java.io.FileInputStream in = new java.io.FileInputStream(f);
+                                                if (skip > 0) in.skip(skip);
+                                                byte[] bb = new byte[(int) (len - skip)];
+                                                int n = in.read(bb);
+                                                in.close();
+                                                body = n > 0 ? new String(bb, 0, n, "UTF-8") : "";
+                                            } else {
+                                                body = "";
+                                            }
+                                        } catch (Throwable t) {
+                                            body = "";
+                                        }
                                     } else if (req != null && req.startsWith("POINT_BALANCE")) {
                                         // v1.3.10 抢购代币余额(按钮后显示)
                                         body = String.valueOf(RhXhyScenes.pointBalance(appCtx));

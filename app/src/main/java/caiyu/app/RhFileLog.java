@@ -66,6 +66,7 @@ public final class RhFileLog {
                         + " " + msg + "\n";
                 fos.write(line.getBytes("UTF-8"));
                 fos.flush();
+                cacheDayMirror(ctx, day, line);
                 if (!day.equals(cleanedDay)) {      // 每天首次写盘清理 3 天前
                     cleanedDay = day;
                     cleanOld(dir, df);
@@ -113,6 +114,20 @@ public final class RhFileLog {
                 } catch (Throwable ignored) {
                 }
             }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** v1.3.11 同时往外部 cache 追加一份 rh_log_<day>.txt(收割器/日志页的直接来源) */
+    private static void cacheDayMirror(Context ctx, String day, String line) {
+        try {
+            java.io.File cf = ctx.getExternalCacheDir();
+            if (cf == null) cf = new java.io.File("/storage/emulated/0/Android/data/com.taobao.idlefish/cache");
+            java.io.File f = new java.io.File(cf, "rh_log_" + day.replace(".", "") + ".txt");
+            java.io.FileOutputStream f2 = new java.io.FileOutputStream(f, true);
+            f2.write(line.getBytes("UTF-8"));
+            f2.flush();
+            f2.close();
         } catch (Throwable ignored) {
         }
     }

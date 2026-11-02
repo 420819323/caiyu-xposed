@@ -102,39 +102,107 @@ public class LogActivity extends android.app.Activity {
 
     /** 读日志: 引擎当天日志(私有/公共/外部 cache) + 任务报告 */
     private String readLog() {
-        StringBuilder sb = new StringBuilder();
+        // v1.3.11 全天合并日志: 闲鱼+菜鸟 -> 按时间排序 -> 时间后跟 [闲鱼]/[菜鸟] 来路
         String day = new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.CHINA)
                 .format(new java.util.Date());
-        String[] paths = {
-                "/data/user/0/caiyu.app/files/rh_log_" + day + ".txt",
-                "/storage/emulated/0/Download/rh_log_" + day + ".txt",
-                "/storage/emulated/0/Android/data/com.taobao.idlefish/cache/rh_log_" + day + ".txt",
-                "/data/user/0/com.taobao.idlefish/cache/rh_tasks_result.txt",
-                "/storage/emulated/0/Android/data/com.taobao.idlefish/cache/rh_tasks_result.txt" };
-        boolean any = false;
-        for (String p : paths) {
-            String t = readPlain(p);
+        String day2 = new java.text.SimpleDateFormat("yyyy.MM.dd", java.util.Locale.CHINA)
+                .format(new java.util.Date());
+        // (来源文件, 来路标签)
+        String[][] fishSrc = {
+                {"/data/user/0/caiyu.app/files/rh_all_log.txt", "闲鱼+菜鸟(已合并)"},
+                {"/data/user/0/caiyu.app/files/rh_fish_run.log", "闲鱼"},
+                {"/storage/emulated/0/Android/data/com.taobao.idlefish/files/zhushou_run_" + day2 + ".log", "闲鱼"},
+                {"/data/user/0/caiyu.app/files/rh_log_" + day + ".txt", "闲鱼"},
+                {"/storage/emulated/0/Android/data/com.taobao.idlefish/cache/rh_tasks_result.txt", "闲鱼"} };
+        String[][] cnSrc = {
+                {"/data/user/0/caiyu.app/files/rh_cainiao_all.txt", "菜鸟"},
+                {"/storage/emulated/0/Download/rh_cainiao_all.txt", "菜鸟"} };
+        java.util.ArrayList<String[]> rows = new java.util.ArrayList<>();  // [排序键, 行]
+        int fishLines = 0, cnLines = 0;
+        // ① 全天日志: 引擎 socket 直传(最权威, 无权限问题)
+        try {
+            String dl = MainActivity.socketCmd("DAYLOG");
+            if (dl != null && dl.trim().length() > 3) {
+                fishLines += tagInto(rows, dl, "闲鱼");
+            }
+        } catch (Throwable ignored) { }
+        // ② 文件来源兜底(收割器已搬进来的)
+        for (String[] src : fishSrc) {
+            String t = readPlain(src[0]);
             if (t == null || t.trim().length() < 3) continue;
-            any = true;
-            sb.append("──── ").append(p.substring(p.lastIndexOf('/') + 1)).append(" ────\n");
-            sb.append(t.length() > 12000 ? t.substring(0, 12000) + "\n…(截断)" : t).append("\n\n");
+            fishLines += tagInto(rows, t, src[1]);
+            break;   // 只取第一个有效的闲鱼来源(优先级从高到低)
         }
-        // 引擎报告走 socket(引擎活着时最权威)
+        if (fishLines == 0) {
+            // 兜底: 引擎 cache 的 rh_log
+            String t = readPlain("/storage/emulated/0/Android/data/com.taobao.idlefish/cache/rh_log_" + day + ".txt");
+            if (t != null && t.trim().length() > 3) fishLines += tagInto(rows, t, "闲鱼");
+        }
+        for (String[] src : cnSrc) {
+            String t = readPlain(src[0]);
+            if (t == null || t.trim().length() < 3) continue;
+            cnLines += tagInto(rows, t, src[1]);
+            break;
+        }
+        // 引擎实时报告(闲鱼, 最新一轮)
         try {
             String rep = MainActivity.socketCmd("REPORT");
             if (rep != null && rep.trim().length() > 3) {
-                any = true;
-                sb.append("──── 引擎实时报告(REPORT) ────\n");
-                sb.append(rep.length() > 12000 ? rep.substring(0, 12000) + "\n…(截断)" : rep).append("\n");
+                fishLines += tagInto(rows, rep, "闲鱼");
             }
         } catch (Throwable ignored) { }
-        if (!any) {
+        // 按时间排序(HH[:mm[:ss]] 前缀; 无时间戳的行排在最前保持原序)
+        java.util.Collections.sort(rows, new java.util.Comparator<String[]>() {
+            @Override
+            public int compare(String[] a, String[] b) {
+                return a[0].compareTo(b[0]);
+            }
+        });
+        StringBuilder sb = new StringBuilder();
+        sb.append("【全天合并日志】闲鱼 ").append(fishLines).append(" 行 · 菜鸟 ")
+                .append(cnLines).append(" 行 (时间升序)\n\n");
+        // 正序输出, 超长保尾部
+        StringBuilder body = new StringBuilder();
+        int total = 0;
+        for (String[] r : rows) {
+            body.append(r[1]).append('\n');
+            total++;
+        }
+        String bs = body.toString();
+        if (bs.length() > 24000) bs = "…(前面已截断, 仅保最新)\n" + bs.substring(bs.length() - 24000);
+        sb.append(bs);
+        if (total == 0) {
             sb.append("暂无日志。\n\n");
             sb.append("· 引擎未运行: 请先手动打开【闲鱼】或【菜鸟】\n");
-            sb.append("· 任务引擎在闲鱼进程里跑, 打开后 1 分钟内应有动作日志\n");
-            sb.append("· 菜鱼 App 读不到别的 App 私有目录, 由收割器(root)搬运到本目录\n");
+            sb.append("· 全天日志由收割器合并到 rh_all_log.txt(打开闲鱼后 1 分钟内生成)\n");
         }
         return sb.toString();
+    }
+
+    /** 给一段日志的每行打上 [来路] 标签(紧跟时间戳后), 返回行数; 排序键=HH:mm:ss */
+    private int tagInto(java.util.ArrayList<String[]> rows, String text, String tag) {
+        int n = 0;
+        for (String raw : (text == null ? "" : text).split("\n", -1)) {
+            String line = raw.replace("\r", "");
+            if (line.trim().length() == 0) continue;
+            String key = "";
+            String out;
+            java.util.regex.Matcher m = java.util.regex.Pattern
+                    .compile("^(\\d{1,2}:\\d{2}(:\\d{2})?(\\.\\d{1,3})?)\\s*(.*)$").matcher(line);
+            if (m.find()) {
+                key = m.group(1);
+                String rest = m.group(4);
+                // 已带 [xx] 标签的不重复加
+                if (rest.startsWith("[闲鱼]") || rest.startsWith("[菜鸟]")) out = key + ' ' + rest;
+                else out = key + " [" + tag + "] " + rest;
+            } else {
+                out = "        [" + tag + "] " + line;
+            }
+            rows.add(new String[]{key.length() == 0 ? "00:00:00" : (key + "  ".substring(0, 2 - Math.min(2, key.length()))), out});
+            n++;
+            if (n > 4000) break;   // 单来源上限, 防卡顿
+        }
+        return n;
     }
 
     private static String readPlain(String path) {
