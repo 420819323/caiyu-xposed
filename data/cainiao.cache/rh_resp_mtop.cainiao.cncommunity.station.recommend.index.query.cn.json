@@ -1,1 +1,1 @@
-{"data":{"allowFlag":"true","cityCode":"420100","cityName":"武汉市","class":"com.cainiao.cncommunity.common.dto.community.IndexCommunityDTO","id":"B001B16YXU","location":"114.026094,30.573209","name":"鑫泰苑小区","newFlag":"false","showTips":"false"}}
+{"api":"mtop.cainiao.cncommunity.station.recommend.index.query.cn","data":{"allowFlag":"true","cityCode":"420100","cityName":"武汉市","id":"B001B16YXU","location":"114.026094,30.573209","name":"鑫泰苑小区","newFlag":"false","showTips":"false"},"ret":["SUCCESS::接口调用成功"],"v":"1.0"}
