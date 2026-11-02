@@ -113,6 +113,28 @@ public final class RhCainiaoNative {
             int rd = in.read(b);
             in.close();
             if (rd < 60) return null;
+            // v1.3.11 ① 列表接口优先: guajiang.mall.seckill.list(账本真实参数) -> 全部商品
+            try {
+                ClassLoader clx = ctx.getClassLoader();
+                String tpl = "{}";
+                try {
+                    org.json.JSONObject tb = RhProtoBook.templateByApiAny(
+                            "mtop.cainiao.guajiang.mall.seckill.list");
+                    if (tb != null) tpl = tb.optString("data", "{}");
+                } catch (Throwable ignored) { }
+                String lb = ApiDirect.sendWait(clx,
+                        "mtop.cainiao.guajiang.mall.seckill.list", "1.0", tpl, 15000L);
+                if (lb != null && lb.contains("SUCCESS")) {
+                    org.json.JSONArray ra = firstArr(new org.json.JSONObject(lb), 0);
+                    if (ra != null && ra.length() > 1) {
+                        org.json.JSONObject out = new org.json.JSONObject();
+                        out.put("items", ra);
+                        out.put("source", "cainiao-native-list");
+                        return out.toString();
+                    }
+                }
+            } catch (Throwable ignored) { }
+            // ② 兜底: detail 单件
             org.json.JSONObject o = new org.json.JSONObject(new String(b, 0, rd, "UTF-8"));
             if (String.valueOf(o.optJSONArray("ret")).contains("FAIL")) return null;
             org.json.JSONObject d = o.optJSONObject("data");
@@ -179,7 +201,20 @@ public final class RhCainiaoNative {
             if (o == null || depth > 3) return null;
             java.util.Iterator<String> it = o.keys();
             while (it.hasNext()) {
-                Object v = o.opt(it.next());
+                String k = it.next();
+                if ("ret".equals(k) || "api".equals(k) || "v".equals(k)) continue;
+                Object v = o.opt(k);
+                if (v instanceof org.json.JSONArray && ((org.json.JSONArray) v).length() > 0) {
+                    org.json.JSONArray cand = (org.json.JSONArray) v;
+                    Object f0 = cand.opt(0);
+                    if (f0 instanceof org.json.JSONObject) return cand;   // 优先对象数组
+                }
+            }
+            it = o.keys();
+            while (it.hasNext()) {
+                String k = it.next();
+                if ("ret".equals(k) || "api".equals(k) || "v".equals(k)) continue;
+                Object v = o.opt(k);
                 if (v instanceof org.json.JSONArray && ((org.json.JSONArray) v).length() > 0)
                     return (org.json.JSONArray) v;
             }
