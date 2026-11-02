@@ -30,8 +30,28 @@ import de.robv.android.xposed.XposedBridge;
  */
 public final class FishMtopHook {
 
+    /** v1.3.9 是否允许"借壳拉前台"(默认不允许, 避免抢前台/触发 MIUI 权限页) */
+    private static boolean borrowForegroundAllowed() {
+        try {
+            Context c = appCtx;
+            if (c == null) return false;
+            android.content.SharedPreferences sp =
+                    c.getSharedPreferences("config", android.content.Context.MODE_PRIVATE);
+            String raw = sp.getString("config_json", null);
+            if (raw == null || raw.isEmpty()) return false;
+            org.json.JSONObject o = new org.json.JSONObject(raw);
+            return o.optBoolean("borrowForeground", false);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+
     private static final String TAG = "RewardHook";
     public static final String ACTION_MTOP_CALL = "caiyu.MTOP_CALL";
+
+    /** v1.3.9 最近一次请求的 api 名(供请求参数学习用) */
+    private static volatile String lastApiName = "";
 
     /** 待发送请求 {api, version, data}，下一次 App 请求时借壳发出。
      *  v1.3.2 防覆盖：加入待发时间戳，25s 内未消费的旧 pending 不被新广播冲掉
@@ -121,6 +141,12 @@ public final class FishMtopHook {
                         directSentApi = null;
                     }
                     log("[mtop-req] api = " + param.args[0]);
+                    lastApiName = String.valueOf(param.args[0]);
+                    // v1.3.9 接口自动学习: 归档真实 api 名(解决"一直抓不到接口"的历史痛点)
+                    try {
+                        RhApiLearner.note(appCtx, String.valueOf(param.args[0]), null);
+                    } catch (Throwable ignored) {
+                    }
                     // v1.3.7 记录最近一次原生请求时间(供风控自愈判定"长时间无请求")
                     try { RhGuardService.noteMtopRequest(); } catch (Throwable ignored) { }
                 }
@@ -148,6 +174,8 @@ public final class FishMtopHook {
                     String d = raw;
                     if (d.length() > 300) d = d.substring(0, 300) + "...(len=" + d.length() + ")";
                     log("[mtop-req] data = " + d);
+                    // v1.3.9 参数学习: 记下真实请求参数(用于学 session/token 字段结构)
+                    try { RhApiLearner.note(appCtx, lastApiName, d); } catch (Throwable ignored) { }
                 }
             });
             // v1.3.2 协议账本学习走 setter 层（SDK 无关）：菜鸟的请求不经过
@@ -752,13 +780,21 @@ public final class FishMtopHook {
                                             if (round == 0) log("[borrow] pending=" + tgt + " data=" + tpl);
                                             // 唤醒原生页(首页), 让 App 自身产生 mtop 请求
                                             if (round == 0) {
+                                                // v1.3.9 借壳不再把菜鸟 Activity 拉到前台
+                                                //   (会抢前台 + 触发 MIUI 后台弹窗权限页)
+                                                //   改为: 仅在用户明确开启"借壳拉前台"时才用; 默认被动捕获
                                                 try {
-                                                    Intent w = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
-                                                            "https://page.cainiao.com/mcn/cainiao-score/web/index.html"));
-                                                    w.setComponent(new android.content.ComponentName("com.cainiao.wireless",
-                                                            "com.cainiao.wireless.thirdroute.OpenGuoGuoUrlActivity"));
-                                                    w.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                                    appCtx.startActivity(w);
+                                                    if (borrowForegroundAllowed()) {
+                                                        Intent w = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
+                                                                "https://page.cainiao.com/mcn/cainiao-score/web/index.html"));
+                                                        w.setComponent(new android.content.ComponentName("com.cainiao.wireless",
+                                                                "com.cainiao.wireless.thirdroute.OpenGuoGuoUrlActivity"));
+                                                        w.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                                        appCtx.startActivity(w);
+                                                        log("[borrow] foreground borrow ON");
+                                                    } else {
+                                                        log("[borrow] foreground borrow OFF (被动捕获)");
+                                                    }
                                                 } catch (Throwable ignored) { }
                                             }
                                             Thread.sleep(2500);

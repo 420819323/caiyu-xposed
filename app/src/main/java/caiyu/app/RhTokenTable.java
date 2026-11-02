@@ -30,6 +30,7 @@ public final class RhTokenTable {
         public final String app;      // 所属软件(闲鱼/菜鸟)
         public final String time;     // 时间
         public final String id;       // 任务 deliveryId(用于查奖励)
+        public boolean estimated;     // true = 数量为按余额差值均分的估算值
 
         Row(String source, long amount, String app, String time) {
             this(source, amount, app, time, "");
@@ -57,13 +58,75 @@ public final class RhTokenTable {
                 "/storage/emulated/0/Download/rh_log_" + day + ".txt",
                 "/storage/emulated/0/Android/data/com.taobao.idlefish/cache/rh_log_" + day + ".txt",
                 "/storage/emulated/0/Android/data/com.cainiao.wireless/cache/rh_log_" + day + ".txt" };
+        List<String> txts = new ArrayList<>();
         for (String p : paths) {
             String txt = read(p);
             if (txt == null) continue;
+            txts.add(txt);
             parse(txt, rows);
         }
         fillAmounts(ctx, rows);
+        fillByBalanceDelta(rows, txts);
         return rows;
+    }
+
+    /** 收集所有读到的日志文本(用于余额差值兜底) */
+    private static final List<String> gTexts = new ArrayList<>();
+
+    /**
+     * 数量兜底: benefit 接口拿不到时, 用当天"币余额差值"按领取项均分(标注为估算)
+     * 口径: [基准] 起始币余额 X  ->  [今日币变化] +N  ->  或日志里的结束余额
+     */
+    private static void fillByBalanceDelta(List<Row> rows, List<String> txts) {
+        try {
+            long delta = -1;
+            for (String t : txts) {
+                Matcher m = Pattern.compile("今日币变化\\s*\\+(\\d+)").matcher(t);
+                if (m.find()) {
+                    try {
+                        delta = Long.parseLong(m.group(1));
+                    } catch (Throwable ignored) {
+                    }
+                    break;
+                }
+            }
+            if (delta <= 0) {
+                // 用 起始余额 / 结束余额 推
+                long start = -1, end = -1;
+                for (String t : txts) {
+                    Matcher ms = Pattern.compile("起始币余额\\s*(\\d+)").matcher(t);
+                    if (ms.find()) {
+                        try {
+                            start = Long.parseLong(ms.group(1));
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                    Matcher me = Pattern.compile("结束币余额\\s*(\\d+)").matcher(t);
+                    if (me.find()) {
+                        try {
+                            end = Long.parseLong(me.group(1));
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                }
+                if (start >= 0 && end >= 0 && end > start) delta = end - start;
+            }
+            if (delta <= 0) return;
+            // 待补的行(没有确切数量的领取项)按均分
+            int unk = 0;
+            for (Row r : rows) {
+                if (r.amount < 0 && r.id != null && r.id.length() > 1) unk++;
+            }
+            if (unk <= 0) return;
+            long each = delta / unk;
+            for (Row r : rows) {
+                if (r.amount < 0 && r.id != null && r.id.length() > 1) {
+                    r.amount = each;
+                    r.estimated = true;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     /** 用 getolivertaskbenefit 补每个任务的奖励数量 */
@@ -136,7 +199,8 @@ public final class RhTokenTable {
             String curApp = app;
             if (l.contains("裹酱") || l.contains("碎片") || l.contains("菜鸟")) curApp = "菜鸟";
             else if (l.contains("擦亮") || l.contains("钓鱼") || l.contains("任务总数")
-                    || l.contains("签到") || l.contains("领取")) curApp = "闲鱼";
+                    || l.contains("签到") || l.contains("领取") || l.contains("今日币变化")
+                    || l.contains("基准")) curApp = "闲鱼";
             Matcher m1 = pSign.matcher(l);
             if (m1.find()) {
                 rows.add(new Row("每日签到", Long.parseLong(m1.group(1)), curApp, tm));

@@ -347,6 +347,8 @@ public class MainActivity extends Activity {
         // ===== v1.3.9 新拟物(soft UI)交互 =====
         applyNeumorphism();
         bindTokenTableButton();
+        bindApiTableButton();
+        bindOpenLogButton();
         applyLiquidGlassBackground();
         installCrashGuard();
 
@@ -923,6 +925,8 @@ public class MainActivity extends Activity {
 
     private void setIndex(int i) {
         try {
+        android.util.Log.i("RhTab", "setIndex -> " + i + " cur=" + cur
+                + " trackW=" + (track == null ? -1 : track.getWidth()));
         if (i == cur) return;
         final int dir = i > cur ? 1 : -1;
 
@@ -1102,6 +1106,145 @@ public class MainActivity extends Activity {
         }
     }
 
+
+
+
+    /** 绑定【打开日志页】按钮(顶部, 比底部 tab 更可靠) */
+    private void bindOpenLogButton() {
+        try {
+            View b = findViewById(R.id.btnOpenLog);
+            if (b != null) {
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        setIndex(1);
+                        Toast.makeText(MainActivity.this, "日志页", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 绑定【接口能力表】按钮 */
+    private void bindApiTableButton() {
+        try {
+            View b = findViewById(R.id.btnApiTable);
+            if (b != null) {
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        Toast.makeText(MainActivity.this, "正在打开接口能力表…", Toast.LENGTH_SHORT).show();
+                        showApiTable();
+                    }
+                });
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** v1.3.9 接口能力表 + 运行时自学状态 弹窗 */
+    private void showApiTable() {
+        try {
+            final android.app.Dialog dlg = new android.app.Dialog(this);
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setBackgroundColor(0xFFF2E8E0);
+            card.setPadding(dp(18), dp(16), dp(18), dp(10));
+
+            TextView title = new TextView(this);
+            title.setText("📡 接口能力表 · 自学状态");
+            title.setTextSize(15);
+            title.setTypeface(Typeface.DEFAULT_BOLD);
+            title.setTextColor(0xFF23201D);
+            card.addView(title);
+
+            final TextView body = new TextView(this);
+            body.setTextSize(11f);
+            body.setTextColor(0xFF57504A);
+            body.setPadding(0, dp(10), 0, dp(10));
+            body.setText("加载中…");
+            card.addView(body);
+
+            TextView close = new TextView(this);
+            close.setText("关闭");
+            close.setTextSize(14);
+            close.setTypeface(Typeface.DEFAULT_BOLD);
+            close.setTextColor(0xFF2F4BD0);
+            close.setGravity(Gravity.CENTER);
+            close.setPadding(0, dp(10), 0, dp(12));
+            close.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { dlg.dismiss(); }
+            });
+            card.addView(close);
+
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            sv.addView(card);
+            dlg.setContentView(sv);
+            dlg.setCanceledOnTouchOutside(true);
+            dlg.show();
+
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    final String txt = buildApiTableText();
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() {
+                            try { body.setText(txt); } catch (Throwable ignored) { }
+                        }
+                    });
+                }
+            }, "rh-api-table").start();
+        } catch (Throwable t) {
+            try {
+                Toast.makeText(MainActivity.this, "接口表打开失败: " + t.getClass().getSimpleName()
+                        + " " + t.getMessage(), Toast.LENGTH_LONG).show();
+            } catch (Throwable ignored) { }
+        }
+    }
+
+    /** 组装接口能力表文本 */
+    private String buildApiTableText() {
+        StringBuilder sb = new StringBuilder();
+        try {
+            sb.append("【已验证接口】(人工验证)\n");
+            String[] lines = RhApiTable.dump().split("\n");
+            int n = 0;
+            for (String l : lines) {
+                if (l.trim().isEmpty()) continue;
+                sb.append("· ").append(l.trim()).append('\n');
+                if (++n >= 40) break;
+            }
+            sb.append("\n【运行时自动学到】(你在 App 里手动点一次功能即学到)\n");
+            String learned = RhApiLearner.dump(this);
+            try {
+                org.json.JSONObject root = new org.json.JSONObject(learned);
+                org.json.JSONObject slots = root.optJSONObject("slots");
+                if (slots != null) {
+                    java.util.Iterator<String> it = slots.keys();
+                    while (it.hasNext()) {
+                        String k = it.next();
+                        org.json.JSONArray arr = slots.optJSONArray(k);
+                        if (arr == null) continue;
+                        for (int i = 0; i < arr.length(); i++) {
+                            org.json.JSONObject o = arr.optJSONObject(i);
+                            if (o == null) continue;
+                            sb.append("· ").append(o.optString("desc", k))
+                                    .append(" → ").append(o.optString("api"))
+                                    .append("  ×").append(o.optInt("hits")).append('\n');
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+            java.util.List<String> miss = RhApiLearner.missing(this);
+            if (!miss.isEmpty()) {
+                sb.append("\n【还没学到】去闲鱼/菜鸟里手动点一次对应功能即可自动学到:\n");
+                for (String m : miss) sb.append("· ").append(m).append('\n');
+            }
+        } catch (Throwable t) {
+            sb.append("读取失败: ").append(t);
+        }
+        return sb.toString();
+    }
 
     /** 绑定【今日代币数据表】按钮(按需渲染, 不再进页就跑 socket) */
     private void bindTokenTableButton() {

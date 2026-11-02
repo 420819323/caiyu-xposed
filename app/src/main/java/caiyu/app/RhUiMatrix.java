@@ -420,8 +420,11 @@ public final class RhUiMatrix {
         card.setGravity(Gravity.CENTER_VERTICAL);
         card.setPadding(dp(act, 10), dp(act, 10), dp(act, 10), dp(act, 10));
         glassify(act, card, 18, 8);
-        // v1.3.9 新拟物: 磁贴与页面同色(暖米白), 双阴影靠 drawable 实现
-        try { card.setBackgroundResource(R.drawable.bg_neu_card); } catch (Throwable ignored) { }
+        // v1.3.9 新拟物: 磁贴与页面同色(暖米白) + 系统 elevation 柔和阴影
+        //   纯色 + OutlineProvider 做圆角(不用 GradientDrawable, 实测其颜色在本机不生效)
+        neuCard(card, act, 16);
+        try { card.setElevation(3f * act.getResources().getDisplayMetrics().density); }
+        catch (Throwable ignored) { }
         card.setClickable(true);
         card.setFocusable(true);
 
@@ -497,7 +500,13 @@ public final class RhUiMatrix {
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(act, 12), dp(act, 12), dp(act, 12), dp(act, 12));
         glassify(act, card, 18, 8);
-        try { card.setBackgroundResource(R.drawable.bg_neu_card); } catch (Throwable ignored) { }   // v1.3.9
+        try {
+            android.graphics.drawable.GradientDrawable g2 = new android.graphics.drawable.GradientDrawable();
+            g2.setColor(0xFFF2E8E0);
+            g2.setCornerRadius(dp(act, 16));
+            card.setBackground(g2);
+        } catch (Throwable ignored) {
+        }
 
         // —— 头部（图标 + 文案 + 开关 + 展开箭头）——
         final LinearLayout head = new LinearLayout(act);
@@ -997,31 +1006,68 @@ public final class RhUiMatrix {
     }
 
     /** 玻璃拟态：半透明白面 + 发丝描边 + 偏移/模糊投影（需彩色背景衬托） */
-    private static void glassify(Activity act, View v, int radiusDp, float elevationDp) {
-        // v1.3.5 机甲面板：小圆角+暗面+钢青描边（原玻璃质感替换）
-        int r = dp(act, Math.min(radiusDp, 6));
-        GradientDrawable gd = new GradientDrawable();
-        // v1.3.9 新拟物: 卡片与背景同色, 只靠阴影成形, 不描边
-        gd.setColor(sGlassFill);
-        gd.setCornerRadius(dp(act, 16));
-        v.setBackground(gd);
-        v.setElevation(dp(act, (int) elevationDp));
-        if (Build.VERSION.SDK_INT >= 28) {
-            v.setOutlineAmbientShadowColor(0x40000000);
-            v.setOutlineSpotShadowColor(0x40000000);
+
+
+    /**
+     * v1.3.9 新拟物卡片底(统一入口)
+     *   实测: 本机上 GradientDrawable.setColor() 对已挂载 View 不生效, 纯色 setBackgroundColor 才生效
+     *   所以: 先纯色, 再用 OutlineProvider + clipToOutline 做圆角(系统 elevation 提供柔和阴影)
+     */
+    private static void neuCard(View v, Activity act, int radiusDp) {
+        try {
+            v.setBackgroundColor(0xFFF2E8E0);
+            final float rad = radiusDp * act.getResources().getDisplayMetrics().density;
+            v.setOutlineProvider(new android.view.ViewOutlineProvider() {
+                @Override
+                public void getOutline(View view, android.graphics.Outline outline) {
+                    int w = view.getWidth(), h = view.getHeight();
+                    if (w > 0 && h > 0) outline.setRoundRect(0, 0, w, h, rad);
+                }
+            });
+            v.setClipToOutline(true);
+        } catch (Throwable t) {
+            try { v.setBackgroundColor(0xFFF2E8E0); } catch (Throwable ignored) { }
         }
-        final int fr = r;
-        v.setOutlineProvider(new ViewOutlineProvider() {
-            @Override
-            public void getOutline(View view, Outline outline) {
-                int w = view.getWidth(), h = view.getHeight();
-                if (w > 0 && h > 0) outline.setRoundRect(0, 0, w, h, fr);
-            }
-        });
+    }
+
+
+    private static void glassify(Activity act, View v, int radiusDp, float elevationDp) {
+        // v1.3.9 新拟物: 纯色圆角 + 系统 elevation 真实柔和阴影(不用偏移色块, 避免撕裂毛边)
+        try {
+            neuCard(v, act, 16);
+            v.setElevation(dp(act, Math.max(2, (int) elevationDp)));
+            v.setClipToOutline(true);
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void applyAlpha(View target, boolean on) {
-        target.setAlpha(on ? 1f : 0.42f);
+        // v1.3.9 卡片本体保持不透明(半透明会让米白卡片叠在深色底上变成深灰),
+        // 只把图标与文字淡化, 表达"该功能已关闭"
+        try {
+            if (target == null) return;
+            target.setAlpha(1f);
+            if (target instanceof android.view.ViewGroup) {
+                android.view.ViewGroup g = (android.view.ViewGroup) target;
+                for (int i = 0; i < g.getChildCount(); i++) {
+                    View c = g.getChildAt(i);
+                    if (c instanceof android.widget.ImageView) {
+                        c.setAlpha(on ? 1f : 0.45f);
+                    } else if (c instanceof android.widget.TextView) {
+                        c.setAlpha(on ? 1f : 0.62f);
+                    } else if (c instanceof android.view.ViewGroup) {
+                        android.view.ViewGroup cg = (android.view.ViewGroup) c;
+                        for (int j = 0; j < cg.getChildCount(); j++) {
+                            View cc = cg.getChildAt(j);
+                            if (cc instanceof android.widget.TextView) {
+                                cc.setAlpha(on ? 1f : 0.62f);
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     /**
