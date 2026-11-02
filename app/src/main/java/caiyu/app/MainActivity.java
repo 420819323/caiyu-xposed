@@ -349,6 +349,7 @@ public class MainActivity extends Activity {
         bindTokenTableButton();
         bindPortSwitches();
         applyFontColorMode();
+        refreshShopToken();
         bindApiTableButton();
         bindOpenLogButton();
         bindBorrowModeButton();
@@ -1314,6 +1315,37 @@ public class MainActivity extends Activity {
                     ((TextView) targets[i]).setTextColor(palette[i % palette.length]);
                 }
             }
+        } catch (Throwable ignored) {
+        }
+    }
+
+
+    /** v1.3.10 抢购代币余额显示(各功能项拥有的抢购代币数量) */
+    private void refreshShopToken() {
+        try {
+            final TextView tv = findViewById(R.id.shopTokenLabel);
+            if (tv == null) return;
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    final String bal = MainActivity.socketCmd("POINT_BALANCE");
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                String b = bal == null ? "" : bal.trim();
+                                if (b.length() > 0 && !"ERR".equals(b) && !"0".equals(b)) {
+                                    tv.setText("🪙 当前抢购代币余额 " + b);
+                                    tv.setVisibility(View.VISIBLE);
+                                } else {
+                                    tv.setVisibility(View.GONE);
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    });
+                }
+            }, "rh-shop-token").start();
         } catch (Throwable ignored) {
         }
     }

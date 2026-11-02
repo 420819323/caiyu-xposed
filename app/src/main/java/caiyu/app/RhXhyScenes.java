@@ -148,53 +148,154 @@ public final class RhXhyScenes {
                 return sb.toString();
             }
             org.json.JSONObject o = new org.json.JSONObject(raw);
-            org.json.JSONArray list = extractTaskList(o);
-            int total = 0, claimed = 0, failed = 0;
+            org.json.JSONObject d = o.optJSONObject("data");
+            if (d == null) d = o;
+            long pointBalance = d.optLong("pointBalance", 0);
+            org.json.JSONObject ado = d.optJSONObject("activityDO");
+            if (ado != null) {
+                pointBalance = ado.optLong("pointBalance", pointBalance);
+            }
+            org.json.JSONArray list = d.optJSONArray("taskList");
+            if (list == null) list = extractTaskList(o);
+            int total = 0, can = 0, done = 0, fail = 0;
             long coin = 0;
             if (list != null) {
                 total = list.length();
                 for (int i = 0; i < list.length(); i++) {
                     org.json.JSONObject it = list.optJSONObject(i);
                     if (it == null) continue;
-                    String name = firstNonEmpty(it, "title", "name", "taskName", "taskTitle");
-                    String bid = firstNonEmpty(it, "benefitId", "id", "taskId");
-                    int status = it.optInt("status", -1);
-                    String st = it.optString("statusStr", "");
-                    // 判定"可领": status==1(可领) 或 statusStr 含"可领/未领取"
-                    // v1.3.9 放宽: 不靠 status 猜, 逐个尝试领取(接口幂等, 已领的会失败并被忽略)
-                    //      这样不依赖闲鱼改版后的状态字段取值
-                    boolean canClaim = (status == 1) || st.contains("可领") || st.contains("未领取")
-                            || st.contains("待领取") || st.contains("领取")
-                            ;
-                    // v1.3.10 安全: 任务名/状态字段未摸清前不做盲触发(避免连打无效请求触发风控)
+                    // 任务名: materialDTO.title
+                    org.json.JSONObject md = it.optJSONObject("materialDTO");
+                    String name = md == null ? "" : md.optString("title", "");
+                    if (name.length() == 0) name = md == null ? "" : md.optString("desc", "");
                     if (name.length() == 0) continue;
-                    long c = 0;
-                    org.json.JSONObject extra = new org.json.JSONObject();
-                    if (bid.length() > 0) extra.put("benefitId", bid);
-                    String tr = trigger(ctx, API_TRIGGER, "1.0", extra);
-                    boolean ok = tr != null && tr.contains("SUCCESS");
-                    if (ok) {
-                        claimed++;
-                        org.json.JSONObject bf = new org.json.JSONObject();
-                        if (bid.length() > 0) bf.put("benefitId", bid);
-                        String ben = trigger(ctx, API_BENEFIT, "1.0", bf);
-                        c = parseAmount(ben);
-                        if (c > 0) coin += c;
+                    String status = it.optString("idleTaskStatus", "");
+                    // 奖励代币数: extend.pointNum
+                    org.json.JSONObject ext = it.optJSONObject("extend");
+                    long pointNum = ext == null ? 0 : ext.optLong("pointNum", 0);
+                    if ("COMPLETE".equals(status)) {
+                        can++;
+                        // v1.3.10 真实领取链:
+                        //   ① 先 getolivertaskbenefit 拿 deliveryId/groupId/implId/extra
+                        //   ② 再 uploadolivertasktrigger, 参数用上面这些
+                        org.json.JSONObject q = new org.json.JSONObject();
+                        String tIns = it.optString("taskInstanceId", "");
+                        String openId = it.optString("openId", "");
+                        if (tIns.length() > 0) q.put("taskInstanceId", tIns);
+                        if (openId.length() > 0) q.put("openId", openId);
+                        String bid = "";
+                        org.json.JSONObject aim = it.optJSONObject("awardInfoDTOMap");
+                        if (aim != null && aim.length() > 0) {
+                            java.util.Iterator<String> it2 = aim.keys();
+                            if (it2.hasNext()) {
+                                String k = it2.next();
+                                org.json.JSONObject a = aim.optJSONObject(k);
+                                if (a != null) {
+                                    bid = a.optString("benefitId", a.optString("deliveryId", ""));
+                                    if (pointNum <= 0) pointNum = a.optLong("amount", a.optLong("pointNum", 0));
+                                }
+                            }
+                        }
+                        if (bid.length() == 0) {
+                            org.json.JSONArray bds = d.optJSONArray("benefitDOs");
+                            if (bds != null && bds.length() > 0) {
+                                org.json.JSONObject b0 = bds.optJSONObject(0);
+                                if (b0 != null) bid = b0.optString("benefitCode", b0.optString("idleOliverBenefitCode", ""));
+                            }
+                        }
+                        if (bid.length() > 0) q.put("benefitId", bid);
+                        String ben = trigger(ctx, API_BENEFIT, "1.0", q);
+                        // 从 benefit 响应里抽真实领取参数
+                        org.json.JSONObject extra = new org.json.JSONObject();
+                        String deliveryId = "", groupId = "", implId = "";
+                        String oliverActivityId = "", oliverType = "", oliverBenefitCode = "";
+                        try {
+                            org.json.JSONObject bo = new org.json.JSONObject(ben == null ? "{}" : ben);
+                            org.json.JSONObject bd = bo.optJSONObject("data");
+                            org.json.JSONObject td = bd == null ? null : bd.optJSONObject("taskDTO");
+                            if (td != null) {
+                                deliveryId = td.optString("deliveryId", "");
+                                groupId = td.optString("groupId", "");
+                                implId = td.optString("implId", "");
+                                org.json.JSONObject md2 = td.optJSONObject("materialDTO");
+                                if (md2 != null) {
+                                    org.json.JSONObject ex = md2.optJSONObject("extra");
+                                    if (ex != null) {
+                                        oliverActivityId = ex.optString("oliverActivityId", "");
+                                        oliverType = ex.optString("oliverType", "");
+                                        oliverBenefitCode = ex.optString("oliverBenefitCode", "");
+                                    }
+                                }
+                            }
+                        } catch (Throwable ignored) { }
+                        if (deliveryId.length() > 0) extra.put("deliveryId", deliveryId);
+                        if (groupId.length() > 0) extra.put("groupId", groupId);
+                        if (implId.length() > 0) extra.put("implId", implId);
+                        if (oliverActivityId.length() > 0) extra.put("oliverActivityId", oliverActivityId);
+                        if (oliverType.length() > 0) extra.put("oliverType", oliverType);
+                        if (oliverBenefitCode.length() > 0) extra.put("oliverBenefitCode", oliverBenefitCode);
+                        if (bid.length() > 0) {
+                            extra.put("benefitId", bid);
+                            extra.put("benefitCode", bid);
+                        }
+                        String ad = ado == null ? "" : ado.optString("activityId", "");
+                        if (ad.length() > 0) extra.put("activityId", ad);
+                        if (tIns.length() > 0) extra.put("taskInstanceId", tIns);
+                        String tr = trigger(ctx, API_TRIGGER, "1.0", extra);
+                        boolean ok = tr != null && tr.contains("SUCCESS");
+                        if (ok) {
+                            done++;
+                            coin += pointNum;
+                        } else {
+                            fail++;
+                            String why = tr == null ? "null" : tr;
+                            try {
+                                org.json.JSONObject to = new org.json.JSONObject(tr);
+                                why = String.valueOf(to.opt("ret"));
+                            } catch (Throwable ignored) { }
+                            if (why.length() > 60) why = why.substring(0, 60);
+                            sb.append("      触发失败: ").append(why).append('\n');
+                        }
+                        sb.append("[领取] ").append(name).append(" -> ")
+                                .append(ok ? "SUCCESS" : "FAIL")
+                                .append(pointNum > 0 ? ("  +" + pointNum) : "").append('\n');
                     } else {
-                        failed++;
+                        sb.append("[任务] ").append(name).append(" -> ").append(status)
+                                .append("（需在 App 内完成）").append('\n');
                     }
-                    sb.append("[领取] ").append(name.length() > 0 ? name : ("任务" + i))
-                            .append(" -> ").append(ok ? "SUCCESS" : "FAIL")
-                            .append(c > 0 ? ("  +" + c) : "").append('\n');
                 }
             }
-            sb.append(scene.name).append(" -> 共").append(total).append("个, 领取成功")
-                    .append(claimed).append(", 失败").append(failed)
-                    .append(coin > 0 ? (", 代币+" + coin) : "").append('\n');
+            sb.append(scene.name).append(" -> 共").append(total).append("个, 可领").append(can)
+                    .append(", 领取成功").append(done).append(", 失败").append(fail)
+                    .append(coin > 0 ? (", 代币+" + coin) : "")
+                    .append(pointBalance > 0 ? (", 当前代币余额 " + pointBalance) : "")
+                    .append('\n');
         } catch (Throwable t) {
             sb.append("异常 ").append(t.getClass().getSimpleName());
         }
         return sb.toString();
+    }
+
+    /** 取当前代币余额(抢购页面按钮后显示用) */
+    public static long pointBalance(Context ctx) {
+        try {
+            for (RhXhyScenes.Scene sc : scenes()) {
+                String raw = queryScene(ctx, sc);
+                if (raw == null || raw.length() < 10) continue;
+                org.json.JSONObject o = new org.json.JSONObject(raw);
+                org.json.JSONObject d = o.optJSONObject("data");
+                if (d == null) continue;
+                long v = d.optLong("pointBalance", 0);
+                if (v > 0) return v;
+                org.json.JSONObject ado = d.optJSONObject("activityDO");
+                if (ado != null) {
+                    v = ado.optLong("pointBalance", 0);
+                    if (v > 0) return v;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0;
     }
 
     /** 从响应里挖出任务数组(多种结构都试) */

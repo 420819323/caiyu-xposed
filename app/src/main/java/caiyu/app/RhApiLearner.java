@@ -77,6 +77,11 @@ public final class RhApiLearner {
                         has = true;
                         o.put("hits", o.optInt("hits") + 1);
                         o.put("last", System.currentTimeMillis());
+                        // v1.3.10 每次都刷新真实请求参数(之前只在首次存, 首次常常是空 ->
+                        // 导致直调时无参数可用, 触发接口一直 FAIL_BIZ_COMMON_PARAM_ILLEGAL)
+                        if (data != null && data.length() > 2 && data.length() < 4000) {
+                            o.put("data", data);
+                        }
                         break;
                     }
                 }
@@ -86,7 +91,7 @@ public final class RhApiLearner {
                     o.put("desc", sl[1]);
                     o.put("hits", 1);
                     o.put("last", System.currentTimeMillis());
-                    if (data != null && data.length() < 400) o.put("data", data);
+                    if (data != null && data.length() < 4000) o.put("data", data);
                     arr.put(o);
                 }
             }

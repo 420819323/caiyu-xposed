@@ -1191,6 +1191,9 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "ERR " + t;
                                         }
+                                    } else if (req != null && req.startsWith("POINT_BALANCE")) {
+                                        // v1.3.10 抢购代币余额(按钮后显示)
+                                        body = String.valueOf(RhXhyScenes.pointBalance(appCtx));
                                     } else if (req != null && req.startsWith("CN_SHOPS")) {
                                         // v1.3.9 主动拉菜鸟商城/秒杀商品(写档案 + 回传)
                                         try {
