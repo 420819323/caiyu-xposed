@@ -50,10 +50,121 @@ public final class RhCainiaoNative {
     private static final String VER_2 = "2.0";
 
     /** MainHook attach hook 启动 */
+
+    /** v1.3.11 菜鸟商品中继: 本地 socket 27716, 引擎代理查询
+     *  协议: "CNLIST seckill" / "CNLIST mall" -> 返回对应货架 body */
+    private static void startCnServer(final Context app) {
+        new Thread(() -> {
+            try {
+                java.net.ServerSocket ss = new java.net.ServerSocket(27716, 20,
+                        java.net.InetAddress.getByName("127.0.0.1"));
+                log("[cn-server] listening 127.0.0.1:27716");
+                while (true) {
+                    final java.net.Socket sock = ss.accept();
+                    new Thread(() -> {
+                        try {
+                            sock.setSoTimeout(40000);
+                            java.io.BufferedReader br = new java.io.BufferedReader(
+                                    new java.io.InputStreamReader(sock.getInputStream()));
+                            String req = br.readLine();
+                            String body = "";
+                            if (req != null && req.contains("seckill")) {
+                                // v1.3.11 优先回放自己 cache 里【真实 App 发过】的响应(最真实)
+                                body = readOwnResp(app, "seckill");
+                                if (body == null || body.length() < 60)
+                                    body = safe(() -> seckillShelf(app));
+                            } else if (req != null && req.contains("mall")) {
+                                body = readOwnResp(app, "mall");
+                                if (body == null || body.length() < 60)
+                                    body = safe(() -> mallShelf(app));
+                            }
+                            java.io.OutputStream os = sock.getOutputStream();
+                            os.write((body == null ? "" : body).getBytes("UTF-8"));
+                            os.flush();
+                            os.close();
+                        } catch (Throwable ignored) {
+                        } finally {
+                            try { sock.close(); } catch (Throwable ignored) { }
+                        }
+                    }, "rh-cn-conn").start();
+                }
+            } catch (Throwable t) {
+                log("[cn-server] start fail: " + t);
+            }
+        }, "rh-cn-server").start();
+    }
+
+
+    /** v1.3.11 读自己 cache 里最新且带商品数组的真实响应(关键词过滤) */
+    private static String readOwnResp(Context ctx, String keyword) {
+        try {
+            java.io.File dir = ctx.getExternalCacheDir();
+            if (dir == null) dir = new java.io.File(
+                    "/storage/emulated/0/Android/data/com.cainiao.wireless/cache");
+            java.io.File[] fs = dir.listFiles();
+            if (fs == null) return null;
+            java.util.Arrays.sort(fs, new java.util.Comparator<java.io.File>() {
+                @Override
+                public int compare(java.io.File a, java.io.File b) {
+                    return Long.compare(b.lastModified(), a.lastModified());
+                }
+            });
+            for (java.io.File f : fs) {
+                String n = f.getName();
+                if (!n.startsWith("rh_resp_") || !n.endsWith(".json")) continue;
+                if (!n.contains(keyword)) continue;
+                byte[] b = new byte[(int) Math.min(f.length(), 400000L)];
+                java.io.FileInputStream in = new java.io.FileInputStream(f);
+                int rd = in.read(b);
+                in.close();
+                if (rd < 60) continue;
+                String t = new String(b, 0, rd, "UTF-8");
+                if (t.contains("FAIL_SYS_")) continue;
+                // 规范化: 找第一个非空数组包成 items
+                org.json.JSONArray ra = firstArr(new org.json.JSONObject(t), 0);
+                if (ra == null || ra.length() == 0) continue;
+                org.json.JSONObject out = new org.json.JSONObject();
+                out.put("items", ra);
+                return out.toString();
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static org.json.JSONArray firstArr(org.json.JSONObject o, int depth) {
+        try {
+            if (o == null || depth > 3) return null;
+            java.util.Iterator<String> it = o.keys();
+            while (it.hasNext()) {
+                Object v = o.opt(it.next());
+                if (v instanceof org.json.JSONArray && ((org.json.JSONArray) v).length() > 0)
+                    return (org.json.JSONArray) v;
+            }
+            it = o.keys();
+            while (it.hasNext()) {
+                Object v = o.opt(it.next());
+                if (v instanceof org.json.JSONObject) {
+                    org.json.JSONArray r = firstArr((org.json.JSONObject) v, depth + 1);
+                    if (r != null) return r;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private interface Supp { String run(); }
+
+    private static String safe(Supp r) {
+        try { return r.run(); } catch (Throwable t) { return ""; }
+    }
+
     public static void start(Context ctx) {
         if (running) return;
         running = true;
         final Context app = ctx.getApplicationContext();
+        startCnServer(app);
         new Thread(() -> {
             try { Thread.sleep(20_000L); } catch (InterruptedException e) { return; }
             while (true) {
