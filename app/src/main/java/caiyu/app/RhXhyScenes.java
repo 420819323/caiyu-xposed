@@ -196,6 +196,24 @@ public final class RhXhyScenes {
                                     .append(pointNum > 0 ? ("  +" + pointNum) : "").append('\n');
                             continue;
                         }
+                        // v1.3.11 快路径2: 会员/鱼塘(oliver.show)结构
+                        //   实机抓包: {activityId, idempotentKey, taskInstanceId}
+                        String tIns2 = it.optString("taskInstanceId", "");
+                        if (dv0.length() == 0 && tIns2.length() > 0) {
+                            org.json.JSONObject ex2 = new org.json.JSONObject();
+                            String ad2 = ado == null ? "" : ado.optString("activityId", "");
+                            if (ad2.length() > 0) ex2.put("activityId", ad2);
+                            ex2.put("idempotentKey", System.currentTimeMillis());
+                            ex2.put("taskInstanceId", tIns2);
+                            // v1.3.11 会员/鱼塘(oliver.show)的领取接口是 cube.task.trigger(实机抓包确认)
+                            String tr2 = trigger(ctx, API_CUBE_TRIGGER, "1.0", ex2);
+                            boolean ok2 = tr2 != null && tr2.contains("SUCCESS");
+                            if (ok2) { done++; coin += pointNum; } else { fail++; }
+                            sb.append("[领取] ").append(name).append(" -> ")
+                                    .append(ok2 ? "SUCCESS" : "FAIL")
+                                    .append(pointNum > 0 ? ("  +" + pointNum) : "").append('\n');
+                            continue;
+                        }
                         // v1.3.10 真实领取链:
                         //   ① 先 getolivertaskbenefit 拿 deliveryId/groupId/implId/extra
                         //   ② 再 uploadolivertasktrigger, 参数用上面这些

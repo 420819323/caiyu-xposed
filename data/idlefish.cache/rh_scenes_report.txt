@@ -51,36 +51,32 @@
 闲鱼币 -> 共49个, 可领32, 领取成功31, 失败1
 闲鱼游戏 -> 共0个, 可领0, 领取成功0, 失败0
 现金签到 -> 共0个, 可领0, 领取成功0, 失败0
-[任务] 去逛逛个性装扮 -> ACCEPTED（需在 App 内完成）
-[任务] 去点点消不停玩1关 -> ACCEPTED（需在 App 内完成）
+[领取] 去逛逛个性装扮 -> SUCCESS
 [任务] 去消了还想消玩1关 -> ACCEPTED（需在 App 内完成）
-      触发失败: ["FAIL_BIZ_COMMON_PARAM_ILLEGAL::参数不合法"]
-[领取] 去逛逛神奇鱼塘 -> FAIL
-闲鱼会员 -> 共4个, 可领1, 领取成功0, 失败1
-[任务] 通过桌面访问神奇鱼塘 -> ACCEPTED（需在 App 内完成）
-      触发失败: ["FAIL_BIZ_COMMON_PARAM_ILLEGAL::参数不合法"]
-[领取] 从我的页访问神奇鱼塘 -> FAIL  +10
-[任务] 去浏览推荐好物 -> ACCEPTED（需在 App 内完成）
-[任务] 浏览推荐商品15s -> ACCEPTED（需在 App 内完成）
 [任务] 去点点消不停玩1关 -> ACCEPTED（需在 App 内完成）
-[任务] 去点淘看直播领红包 -> ACCEPTED（需在 App 内完成）
+[领取] 去逛逛神奇鱼塘 -> SUCCESS
+闲鱼会员 -> 共4个, 可领2, 领取成功2, 失败0
+[领取] 从我的页访问神奇鱼塘 -> SUCCESS  +10
+[任务] 通过桌面访问神奇鱼塘 -> ACCEPTED（需在 App 内完成）
+[任务] 浏览推荐商品15s -> ACCEPTED（需在 App 内完成）
 [任务] 搜一搜推荐好物 -> ACCEPTED（需在 App 内完成）
-[任务] 点点推荐商品领红包 -> ACCEPTED（需在 App 内完成）
+[任务] 去浏览推荐好物 -> ACCEPTED（需在 App 内完成）
+[任务] 去点点消不停玩1关 -> ACCEPTED（需在 App 内完成）
 [任务] 去快手签到领iPhone17 -> ACCEPTED（需在 App 内完成）
-[任务] 来菜鸟裹酱每天抽茅台 -> ACCEPTED（需在 App 内完成）
-      触发失败: ["FAIL_BIZ_COMMON_PARAM_ILLEGAL::参数不合法"]
-[领取] 将神奇鱼塘添加到桌面 -> FAIL  +200
-      触发失败: ["FAIL_BIZ_COMMON_PARAM_ILLEGAL::参数不合法"]
-[领取] 开启投喂动物提醒 -> FAIL  +60
-[任务] 浏览推荐好物20s -> ACCEPTED（需在 App 内完成）
+[任务] 去点淘看直播领红包 -> ACCEPTED（需在 App 内完成）
+[任务] 点点推荐商品领红包 -> ACCEPTED（需在 App 内完成）
+[任务] 去消了还想消玩1关 -> ACCEPTED（需在 App 内完成）
 [任务] 去百度天天领现金 -> ACCEPTED（需在 App 内完成）
+[领取] 开启投喂动物提醒 -> SUCCESS  +60
+[领取] 将神奇鱼塘添加到桌面 -> SUCCESS  +200
 [任务] 浏览推荐的国补商品 -> ACCEPTED（需在 App 内完成）
 [任务] 浏览推荐商品 -> ACCEPTED（需在 App 内完成）
-[任务] 去消了还想消玩1关 -> ACCEPTED（需在 App 内完成）
-[任务] 看视频赚饲料 -> ACCEPTED（需在 App 内完成）
-[任务] 看视频赚饲料 -> ACCEPTED（需在 App 内完成）
-[任务] 去百度地图领现金 -> ACCEPTED（需在 App 内完成）
-[任务] 去美团刷视频赚20元 -> ACCEPTED（需在 App 内完成）
-[任务] 去百度极速版领钱 -> ACCEPTED（需在 App 内完成）
+[任务] 浏览推荐好物20s -> ACCEPTED（需在 App 内完成）
 [任务] 去神奇海洋摸个鱼 -> ACCEPTED（需在 App 内完成）
-鱼塘任务 -> 共23个, 可领3, 领取成功0, 失败3, 当前代币余额 30
+[任务] 看视频赚饲料 -> ACCEPTED（需在 App 内完成）
+[任务] 看视频赚饲料 -> ACCEPTED（需在 App 内完成）
+[领取] 来菜鸟裹酱每天抽茅台 -> SUCCESS  +20
+[任务] 去百度极速版领钱 -> ACCEPTED（需在 App 内完成）
+[任务] 去美团刷视频赚20元 -> ACCEPTED（需在 App 内完成）
+[任务] 去百度地图领现金 -> ACCEPTED（需在 App 内完成）
+鱼塘任务 -> 共23个, 可领4, 领取成功4, 失败0, 代币+290, 当前代币余额 20
