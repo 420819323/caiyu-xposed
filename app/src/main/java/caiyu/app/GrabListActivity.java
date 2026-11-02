@@ -53,8 +53,11 @@ public class GrabListActivity extends Activity {
         int textSub = dark ? RhTheme.DARK_TEXT_SUB : 0xFF8A8B92;
 
         LinearLayout root = new LinearLayout(this);
+        root.setId(View.generateViewId());
+        try { root.setBackgroundResource(R.drawable.bg_neu_page); } catch (Throwable ignored) { }
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(bg);
+        // v1.3.9 新拟物: 暖米白底
+        try { root.setBackgroundResource(R.drawable.bg_neu_page); } catch (Throwable ignored) { root.setBackgroundColor(0xFFF2E8E0); }
         root.setPadding(dp(14), dp(10), dp(14), dp(10));
         setContentView(root);
 
@@ -150,14 +153,20 @@ public class GrabListActivity extends Activity {
         String code = archiveCodeOf(label);
         if (code != null) {
             try {
-                java.io.File dl = new java.io.File(
-                        android.os.Environment.getExternalStorageDirectory(), "Download");
-                r = readFileSafe(new java.io.File(dl, "caiyu_shelf_" + code + ".json"));
+                // v1.3.9 ① 菜鱼私有目录档案(收割器搬运+chown, App 一定有权限)
+                //    公共目录 Download 是 660 root 组权限 -> App 读不到(EACCES) -> 列表一直空
+                r = readFileSafe(new java.io.File(getFilesDir(), "caiyu_shelf_" + code + ".json"));
                 if (r != null) return r;
+                // v1.3.9 ② 外部 cache / 外部 files(收割器也可能放这里)
                 r = readFileSafe(new java.io.File(getExternalCacheDir(), "caiyu_shelf_" + code + ".json"));
                 if (r != null) return r;
                 r = readFileSafe(new java.io.File(getExternalFilesDir(null),
                         "caiyu_shelf_" + code + ".json"));
+                if (r != null) return r;
+                // v1.3.9 ③ 公共目录(部分机型 App 可读)
+                java.io.File dl = new java.io.File(
+                        android.os.Environment.getExternalStorageDirectory(), "Download");
+                r = readFileSafe(new java.io.File(dl, "caiyu_shelf_" + code + ".json"));
                 if (r != null) return r;
             } catch (Throwable ignored) {
             }
@@ -431,7 +440,7 @@ public class GrabListActivity extends Activity {
         lp.setMargins(dp(4), 0, dp(4), 0);
         b.setLayoutParams(lp);
         b.setText(text);
-        b.setTextColor(0xFFFFFFFF);
+        b.setTextColor(0xFF23201D);
         b.setTextSize(12.5f);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setGravity(Gravity.CENTER);

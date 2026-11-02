@@ -1,4 +1,4 @@
-📚 菜鸟模块报告汇总 2026-11-02 11:57:25
+📚 菜鸟模块报告汇总 2026-11-02 14:57:58
 ──────── 找裹酱 ────────
 13:22:07 📦 菜鸟找裹酱报告 2026-11-01 13:22:03
 13:22:07 [1] 可捡收益 0 个 (learn: mtop.com.cainiao.longquan.place.getPageResourceContent.cn)
@@ -6,12 +6,13 @@
 13:22:07 耗时 3s
 
 ──────── 赚裹酱任务 ────────
-13:23:23 📋 菜鸟赚裹酱任务报告 2026-11-01 13:22:58
-13:23:23 [1] 任务完成接口: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
-13:23:23 [2] 完成任务 0 次，停止/上限 1 次
-13:23:23   #1 FAIL_SYS_SESSION_EXPIRED::Session过期
-13:23:23   #2 无响应，中止
-13:23:23 耗时 24s
+12:51:05 📋 菜鸟赚裹酱任务报告 2026-11-02 12:50:44
+12:51:05 [1] 任务完成接口: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+12:51:05 [2] 完成任务 1 次，停止/上限 1 次
+12:51:05   #1 FAIL_SYS_SESSION_EXPIRED::Session过期
+12:51:05   #2 完成 ✓
+12:51:05   #3 无响应，中止
+12:51:05 耗时 20s
 
 ──────── 裹酱夺宝 ────────
 （暂无记录）
@@ -20,23 +21,12 @@
 （暂无记录）
 
 ──────── 进程内直调任务 ────────
-📋 菜鸟任务报告（进程内直调·反编译接口） 2026-11-02 11:46:27
+📋 菜鸟任务报告（进程内直调·反编译接口） 2026-11-02 14:56:42
 [余额] 裹酱积分 -1
-[步骤 2/5 签到] 状态未知
-[任务] #1 FAIL_SYS_SESSION_EXPIRED::Session过期
-[任务] #2 FAIL_SYS_SESSION_EXPIRED::Session过期
-[任务] #3 FAIL_SYS_SESSION_EXPIRED::Session过期
-[任务] #4 FAIL_SYS_SESSION_EXPIRED::Session过期
-[任务] #5 FAIL_SYS_SESSION_EXPIRED::Session过期
-[任务] #6 FAIL_SYS_SESSION_EXPIRED::Session过期
-[任务] #7 FAIL_SYS_SESSION_EXPIRED::Session过期
-[任务] #8 FAIL_SYS_SESSION_EXPIRED::Session过期
-[任务] #9 FAIL_SYS_SESSION_EXPIRED::Session过期
-[任务] #10 FAIL_SYS_SESSION_EXPIRED::Session过期
+[步骤 3/5 任务] #1 直调无响应，已挂页面载体
 [任务] 共完成 0 次
 [进度·包裹碎片] 体力值 +29 (code=RP23100755767993755382047)
 [进度·领奖] 未领取
-[进度·商城货架] 0 件
-[商城] 货架空（场次未开）
+[商城] 查询失败
 [步骤 5/5 领奖] 自动领取 0 次
 

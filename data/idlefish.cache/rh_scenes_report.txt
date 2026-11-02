@@ -1,0 +1,6 @@
+【场景任务】(小黄鱼 v1.2.7 移植)
+闲鱼币 -> SUCCESS 任务数=50 api=mtop.taobao.idle.task.queryolivertasklist
+闲鱼游戏 -> SUCCESS 任务数=0 api=mtop.taobao.idle.mini.game.task.channel.query
+现金签到 -> SUCCESS 任务数=0 api=mtop.taobao.pentaprism.scene.query
+闲鱼会员 -> SUCCESS 任务数=4 api=mtop.taobao.idle.oliver.show
+鱼塘任务 -> SUCCESS 任务数=23 api=mtop.taobao.idle.oliver.show

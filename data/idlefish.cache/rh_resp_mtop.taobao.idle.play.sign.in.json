@@ -1,1 +1,6 @@
-{"api":"mtop.taobao.idle.play.sign.in","data":{},"ret":["FAIL_BIZ_PLAY_SIGNED_IN::当日已签到~"],"v":"1.0"}
+{
+  "ret": [
+    "FAIL_SYS_USER_VALIDATE::哎哟喂,被挤爆啦,请稍后重试!"
+  ],
+  "data": {}
+}

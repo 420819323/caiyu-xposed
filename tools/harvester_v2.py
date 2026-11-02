@@ -223,14 +223,18 @@ def CAIYU_SHELF_SYNC():
     targets = ['/data/user/0/caiyu.app/files']
     for u in USER_IDS:
         targets.append('/data/user/%s/caiyu.app/files' % u)
+    # v1.3.9 也搬进【菜鱼外部 cache】(GrabListActivity 的第二条回退路径)
+    ext_targets = []
+    for u in USER_IDS:
+        ext_targets.append('/storage/emulated/0/Android/data/caiyu.app/files')
     for n in names:
         base = os.path.basename(n)
-        for t in targets:
+        for t in targets + ext_targets:
             sh('mkdir -p %s 2>/dev/null; cp %s/%s %s/%s 2>/dev/null; chmod 666 %s/%s 2>/dev/null'
                % (t, dl, base, t, base, t, base))
             if uid:
                 sh('chown %s:%s %s/%s 2>/dev/null' % (uid, uid, t, base))
-    print('[shelf] synced %d archives into %d dirs' % (len(names), len(targets)), flush=True)
+    print('[shelf] synced %d archives into %d dirs (+ext cache)' % (len(names), len(targets)), flush=True)
 
 def sync_logs():
     """菜鸟日志/任务报告搬运:
