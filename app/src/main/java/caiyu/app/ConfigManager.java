@@ -66,6 +66,33 @@ public class ConfigManager {
             "}\n";
 
     public boolean enabled = true;
+    /** v1.3.9 移植功能开关(默认关, 稳定优先) */
+    public boolean portSplashAd = false;
+
+    /** v1.3.9 移植功能开关(默认关, 稳定优先) */
+    public boolean portUiScale = false;
+
+    /** v1.3.9 移植功能开关(默认关, 稳定优先) */
+    public boolean portFeedCols = false;
+
+    /** v1.3.9 自 piggyhand-fish 移植 */
+    public boolean feedColsOn = false;
+
+    /** v1.3.9 自 piggyhand-fish 移植 */
+    public int feedCols = 3;
+
+    /** v1.3.9 自 piggyhand-fish 移植 */
+    public boolean oliverTask = true;
+
+    /** v1.3.9 自 piggyhand-fish 移植 */
+    public boolean noSplashAd = true;
+
+    /** v1.3.9 自 piggyhand-fish 移植 */
+    public boolean uiScaleOn = false;
+
+    /** v1.3.9 自 piggyhand-fish 移植 */
+    public int uiScalePercent = 80;
+
     public boolean autoRun = true;
     /** 自动跑批兜底间隔（分钟）。0 = 不限（探测节拍内能跑就跑）；上限 1440（24h）。 */
     public int autoRunIntervalMin = 240;

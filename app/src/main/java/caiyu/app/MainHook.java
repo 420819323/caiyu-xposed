@@ -96,6 +96,37 @@ public class MainHook implements IXposedHookLoadPackage {
         }
         // v1.0.9 💬 聊天页左滑禁用（常驻注册，RhChatHook 回调内热读 noChatSwipe 开关）
         RhChatHook.hook(lpp.classLoader);
+        // ===== v1.3.9 自 piggyhand-fish v1.1.10 移植 =====
+        // v1.3.9 自 piggyhand-fish v1.1.10 移植的功能(开关控制, 默认关 -> 不影响现有稳定链路)
+        try {
+            if (cfg != null && cfg.portSplashAd) {
+                // 🚫 去除开屏广告(拦截 SplashAdController.requestAndShow / SplashAdShower.show*)
+                RhSplashAd.hook(lpp.classLoader);
+                log("[port] splash-ad ON");
+            }
+        } catch (Throwable t) {
+            log("[port] splash-ad fail: " + t);
+        }
+        try {
+            if (cfg != null && cfg.portUiScale) {
+                // 🔍 显示更多商品: 按屏幕压缩闲鱼 Resources 显示密度
+                RhUiScale.hook(lpp.classLoader);
+                log("[port] ui-scale ON");
+            }
+        } catch (Throwable t) {
+            log("[port] ui-scale fail: " + t);
+        }
+        try {
+            if (cfg != null && cfg.portFeedCols) {
+                // 🧬 响应进化: feed 列/响应改写
+                RhFeedCols.hook(lpp.classLoader);
+                log("[port] feed-cols ON");
+            }
+        } catch (Throwable t) {
+            log("[port] feed-cols fail: " + t);
+        }
+        // 注: RhOlivertask(橄榄任务体系) 已移植但默认不启用 —— 对方 v1.1.10 同样未调用它,
+        //     避免与 FishTaskAuto 的任务流重复领奖
         // v1.3.7 广播通道兜底：Application.attach 可能早于 hook 安装(尤其菜鸟进程)，
         // 导致 registerInvoker 从未执行 → 所有跨进程广播(直调/预热/任务)全断。
         // 这里延迟轮询 currentApplication，拿到就注册一次。
