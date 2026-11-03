@@ -1256,8 +1256,10 @@ public final class FishMtopHook {
                                                         "1.0", d.toString(), 15000L);
                                                 body = normalizeShelf(body);
                                             } else if ("MEDAL_SHOP".equals(code)) {
-                                                // v1.3.11 勋章商店: 官方页面捕获归档优先, 退直调 medal.goods.list
+                                                // v1.3.11 勋章商店: 官方页面捕获归档优先, 退 pointbank 码, 再退直调
                                                 String cap = readCacheFile("rh_shelf_XIANYU_MEDAL.json");
+                                                if (cap == null || cap.length() < 100 || cap.contains("FAIL_SYS_"))
+                                                    cap = readCacheFile("rh_shelf_UNKNOWN.json");
                                                 if (cap != null && cap.length() > 100 && !cap.contains("FAIL_SYS_")) {
                                                     body = cap;
                                                 } else {
@@ -1265,10 +1267,26 @@ public final class FishMtopHook {
                                                             "mtop.taobao.idle.medal.goods.list");
                                                     org.json.JSONObject md = new org.json.JSONObject(
                                                             mt == null || mt.length() < 3 ? "{}" : mt);
-                                                    body = ApiDirect.sendWait(appCtx.getClassLoader(),
+                                                    String r1 = ApiDirect.sendWait(appCtx.getClassLoader(),
                                                             "mtop.taobao.idle.medal.goods.list",
                                                             "1.0", md.toString(), 15000L);
-                                                    body = normalizeShelf(body);
+                                                    if (r1 != null && r1.length() > 100 && !r1.contains("FAIL_SYS_")) {
+                                                        body = normalizeShelf(r1);
+                                                    } else {
+                                                        // 退 pointbank 勋章码(真机抓到过 XIANYU_MEDAL)
+                                                        String tp = RhApiLearner.lastData(appCtx,
+                                                                "mtop.taobao.idle.point.pointbank.shoppingmall");
+                                                        org.json.JSONObject pd = new org.json.JSONObject(
+                                                                tp == null || tp.length() < 3 ? "{}" : tp);
+                                                        pd.put("pointProductCode", "XIANYU_MEDAL");
+                                                        pd.put("pageNumber", 1);
+                                                        pd.put("pageSize", 30);
+                                                        pd.put("withInventoryDetail", true);
+                                                        body = normalizeShelf(ApiDirect.sendWait(
+                                                                appCtx.getClassLoader(),
+                                                                "mtop.taobao.idle.point.pointbank.shoppingmall",
+                                                                "1.0", pd.toString(), 15000L));
+                                                    }
                                                 }
                                             } else if ("PARCEL_SHOP".equals(code)) {
                                                 String pt = RhApiLearner.lastData(appCtx,
