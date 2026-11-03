@@ -3976,3 +3976,86 @@
 11:30:45.390 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cncreditmarket.task.getaward.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\\\":\\\"1.0\\\"}\"}","u...(len=2029)
 11:30:45.410 [mtop-build] ttid=700159@cainiao_android_8.11.605
 11:30:46.979 [mtsdk-rpc] mtop.cncreditmarket.task.getaward.cn -> 28 bytes : {"success":false,"code":406}
+11:30:48.213 [mtop-req] api = mtop.cncreditmarket.credits.queryusercredits.cn
+11:30:48.268 [mtop-req] version = 1.0
+11:30:48.302 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.credits.queryusercredits.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:30:48.353 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.credits.queryusercredits.cn
+11:30:48.386 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:30:48.390 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.credits.queryusercredits.cn v1.0
+11:30:48.464 [mtsdk-async] onFinished called, args=2
+11:30:49.141 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:30:52.318 [direct] WARN: mtop.cncreditmarket.credits.queryusercredits.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:30:52.521 [mtsdk-async] bytedata still null after 4s
+11:30:56.592 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:30:56.595 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:30:56.619 [mtop-req] version = 1.0
+11:30:56.636 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:30:56.862 [cooldown] verify response detected -> list refresh paused 30min
+11:30:57.201 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:30:57.207 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:30:57.266 [mtsdk-rpc] mtop.cncreditmarket.credits.queryusercredits.cn -> 28 bytes : {"success":false,"code":401}
+11:30:58.235 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:31:11.520 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:31:24.342 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:31:37.877 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:31:50.319 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:32:03.042 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:32:15.424 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:32:27.793 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:32:40.139 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:32:52.556 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:33:04.912 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:33:17.371 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:33:29.689 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:33:42.008 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:33:54.331 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:34:06.667 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:34:18.987 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:34:31.307 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:34:43.624 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:34:55.951 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:35:08.276 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:35:20.606 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:35:32.928 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:35:45.254 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:35:57.572 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:36:09.890 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:36:22.209 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:36:34.529 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:36:46.849 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:36:59.162 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:37:11.477 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:37:23.791 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:37:36.139 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:37:48.501 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:38:00.834 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:38:13.169 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:38:25.481 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:38:37.799 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:38:50.127 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:39:02.460 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:39:14.796 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:39:27.112 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:39:39.456 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:39:51.836 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:40:04.271 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:40:16.574 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:40:28.998 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:40:41.284 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:40:53.584 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:41:05.890 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:41:18.207 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:41:30.511 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:41:42.808 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:41:55.122 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:42:07.446 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:42:19.796 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:42:32.152 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:42:44.514 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:42:56.861 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:43:09.213 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:43:21.580 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:43:36.054 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:43:47.410 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:43:59.344 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:44:11.983 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn

@@ -211,6 +211,18 @@ public class GrabListActivity extends Activity {
         try {
             String code = shelfCodeOfLabel(label);
             if (code == null || code.length() == 0) return null;
+            // ① 官方页面捕获(WebCap 按码归档) —— 与官方页面显示逐条一致的真源
+            String cap = MainActivity.socketCmd("SHELF_FILE " + code);
+            if (cap != null && cap.length() > 100 && !cap.contains("FAIL_SYS_")) {
+                dataSource = "来源: 官方页面捕获";
+                try {
+                    java.io.File f2 = new java.io.File(getFilesDir(), "caiyu_shelf_" + code + ".json");
+                    java.io.FileWriter w2 = new java.io.FileWriter(f2, false);
+                    w2.write(cap); w2.close();
+                } catch (Throwable ignored) { }
+                return cap;
+            }
+            // ② 直调兜底
             String r = MainActivity.socketCmd("SHELF " + code);
             if (r == null || r.length() < 100 || !r.contains("\"items\"")) return null;
             if (r.contains("FAIL_SYS_")) return null;
