@@ -1216,6 +1216,15 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "";
                                         }
+                                    } else if (req != null && req.startsWith("SHELF_RAW ")) {
+                                        // v1.3.11 读引擎捕获的【官方原始响应】(不做直调, 不被失败覆盖)
+                                        try {
+                                            String api = req.substring("SHELF_RAW ".length()).trim();
+                                            String f = readCacheFile("rh_resp_" + api + ".json");
+                                            body = (f == null || f.length() < 40) ? "" : f;
+                                        } catch (Throwable t3) {
+                                            body = "";
+                                        }
                                     } else if (req != null && req.startsWith("SHELF_FILE ")) {
                                         // v1.3.11 官方页面捕获(WebCap 按码归档) —— 最高优先级真源
                                         try {
@@ -2306,6 +2315,24 @@ public final class FishMtopHook {
                 logLimit("[cooldown] verify response detected -> list refresh paused 30min");
             }
         } catch (Throwable ignored) { }
+        // V113_NO_OVERWRITE_GOOD: 失败/空响应绝不覆盖已有的成功响应
+        //   (直调失败体曾把官方 App 抓到的真实响应冲掉 -> 商店全空)
+        boolean badBody = body == null || body.length() < 40
+                || body.contains("FAIL_SYS_") || body.contains("\"api\":\"\"");
+        if (badBody) {
+            java.io.File keep = cacheFile("rh_resp_" + (api == null ? "unknown" : api) + ".json");
+            if (keep != null && keep.exists() && keep.length() > 40) {
+                byte[] ob = new byte[(int) keep.length()];
+                java.io.FileInputStream oin = new java.io.FileInputStream(keep);
+                int on = oin.read(ob);
+                oin.close();
+                String os = new String(ob, 0, Math.max(on, 0), "UTF-8");
+                if (!os.contains("FAIL_SYS_")) {
+                    logLimit("[resp-keep] keep good resp for " + api);
+                    return true;   // 保留官方好数据
+                }
+            }
+        }
         writeCacheFile("rh_resp.json", body);
         // fix62: 完整 api 名做文件名(所有 .cn 接口写同一个 rh_resp_cn.json 会互相覆盖)
         String last = api == null ? "unknown" : api;

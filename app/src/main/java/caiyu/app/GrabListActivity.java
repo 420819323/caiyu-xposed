@@ -256,6 +256,17 @@ public class GrabListActivity extends Activity {
     }
 
 
+    /** v1.3.11 该店对应的官方接口名(用于读引擎捕获的官方原始响应) */
+    private String officialApiOf(String lab) {
+        if (lab == null) return "";
+        if (lab.contains("一分兑")) return "mtop.taobao.idle.point.pointbank.shoppingmall";
+        if (lab.contains("鱼塘")) return "mtop.taobao.idle.forest.shoppingmall.extra";
+        if (lab.contains("碎片") || lab.contains("包裹星球")) return "mtop.taobao.idle.parcel.shop.list";
+        if (lab.contains("勋章")) return "mtop.taobao.idle.medal.goods.list";
+        return "";
+    }
+
+
     private String readOffline() {
         // v1.3.11 固化直调(不再自动借壳——借壳会抢前台把用户拽走, 已撤)
         String live = shelfFromEngine();
@@ -269,6 +280,17 @@ public class GrabListActivity extends Activity {
                 if (pa != null && pa.length() > 0) {
                     dataSource = "来源: 页面快照";
                     return ps;
+                }
+            }
+        } catch (Throwable ignored) { }
+        // 直调空 -> 读引擎捕获的官方原始响应(官方 App 自己发的, 最权威)
+        try {
+            String oa = officialApiOf(label);
+            if (oa.length() > 0) {
+                String raw = MainActivity.socketCmd("SHELF_RAW " + oa);
+                if (raw != null && raw.length() > 100 && !raw.contains("FAIL_SYS_")) {
+                    dataSource = "来源: 官方原始响应";
+                    return raw;
                 }
             }
         } catch (Throwable ignored) { }
