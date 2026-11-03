@@ -44,7 +44,7 @@ public final class RhAutoFlow {
         for (String api : TASK_LIST_APIS) {
             String body = null;
             try {
-                body = ApiDirect.sendWait(ctx.getClassLoader(), api, "1.0", "{}", 9000L);
+                body = ApiDirect.sendWaitDirect(ctx.getClassLoader(), api, "1.0", "{}", 9000L);
             } catch (Throwable ignored) {
             }
             if (body == null || body.length() < 20) continue;
@@ -67,13 +67,13 @@ public final class RhAutoFlow {
             if (k.length() > 120) continue;
             String data = "{\"taskKey\":\"" + k + "\"}";
             try {
-                String b1 = ApiDirect.sendWait(ctx.getClassLoader(),
+                String b1 = ApiDirect.sendWaitDirect(ctx.getClassLoader(),
                         "mtop.cainiao.guoguo.user.todo.task.expose.cn", "1.0", data, 8000L);
                 if (b1 != null && b1.contains("SUCCESS")) exposed++;
             } catch (Throwable ignored) {
             }
             try {
-                String b2 = ApiDirect.sendWait(ctx.getClassLoader(),
+                String b2 = ApiDirect.sendWaitDirect(ctx.getClassLoader(),
                         "mtop.cainiao.guoguo.user.todo.task.click.cn", "1.0", data, 8000L);
                 if (b2 != null && b2.contains("SUCCESS")) {
                     claimed++;
@@ -91,7 +91,7 @@ public final class RhAutoFlow {
     public static java.util.Map<String, String> taskRewards() {
         java.util.Map<String, String> m = new java.util.HashMap<>();
         try {
-            String body = ApiDirect.sendWait(FishMtopHook.appCtx.getClassLoader(),
+            String body = ApiDirect.sendWaitDirect(FishMtopHook.appCtx.getClassLoader(),
                     "mtop.cnactivitycenter.common.task.querytasklist.cn", "1.0", "{}", 12000L);
             if (body == null) return m;
             Object root = new org.json.JSONObject(body);
@@ -253,7 +253,7 @@ public final class RhAutoFlow {
                         }
                         try {
                             String data = fillTemplate(dataTpl, it[0], it[1], it[2]);
-                            String body = ApiDirect.sendWait(ctx.getClassLoader(), api, ver, data, 12000L);
+                            String body = ApiDirect.sendWaitDirect(ctx.getClassLoader(), api, ver, data, 12000L);
                             if (body != null && body.contains("SUCCESS")) {
                                 synchronized (lock) {
                                     ok[0]++;

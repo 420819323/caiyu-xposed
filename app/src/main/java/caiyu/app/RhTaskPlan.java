@@ -131,7 +131,7 @@ public final class RhTaskPlan {
         int okc = 0, failc = 0;
         for (Step st : p.steps) {
             try {
-                String body = ApiDirect.sendWait(ctx.getClassLoader(), st.api, "1.0", st.data, 15000L);
+                String body = ApiDirect.sendWaitDirect(ctx.getClassLoader(), st.api, "1.0", st.data, 15000L);
                 String ret = extractRet(body);
                 boolean ok = ret != null && ret.contains(st.okRule);
                 if (ok) okc++;

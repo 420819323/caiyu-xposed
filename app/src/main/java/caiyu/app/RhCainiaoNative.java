@@ -125,7 +125,7 @@ public final class RhCainiaoNative {
                             "mtop.cainiao.guajiang.mall.seckill.list");
                     if (tb != null) tpl = tb.optString("data", "{}");
                 } catch (Throwable ignored) { }
-                String lb = ApiDirect.sendWait(clx,
+                String lb = ApiDirect.sendWaitDirect(clx,
                         "mtop.cainiao.guajiang.mall.seckill.list", "1.0", tpl, 15000L);
                 if (lb == null) lastSeckillListErr = "null resp";
                 else if (!lb.contains("SUCCESS")) {
@@ -266,7 +266,7 @@ public final class RhCainiaoNative {
                         // v1.3.5 会话热身：循环轻量请求直到首次 SUCCESS（进程冷启动时 mtopsdk 无 session）
                         boolean hot = false;
                         for (int w = 0; w < 12; w++) {
-                            String probe = ApiDirect.sendWait(app.getClassLoader(), API_TASK_FINISH, "1.0", "{}", 5000L);
+                            String probe = ApiDirect.sendWaitDirect(app.getClassLoader(), API_TASK_FINISH, "1.0", "{}", 5000L);
                             if (probe != null && probe.length() > 20) { hot = true; log("[native] session hot after " + w + " probes"); break; }
                             try { Thread.sleep(4000); } catch (InterruptedException e) { return; }
                         }
@@ -279,12 +279,12 @@ public final class RhCainiaoNative {
                         try { codeShelf(app, "XIANYU_COIN"); } catch (Throwable ignored) { }
                         // v1.3.5 找裹酱（逛页面收益）：flyad.getad 拉广告位即算收益触发
                         try {
-                            String fa = ApiDirect.sendWait(app.getClassLoader(), API_FLYAD, "1.0", "{}", 8000L);
+                            String fa = ApiDirect.sendWaitDirect(app.getClassLoader(), API_FLYAD, "1.0", "{}", 8000L);
                             log("[native] flyad(找裹酱) len=" + (fa == null ? -1 : fa.length()) + (fa == null ? "" : (fa.contains("SUCCESS") ? " SUCCESS" : " other")));
                         } catch (Throwable t) { log("[native] flyad err " + t); }
                         // v1.3.5 积分夺宝：lucky.flip 翻牌
                         try {
-                            String lo = ApiDirect.sendWait(app.getClassLoader(), API_LOTTERY, "1.0", "{}", 8000L);
+                            String lo = ApiDirect.sendWaitDirect(app.getClassLoader(), API_LOTTERY, "1.0", "{}", 8000L);
                             log("[native] lottery(夺宝) len=" + (lo == null ? -1 : lo.length()));
                         } catch (Throwable t) { log("[native] lottery err " + t); }
                         String rep = runAll(app);
@@ -429,7 +429,7 @@ public final class RhCainiaoNative {
         if (cl == null) cl = RhCainiaoNative.class.getClassLoader();
 
         /* 1. 积分余额 */
-        String balBody = ApiDirect.sendWait(cl, API_POINT_BALANCE, VER_1, "{}", 8000L);
+        String balBody = ApiDirect.sendWaitDirect(cl, API_POINT_BALANCE, VER_1, "{}", 8000L);
         if (!respOk(balBody)) balBody = readRespFile(ctx, API_POINT_BALANCE);
         if (balBody != null) {
             try {
@@ -453,7 +453,7 @@ public final class RhCainiaoNative {
         }
 
         /* 2. 每日签到状态 */
-        String signBody2 = ApiDirect.sendWait(cl, API_SIGN_STATUS, VER_1, "{}", 8000L);
+        String signBody2 = ApiDirect.sendWaitDirect(cl, API_SIGN_STATUS, VER_1, "{}", 8000L);
         if (signBody2 != null) {
             try {
                 JSONObject j = new JSONObject(signBody2);
@@ -463,7 +463,7 @@ public final class RhCainiaoNative {
         }
 
         /* 3. 活动进度（喂鸟任务） */
-        String progBody = ApiDirect.sendWait(cl, API_EXPAND_PROGRESS, VER_1, "{}", 8000L);
+        String progBody = ApiDirect.sendWaitDirect(cl, API_EXPAND_PROGRESS, VER_1, "{}", 8000L);
         if (progBody != null) {
             sb.append("[进度] 已查询（").append(progBody.length()).append(" 字节）\n");
         }
@@ -473,7 +473,7 @@ public final class RhCainiaoNative {
         int taskOk = 0;
         for (int i = 0; i < 10; i++) {
             // 通道A：进程内直调
-            String body = ApiDirect.sendWait(cl, API_TASK_FINISH, VER_1, "{}", 6000L);
+            String body = ApiDirect.sendWaitDirect(cl, API_TASK_FINISH, VER_1, "{}", 6000L);
         if (!respOk(body)) body = readRespFile(ctx, API_TASK_FINISH);
             // 通道B：挂 pending，等页面载体（喂小鸟页面自然请求触发）
             if (body == null) {
@@ -520,7 +520,7 @@ public final class RhCainiaoNative {
 
     /* 5.5 裹酱商城货架（pointbank XIANYU_BEAN 码，抓包实证一分兑商品） */
         String mallReq = "{\"pageNumber\":1,\"pageSize\":23,\"pointProductCode\":\"XIANYU_BEAN\",\"withInventoryDetail\":true}";
-        String mallBody = ApiDirect.sendWait(cl, API_POINT_MALL, VER_2, mallReq, 12000L);
+        String mallBody = ApiDirect.sendWaitDirect(cl, API_POINT_MALL, VER_2, mallReq, 12000L);
         if (!respOk(mallBody)) mallBody = readRespFile(ctx, API_POINT_MALL);
         if (mallBody != null) {
             try {
@@ -555,7 +555,7 @@ public final class RhCainiaoNative {
         /* 5.7 自动领奖 ×3 */
         int awardOk = 0;
         for (int i = 0; i < 3; i++) {
-            String body = ApiDirect.sendWait(cl, API_AUTO_AWARD, VER_1, "{}", 8000L);
+            String body = ApiDirect.sendWaitDirect(cl, API_AUTO_AWARD, VER_1, "{}", 8000L);
             if (body == null) break;
             try {
                 JSONObject j = new JSONObject(body);
@@ -569,7 +569,7 @@ public final class RhCainiaoNative {
         sb.append("[步骤 5/5 领奖] 自动领取 ").append(awardOk).append(" 次\n");
 
         /* 6. 最终余额 */
-        String bal2 = ApiDirect.sendWait(cl, API_POINT_BALANCE, VER_1, "{}", 8000L);
+        String bal2 = ApiDirect.sendWaitDirect(cl, API_POINT_BALANCE, VER_1, "{}", 8000L);
         if (bal2 != null) {
             try {
                 JSONObject j = new JSONObject(bal2);
@@ -681,7 +681,7 @@ public final class RhCainiaoNative {
     public static String codeShelf(Context ctx, String code) {
         ClassLoader cl = ctx.getClassLoader();
         if (cl == null) cl = RhCainiaoNative.class.getClassLoader();
-        String body = ApiDirect.sendWait(cl, API_POINT_MALL, VER_2,
+        String body = ApiDirect.sendWaitDirect(cl, API_POINT_MALL, VER_2,
                 "{\"pointProductCode\":\"" + code + "\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}", 15000L);
         if (body == null) return null;
         try {
@@ -703,7 +703,7 @@ public final class RhCainiaoNative {
         ClassLoader cl = ctx.getClassLoader();
         if (cl == null) cl = RhCainiaoNative.class.getClassLoader();
         // 裹酱商城货架 = pointbank XIANYU_MEDAL 走菜鸟进程（页面商城 H5 用的同接口同码）
-        String body = ApiDirect.sendWait(cl, API_POINT_MALL, VER_2,
+        String body = ApiDirect.sendWaitDirect(cl, API_POINT_MALL, VER_2,
                 "{\"pointProductCode\":\"XIANYU_MEDAL\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}", 15000L);
         if (body == null) return null;
         try {
@@ -727,7 +727,7 @@ public final class RhCainiaoNative {
         // 秒杀货架 = guajiang.flashsale.list（菜鸟侧账本已确认模板，直接回放）
         JSONObject tpl = RhProtoBook.templateFor("cainiao.flashsale");
         String data = tpl == null ? "{}" : tpl.optString("data", "{}");
-        String body = ApiDirect.sendWait(cl, "mtop.cncreditmarket.seckill.detail.cn", VER_1, data, 15000L);
+        String body = ApiDirect.sendWaitDirect(cl, "mtop.cncreditmarket.seckill.detail.cn", VER_1, data, 15000L);
         if (body == null) return null;
         try {
             JSONObject j = new JSONObject(body);

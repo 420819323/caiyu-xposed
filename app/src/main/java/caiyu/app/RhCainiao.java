@@ -47,9 +47,9 @@ public final class RhCainiao {
     /** 依次尝试两个接口名, 取先成功的 */
     private static String tryShopApis(Context ctx, String api1, String api2, String data) {
         String r = null;
-        try { r = ApiDirect.sendWait(ctx.getClassLoader(), api1, "1.0", data, 12000L); } catch (Throwable ignored) { }
+        try { r = ApiDirect.sendWaitDirect(ctx.getClassLoader(), api1, "1.0", data, 12000L); } catch (Throwable ignored) { }
         if (r != null && r.length() > 40 && !r.contains("FAIL_SYS") && r.contains("\"items\"")) return r;
-        try { r = ApiDirect.sendWait(ctx.getClassLoader(), api2, "1.0", data, 12000L); } catch (Throwable ignored) { }
+        try { r = ApiDirect.sendWaitDirect(ctx.getClassLoader(), api2, "1.0", data, 12000L); } catch (Throwable ignored) { }
         return r;
     }
 
@@ -561,7 +561,7 @@ public final class RhCainiao {
                 // v1.3.9 账本未学到时用候选接口兜底
                 for (String cand : FALLBACK_MALL_APIS) {
                     try {
-                        String raw = ApiDirect.sendWait(ctx.getClassLoader(), cand, "1.0", "{}", 12000L);
+                        String raw = ApiDirect.sendWaitDirect(ctx.getClassLoader(), cand, "1.0", "{}", 12000L);
                         if (raw != null && raw.length() > 40 && raw.contains("\"items\"")) {
                             JSONObject o = new JSONObject();
                             o.put("api", cand);
@@ -608,7 +608,7 @@ public final class RhCainiao {
                 // v1.3.9 账本未学到时用候选接口兜底
                 for (String cand : FALLBACK_SECKILL_APIS) {
                     try {
-                        String raw = ApiDirect.sendWait(ctx.getClassLoader(), cand, "1.0", "{}", 12000L);
+                        String raw = ApiDirect.sendWaitDirect(ctx.getClassLoader(), cand, "1.0", "{}", 12000L);
                         if (raw != null && raw.length() > 40 && raw.contains("\"items\"")) {
                             JSONObject o = new JSONObject();
                             o.put("api", cand);

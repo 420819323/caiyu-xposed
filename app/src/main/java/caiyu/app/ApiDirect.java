@@ -78,6 +78,20 @@ public final class ApiDirect {
      * v1.3.5 直调 + 等响应落盘：返回响应 body（超时/失败返回 null）。
      * 菜鸟进程内直调任务接口用（响应经全局 MtopFinishEvent hook 落盘 rh_resp_<尾段>.json）。
      */
+    /**
+     * v1.3.11 直调包装: 期间标记 directCallDepth>0,
+     *   使响应钩子不把【我们自己的直调响应】落盘(避免覆盖官方 App 抓到的真实数据)
+     */
+    public static String sendWaitDirect(ClassLoader hostCl, String api, String version,
+                                        String jsonParams, long timeoutMs) {
+        FishMtopHook.directCallDepth++;
+        try {
+            return sendWait(hostCl, api, version, jsonParams, timeoutMs);
+        } finally {
+            FishMtopHook.directCallDepth--;
+        }
+    }
+
     public static String sendWait(ClassLoader hostCl, String api, String version, String jsonParams, long timeoutMs) {
         String tail = api;   // fix62: 完整 api 名
         // v1.3.7 菜鸟域接口: 优先用菜鸟自己的 MTOPWrapper 发(带完整 session/asac/ttid),

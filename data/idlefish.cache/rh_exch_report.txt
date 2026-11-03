@@ -1,5 +1,33 @@
-11-03 16:19:52 [medal] 定时自动抢 目标 5 项，6 线程
-11-03 16:19:52 [medal] 档案直发
-⏱ 抢购[XIANYU_MEDAL] 走公共档案(不现拉)
-  档案缺失: caiyu_shelf_XIANYU_MEDAL.json
-
+6103055417079774538013} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:02 [抢购 RP26103055889675874662002] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26103055889675874662002} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:03 [抢购 RP26062455762188072328322] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26062455762188072328322} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:05 [抢购 RP26062455762188072328324] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26062455762188072328324} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:07 [抢购 RP26062455762188072328327] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26062455762188072328327} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:09 [抢购 RP26072055762188072328372] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26072055762188072328372} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:11 [抢购 RP26072055409457372324321] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26072055409457372324321} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:13 [抢购 RP26082055414059973584002] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26082055414059973584002} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:15 [抢购 RP26102955762342374614007] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26102955762342374614007} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:17 [抢购 RP26103055697445174566014] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26103055697445174566014} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:19 [抢购 RP26103055647825574608001] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26103055647825574608001} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:21 [抢购 RP26081919319647573518086] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26081919319647573518086} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:23 [抢购 RP26081919319647573518086] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26081919319647573518086} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:25 [抢购 RP26081919319647573518085] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26081919319647573518085} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:27 [抢购 RP26030455409457371226222] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26030455409457371226222} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:29 [抢购 RP25112855762188069950077] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP25112855762188069950077} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:31 [抢购 RP25112055762188069950053] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP25112055762188069950053} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:33 [抢购 RP26103055417079774538013] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26103055417079774538013} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:35 [抢购 RP26103055889675874662002] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26103055889675874662002} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:37 [抢购 RP26062455762188072328322] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26062455762188072328322} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:39 [抢购 RP26062455762188072328324] mtop.taobao.idle.point.pointbank.shoppingmall.upload {prizeId:RP26062455762188072328324} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:41 [抢购 RP26062455762188072328327] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26062455762188072328327} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:43 [抢购 RP26072055762188072328372] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26072055762188072328372} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:45 [抢购 RP26072055409457372324321] mtop.taobao.idle.point.pointbank.shoppingmall.upload {prizeId:RP26072055409457372324321} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:47 [抢购 RP26082055414059973584002] mtop.taobao.idle.point.pointbank.shoppingmall.upload {prizeId:RP26082055414059973584002} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:50 [抢购 RP26102955762342374614007] mtop.taobao.idle.point.pointbank.shoppingmall.upload {prizeId:RP26102955762342374614007} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:52 [抢购 RP26103055697445174566014] mtop.taobao.idle.point.pointbank.shoppingmall.upload {prizeId:RP26103055697445174566014} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:54 [抢购 RP26103055647825574608001] mtop.taobao.idle.point.pointbank.shoppingmall.upload {prizeId:RP26103055647825574608001} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:56 [抢购 RP26092419319647573886129] mtop.taobao.idle.point.pointbank.shoppingmall.upload {benefitId:RP26092419319647573886129} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:27:58 [抢购 RP26081919319647573518086] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26081919319647573518086} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:28:00 [抢购 RP26081919319647573518085] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26081919319647573518085} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:28:02 [抢购 RP26030455409457371226222] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26030455409457371226222} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+11-03 16:28:05 [抢购 RP25112855762188069950077] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP25112855762188069950077} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId

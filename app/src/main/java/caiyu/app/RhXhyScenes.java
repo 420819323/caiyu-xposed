@@ -459,7 +459,7 @@ public final class RhXhyScenes {
                     }
                 }
             }
-            return ApiDirect.sendWait(ctx.getClassLoader(), scene.api, scene.version, data.toString(), 12000L);
+            return ApiDirect.sendWaitDirect(ctx.getClassLoader(), scene.api, scene.version, data.toString(), 12000L);
         } catch (Throwable t) {
             try { RhFileLog.write("RhXhyScenes queryScene fail " + scene.name + ": " + t); } catch (Throwable ignored) { }
             return null;
@@ -486,7 +486,7 @@ public final class RhXhyScenes {
                     }
                 }
             }
-            return ApiDirect.sendWait(ctx.getClassLoader(), api, version, data.toString(), 12000L);
+            return ApiDirect.sendWaitDirect(ctx.getClassLoader(), api, version, data.toString(), 12000L);
         } catch (Throwable t) {
             return null;
         }

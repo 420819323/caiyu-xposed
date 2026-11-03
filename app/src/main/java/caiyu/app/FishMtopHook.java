@@ -1037,11 +1037,11 @@ public final class FishMtopHook {
                 String id = req.substring("BENEFIT ".length()).trim();
                 // 领取列表里的数字是 benefitId, 先用 benefitId, 再试 deliveryId
                 String data = "{\"benefitId\":\"" + id + "\"}";
-                body = ApiDirect.sendWait(appCtx.getClassLoader(),
+                body = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
                         "mtop.taobao.idle.task.getolivertaskbenefit", "1.0", data, 12000L);
                 if (body == null || body.length() < 8) {
                     String d2 = "{\"deliveryId\":\"" + id + "\"}";
-                    body = ApiDirect.sendWait(appCtx.getClassLoader(),
+                    body = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
                             "mtop.taobao.idle.task.getolivertaskbenefit", "1.0", d2, 12000L);
                 }
             } catch (Throwable t) {
@@ -1264,7 +1264,7 @@ public final class FishMtopHook {
                                                 d.put("pointProductCode", "FISH_POND_ANT_ENERGY");
                                                 d.put("pageNumber", 1);
                                                 d.put("pageSize", 30);
-                                                body = ApiDirect.sendWait(appCtx.getClassLoader(),
+                                                body = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
                                                         "mtop.taobao.idle.forest.shoppingmall.extra",
                                                         "1.0", d.toString(), 15000L);
                                                 body = normalizeShelf(body);
@@ -1280,7 +1280,7 @@ public final class FishMtopHook {
                                                             "mtop.taobao.idle.medal.goods.list");
                                                     org.json.JSONObject md = new org.json.JSONObject(
                                                             mt == null || mt.length() < 3 ? "{}" : mt);
-                                                    String r1 = ApiDirect.sendWait(appCtx.getClassLoader(),
+                                                    String r1 = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
                                                             "mtop.taobao.idle.medal.goods.list",
                                                             "1.0", md.toString(), 15000L);
                                                     if (r1 != null && r1.length() > 100 && !r1.contains("FAIL_SYS_")) {
@@ -1295,7 +1295,7 @@ public final class FishMtopHook {
                                                         pd.put("pageNumber", 1);
                                                         pd.put("pageSize", 30);
                                                         pd.put("withInventoryDetail", true);
-                                                        body = normalizeShelf(ApiDirect.sendWait(
+                                                        body = normalizeShelf(ApiDirect.sendWaitDirect(
                                                                 appCtx.getClassLoader(),
                                                                 "mtop.taobao.idle.point.pointbank.shoppingmall",
                                                                 "1.0", pd.toString(), 15000L));
@@ -1306,7 +1306,7 @@ public final class FishMtopHook {
                                                         "mtop.taobao.idle.parcel.shop.list");
                                                 org.json.JSONObject pd = new org.json.JSONObject(
                                                         pt == null || pt.length() < 3 ? "{}" : pt);
-                                                body = ApiDirect.sendWait(appCtx.getClassLoader(),
+                                                body = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
                                                         "mtop.taobao.idle.parcel.shop.list",
                                                         "1.0", pd.toString(), 15000L);
                                                 body = normalizeShelf(body);
@@ -1319,7 +1319,7 @@ public final class FishMtopHook {
                                                 d.put("pageNumber", 1);
                                                 d.put("pageSize", 30);
                                                 d.put("withInventoryDetail", true);
-                                                body = ApiDirect.sendWait(appCtx.getClassLoader(),
+                                                body = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
                                                         "mtop.taobao.idle.point.pointbank.shoppingmall",
                                                         "1.0", d.toString(), 15000L);
                                                 body = normalizeShelf(body);
@@ -2238,6 +2238,29 @@ public final class FishMtopHook {
      *  坏文件被 callApi 读到会 parse fail 报「无响应」，宁缺勿坏让轮询等好内容。
      *  @return true = 实际落盘 */
     private static boolean writeTaskResp(String api, String body) {
+        // V113_DIRECT_SKIP: 我们自己直调的响应一律不落盘
+        //   (直调空架/失败体会把官方 App 抓到的真实响应覆盖掉 -> 商店全空)
+        if (directCallDepth > 0) {
+            try { logLimit("[direct-skip] skip own direct resp: " + api); } catch (Throwable ignored) { }
+            return false;
+        }
+        // 落盘放后台线程: 避免在 mtop 回调线程做文件 IO 压主线程(闲鱼曾 ANR)
+        final String fApi = api;
+        final String fBody = body;
+        try {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try { writeTaskRespNow(fApi, fBody); } catch (Throwable ignored) { }
+                }
+            }, "rh-resp-write").start();
+            return true;
+        } catch (Throwable ignored) { }
+        return writeTaskRespNow(api, body);
+    }
+
+    /** v1.3.11 实际落盘(后台线程) */
+    private static boolean writeTaskRespNow(String api, String body) {
         if (body == null || body.isEmpty()
                 || (body.charAt(0) != '{' && body.charAt(0) != '[')) {
             // v1.3.2：带前 8 字节 hex，便于确诊压缩/二进制体（此前只有长度，无从判断）
@@ -2335,6 +2358,23 @@ public final class FishMtopHook {
                 }
             } catch (Throwable ignored) { }
         }
+        // v1.3.11 成功但空架(data:[]) 也不覆盖官方已有的有货响应
+        try {
+            if (body != null && body.contains("\"data\":[]")) {
+                java.io.File keep2 = cacheFile("rh_resp_" + (api == null ? "unknown" : api) + ".json");
+                if (keep2 != null && keep2.exists() && keep2.length() > 200) {
+                    byte[] kb = new byte[(int) keep2.length()];
+                    java.io.FileInputStream kin = new java.io.FileInputStream(keep2);
+                    int kn = kin.read(kb);
+                    kin.close();
+                    String ks = new String(kb, 0, Math.max(kn, 0), "UTF-8");
+                    if (!ks.contains("\"data\":[]") && !ks.contains("FAIL_SYS_")) {
+                        logLimit("[resp-keep] keep non-empty resp for " + api);
+                        return true;
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
         writeCacheFile("rh_resp.json", body);
         // fix62: 完整 api 名做文件名(所有 .cn 接口写同一个 rh_resp_cn.json 会互相覆盖)
         String last = api == null ? "unknown" : api;

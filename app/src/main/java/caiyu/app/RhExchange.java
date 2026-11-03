@@ -609,7 +609,7 @@ public final class RhExchange {
                         d.put("coinExchangeMall", true);
                         d.put("categoryId", 140001);
                     }
-                    String body = ApiDirect.sendWait(ctx.getClassLoader(),
+                    String body = ApiDirect.sendWaitDirect(ctx.getClassLoader(),
                             "mtop.taobao.idle.point.pointbank.shoppingmall",
                             "1.0", d.toString(), 15000L);
                     if (body == null || body.length() < 60 || body.contains("FAIL_SYS_")) continue;
