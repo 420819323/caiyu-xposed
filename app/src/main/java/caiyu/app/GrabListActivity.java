@@ -508,7 +508,9 @@ public class GrabListActivity extends Activity {
         wrap.setPadding(p, dp(8), p, 0);
 
         TextView offTv = new TextView(this);
-        offTv.setText(off.toString());
+        String cur = RhUiMatrix.reservedTimeOf(swKey);
+        offTv.setText(off.toString()
+                + (cur.length() > 0 ? ("\\n" + "当前已预约：" + cur.replace("⏰ ", "")) : ""));
         offTv.setTextSize(12f);
         offTv.setTextColor(0xFF2F4BD0);
         offTv.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
