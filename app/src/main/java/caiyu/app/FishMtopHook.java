@@ -1252,6 +1252,17 @@ public final class FishMtopHook {
                                                 body = cnProxy("CNLIST " +
                                                         ("CN_SECKILL".equals(code) ? "seckill" : "mall"));
                                             } else if ("FISH_POND_ANT_ENERGY".equals(code)) {
+                                                // FOREST_LIST_SHELF: 鱼塘真身 = forest.animal.benefit.list
+                                                //   (官方 12KB 真数据; shoppingmall.extra 只是附加信息)
+                                                String fl = RhApiLearner.lastData(appCtx,
+                                                        "mtop.taobao.idle.forest.animal.benefit.list");
+                                                org.json.JSONObject fd2 = new org.json.JSONObject(
+                                                        fl == null || fl.length() < 3 ? "{}" : fl);
+                                                body = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
+                                                        "mtop.taobao.idle.forest.animal.benefit.list",
+                                                        "1.0", fd2.toString(), 15000L);
+                                                body = normalizeShelf(body);
+                                            } else if ("FISH_POND_OLD".equals(code)) {
                                                 // v1.3.11 修正: 鱼塘【商店】列表 = forest.shoppingmall.extra
                                                 //   (benefit.material 是喂食/能量材料, 不是礼品店货架)
                                                 String tpl = RhApiLearner.lastData(appCtx,

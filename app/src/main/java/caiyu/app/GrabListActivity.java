@@ -212,6 +212,9 @@ public class GrabListActivity extends Activity {
         try {
             String code = shelfCodeOfLabel(label);
             if (code == null || code.length() == 0) return null;
+            // v1.3.11 菜鸟系(勋章/碎片)为 ApiProtocol 信封接口, 直调必 FAIL_SYS_API_NOT_FOUNDED
+            //   -> 跳过直调, 直接走官方原始响应通道
+            if ("MEDAL_SHOP".equals(code) || "PARCEL_SHOP".equals(code)) return null;
             // v1.3.11 固化: 只信逐店隔离直调(WebCap 最近请求配对存在异步互贴标签竞态, 停用)
             // ② 直调兜底
             String r = MainActivity.socketCmd("SHELF " + code);
@@ -259,9 +262,14 @@ public class GrabListActivity extends Activity {
     /** v1.3.11 该店对应的官方接口名(用于读引擎捕获的官方原始响应) */
     private String officialApiOf(String lab) {
         if (lab == null) return "";
+        // v1.3.11 全部按【官方真实接口】(日志实证, 勿改):
+        //   一分兑 -> pointbank.shoppingmall(.upload 为上架接口, 响应非 JSON, 用 shoppingmall)
+        //   鱼塘   -> forest.animal.benefit.list (官方 12KB 真数据)
+        //   碎片   -> parcel.exchange.list (菜鸟系, ApiProtocol 信封)
+        //   勋章   -> medal.goods.list (菜鸟系, ApiProtocol 信封)
         if (lab.contains("一分兑")) return "mtop.taobao.idle.point.pointbank.shoppingmall";
-        if (lab.contains("鱼塘")) return "mtop.taobao.idle.forest.shoppingmall.extra";
-        if (lab.contains("碎片") || lab.contains("包裹星球")) return "mtop.taobao.idle.parcel.shop.list";
+        if (lab.contains("鱼塘")) return "mtop.taobao.idle.forest.animal.benefit.list";
+        if (lab.contains("碎片") || lab.contains("包裹星球")) return "mtop.taobao.idle.parcel.exchange.list";
         if (lab.contains("勋章")) return "mtop.taobao.idle.medal.goods.list";
         return "";
     }

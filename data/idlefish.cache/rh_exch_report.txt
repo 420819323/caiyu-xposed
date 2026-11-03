@@ -1,8 +1,5 @@
-11-03 16:35:28 [medal] 定时自动抢 目标 5 项，6 线程
-11-03 16:35:28 [medal] 档案直发
+11-03 16:53:49 [medal] 定时自动抢 目标 5 项，6 线程
+11-03 16:53:49 [medal] 档案直发
 ⏱ 抢购[XIANYU_MEDAL] 走公共档案(不现拉)
   档案缺失: caiyu_shelf_XIANYU_MEDAL.json
 
-11-03 16:36:05 [parcel] 定时自动抢 目标 6 项，6 线程
-11-03 16:36:18 [bean] 定时自动抢 目标 6 项，6 线程
-11-03 16:36:29 [抢购 RP26072055762188072328372] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26072055762188072328372} -> 无响应
