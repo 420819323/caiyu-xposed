@@ -543,6 +543,18 @@ public final class RhUiMatrix {
         sub.setMaxLines(1);
         col.addView(title);
         col.addView(sub);
+        // v1.3.11 已设置的抢购时间行
+        String rt = reservedTimeOf(t.swKey);
+        if (rt.length() > 0) {
+            TextView rtv = new TextView(act);
+            rtv.setText(rt);
+            rtv.setTextSize(9.5f);
+            rtv.setTypeface(Typeface.DEFAULT_BOLD);
+            rtv.setTextColor(0xFF2F4BD0);
+            rtv.setMaxLines(1);
+            col.addView(rtv);
+            synchronized (sTimeViews) { sTimeViews.put(t.swKey, rtv); }
+        }
         head.addView(col);
 
         Switch sw = attachSwitch(act, t, card);
