@@ -1245,7 +1245,7 @@ public final class FishMtopHook {
                                                 String tpl = RhApiLearner.lastData(appCtx,
                                                         "mtop.taobao.idle.forest.shoppingmall.extra");
                                                 if (tpl == null || tpl.length() < 3)
-                                                    tpl = "{\"pageNum\":1,\"pageSize\":30,\"startId\":""}";
+                                                    tpl = "{\"pageNum\":1,\"pageSize\":30,\"startId\":\"\"}";
                                                 org.json.JSONObject d = new org.json.JSONObject(
                                                         tpl == null || tpl.length() < 3
                                                                 ? "{\"categoryId\":140001,\"coinExchangeMall\":true,\"pointProductCode\":\"FISH_POND_ANT_ENERGY\",\"pageNumber\":1,\"pageSize\":30}"
