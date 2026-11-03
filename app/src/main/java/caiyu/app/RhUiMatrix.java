@@ -193,6 +193,12 @@ public final class RhUiMatrix {
         l.add(new Tile("🗺️", "地图寻宝", "体力任务+摇色子前进 · 菜鸟", C_BLUE,
                 () -> runCainiaoTasks(act, "地图寻宝"), null, "swTreasure"));
         for (Tile t : l) t.group = GROUP_CAINIAO;
+        // v1.3.13 至尊大转盘(默认关, 需同时开"背包道具全部用掉")
+        l.add(new Tile("🎡", "至尊大转盘", "与背包道具一起用掉 · 需开背包全部用掉", C_PURPLE,
+                () -> socketRun(act, "WHEEL_RUN"), null, "wheelUse"));
+        // v1.3.13 闲鱼币天猫浏览+下单(linkedmall)
+        l.add(new Tile("🛒", "天猫浏览下单", "闲鱼币页 linkedmall 浏览+下单", C_ORANGE,
+                () -> socketRun(act, "TMALL_BROWSE"), null, "tmallBrowse"));
         return l;
     }
 

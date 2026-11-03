@@ -1468,6 +1468,24 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "{\"error\":\"" + t.getClass().getSimpleName() + "\"}";
                                         }
+                                    } else if (req != null && req.startsWith("WHEEL_RUN")) {
+                                        // v1.3.13 至尊大转盘(照抄小黄鱼: feeds->bet, 默认关需开背包道具全部用掉)
+                                        try {
+                                            StringBuilder wb = new StringBuilder();
+                                            int wk = FishTaskAuto.useWheel(appCtx, wb, req.contains("force"));
+                                            body = "WHEEL " + wk + " :: " + wb.toString().replace("\n", " | ");
+                                        } catch (Throwable t6) {
+                                            body = "ERR " + t6;
+                                        }
+                                    } else if (req != null && req.startsWith("TMALL_BROWSE")) {
+                                        // v1.3.13 闲鱼币天猫浏览+下单(linkedmall)
+                                        try {
+                                            StringBuilder tb = new StringBuilder();
+                                            int tk2 = FishTaskAuto.tmallBrowseTask(appCtx, tb, req.contains("force"));
+                                            body = "TMALL " + tk2 + " :: " + tb.toString().replace("\n", " | ");
+                                        } catch (Throwable t7) {
+                                            body = "ERR " + t7;
+                                        }
                                     } else if (req != null && req.startsWith("POND_EARN")) {
                                         // v1.3.13 立即实跑鱼塘任务(赚饲料+收能量, 带完成复核)
                                         try {

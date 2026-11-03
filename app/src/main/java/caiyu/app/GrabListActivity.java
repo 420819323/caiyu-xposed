@@ -617,6 +617,23 @@ public class GrabListActivity extends Activity {
         ep.topMargin = dp(10);
         wrap.addView(et, ep);
 
+        // v1.3.13 毫秒自定义(000-999, 源码默认 600) + 到点直达「闲鱼币兑换商店」下单页
+        final android.widget.EditText msEt = new android.widget.EditText(this);
+        msEt.setHint("毫秒 000-999 (默认 600)");
+        msEt.setSingleLine(true);
+        msEt.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        try {
+            ConfigManager cm = ConfigManager.load();
+            if (cm != null) msEt.setText(String.format(java.util.Locale.US, "%03d",
+                    Math.max(0, Math.min(999, cm.oneCentMs))));
+        } catch (Throwable ignored) { }
+        wrap.addView(msEt);
+        final android.widget.CheckBox jumpBox = new android.widget.CheckBox(this);
+        jumpBox.setText("到点直达「闲鱼币兑换商店」下单页 (linkedmall)");
+        jumpBox.setTextSize(11.5f);
+        jumpBox.setChecked(true);
+        wrap.addView(jumpBox);
+
         new android.app.AlertDialog.Builder(this)
                 .setTitle("预约到点抢 · " + label)
                 .setMessage("确定后写入引擎：到点自动多线程抢购，模块 App 关闭也执行。")
@@ -634,6 +651,29 @@ public class GrabListActivity extends Activity {
                         hhmm = String.format(java.util.Locale.US, "%02d:%02d",
                                 Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)));
                     }
+                    // 毫秒校验 000-999 (源码: 毫秒只能填 000-999)
+                    int msVal = 600;
+                    try {
+                        String msv = msEt.getText() == null ? "" : msEt.getText().toString().trim();
+                        if (msv.length() > 0) {
+                            msVal = Integer.parseInt(msv);
+                            if (msVal < 0 || msVal > 999) {
+                                Toast.makeText(this, "毫秒只能填 000–999", Toast.LENGTH_SHORT).show();
+                                return;
+                            }
+                        }
+                    } catch (Throwable ignored) { }
+                    try {
+                        // 保存毫秒 + 是否到点跳下单页
+                        org.json.JSONObject co = new org.json.JSONObject();
+                        android.content.SharedPreferences sp0 = getSharedPreferences("config",
+                                android.content.Context.MODE_PRIVATE);
+                        String raw0 = sp0.getString("config_json", "");
+                        if (raw0 != null && raw0.length() > 3) co = new org.json.JSONObject(raw0);
+                        co.put("oneCentMs", msVal);
+                        co.put("oneCentJumpBuy", jumpBox.isChecked());
+                        sp0.edit().putString("config_json", co.toString()).apply();
+                    } catch (Throwable ignored) { }
                     RhUiMatrix.persistReservationBySwKey(this, swKey, ids, hhmm);
                     Toast.makeText(this, hhmm.isEmpty()
                             ? "已预约 " + ids.size() + " 项（按商品自带时间 " + off + "）"

@@ -1910,4 +1910,93 @@ public final class FishTaskAuto {
         XposedBridge.log("[RewardHook] " + msg);
         RhFileLog.write(msg);
     }
+
+    // FORCE_PARAM
+    // ===== WHEEL_USE_SRC / TMALL_BROWSE_SRC: 照抄 小黄鱼 v1.2.7 源码 =====
+    //  至尊大转盘(与背包道具一起用掉): coin.lottery.feeds -> coin.lottery.bet
+    //     默认关(DEFAULT_WHEEL_USE=false), 需同时开"背包道具全部用掉"(bagAllOn)
+    //  天猫浏览/下单(闲鱼币页): linkedmall 浏览页 + 下单页
+    private static final String SRC_API_LOTTERY_FEEDS = "mtop.taobao.idle.coin.lottery.feeds";
+    private static final String SRC_API_LOTTERY_BET = "mtop.taobao.idle.coin.lottery.bet";
+    private static final String SRC_API_LOTTERY_BOX = "mtop.taobao.idle.coin.lottery.treasureBoxInfo";
+    private static final String TMALL_MALL_URL = "https://pages.tmall.com/wow/z/linkedmall/default/";
+    private static final String TMALL_BUY_URL =
+            "https://pages.tmall.com/wow/z/linkedmall/default/lm-pages-index?wh_page=buy&env=online&orderItems=";
+
+    /** 至尊大转盘: feeds 取当日场次 -> bet 投一注 */
+    public static int useWheel(Context ctx, StringBuilder sb) {
+        return useWheel(ctx, sb, false);
+    }
+
+    /** FORCE_PARAM: force=true 时忽略开关(用于手动/验证触发) */
+    public static int useWheel(Context ctx, StringBuilder sb, boolean force) {
+        int ok = 0;
+        try {
+            if (ctx == null) return 0;
+            ConfigManager cfg = ConfigManager.load();
+            boolean wheelOn = (cfg != null && cfg.wheelUse) || force;
+            if (!wheelOn) {
+                sb.append("[大转盘] 开关未开启(默认关)\n");
+                return 0;
+            }
+            if (cfg != null && !cfg.bagAllOn && !force) {
+                sb.append("[大转盘] 需同时开启「背包道具全部用掉」才生效\n");
+                return 0;
+            }
+            ClassLoader cl = ctx.getClassLoader();
+            String fish = "", gps = "";
+            try { fish = RhLocationContext.fishAdCode(); } catch (Throwable ignored) { }
+            try { gps = RhLocationContext.gps(); } catch (Throwable ignored) { }
+            if (fish == null) fish = "";
+            if (gps == null) gps = "";
+            String env = "{\"fishAdCode\":\"" + fish + "\",\"gps\":\"" + gps + "\"}";
+            String feeds = ApiDirect.sendWaitDirect(cl, SRC_API_LOTTERY_FEEDS, "1.0", env, 12000L);
+            String box = ApiDirect.sendWaitDirect(cl, SRC_API_LOTTERY_BOX, "1.0", "{}", 10000L);
+            String bet = ApiDirect.sendWaitDirect(cl, SRC_API_LOTTERY_BET, "1.0", env, 12000L);
+            boolean okBet = bet != null && bet.contains("SUCCESS");
+            if (okBet) ok++;
+            sb.append("[大转盘] feeds=").append(feeds == null ? 0 : feeds.length())
+                    .append("B bet=").append(okBet ? "SUCCESS" : "FAIL")
+                    .append(" box=").append(box == null ? 0 : box.length()).append("B\n");
+        } catch (Throwable t) {
+            sb.append("[大转盘] 异常 ").append(t.getClass().getSimpleName()).append('\n');
+        }
+        return ok;
+    }
+
+    /** 闲鱼币天猫浏览任务: 打开 linkedmall 浏览页 + 下单页 */
+    public static int tmallBrowseTask(Context ctx, StringBuilder sb) {
+        return tmallBrowseTask(ctx, sb, false);
+    }
+
+    public static int tmallBrowseTask(Context ctx, StringBuilder sb, boolean force) {
+        try {
+            if (ctx == null) return 0;
+            ConfigManager cfg = ConfigManager.load();
+            if ((cfg == null || !cfg.tmallBrowse) && !force) {
+                sb.append("[天猫浏览] 开关未开启\n");
+                return 0;
+            }
+            openUrl(ctx, TMALL_MALL_URL);
+            try { Thread.sleep(4000L); } catch (Throwable ignored) { }
+            openUrl(ctx, TMALL_BUY_URL);
+            sb.append("[天猫浏览] 已打开 linkedmall 浏览页 + 下单页\n");
+            return 1;
+        } catch (Throwable t) {
+            sb.append("[天猫浏览] 异常 ").append(t.getClass().getSimpleName()).append('\n');
+            return 0;
+        }
+    }
+
+    private static void openUrl(Context ctx, String url) {
+        try {
+            android.content.Intent i = new android.content.Intent(
+                    android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
+            i.setPackage("com.taobao.idlefish");
+            i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(i);
+        } catch (Throwable ignored) { }
+    }
+
+
 }

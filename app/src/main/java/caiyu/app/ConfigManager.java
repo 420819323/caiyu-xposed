@@ -176,6 +176,15 @@ public class ConfigManager {
     public boolean cainiaoSeckillOn = false; // 今日秒杀自动抢购（默认关）
     /** v1.3.1 背包道具全用总开关（FishTaskAuto.doBagUse 汇总各骰子/刮刮卡子开关） */
     public boolean bagAllOn = false;
+    /** v1.3.13 「至尊大转盘也一起用掉」开关(默认关, 需同时开"背包道具全部用掉") */
+    public boolean wheelUse = false;
+
+    /** v1.3.13 闲鱼币天猫浏览+下单任务(linkedmall) */
+    public boolean tmallBrowse = false;
+
+    /** v1.3.13 限时1分兑定时抢兑的毫秒(000-999, 默认600) */
+    public int oneCentMs = 600;
+
 
     public final List<String> targets = new ArrayList<>();
     public final List<Rule> rules = new ArrayList<>();
@@ -284,6 +293,8 @@ public class ConfigManager {
             c.cainiaoMallOn = o.optBoolean("cainiaoMallOn", false);
             c.cainiaoSeckillOn = o.optBoolean("cainiaoSeckillOn", false);
             c.bagAllOn = o.optBoolean("bagAllOn", false);
+            c.tmallBrowse = o.optBoolean("tmallBrowse", false);
+            c.wheelUse = o.optBoolean("wheelUse", false);
             c.toastNotify = o.optBoolean("toastNotify", true);
             c.signInOn = o.optBoolean("signInOn", true);
             c.mapRollOn = o.optBoolean("mapRollOn", true);
@@ -315,6 +326,7 @@ public class ConfigManager {
             c.rushItem = o.optString("rushItem", "");
             c.oneCentOn = o.optBoolean("oneCentOn", false);
             c.oneCentTime = o.optString("oneCentTime", "10:00");
+            c.oneCentMs = o.optInt("oneCentMs", 600);
             c.oneCentItem = o.optString("oneCentItem", "");
             // v1.3.2 商店自动抢购（勾选自动映射键：medalItem/parcelItem/beanItem + <kind>On 开关）
             c.medalOn = o.optBoolean("medalOn", false);
