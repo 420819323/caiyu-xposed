@@ -320,7 +320,7 @@ public class GrabListActivity extends Activity {
             if (cacheFirst) {
                 // 0) 引擎缓存秒显(昨天验证好用的状态)
                 String cached = MainActivity.socketCmd("LIST_CACHE " + label);
-                if (cached != null && cached.contains(""items":[{")) {
+                if (cached != null && cached.contains("\"items\":[{")) {
                     json = cached;
                     saveOffline(cached);
                 }
