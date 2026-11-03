@@ -49,6 +49,7 @@ public class GrabListActivity extends Activity {
                 ? "商品列表" : getIntent().getStringExtra("label");
         swKey = getIntent() == null || getIntent().getStringExtra("swKey") == null
                 ? "" : getIntent().getStringExtra("swKey");
+    if (swKey == null || swKey.length() == 0) swKey = deriveSwKey(label);
 
         boolean dark = false;   // v1.3.9 强制浅色新拟物(背景已改暖米白, 配色必须同步, 否则浅字压浅底看不清)
         int bg = dark ? 0xFFF2E8E0 : 0xFFF4F6FA;
@@ -240,6 +241,20 @@ public class GrabListActivity extends Activity {
         if (lab.contains("裹酱商城")) return "CN_MALL";
         return null;
     }
+
+    /** v1.3.11 swKey 兜底反推(intent 未带时按 label 推导) */
+    private String deriveSwKey(String lab) {
+        if (lab == null) return "";
+        if (lab.contains("一分兑")) return "swOneCent";
+        if (lab.contains("鱼塘")) return "swShop";
+        if (lab.contains("勋章")) return "swMedal";
+        if (lab.contains("包裹星球")) return "swParcel";
+        if (lab.contains("金豆")) return "swBean";
+        if (lab.contains("裹酱商城")) return "swMall";
+        if (lab.contains("秒杀")) return "swSeckill";
+        return "";
+    }
+
 
     private String readOffline() {
         // v1.3.11 最优先: 【页面快照】—— 真身 H5 页被打开时 WebCap 捕获的官方货架

@@ -1,1 +1,1 @@
-{"api":"mtop.cainiao.cnactivitycenter.flyad.getad.cn","data":{"canRetry":false},"ret":["NO_DATA::前方拥挤，请您稍后再试。如果您需要立即帮助，请联系客服支持。感谢您的理解与耐心"],"traceId":"213e086917936833598846923e0ae0","v":"1.0"}
+{"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}}

@@ -867,6 +867,9 @@ public final class RhUiMatrix {
             else if ("swMedal".equals(swKey)) tk = "medalTime";
             else if ("swParcel".equals(swKey)) tk = "parcelTime";
             else if ("swBean".equals(swKey)) tk = "beanTime";
+            else if ("swShop".equals(swKey)) tk = "fishpondTime";
+            else if ("swMall".equals(swKey)) tk = "mallTime";
+            else if ("swSeckill".equals(swKey)) tk = "seckillTime";
             if (tk.length() == 0) return "";
             String t = timeFromPrefs(tk);
             if (t != null && !t.trim().isEmpty()) return "⏰ 已预约 " + t.trim();
@@ -928,6 +931,9 @@ public final class RhUiMatrix {
         else if ("swMedal".equals(swKey))  { itemKey="medalItem"; onKey="medalOn"; timeKey="medalTime"; }
         else if ("swParcel".equals(swKey)) { itemKey="parcelItem"; onKey="parcelOn"; timeKey="parcelTime"; }
         else if ("swBean".equals(swKey))   { itemKey="beanItem"; onKey="beanOn"; timeKey="beanTime"; }
+        else if ("swShop".equals(swKey))   { itemKey="fishpondItem"; onKey="fishpondOn"; timeKey="fishpondTime"; }
+        else if ("swMall".equals(swKey))   { itemKey="mallItem"; onKey="mallOn"; timeKey="mallTime"; }
+        else if ("swSeckill".equals(swKey)) { itemKey="seckillItem"; onKey="seckillOn"; timeKey="seckillTime"; }
         else return;
         writeEngineValue(act, itemKey, joined);
         if (hhmm != null && !hhmm.isEmpty()) writeEngineValue(act, timeKey, hhmm);
@@ -1509,6 +1515,10 @@ public final class RhUiMatrix {
     }
 
     private static void showList(final Activity act, final String label, final Fn fn) {
+        showList(act, label, fn, "");   // v1.3.11 无 swKey 调用点兜底(列表页内按 label 反推)
+    }
+
+    private static void showList(final Activity act, final String label, final Fn fn, final String swKey) {
         new Thread(() -> {
             // v1.3.2：改用长超时通道（同 fetchItems——同步列表需引擎逐候选探测，4s 必超时）
             String json = null;
