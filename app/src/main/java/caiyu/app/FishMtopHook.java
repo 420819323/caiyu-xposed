@@ -1219,6 +1219,27 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "";
                                         }
+                                    } else if (req != null && req.startsWith("SHELF_CODE ")) {
+                                        // v1.3.12 按码读官方清单(分档归档, 不串货)
+                                        try {
+                                            String[] parts = req.substring("SHELF_CODE ".length()).trim().split("\\s+");
+                                            String api = parts.length > 0 ? parts[0] : "";
+                                            String code = parts.length > 1 ? parts[1] : "";
+                                            java.io.File kf3 = new java.io.File(
+                                                    new java.io.File(appCtx.getFilesDir(), "rh_keep"),
+                                                    "rh_code_" + api.replace('.', '_') + "__" + code + ".json");
+                                            String b3 = "";
+                                            if (kf3.exists() && kf3.length() > 40) {
+                                                byte[] kb3 = new byte[(int) kf3.length()];
+                                                java.io.FileInputStream kin3 = new java.io.FileInputStream(kf3);
+                                                int kn3 = kin3.read(kb3);
+                                                kin3.close();
+                                                if (kn3 > 40) b3 = new String(kb3, 0, kn3, "UTF-8");
+                                            }
+                                            body = b3;
+                                        } catch (Throwable t4) {
+                                            body = "";
+                                        }
                                     } else if (req != null && req.startsWith("SHELF_RAW ")) {
                                         // v1.3.12 读【官方原始响应】: 先读持久副本 rh_keep, 再读 external cache
                                         try {
@@ -2422,6 +2443,22 @@ public final class FishMtopHook {
                         return true;
                     }
                 }
+            }
+        } catch (Throwable ignored) { }
+        // RH_CODE_ARCHIVE: 同一接口不同 pointProductCode 的货架清单必须分档
+        //   (否则 XIANYU_BEAN/XIANYU_MEDAL/XIANYU_COIN 的清单互相覆盖 -> 商店串货)
+        try {
+            String scode = sShelfCodeByApi.get(api);
+            if (scode != null && scode.length() > 0) {
+                java.io.File kd2 = new java.io.File(appCtx.getFilesDir(), "rh_keep");
+                if (!kd2.exists()) kd2.mkdirs();
+                java.io.File kf2 = new java.io.File(kd2, "rh_code_"
+                        + (api == null ? "unknown" : api.replace('.', '_'))
+                        + "__" + scode + ".json");
+                java.io.FileOutputStream ko2 = new java.io.FileOutputStream(kf2, false);
+                ko2.write(body.getBytes("UTF-8"));
+                ko2.flush();
+                ko2.close();
             }
         } catch (Throwable ignored) { }
         // v1.3.12 持久副本: external cache 会被系统/自身清理, 内部 files 目录稳定

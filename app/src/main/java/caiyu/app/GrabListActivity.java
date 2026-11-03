@@ -270,8 +270,8 @@ public class GrabListActivity extends Activity {
         // v1.3.12 按官方真实接口(勿改):
         //   一分兑 -> pointbank.shoppingmall.UPLOAD (上架抢购列表, 官方调用 19363 次)
         //   鱼塘   -> forest.shoppingmall.extra (鱼塘商店, 官方调用 31 次)
-        if (lab.contains("一分兑")) return "mtop.taobao.idle.point.pointbank.shoppingmall.upload";
-        if (lab.contains("鱼塘")) return "mtop.taobao.idle.forest.shoppingmall.extra";
+        if (lab.contains("一分兑")) return "mtop.taobao.idle.point.pointbank.shoppingmall";
+        if (lab.contains("鱼塘")) return "mtop.taobao.idle.forest.animal.benefit.list";
         if (lab.contains("碎片") || lab.contains("包裹星球")) return "mtop.taobao.idle.parcel.exchange.list";
         if (lab.contains("勋章")) return "mtop.taobao.idle.medal.goods.list";
         return "";
@@ -306,6 +306,18 @@ public class GrabListActivity extends Activity {
                                 .format(new java.util.Date()) + ")";
                         return cs;
                     }
+                }
+            }
+        } catch (Throwable ignored) { }
+        // v1.3.12 先读【按码归档的官方清单】(商品列表, 与有货无关)
+        try {
+            String cc2 = shelfCodeOfLabel(label);
+            String oa3 = officialApiOf(label);
+            if (cc2 != null && oa3 != null && oa3.length() > 0) {
+                String lst = MainActivity.socketCmd("SHELF_CODE " + oa3 + " " + cc2);
+                if (lst != null && lst.length() > 100 && lst.contains("\"items\":[{")) {
+                    dataSource = "来源: 官方清单(" + cc2 + ")";
+                    return lst;
                 }
             }
         } catch (Throwable ignored) { }
