@@ -241,6 +241,8 @@ public class RhGuardService extends Service {
                 try { broadcastGrabSelfCheck(); } catch (Throwable ignored) { }
                 // v1.3.11 上新预刷新+变更通知(场次前 10 分钟窗口内生效)
                 try { RhExchange.preRefreshShelves(this); } catch (Throwable ignored) { }
+                // v1.3.11 每轮重注册闹钟(保活加固)
+                try { rearmAlarm(); } catch (Throwable ignored) { }
                 boolean alive = pingFish();
                 if (alive) {
                     updateNoti("闲鱼+菜鸟在线 · 引擎自动运行中");

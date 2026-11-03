@@ -257,61 +257,15 @@ public class GrabListActivity extends Activity {
 
 
     private String readOffline() {
-        // v1.3.11 最优先: 【页面快照】—— 真身 H5 页被打开时 WebCap 捕获的官方货架
-        //   (今晨对账实锤: 这是与官方页面显示完全一致的数据源; SHELF 直调只作兜底)
-        try {
-            String ps = MainActivity.socketCmd("LIST_CACHE " + label);
-            if (ps != null && ps.contains("page-snapshot") && ps.contains("\"items\":[{")) {
-                org.json.JSONObject po = new org.json.JSONObject(ps);
-                org.json.JSONArray pa = po.optJSONArray("items");
-                if (pa != null && pa.length() > 0) {
-                    dataSource = "来源: 页面快照(官方页面实拍)";
-                    return ps;
-                }
-            }
-        } catch (Throwable ignored) { }
-        // ② 引擎逐店直调(实时)
+        // v1.3.11 固化直调版: 只走 SHELF 固化接口实时拉取(最直接, 无缓存/快照/学习回退)
         String live = shelfFromEngine();
-        if (live != null) { dataSource = "来源: 引擎实时直调"; return live; }
-        // v1.3.11 快照兜底已删: 页面快照是金币兑换Tab目录, 不是一分兑真身
-        dataSource = "来源: 档案缓存(可能过期)";
-        // v1.3.11 实时拉不到(场次间/风控) -> 清掉历史串档旧档, 宁可显示"官方当前无商品"也不显示错商品
+        if (live != null) { dataSource = "来源: 固化接口直调"; return live; }
+        dataSource = "来源: 官方当前无商品/接口无响应";
+        // 实时拉不到 -> 清本地可能过期的档, 显示真实空态
         try {
             String lc = shelfCodeOfLabel(label);
             if (lc != null) new java.io.File(getFilesDir(), "caiyu_shelf_" + lc + ".json").delete();
-            // 一次性清理旧收割器写的错码档案(内容全是 pointbank 混杂数据)
-            String[] stale = {"caiyu_shelf_BEAN.json", "caiyu_shelf_MALL.json",
-                    "caiyu_shelf_PACKAGE_STAR.json", "caiyu_shelf_XIANYU_BEAN.json",
-                    "caiyu_shelf_XIANYU_MEDAL.json", "caiyu_shelf_FISH_POND_ANT_ENERGY.json"};
-            for (String sn : stale) new java.io.File(getFilesDir(), sn).delete();
         } catch (Throwable ignored) { }
-        // v1.3.7 多路径回退(根治分身空白):
-        //   ① 当前用户 files/shelf_<hash>.json
-        //   ② 公共目录 Download/caiyu_shelf_<code>.json  <- 所有用户可读, 分身靠它
-        //   ③ 引擎 cache / external files 同名文件
-        String r = readFileSafe(offlineFile());
-        if (r != null) return r;
-        String code = archiveCodeOf(label);
-        if (code != null) {
-            try {
-                // v1.3.9 ① 菜鱼私有目录档案(收割器搬运+chown, App 一定有权限)
-                //    公共目录 Download 是 660 root 组权限 -> App 读不到(EACCES) -> 列表一直空
-                r = readFileSafe(new java.io.File(getFilesDir(), "caiyu_shelf_" + code + ".json"));
-                if (r != null) return r;
-                // v1.3.9 ② 外部 cache / 外部 files(收割器也可能放这里)
-                r = readFileSafe(new java.io.File(getExternalCacheDir(), "caiyu_shelf_" + code + ".json"));
-                if (r != null) return r;
-                r = readFileSafe(new java.io.File(getExternalFilesDir(null),
-                        "caiyu_shelf_" + code + ".json"));
-                if (r != null) return r;
-                // v1.3.9 ③ 公共目录(部分机型 App 可读)
-                java.io.File dl = new java.io.File(
-                        android.os.Environment.getExternalStorageDirectory(), "Download");
-                r = readFileSafe(new java.io.File(dl, "caiyu_shelf_" + code + ".json"));
-                if (r != null) return r;
-            } catch (Throwable ignored) {
-            }
-        }
         return null;
     }
 
