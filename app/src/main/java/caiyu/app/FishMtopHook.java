@@ -1937,6 +1937,24 @@ public final class FishMtopHook {
     }
 
 
+
+    /** v1.3.11 货架响应规范化: 任意形态 -> {"items":[...]} */
+    public static String normalizeShelf(String body) {
+        try {
+            org.json.JSONObject ro = new org.json.JSONObject(body);
+            org.json.JSONArray ra = FishMtopHook.firstArray(ro, 0);
+            if (ra != null) {
+                org.json.JSONObject out = new org.json.JSONObject();
+                out.put("items", ra);
+                out.put("ret", ro.optJSONArray("ret"));
+                return out.toString();
+            }
+            return body;
+        } catch (Throwable t) {
+            return body;
+        }
+    }
+
     /** v1.3.11 代理到菜鸟进程 27716 */
     private static String cnProxy(String line) {
         try {
