@@ -452,6 +452,18 @@ public final class RhUiMatrix {
 
         col.addView(title);
         col.addView(sub);
+        // v1.3.11 已设置的抢购时间行(有预约才显示)
+        String rt = reservedTimeOf(t.swKey);
+        if (rt.length() > 0) {
+            TextView rtv = new TextView(act);
+            rtv.setText(rt);
+            rtv.setTextSize(9.5f);
+            rtv.setTypeface(Typeface.DEFAULT_BOLD);
+            rtv.setTextColor(0xFF2F4BD0);
+            rtv.setMaxLines(1);
+            col.addView(rtv);
+            synchronized (sTimeViews) { sTimeViews.put(t.swKey, rtv); }
+        }
         card.addView(col);
 
         if (t.count != null) {
@@ -815,6 +827,57 @@ public final class RhUiMatrix {
     }
 
     /** v1.3.4 预约写引擎配置：按 label 路由（GrabListActivity 亦走此方法） */
+
+    /** v1.3.11 已设置的抢购时间(从引擎配置回读) */
+    public static String reservedTimeOf(String swKey) {
+        try {
+            ConfigManager c = ConfigManager.load();
+            if (c == null) return "";
+            String t = "";
+            if ("swRush".equals(swKey)) t = c.rushTime;
+            else if ("swOneCent".equals(swKey)) t = c.oneCentTime;
+            else if ("swMedal".equals(swKey)) t = c.medalTime;
+            else if ("swParcel".equals(swKey)) t = c.parcelTime;
+            else if ("swBean".equals(swKey)) t = c.beanTime;
+            if (t == null || t.trim().isEmpty()) return "";
+            return "⏰ 已预约 " + t.trim();
+        } catch (Throwable ignored) {
+        }
+        return "";
+    }
+
+    /** v1.3.11 磁贴时间行注册表(swKey -> TextView), onResume 刷新 */
+    private static final java.util.HashMap<String, android.widget.TextView> sTimeViews =
+            new java.util.HashMap<>();
+
+    /** v1.3.11 刷新所有磁贴上的已预约时间(回到主页/配置变化后调用) */
+    public static void refreshReservationTimes() {
+        try {
+            ConfigManager c = ConfigManager.load();
+            if (c == null) return;
+            synchronized (sTimeViews) {
+                for (java.util.Map.Entry<String, android.widget.TextView> e : sTimeViews.entrySet()) {
+                    String sw = e.getKey();
+                    String t = "";
+                    if ("swRush".equals(sw)) t = c.rushTime;
+                    else if ("swOneCent".equals(sw)) t = c.oneCentTime;
+                    else if ("swMedal".equals(sw)) t = c.medalTime;
+                    else if ("swParcel".equals(sw)) t = c.parcelTime;
+                    else if ("swBean".equals(sw)) t = c.beanTime;
+                    android.widget.TextView tv = e.getValue();
+                    if (tv == null) continue;
+                    if (t != null && !t.trim().isEmpty()) {
+                        tv.setText("⏰ 已预约 " + t.trim());
+                        tv.setVisibility(android.view.View.VISIBLE);
+                    } else {
+                        tv.setVisibility(android.view.View.GONE);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     static void persistReservationBySwKey(Activity act, String swKey, List<String> ids, String hhmm) {
         String joined = join(ids, ",");
         String itemKey, onKey, timeKey;
