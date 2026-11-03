@@ -242,6 +242,16 @@ public final class RhCainiaoNative {
 
     private interface Supp { String run(); }
 
+    /** v1.3.11 证据: 菜鸟任务每次尝试都留痕(接口/参数/返回长度/成功与否) */
+    private static void evidCnTask(String tag, String api, String body) {
+        try {
+            String b = body == null ? "" : body;
+            String head = b.length() > 90 ? b.substring(0, 90) : b;
+            android.util.Log.i("RhCainiaoNative", "EVID_CN_TASK " + tag + " api=" + api
+                    + " len=" + b.length() + " head=" + head.replace("\n", " "));
+        } catch (Throwable ignored) { }
+    }
+
     private static String safe(Supp r) {
         try { return r.run(); } catch (Throwable t) { return ""; }
     }
