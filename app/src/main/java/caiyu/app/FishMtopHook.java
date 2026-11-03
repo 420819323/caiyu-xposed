@@ -1137,6 +1137,22 @@ public final class FishMtopHook {
                                                 } catch (Throwable t) {
                                                     log("[pond] engine fail: " + t);
                                                 }
+                                                // v1.3.13 照抄 小黄鱼源码的鱼塘任务(赚饲料+收能量+复核)
+                                                try {
+                                                    StringBuilder psb2 = new StringBuilder();
+                                                    String pr2 = RhPondTask.earnFeedAndEnergy(pc, psb2);
+                                                    String txt2 = (pr2 == null || pr2.length() < 4) ? psb2.toString() : pr2;
+                                                    log("[pond-earn] " + txt2.replace("\n", " | "));
+                                                    try {
+                                                        java.io.File pf2 = new java.io.File(
+                                                                pc.getExternalCacheDir(), "rh_pond_earn.txt");
+                                                        java.io.FileWriter pw2 = new java.io.FileWriter(pf2, false);
+                                                        pw2.write(txt2);
+                                                        pw2.close();
+                                                    } catch (Throwable ignored) { }
+                                                } catch (Throwable t2) {
+                                                    log("[pond-earn] fail: " + t2);
+                                                }
                                             }
                                         }, "rh-pond").start();
                                         body = "OK started";
@@ -1451,6 +1467,22 @@ public final class FishMtopHook {
                                             body = c.toString();
                                         } catch (Throwable t) {
                                             body = "{\"error\":\"" + t.getClass().getSimpleName() + "\"}";
+                                        }
+                                    } else if (req != null && req.startsWith("POND_EARN")) {
+                                        // v1.3.13 立即实跑鱼塘任务(赚饲料+收能量, 带完成复核)
+                                        try {
+                                            StringBuilder psb = new StringBuilder();
+                                            String pr = RhPondTask.earnFeedAndEnergy(appCtx, psb);
+                                            body = (pr == null || pr.length() < 4) ? psb.toString() : pr;
+                                            try { logLimit("[pond-run] " + body.replace("\n", " | ")); } catch (Throwable ignored) { }
+                                            try {
+                                                java.io.File pf = new java.io.File(
+                                                        appCtx.getExternalCacheDir(), "rh_tasks_pond.txt");
+                                                java.io.FileWriter pw = new java.io.FileWriter(pf, false);
+                                                pw.write(body); pw.close();
+                                            } catch (Throwable ignored) { }
+                                        } catch (Throwable t5) {
+                                            body = "ERR " + t5;
                                         }
                                     } else if (req != null && req.startsWith("POINT_BALANCE")) {
                                         // v1.3.10 抢购代币余额(按钮后显示)
@@ -2125,6 +2157,31 @@ public final class FishMtopHook {
                     if (r != null) return r;
                 }
             }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+
+    /** v1.3.13 引擎内直读官方响应(持久副本优先), 供同进程逻辑使用
+     *  注意: 不要用 socket 自查(引擎连自己会阻塞) */
+    public static String readOfficialResp(String api) {
+        try {
+            if (api == null) return null;
+            Context c = appCtx;
+            if (c != null) {
+                java.io.File kf = new java.io.File(new java.io.File(c.getFilesDir(), "rh_keep"),
+                        "rh_resp_" + api.replace('.', '_') + ".json");
+                if (kf.exists() && kf.length() > 40) {
+                    byte[] kb = new byte[(int) kf.length()];
+                    java.io.FileInputStream kin = new java.io.FileInputStream(kf);
+                    int kn = kin.read(kb);
+                    kin.close();
+                    if (kn > 40) return new String(kb, 0, kn, "UTF-8");
+                }
+            }
+            String f = readCacheFile("rh_resp_" + api + ".json");
+            if (f != null && f.length() > 40) return f;
         } catch (Throwable ignored) {
         }
         return null;

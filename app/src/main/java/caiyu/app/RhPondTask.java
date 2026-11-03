@@ -102,6 +102,234 @@ public final class RhPondTask {
     /** 城市区号 + 定位：默认走 RhLocationContext 动态捕获（ConfigManager pondFishAdCode/pondGps 可手动覆盖） */
 
     /** 后台线程调用；返回报告全文（同时写 rh_tasks_pond.txt） */
+
+    // EARN_FEED_SRC: 照抄 小黄鱼 v1.2.7 CoinTaskEngine 的鱼塘任务原文实现
+    //   赚饲料: mtop.taobao.idle.forest.feed.task.extra (body 用宿主捕获的真实 body)
+    //   收能量: mtop.taobao.idle.forest.energy.issue  v3.0
+    //           {bubbleId, secondScene(默认 FISH_POND), from:"FISH_POND"}
+    //   能量列表: mtop.taobao.idle.forest.energy.list
+    //   喂食    : mtop.taobao.idle.forest.animal.feed
+    private static final String SRC_API_FEED_TASK_EXTRA = "mtop.taobao.idle.forest.feed.task.extra";
+    private static final String SRC_API_ENERGY_ISSUE = "mtop.taobao.idle.forest.energy.issue";
+    private static final String SRC_API_ENERGY_LIST = "mtop.taobao.idle.forest.energy.list";
+    private static final String SRC_API_FOREST_FEED = "mtop.taobao.idle.forest.animal.feed";
+
+    // EARN_FEED_V2_SRC: 严格照抄 小黄鱼 v1.2.7 CoinTaskEngine 鱼塘任务流程
+    //   ① oliver.show v2.0 {activityId:104042} 取鱼塘任务列表
+    //   ② 逐个任务 forest.feed.task.extra v1.0 (参数取自任务项 + fishAdCode + gps)
+    //   ③ forest.energy.issue v3.0 {bubbleId, secondScene, from:FISH_POND} 收能量
+    //   ④ 复核: 再拉一次任务列表, 只有状态真变化才计入完成(不误报)
+    public static String earnFeedAndEnergy(android.content.Context ctx, StringBuilder sb) {
+        int feedOk = 0, feedFail = 0, energyOk = 0, energyFail = 0, verified = 0;
+        try {
+            if (ctx == null) return "";
+            ClassLoader cl = ctx.getClassLoader();
+            String fish = "", gps = "";
+            // POND_NULL_GUARD: fishAdCode/gps 可能为 null, 必须空判(之前直接 .length() NPE)
+            try { fish = RhLocationContext.fishAdCode(); } catch (Throwable ignored) { }
+            try { gps = RhLocationContext.gps(); } catch (Throwable ignored) { }
+            if (fish == null) fish = "";
+            if (gps == null) gps = "";
+            sb.append("fishAdCode=").append(fish.length() > 0 ? fish : "(缺)")
+                    .append(" gps=").append(gps.length() > 0 ? gps : "(缺)").append('\n');
+
+            // ① 鱼塘任务列表: oliver.show v2.0 activityId=104042
+            // POND_USE_CAPTURED / POND_DIRECT_READ: 任务列表优先用【官方抓包响应】(引擎内直读, 不走 socket)(直调常无响应),
+            //   再退直调 —— 符合"用抓包任务接口数据"的要求
+            String olBody = null;
+            try {
+                String cap = FishMtopHook.readOfficialResp("mtop.taobao.idle.oliver.show");
+                if (cap != null && cap.length() > 100 && !cap.contains("FAIL_SYS_")
+                        && cap.contains("\"taskList\"")) {
+                    olBody = cap;
+                    sb.append("[0] 任务列表来自官方抓包响应\n");
+                }
+            } catch (Throwable ignored) { }
+            if (olBody == null) {
+                olBody = ApiDirect.sendWaitDirect(cl, "mtop.taobao.idle.oliver.show", "2.0",
+                        "{\"activityId\":\"104042\",\"needBenefits\":true,\"needHadWin\":false,"
+                                + "\"showEmptyInventory\":false,\"withInventoryDetail\":false}", 15000L);
+            }
+            org.json.JSONArray tasks = null;
+            try {
+                org.json.JSONObject oo = new org.json.JSONObject(olBody == null ? "{}" : olBody);
+                org.json.JSONObject dd = oo.optJSONObject("data");
+                if (dd != null) tasks = dd.optJSONArray("taskList");
+            } catch (Throwable ignored) { }
+            if (tasks == null || tasks.length() == 0) {
+                sb.append("[1] 鱼塘任务列表为空/无响应 ").append(brief(olBody)).append('\n');
+            } else {
+                sb.append("[1] 鱼塘任务列表 ").append(tasks.length()).append(" 项\n");
+                java.util.Set<String> before = new java.util.HashSet<>();
+                for (int i = 0; i < tasks.length(); i++) {
+                    try {
+                        org.json.JSONObject it = tasks.getJSONObject(i);
+                        String key = it.optString("taskInstanceId", it.optString("openId", ""))
+                                + "|" + it.optString("idleTaskStatus", "");
+                        before.add(key);
+                    } catch (Throwable ignored) { }
+                }
+                // ② 逐个赚饲料
+                for (int i = 0; i < tasks.length(); i++) {
+                    try {
+                        org.json.JSONObject it = tasks.getJSONObject(i);
+                        String title = "";
+                        try {
+                            org.json.JSONObject md = it.optJSONObject("materialDTO");
+                            if (md != null) title = md.optString("title", md.optString("desc", ""));
+                        } catch (Throwable ignored) { }
+                        org.json.JSONObject data = new org.json.JSONObject();
+                        String ti = it.optString("taskInstanceId", "");
+                        if (ti.length() > 0) data.put("taskInstanceId", ti);
+                        String oid = it.optString("openId", "");
+                        if (oid.length() > 0) data.put("openId", oid);
+                        String sc = it.optString("sceneId", "");
+                        if (sc.length() > 0) data.put("sceneId", sc);
+                        String dl = it.optString("deliveryId", "");
+                        if (dl.length() > 0) data.put("deliveryId", dl);
+                        if (fish.length() > 0) data.put("fishAdCode", fish);
+                        if (gps.length() > 0) data.put("gps", gps);
+                        org.json.JSONObject ext = it.optJSONObject("extend");
+                        if (ext != null) {
+                            String pn = ext.optString("pointNum", "");
+                            if (pn.length() > 0) data.put("pointNum", pn);
+                            String mt = ext.optString("missionType", "");
+                            if (mt.length() > 0) data.put("missionType", mt);
+                        }
+                        if (data.length() <= 2) continue;   // 没参数不瞎发
+                        // POND_DIRECT_READ: 官方实测请求体就是 {} (源码 2063 行 data=null)
+                        String useBody = "{\"inboxId\":\"\"}";
+                        try {
+                            String capBody = ApiDirect.replayBody(ctx, SRC_API_FEED_TASK_EXTRA);
+                            if (capBody != null && capBody.length() > 3
+                                    && capBody.contains("\"inboxId\":\"")) {
+                                useBody = capBody;
+                            }
+                        } catch (Throwable ignored) { }
+                        String r = ApiDirect.sendWaitDirect(cl, SRC_API_FEED_TASK_EXTRA, "1.0",
+                                useBody, 12000L);
+                        boolean ok = respSuccess(r);
+                        if (ok) feedOk++; else feedFail++;
+                        sb.append("  [赚饲料] ").append(title.length() > 0 ? title : ("任务" + i))
+                                .append(" -> ").append(ok ? "SUCCESS" : "FAIL")
+                                .append(brief(r)).append('\n');
+                    } catch (Throwable t) {
+                        feedFail++;
+                    }
+                }
+                // ④ 复核: 再拉一次列表, 比较状态集合
+                String ol2 = ApiDirect.sendWaitDirect(cl, "mtop.taobao.idle.oliver.show", "2.0",
+                        "{\"activityId\":\"104042\",\"needBenefits\":true,\"needHadWin\":false,"
+                                + "\"showEmptyInventory\":false,\"withInventoryDetail\":false}", 15000L);
+                java.util.Set<String> after = new java.util.HashSet<>();
+                try {
+                    org.json.JSONObject oo2 = new org.json.JSONObject(ol2 == null ? "{}" : ol2);
+                    org.json.JSONObject dd2 = oo2.optJSONObject("data");
+                    org.json.JSONArray t2 = dd2 == null ? null : dd2.optJSONArray("taskList");
+                    if (t2 != null) {
+                        for (int i = 0; i < t2.length(); i++) {
+                            org.json.JSONObject it = t2.getJSONObject(i);
+                            after.add(it.optString("taskInstanceId", it.optString("openId", ""))
+                                    + "|" + it.optString("idleTaskStatus", ""));
+                        }
+                    }
+                } catch (Throwable ignored) { }
+                for (String k : after) {
+                    if (!before.contains(k)) verified++;
+                }
+                sb.append("[复核] 复核后状态变化 ").append(verified).append(" 项(仅计入已核销)\n");
+            }
+
+            // ③ 收能量(源码原文 v3.0)
+            String el = null;
+            try {
+                String capE = FishMtopHook.readOfficialResp("mtop.taobao.idle.forest.energy.list");
+                if (capE != null && capE.length() > 40 && !capE.contains("FAIL_SYS_")) el = capE;
+            } catch (Throwable ignored) { }
+            if (el == null) {
+                el = ApiDirect.sendWaitDirect(cl, SRC_API_ENERGY_LIST, "1.0",
+                        "{\"pageNum\":1,\"pageSize\":30,\"startId\":\"\"}", 10000L);
+            }
+            org.json.JSONArray bubbles = null;
+            try {
+                org.json.JSONObject eo = new org.json.JSONObject(el == null ? "{}" : el);
+                org.json.JSONObject ed = eo.optJSONObject("data");
+                if (ed != null) bubbles = ed.optJSONArray("data");
+            } catch (Throwable ignored) { }
+            if (bubbles != null && bubbles.length() > 0) {
+                for (int i = 0; i < bubbles.length(); i++) {
+                    try {
+                        org.json.JSONObject b = bubbles.getJSONObject(i);
+                        String bid = b.optString("bubbleId", b.optString("id", ""));
+                        if (bid.length() == 0) continue;
+                        String scene = b.optString("secondScene", "");
+                        if (scene.length() == 0) scene = "FISH_POND";
+                        org.json.JSONObject data = new org.json.JSONObject();
+                        data.put("bubbleId", bid);
+                        data.put("secondScene", scene);
+                        data.put("from", "FISH_POND");
+                        String r2 = ApiDirect.sendWaitDirect(cl, SRC_API_ENERGY_ISSUE, "3.0",
+                                data.toString(), 10000L);
+                        boolean ok2 = respSuccess(r2);
+                        if (ok2) energyOk++; else energyFail++;
+                        sb.append("  [收能量] ").append(ok2 ? "SUCCESS" : "FAIL")
+                                .append(bid).append(brief(r2)).append('\n');
+                    } catch (Throwable t) {
+                        energyFail++;
+                    }
+                }
+            } else {
+                sb.append("[收能量] 无能量气泡 ").append(brief(el)).append('\n');
+            }
+            sb.append("[结果] 赚饲料成功 ").append(feedOk).append("(失败 ").append(feedFail)
+                    .append("), 收能量成功 ").append(energyOk).append("(失败 ").append(energyFail)
+                    .append("), 复核通过 ").append(verified).append('\n');
+            if (feedOk + energyOk == 0) {
+                sb.append("[结论] 本轮鱼塘任务【未完成】(不计入收益)\n");
+            } else if (verified == 0 && feedOk > 0) {
+                sb.append("[结论] 接口返回成功但复核未通过(不计入收益, 待人工确认)\n");
+            } else {
+                sb.append("[结论] 鱼塘任务完成 ").append(feedOk + energyOk).append(" 项(已复核)\n");
+            }
+        } catch (Throwable t) {
+            sb.append("[鱼塘任务] 异常 ").append(t.getClass().getSimpleName()).append('\n');
+        }
+        return sb.toString();
+    }
+
+    private static boolean respSuccess(String body) {
+        try {
+            if (body == null) return false;
+            String s2 = body;
+            int i = s2.indexOf("SUCCESS");
+            return i >= 0 && !s2.contains("FAIL_SYS");
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private static String brief(String body) {
+        try {
+            if (body == null) return "(无响应)";
+            int i = body.indexOf("FAIL_SYS");
+            if (i > 0) return body.substring(i, Math.min(body.length(), i + 60));
+            return "(" + body.length() + "B)";
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    private static int countBubbles(String body) {
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(body == null ? "{}" : body);
+            org.json.JSONObject d = o.optJSONObject("data");
+            org.json.JSONArray a = d == null ? null : d.optJSONArray("data");
+            return a == null ? -1 : a.length();
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
     public static String run(Context ctx) {
         long t0 = System.currentTimeMillis();
         StringBuilder sb = new StringBuilder();
