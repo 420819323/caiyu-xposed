@@ -1240,8 +1240,12 @@ public final class FishMtopHook {
                                                 body = cnProxy("CNLIST " +
                                                         ("CN_SECKILL".equals(code) ? "seckill" : "mall"));
                                             } else if ("FISH_POND_ANT_ENERGY".equals(code)) {
+                                                // v1.3.11 修正: 鱼塘【商店】列表 = forest.shoppingmall.extra
+                                                //   (benefit.material 是喂食/能量材料, 不是礼品店货架)
                                                 String tpl = RhApiLearner.lastData(appCtx,
-                                                        "mtop.taobao.idle.forest.animal.benefit.material");
+                                                        "mtop.taobao.idle.forest.shoppingmall.extra");
+                                                if (tpl == null || tpl.length() < 3)
+                                                    tpl = "{\"pageNum\":1,\"pageSize\":30,\"startId\":""}";
                                                 org.json.JSONObject d = new org.json.JSONObject(
                                                         tpl == null || tpl.length() < 3
                                                                 ? "{\"categoryId\":140001,\"coinExchangeMall\":true,\"pointProductCode\":\"FISH_POND_ANT_ENERGY\",\"pageNumber\":1,\"pageSize\":30}"
@@ -1252,7 +1256,7 @@ public final class FishMtopHook {
                                                 d.put("pageNumber", 1);
                                                 d.put("pageSize", 30);
                                                 body = ApiDirect.sendWait(appCtx.getClassLoader(),
-                                                        "mtop.taobao.idle.forest.animal.benefit.material",
+                                                        "mtop.taobao.idle.forest.shoppingmall.extra",
                                                         "1.0", d.toString(), 15000L);
                                                 body = normalizeShelf(body);
                                             } else if ("MEDAL_SHOP".equals(code)) {

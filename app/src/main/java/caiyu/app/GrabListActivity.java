@@ -273,11 +273,7 @@ public class GrabListActivity extends Activity {
         // ② 引擎逐店直调(实时)
         String live = shelfFromEngine();
         if (live != null) { dataSource = "来源: 引擎实时直调"; return live; }
-        // ②b 页面快照兜底
-        try {
-            String ps = MainActivity.socketCmd("LIST_CACHE " + label);
-            if (ps != null && ps.contains("page-snapshot") && ps.contains("items")) return ps;
-        } catch (Throwable ignored) { }
+        // v1.3.11 快照兜底已删: 页面快照是金币兑换Tab目录, 不是一分兑真身
         dataSource = "来源: 档案缓存(可能过期)";
         // v1.3.11 实时拉不到(场次间/风控) -> 清掉历史串档旧档, 宁可显示"官方当前无商品"也不显示错商品
         try {
