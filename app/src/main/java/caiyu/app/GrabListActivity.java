@@ -38,6 +38,8 @@ public class GrabListActivity extends Activity {
     private LinearLayout listBox;
     private TextView statusTv;
     private TextView tokenLine;
+    /** v1.3.11 数据来源指示(实时直调/档案缓存/官方空架), 错乱可见化 */
+    private String dataSource = "";
     private final List<JSONObject> itemsRef = new ArrayList<>();
 
     @Override
@@ -191,6 +193,7 @@ public class GrabListActivity extends Activity {
                                     tokenLine.setVisibility(android.view.View.GONE);
                                 } else {
                                     tokenLine.setText(out);
+                                    tokenLine.setText(out + "  ·  " + dataSource);
                                     tokenLine.setVisibility(android.view.View.VISIBLE);
                                 }
                             } catch (Throwable ignored) { }
@@ -237,9 +240,28 @@ public class GrabListActivity extends Activity {
     }
 
     private String readOffline() {
-        // v1.3.11 最优先: 引擎逐店直调(数据源真实, 不依赖可能串档的档案)
+        // v1.3.11 最优先: 【页面快照】—— 真身 H5 页被打开时 WebCap 捕获的官方货架
+        //   (今晨对账实锤: 这是与官方页面显示完全一致的数据源; SHELF 直调只作兜底)
+        try {
+            String ps = MainActivity.socketCmd("LIST_CACHE " + label);
+            if (ps != null && ps.contains("page-snapshot") && ps.contains("\"items\":[{")) {
+                org.json.JSONObject po = new org.json.JSONObject(ps);
+                org.json.JSONArray pa = po.optJSONArray("items");
+                if (pa != null && pa.length() > 0) {
+                    dataSource = "来源: 页面快照(官方页面实拍)";
+                    return ps;
+                }
+            }
+        } catch (Throwable ignored) { }
+        // ② 引擎逐店直调(实时)
         String live = shelfFromEngine();
-        if (live != null) return live;
+        if (live != null) { dataSource = "来源: 引擎实时直调"; return live; }
+        // ②b 页面快照兜底
+        try {
+            String ps = MainActivity.socketCmd("LIST_CACHE " + label);
+            if (ps != null && ps.contains("page-snapshot") && ps.contains("items")) return ps;
+        } catch (Throwable ignored) { }
+        dataSource = "来源: 档案缓存(可能过期)";
         // v1.3.11 实时拉不到(场次间/风控) -> 清掉历史串档旧档, 宁可显示"官方当前无商品"也不显示错商品
         try {
             String lc = shelfCodeOfLabel(label);
@@ -363,6 +385,7 @@ public class GrabListActivity extends Activity {
                     render(parseItems(j), fromCache);
                     refreshShopTokenLine();
                     if (emptyShelf) statusTv.setText("本场次暂无商品（10:00/20:00 场次开抢前自动上架，引擎到点自动抢）");
+        if (dataSource.length() > 0) statusTv.setText(statusTv.getText() + "  |  " + dataSource + " · 官方当前无商品");
                 } else {
                     statusTv.setText("列表获取失败——点「刷新列表」重试");
                 }

@@ -207,6 +207,13 @@ public class LogActivity extends android.app.Activity {
             } else {
                 out = "        [" + tag + "] " + line;
             }
+            // v1.3.11 显示过滤: 原始 mtop 报文/配对等调试行折叠, 只留有效事件
+            boolean noise = line.contains("[mtop-req]") || line.contains("[pair]")
+                    || line.contains("elapsed=") || line.contains("[learn]")
+                    || line.contains("all fields:") || line.contains("buildClone");
+            boolean keep = !noise || line.contains("FAIL") || line.contains("错误")
+                    || line.contains("异常");
+            if (!keep) continue;
             rows.add(new String[]{key.length() == 0 ? "00:00:00" : (key + "  ".substring(0, 2 - Math.min(2, key.length()))), out});
             n++;
             if (n > 4000) break;   // 单来源上限, 防卡顿
