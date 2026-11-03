@@ -29,6 +29,9 @@ import de.robv.android.xposed.XposedBridge;
  * 结果看 LSPosed 日志里的 [hijack] 行。App 空闲时几秒内会有轮询请求触发发送。
  */
 public final class FishMtopHook {
+    /** v1.3.11 直调深度(>0 = 本响应来自我们自己的直调, 不得落盘覆盖官方数据) */
+    public static volatile int directCallDepth = 0;
+
 
     /**
      * v1.3.9 借壳模式
