@@ -199447,3 +199447,939 @@ fishAdCode=(动态缺省) gps=(动态缺省)
 15:06:46.003 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
 15:06:46.099 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
 15:06:46.123 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:06:55.688 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:06:55.695 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:06:55.728 [mtop-req] version = 1.0
+15:06:55.732 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:06:55.885 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:06:55.891 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:06:55.959 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:06:56.014 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:06:56.017 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:06:56.646 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:06:57.480 [report-server] responded 21 chars
+15:06:57.492 [report-server] conn accepted
+15:06:57.499 [report-server] req=SHOP_COUNTS
+15:06:57.503 [report-server] responded 0 chars
+15:06:57.819 [exch] 抢购 RP26030455409457371226222 skuId attempt1 timeout, retry
+15:06:58.103 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:06:58.107 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:06:58.117 [mtop-req] version = 1.0
+15:06:58.120 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26030455409457371226222","giftId":"RP26030455409457371226222","goodsId":"RP26103055697445174566014","itemId":"RP26030455409457371226222","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP260...(len=349)
+15:06:58.343 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:06:58.348 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:06:58.471 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:06:58.473 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:07:05.983 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:06.004 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:07:06.041 [mtop-req] version = 1.0
+15:07:06.051 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:07:06.287 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:06.300 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:07:06.313 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:06.323 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:07:09.013 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:07:09.899 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:09.903 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:07:09.911 [mtop-req] version = 1.0
+15:07:09.913 [mtop-req] data = {"version":4}
+15:07:10.071 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:07:10.164 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:10.182 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:07:10.277 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:10.293 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:07:10.792 [direct] sent: mtop.taobao.idle.task.queryolivertasklist v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:10.798 [mtop-req] api = mtop.taobao.idle.task.queryolivertasklist
+15:07:10.806 [mtop-req] version = 2.0
+15:07:10.809 [mtop-req] data = {"sceneId":496}
+15:07:11.043 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:11.049 [task-resp] discard non-json body for mtop.taobao.idle.task.queryolivertasklist (len=0 head=)
+15:07:11.142 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:11.144 [task-resp] discard non-json body for mtop.taobao.idle.task.queryolivertasklist (len=221 head=4d 74 6f 70 52 65 73 70)
+15:07:13.273 [exch] 抢购 RP26030455409457371226222 skuId attempt2 timeout, retry
+15:07:13.286 [exch] [抢购 RP26030455409457371226222] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26030455409457371226222} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
+15:07:13.554 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:13.558 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:07:13.569 [mtop-req] version = 1.0
+15:07:13.575 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26103055647825574608001","giftId":"RP26103055647825574608001","goodsId":"RP26103055647825574608001","itemId":"RP26103055647825574608001","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP261...(len=349)
+15:07:13.601 [learn] template captured: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 tags=[pond.exchange, coin.exchange] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26103055647825574608001","giftId":"RP26103055647825574608001","goodsId":"RP26103055647825574608001","itemId":"RP...(len=349)
+15:07:13.695 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:13.701 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:07:13.735 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:13.767 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:07:15.869 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:15.879 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:07:15.898 [mtop-req] version = 1.0
+15:07:15.903 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:07:15.995 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:15.998 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:07:16.012 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:16.014 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:07:22.491 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:07:23.488 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:07:25.884 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:25.894 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:07:25.900 [mtop-req] version = 1.0
+15:07:25.902 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:07:26.087 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:26.124 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:07:26.187 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:26.207 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:07:28.807 [exch] 抢购 RP26103055647825574608001 itemId attempt0 timeout, retry
+15:07:29.123 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:29.127 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:07:29.143 [mtop-req] version = 1.0
+15:07:29.151 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26103055647825574608001","giftId":"RP26103055647825574608001","goodsId":"RP26103055647825574608001","itemId":"RP26103055647825574608001","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP261...(len=349)
+15:07:29.437 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:29.543 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:07:29.581 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:29.583 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:07:35.931 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:07:35.973 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:35.982 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:07:36.015 [mtop-req] version = 1.0
+15:07:36.017 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:07:36.130 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:36.137 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:07:36.141 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:36.143 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:07:36.796 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:07:40.051 [tasks] timeout: 币余额
+15:07:40.379 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:40.385 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:07:40.390 [mtop-req] version = 1.0
+15:07:40.392 [mtop-req] data = {"version":4}
+15:07:40.430 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:40.439 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:07:40.473 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:40.477 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:07:40.912 [tasks] timeout: 探测
+15:07:40.917 [probe] fail, retry in 3min
+15:07:42.276 [report-server] conn accepted
+15:07:42.286 [report-server] req=EXCHANGE_LIST medal
+15:07:42.312 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:42.316 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:07:42.324 [mtop-req] version = 1.0
+15:07:42.326 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:07:42.415 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:42.423 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:07:42.439 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:42.443 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:07:44.283 [exch] 抢购 RP26103055647825574608001 itemId attempt1 timeout, retry
+15:07:44.559 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:07:44.574 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:07:44.579 [mtop-req] version = 1.0
+15:07:44.581 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26103055647825574608001","giftId":"RP26103055647825574608001","goodsId":"RP26103055647825574608001","itemId":"RP26103055647825574608001","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP261...(len=349)
+15:07:44.737 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:44.840 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:07:44.856 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:07:44.906 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:07:45.879 [exch] rush/onecent send api=shoppingmall data={"pointProductCode":"XIANYU_BEAN","pageNumber":1,"pageSize":23,"withInventoryDetail":true,"asac":"2A24A15RJ6Q2Z171J4TFXC"}
+15:07:49.286 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:07:49.763 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:07:57.512 [report-server] responded 21 chars
+15:07:57.529 [report-server] conn accepted
+15:07:57.531 [report-server] req=SHOP_COUNTS
+15:07:57.542 [report-server] responded 0 chars
+15:07:59.851 [exch] 抢购 RP26103055647825574608001 itemId attempt2 timeout, retry
+15:07:59.864 [exch] timeout: 抢购 RP26103055647825574608001 itemId
+15:07:59.898 [exch] [抢购 RP26103055647825574608001] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26103055647825574608001} -> 无响应
+15:08:00.173 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:08:00.174 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:08:00.179 [mtop-req] version = 1.0
+15:08:00.181 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP25112855762188069950077","giftId":"RP25112855762188069950077","goodsId":"RP26103055697445174566014","itemId":"RP25112855762188069950077","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP251...(len=349)
+15:08:00.203 [learn] template captured: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 tags=[pond.exchange, coin.exchange] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP25112855762188069950077","giftId":"RP25112855762188069950077","goodsId":"RP26103055697445174566014","itemId":"RP...(len=349)
+15:08:00.531 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:00.565 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:08:00.691 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:00.694 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:08:01.792 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:08:02.348 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:08:10.474 [tasks] timeout: 币余额
+15:08:10.792 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:08:10.797 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:08:10.807 [mtop-req] version = 1.0
+15:08:10.808 [mtop-req] data = {"version":4}
+15:08:10.862 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:10.865 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:08:10.872 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:10.873 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:08:14.772 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:08:15.401 [exch] 抢购 RP25112855762188069950077 skuId attempt0 timeout, retry
+15:08:15.615 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:08:15.672 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:08:15.698 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:08:15.789 [mtop-req] version = 1.0
+15:08:15.799 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP25112855762188069950077","giftId":"RP25112855762188069950077","goodsId":"RP26103055697445174566014","itemId":"RP25112855762188069950077","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP251...(len=349)
+15:08:15.998 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:16.190 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:08:16.487 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:16.571 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:08:27.930 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:08:28.254 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:08:30.863 [exch] 抢购 RP25112855762188069950077 skuId attempt1 timeout, retry
+15:08:31.126 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:08:31.127 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:08:31.132 [mtop-req] version = 1.0
+15:08:31.134 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP25112855762188069950077","giftId":"RP25112855762188069950077","goodsId":"RP26103055697445174566014","itemId":"RP25112855762188069950077","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP251...(len=349)
+15:08:31.169 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:31.171 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:08:31.175 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:31.176 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:08:40.588 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:08:40.972 [tasks] timeout: 币余额
+15:08:41.369 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:08:41.382 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:08:41.420 [mtop-req] version = 1.0
+15:08:41.431 [mtop-req] data = {"version":4}
+15:08:41.599 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:41.615 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:08:41.641 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:41.652 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:08:41.652 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:08:42.312 [report-server] conn accepted
+15:08:42.316 [report-server] req=EXCHANGE_LIST medal
+15:08:42.338 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:08:42.340 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:08:42.352 [mtop-req] version = 1.0
+15:08:42.368 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:08:42.467 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:42.470 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:08:42.550 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:42.575 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:08:46.355 [exch] 抢购 RP25112855762188069950077 skuId attempt2 timeout, retry
+15:08:46.357 [exch] timeout: 抢购 RP25112855762188069950077 skuId
+15:08:46.363 [exch] [抢购 RP25112855762188069950077] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP25112855762188069950077} -> 无响应
+15:08:46.619 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:08:46.621 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:08:46.627 [mtop-req] version = 1.0
+15:08:46.629 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP25112055762188069950053","giftId":"RP25112055762188069950053","goodsId":"RP26103055697445174566014","itemId":"RP25112055762188069950053","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP251...(len=349)
+15:08:46.640 [learn] template captured: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 tags=[pond.exchange, coin.exchange] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP25112055762188069950053","giftId":"RP25112055762188069950053","goodsId":"RP26103055697445174566014","itemId":"RP...(len=349)
+15:08:46.691 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:46.694 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:08:46.697 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:08:46.698 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:08:53.679 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:08:53.998 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:08:57.470 [report-server] responded 21 chars
+15:08:57.478 [report-server] conn accepted
+15:08:57.479 [report-server] req=SHOP_COUNTS
+15:08:57.481 [report-server] responded 0 chars
+15:09:01.768 [exch] 抢购 RP25112055762188069950053 giftId attempt0 timeout, retry
+15:09:02.038 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:09:02.046 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:09:02.058 [mtop-req] version = 1.0
+15:09:02.059 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP25112055762188069950053","giftId":"RP25112055762188069950053","goodsId":"RP26103055697445174566014","itemId":"RP25112055762188069950053","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP251...(len=349)
+15:09:02.147 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:02.169 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:09:02.280 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:02.285 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:09:06.463 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:09:06.780 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:09:11.461 [tasks] timeout: 币余额
+15:09:11.769 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:09:11.771 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:09:11.780 [mtop-req] version = 1.0
+15:09:11.783 [mtop-req] data = {"version":4}
+15:09:11.821 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:11.823 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:09:11.827 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:11.828 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:09:17.164 [exch] 抢购 RP25112055762188069950053 giftId attempt1 timeout, retry
+15:09:17.425 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:09:17.426 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:09:17.431 [mtop-req] version = 1.0
+15:09:17.432 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP25112055762188069950053","giftId":"RP25112055762188069950053","goodsId":"RP26103055697445174566014","itemId":"RP25112055762188069950053","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP251...(len=349)
+15:09:17.485 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:17.487 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:09:17.492 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:17.493 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:09:18.954 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:09:19.276 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:09:31.465 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:09:31.788 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:09:32.536 [exch] 抢购 RP25112055762188069950053 giftId attempt2 timeout, retry
+15:09:32.538 [exch] timeout: 抢购 RP25112055762188069950053 giftId
+15:09:32.541 [exch] [抢购 RP25112055762188069950053] mtop.taobao.idle.point.pointbank.shoppingmall.upload {giftId:RP25112055762188069950053} -> 无响应
+15:09:32.803 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:09:32.805 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:09:32.811 [mtop-req] version = 1.0
+15:09:32.814 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26092419319647573886129","giftId":"RP26092419319647573886129","goodsId":"RP26092419319647573886129","itemId":"RP26092419319647573886129","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP260...(len=349)
+15:09:32.828 [learn] template captured: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 tags=[pond.exchange, coin.exchange] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26092419319647573886129","giftId":"RP26092419319647573886129","goodsId":"RP26092419319647573886129","itemId":"RP...(len=349)
+15:09:32.856 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:32.859 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:09:32.863 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:32.864 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:09:41.813 [tasks] timeout: 币余额
+15:09:42.121 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:09:42.123 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:09:42.127 [mtop-req] version = 1.0
+15:09:42.128 [mtop-req] data = {"version":4}
+15:09:42.163 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:42.166 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:09:42.169 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:42.170 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:09:42.357 [report-server] conn accepted
+15:09:42.359 [report-server] req=EXCHANGE_LIST medal
+15:09:42.375 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:09:42.376 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:09:42.382 [mtop-req] version = 1.0
+15:09:42.384 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:09:42.425 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:42.428 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:09:42.432 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:42.433 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:09:43.983 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:09:44.308 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:09:47.909 [exch] 抢购 RP26092419319647573886129 goodsId attempt0 timeout, retry
+15:09:48.172 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:09:48.174 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:09:48.182 [mtop-req] version = 1.0
+15:09:48.185 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26092419319647573886129","giftId":"RP26092419319647573886129","goodsId":"RP26092419319647573886129","itemId":"RP26092419319647573886129","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP260...(len=349)
+15:09:48.220 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:48.223 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:09:48.227 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:09:48.228 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:09:56.545 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:09:56.875 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:09:57.456 [report-server] responded 21 chars
+15:09:57.464 [report-server] conn accepted
+15:09:57.467 [report-server] req=SHOP_COUNTS
+15:09:57.468 [report-server] responded 0 chars
+15:10:03.286 [exch] 抢购 RP26092419319647573886129 goodsId attempt1 timeout, retry
+15:10:03.546 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:10:03.547 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:10:03.553 [mtop-req] version = 1.0
+15:10:03.554 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26092419319647573886129","giftId":"RP26092419319647573886129","goodsId":"RP26092419319647573886129","itemId":"RP26092419319647573886129","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP260...(len=349)
+15:10:03.588 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:03.591 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:10:03.594 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:03.595 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:10:09.064 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:10:09.383 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:10:12.177 [tasks] timeout: 币余额
+15:10:12.494 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:10:12.495 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:10:12.502 [mtop-req] version = 1.0
+15:10:12.504 [mtop-req] data = {"version":4}
+15:10:12.544 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:12.547 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:10:12.550 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:12.552 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:10:18.658 [exch] 抢购 RP26092419319647573886129 goodsId attempt2 timeout, retry
+15:10:18.661 [exch] timeout: 抢购 RP26092419319647573886129 goodsId
+15:10:18.665 [exch] [抢购 RP26092419319647573886129] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26092419319647573886129} -> 无响应
+15:10:18.927 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:10:18.929 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:10:18.935 [mtop-req] version = 1.0
+15:10:18.937 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26103055417079774538013","giftId":"RP26103055417079774538013","goodsId":"RP26103055417079774538013","itemId":"RP26103055417079774538013","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP261...(len=349)
+15:10:18.951 [learn] template captured: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 tags=[pond.exchange, coin.exchange] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26103055417079774538013","giftId":"RP26103055417079774538013","goodsId":"RP26103055417079774538013","itemId":"RP...(len=349)
+15:10:18.981 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:18.984 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:10:18.988 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:18.989 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:10:21.585 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:10:22.014 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:10:34.046 [exch] 抢购 RP26103055417079774538013 goodsId attempt0 timeout, retry
+15:10:34.218 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:10:34.315 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:10:34.317 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:10:34.324 [mtop-req] version = 1.0
+15:10:34.325 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26103055417079774538013","giftId":"RP26103055417079774538013","goodsId":"RP26103055417079774538013","itemId":"RP26103055417079774538013","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP261...(len=349)
+15:10:34.367 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:34.370 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:10:34.374 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:34.375 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:10:34.645 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:10:41.229 [direct] sent: mtop.taobao.idle.task.queryolivertasklist v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:10:41.230 [mtop-req] api = mtop.taobao.idle.task.queryolivertasklist
+15:10:41.237 [mtop-req] version = 2.0
+15:10:41.238 [mtop-req] data = {"sceneId":496}
+15:10:41.274 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:41.276 [task-resp] discard non-json body for mtop.taobao.idle.task.queryolivertasklist (len=0 head=)
+15:10:41.279 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:41.281 [task-resp] discard non-json body for mtop.taobao.idle.task.queryolivertasklist (len=221 head=4d 74 6f 70 52 65 73 70)
+15:10:42.405 [report-server] conn accepted
+15:10:42.407 [report-server] req=EXCHANGE_LIST medal
+15:10:42.418 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:10:42.420 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:10:42.427 [mtop-req] version = 1.0
+15:10:42.429 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:10:42.476 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:42.499 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:10:42.518 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:42.522 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:10:42.541 [tasks] timeout: 币余额
+15:10:42.851 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:10:42.853 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:10:42.858 [mtop-req] version = 1.0
+15:10:42.860 [mtop-req] data = {"version":4}
+15:10:42.894 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:42.897 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:10:42.901 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:42.902 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:10:46.848 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:10:47.275 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:10:49.425 [exch] 抢购 RP26103055417079774538013 goodsId attempt1 timeout, retry
+15:10:49.686 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:10:49.688 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:10:49.693 [mtop-req] version = 1.0
+15:10:49.694 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26103055417079774538013","giftId":"RP26103055417079774538013","goodsId":"RP26103055417079774538013","itemId":"RP26103055417079774538013","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP261...(len=349)
+15:10:49.751 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:49.754 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:10:49.757 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:10:49.758 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:10:57.495 [report-server] responded 21 chars
+15:10:57.503 [report-server] conn accepted
+15:10:57.505 [report-server] req=SHOP_COUNTS
+15:10:57.506 [report-server] responded 0 chars
+15:10:59.451 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:10:59.772 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:11:04.800 [exch] 抢购 RP26103055417079774538013 goodsId attempt2 timeout, retry
+15:11:04.802 [exch] timeout: 抢购 RP26103055417079774538013 goodsId
+15:11:04.808 [exch] [抢购 RP26103055417079774538013] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26103055417079774538013} -> 无响应
+15:11:05.065 [direct] setDomain not found; domain-ish methods: 
+15:11:05.068 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:11:05.069 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+15:11:05.075 [mtop-req] version = 2.0
+15:11:05.076 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+15:11:05.133 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:05.138 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=0 head=)
+15:11:05.170 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:05.196 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=225 head=4d 74 6f 70 52 65 73 70)
+15:11:11.274 [tasks] timeout: 探测
+15:11:11.276 [probe] fail, retry in 3min
+15:11:11.948 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:11:12.269 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:11:12.901 [tasks] timeout: 币余额
+15:11:13.211 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:11:13.212 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:11:13.218 [mtop-req] version = 1.0
+15:11:13.220 [mtop-req] data = {"version":4}
+15:11:13.253 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:13.256 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:11:13.259 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:13.261 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:11:20.175 [exch] 兑好礼列表 attempt0 timeout, retry
+15:11:20.434 [direct] setDomain not found; domain-ish methods: 
+15:11:20.437 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:11:20.438 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+15:11:20.443 [mtop-req] version = 2.0
+15:11:20.444 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+15:11:20.473 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:20.477 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=0 head=)
+15:11:20.482 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:20.484 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=225 head=4d 74 6f 70 52 65 73 70)
+15:11:24.458 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:11:24.883 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:11:35.547 [exch] 兑好礼列表 attempt1 timeout, retry
+15:11:35.807 [direct] setDomain not found; domain-ish methods: 
+15:11:35.811 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:11:35.812 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+15:11:35.819 [mtop-req] version = 2.0
+15:11:35.821 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+15:11:35.876 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:35.880 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=0 head=)
+15:11:35.885 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:35.887 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=225 head=4d 74 6f 70 52 65 73 70)
+15:11:37.075 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:11:37.503 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:11:42.451 [report-server] conn accepted
+15:11:42.454 [report-server] req=EXCHANGE_LIST medal
+15:11:42.466 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:11:42.467 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:11:42.473 [mtop-req] version = 1.0
+15:11:42.475 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:11:42.508 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:42.511 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:11:42.517 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:42.520 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:11:43.260 [tasks] timeout: 币余额
+15:11:43.571 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:11:43.572 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:11:43.580 [mtop-req] version = 1.0
+15:11:43.583 [mtop-req] data = {"version":4}
+15:11:43.621 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:43.624 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:11:43.628 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:43.629 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:11:49.699 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:11:50.124 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:11:50.926 [exch] 兑好礼列表 attempt2 timeout, retry
+15:11:50.929 [exch] timeout: 兑好礼列表
+15:11:50.942 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:11:50.943 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:11:50.949 [mtop-req] version = 1.0
+15:11:50.950 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:11:50.994 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:50.997 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:11:51.001 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:51.003 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:11:51.189 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:11:51.190 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:11:51.195 [mtop-req] version = 1.0
+15:11:51.197 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26072055409457372324321","giftId":"RP26072055409457372324321","goodsId":"RP26072055409457372324321","itemId":"RP26072055409457372324321","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26072055409457372324321","skuId":"RP260...(len=349)
+15:11:51.207 [learn] template captured: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 tags=[pond.exchange, coin.exchange] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26072055409457372324321","giftId":"RP26072055409457372324321","goodsId":"RP26072055409457372324321","itemId":"RP...(len=349)
+15:11:51.232 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:51.235 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:11:51.240 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:11:51.241 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:11:57.547 [report-server] responded 21 chars
+15:11:57.554 [report-server] conn accepted
+15:11:57.557 [report-server] req=SHOP_COUNTS
+15:11:57.558 [report-server] responded 0 chars
+15:12:00.949 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:00.950 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:12:00.955 [mtop-req] version = 1.0
+15:12:00.956 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:12:00.998 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:01.002 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:12:01.007 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:01.009 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:12:02.319 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:12:02.746 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:12:06.297 [exch] 抢购 RP26072055409457372324321 itemId attempt0 timeout, retry
+15:12:06.566 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:06.567 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:12:06.573 [mtop-req] version = 1.0
+15:12:06.575 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26072055409457372324321","giftId":"RP26072055409457372324321","goodsId":"RP26072055409457372324321","itemId":"RP26072055409457372324321","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26072055409457372324321","skuId":"RP260...(len=349)
+15:12:06.617 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:06.620 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:12:06.624 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:06.625 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:12:10.957 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:10.958 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:12:10.964 [mtop-req] version = 1.0
+15:12:10.966 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:12:11.001 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:11.004 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:12:11.009 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:11.010 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:12:13.615 [tasks] timeout: 币余额
+15:12:13.930 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:13.931 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:12:13.938 [mtop-req] version = 1.0
+15:12:13.940 [mtop-req] data = {"version":4}
+15:12:13.978 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:13.981 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:12:13.985 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:13.987 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:12:14.943 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:12:15.373 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:12:20.963 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:20.964 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:12:20.970 [mtop-req] version = 1.0
+15:12:20.971 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:12:21.011 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:21.017 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:12:21.021 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:21.023 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:12:21.673 [exch] 抢购 RP26072055409457372324321 itemId attempt1 timeout, retry
+15:12:21.933 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:21.935 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:12:21.940 [mtop-req] version = 1.0
+15:12:21.941 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26072055409457372324321","giftId":"RP26072055409457372324321","goodsId":"RP26072055409457372324321","itemId":"RP26072055409457372324321","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26072055409457372324321","skuId":"RP260...(len=349)
+15:12:21.978 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:21.980 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:12:21.984 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:21.985 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:12:27.574 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:12:27.999 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:12:30.965 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:30.966 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:12:30.972 [mtop-req] version = 1.0
+15:12:30.974 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:12:31.005 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:31.008 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:12:31.014 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:31.016 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:12:37.041 [exch] 抢购 RP26072055409457372324321 itemId attempt2 timeout, retry
+15:12:37.043 [exch] timeout: 抢购 RP26072055409457372324321 itemId
+15:12:37.047 [exch] [抢购 RP26072055409457372324321] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26072055409457372324321} -> 无响应
+15:12:37.311 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:37.313 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:12:37.319 [mtop-req] version = 1.0
+15:12:37.320 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26072055762188072328372","giftId":"RP26072055762188072328372","goodsId":"RP26072055762188072328372","itemId":"RP26072055762188072328372","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26072055762188072328372","skuId":"RP260...(len=349)
+15:12:37.336 [learn] template captured: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 tags=[pond.exchange, coin.exchange] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26072055762188072328372","giftId":"RP26072055762188072328372","goodsId":"RP26072055762188072328372","itemId":"RP...(len=349)
+15:12:37.366 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:37.369 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:12:37.373 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:37.374 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:12:40.190 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:12:40.615 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:12:40.975 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:40.977 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:12:40.984 [mtop-req] version = 1.0
+15:12:40.985 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:12:41.024 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:41.027 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:12:41.032 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:41.033 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:12:42.497 [report-server] conn accepted
+15:12:42.500 [report-server] req=EXCHANGE_LIST medal
+15:12:42.511 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:42.513 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:12:42.518 [mtop-req] version = 1.0
+15:12:42.520 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:12:42.559 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:42.561 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:12:42.565 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:42.566 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:12:43.974 [tasks] timeout: 币余额
+15:12:44.289 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:44.291 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:12:44.298 [mtop-req] version = 1.0
+15:12:44.300 [mtop-req] data = {"version":4}
+15:12:44.333 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:44.337 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:12:44.342 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:44.344 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:12:50.968 [exch] rush/onecent send api=shoppingmall data={"pointProductCode":"XIANYU_BEAN","pageNumber":1,"pageSize":23,"withInventoryDetail":true,"asac":"2A24A15RJ6Q2Z171J4TFXC"}
+15:12:52.418 [exch] 抢购 RP26072055762188072328372 benefitId attempt0 timeout, retry
+15:12:52.679 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:12:52.681 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:12:52.686 [mtop-req] version = 1.0
+15:12:52.687 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26072055762188072328372","giftId":"RP26072055762188072328372","goodsId":"RP26072055762188072328372","itemId":"RP26072055762188072328372","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26072055762188072328372","skuId":"RP260...(len=349)
+15:12:52.741 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:52.744 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:12:52.748 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:12:52.749 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:12:52.796 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:12:53.218 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:12:57.586 [report-server] responded 21 chars
+15:12:57.594 [report-server] conn accepted
+15:12:57.597 [report-server] req=SHOP_COUNTS
+15:12:57.598 [report-server] responded 0 chars
+15:13:05.396 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:13:05.718 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:13:07.782 [exch] 抢购 RP26072055762188072328372 benefitId attempt1 timeout, retry
+15:13:08.042 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:13:08.043 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:13:08.049 [mtop-req] version = 1.0
+15:13:08.051 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26072055762188072328372","giftId":"RP26072055762188072328372","goodsId":"RP26072055762188072328372","itemId":"RP26072055762188072328372","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26072055762188072328372","skuId":"RP260...(len=349)
+15:13:08.100 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:08.102 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:13:08.106 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:08.107 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:13:14.336 [tasks] timeout: 币余额
+15:13:14.650 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:13:14.651 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:13:14.660 [mtop-req] version = 1.0
+15:13:14.661 [mtop-req] data = {"version":4}
+15:13:14.700 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:14.702 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:13:14.706 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:14.707 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:13:17.899 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:13:18.327 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:13:23.151 [exch] 抢购 RP26072055762188072328372 benefitId attempt2 timeout, retry
+15:13:23.153 [exch] timeout: 抢购 RP26072055762188072328372 benefitId
+15:13:23.157 [exch] [抢购 RP26072055762188072328372] mtop.taobao.idle.point.pointbank.shoppingmall.upload {benefitId:RP26072055762188072328372} -> 无响应
+15:13:23.421 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:13:23.422 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:13:23.430 [mtop-req] version = 1.0
+15:13:23.432 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26062455762188072328324","giftId":"RP26062455762188072328324","goodsId":"RP26062455762188072328324","itemId":"RP26062455762188072328324","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328324","skuId":"RP260...(len=349)
+15:13:23.450 [learn] template captured: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 tags=[pond.exchange, coin.exchange] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26062455762188072328324","giftId":"RP26062455762188072328324","goodsId":"RP26062455762188072328324","itemId":"RP...(len=349)
+15:13:23.485 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:23.488 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:13:23.492 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:23.493 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:13:30.531 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:13:30.859 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:13:38.541 [exch] 抢购 RP26062455762188072328324 itemId attempt0 timeout, retry
+15:13:38.810 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:13:38.811 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:13:38.818 [mtop-req] version = 1.0
+15:13:38.820 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26062455762188072328324","giftId":"RP26062455762188072328324","goodsId":"RP26062455762188072328324","itemId":"RP26062455762188072328324","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328324","skuId":"RP260...(len=349)
+15:13:38.858 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:38.861 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:13:38.864 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:38.866 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:13:42.509 [report-server] conn accepted
+15:13:42.512 [report-server] req=EXCHANGE_LIST medal
+15:13:42.523 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:13:42.524 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:13:42.532 [mtop-req] version = 1.0
+15:13:42.534 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:13:42.573 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:42.576 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:13:42.579 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:42.580 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:13:43.060 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:13:43.486 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:13:44.698 [tasks] timeout: 币余额
+15:13:45.013 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:13:45.015 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:13:45.023 [mtop-req] version = 1.0
+15:13:45.025 [mtop-req] data = {"version":4}
+15:13:45.064 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:45.066 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:13:45.070 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:45.071 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:13:53.924 [exch] 抢购 RP26062455762188072328324 itemId attempt1 timeout, retry
+15:13:54.185 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:13:54.187 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:13:54.192 [mtop-req] version = 1.0
+15:13:54.193 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26062455762188072328324","giftId":"RP26062455762188072328324","goodsId":"RP26062455762188072328324","itemId":"RP26062455762188072328324","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328324","skuId":"RP260...(len=349)
+15:13:54.228 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:54.230 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:13:54.233 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:13:54.235 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:13:55.678 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:13:56.107 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:13:57.606 [report-server] responded 21 chars
+15:13:57.615 [report-server] conn accepted
+15:13:57.618 [report-server] req=SHOP_COUNTS
+15:13:57.620 [report-server] responded 0 chars
+15:14:08.274 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:14:08.595 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:14:09.288 [exch] 抢购 RP26062455762188072328324 itemId attempt2 timeout, retry
+15:14:09.289 [exch] timeout: 抢购 RP26062455762188072328324 itemId
+15:14:09.293 [exch] [抢购 RP26062455762188072328324] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26062455762188072328324} -> 无响应
+15:14:09.584 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:14:09.588 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:14:09.597 [mtop-req] version = 1.0
+15:14:09.600 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26062455762188072328322","giftId":"RP26062455762188072328322","goodsId":"RP26062455762188072328322","itemId":"RP26062455762188072328322","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP260...(len=349)
+15:14:09.625 [learn] template captured: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 tags=[pond.exchange, coin.exchange] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26062455762188072328322","giftId":"RP26062455762188072328322","goodsId":"RP26062455762188072328322","itemId":"RP...(len=349)
+15:14:09.788 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:14:09.811 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:14:09.853 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:14:09.862 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=232 head=4d 74 6f 70 52 65 73 70)
+15:14:11.617 [direct] sent: mtop.taobao.idle.task.queryolivertasklist v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:14:11.627 [mtop-req] api = mtop.taobao.idle.task.queryolivertasklist
+15:14:11.638 [mtop-req] version = 2.0
+15:14:11.641 [mtop-req] data = {"sceneId":496}
+15:14:11.822 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:14:11.876 [task-resp] discard non-json body for mtop.taobao.idle.task.queryolivertasklist (len=0 head=)
+15:14:11.932 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:14:11.951 [task-resp] discard non-json body for mtop.taobao.idle.task.queryolivertasklist (len=221 head=4d 74 6f 70 52 65 73 70)
+15:14:15.097 [tasks] timeout: 币余额
+15:14:15.455 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:14:15.461 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:14:15.489 [mtop-req] version = 1.0
+15:14:15.496 [mtop-req] data = {"version":4}
+15:14:15.807 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:14:15.835 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:14:15.845 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:14:15.871 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:14:21.266 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:14:21.737 [mtop-req] api = mtop.taobao.idle.rule.config
+15:14:21.746 [mtop-req] version = 2.0
+15:14:21.748 [mtop-req] api = mtop.taobao.idlecommerce.splash.ads
+15:14:21.750 [mtop-req] version = 2.0
+15:14:21.755 [mtop-req] data = {"apiName":"mtop.taobao.idle.rule.config","apiVersioin":"2.0","originJson":false}
+15:14:21.756 [mtop-req] data = {"apiName":"mtop.taobao.idlecommerce.splash.ads","apiVersioin":"2.0","originJson":false,"requestStr":"{\"ad\":{\"height\":2340,\"width\":1080},\"app\":{\"bundle\":\"com.taobao.idlefish\"},\"cacheAdInfos\":[{\"actionType\":\"4\",\"creativeId\":\"975380027_84329027259\",\"fromDsp\":\"mamaAd\"}],\"devi...(len=650)
+15:14:21.756 [mtop-req] api = mtop.taobao.idle.ut.log.config.get
+15:14:21.776 [mtop-req] version = 1.0
+15:14:21.785 [mtop-req] data = {"apiName":"mtop.taobao.idle.ut.log.config.get","apiVersioin":"1.0","originJson":false}
+15:14:21.804 [mtop-req] api = mtop.taobao.idle.rule.config
+15:14:21.806 [mtop-req] version = 1.0
+15:14:21.806 [mtop-req] data = {"apiName":"mtop.taobao.idle.rule.config","apiVersioin":"1.0","originJson":false}
+15:14:21.812 [mtop-req] api = mtop.taobao.idle.device.report
+15:14:21.823 [mtop-req] version = 1.0
+15:14:21.824 [mtop-req] data = {"action":"hotStart","aliOaid":"6c95ab28b99a9167","apiName":"mtop.taobao.idle.device.report","apiVersioin":"1.0","brand":"Xiaomi","extendArgs":"{\"androidId\":\"481374f4974faa70\",\"showPrivacyDialog\":\"false\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 17; Redmi K20 Pro Build/CP2A.260605.016; wv)...(len=598)
+15:14:22.279 [task-resp] captured mtop.taobao.idle.rule.config
+15:14:22.300 [pair] MATCHED api=mtop.taobao.idle.rule.config elapsed=510ms req={"apiName":"mtop.taobao.idle.rule.config","apiVersioin":"2.0","originJson":false} resp={"api":"mtop.taobao.idle.rule.config","data":{"complexRuleConfig":{"actors":[],"version":"2"},"configs":[],"idleRuleInfo":[{"extra":{"iosThreshold":"1.2","shake...(len=1133)
+15:14:22.322 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:14:22.389 [mtop-req] api = mtop.taobao.idle.homehint.list
+15:14:22.704 [mtop-req] version = 1.0
+15:14:22.711 [mtop-req] api = mtop.taobao.idle.user.strategy.list
+15:14:22.761 [mtop-req] data = {"currentCity":"武汉"}
+15:14:22.980 [mtop-req] version = 1.0
+15:14:22.985 [mtop-req] data = {"apiName":"mtop.taobao.idle.user.strategy.list","apiVersioin":"1.0","args":"{\"listPreFilter\":{\"_channel\":\"700502\",\"background2foreground_enter\":true,\"supportPublishBall\":true,\"supportPublishTip\":true}}","brand":"Xiaomi","jsByteCodeCacheKeys":"9436a7130bfffd2b5791e1433f8707ed,c8d8f8bae33...(len=462)
+15:14:23.279 [task-resp] captured mtop.taobao.idle.rule.config
+15:14:23.289 [pair] MATCHED api=mtop.taobao.idle.rule.config elapsed=1478ms req={"apiName":"mtop.taobao.idle.rule.config","apiVersioin":"1.0","originJson":false} resp={"api":"mtop.taobao.idle.rule.config","data":{"filterMtopInfo":[{"apiName":"mtop.taobao.idle.item.wind.recommend.list","apiVersion":"1.0","resDataFilter":["trac...(len=2397)
+15:14:23.315 [task-resp] captured mtop.taobao.idlecommerce.splash.ads
+15:14:23.336 [pair] MATCHED api=mtop.taobao.idlecommerce.splash.ads elapsed=1538ms req={"apiName":"mtop.taobao.idlecommerce.splash.ads","apiVersioin":"2.0","originJson":false,"requestStr":"{\"ad\":{\"height\":2340,\"width\":1080},\"app\":{\"bundle...(len=650) resp={"api":"mtop.taobao.idlecommerce.splash.ads","data":{"adMap":{},"config":{"skip":{"padding":null,"jp":null},"shake":{"intensityAndroid":"10.0","durationAndroid"...(len=614)
+15:14:23.554 [task-resp] captured mtop.taobao.idle.user.strategy.list
+15:14:23.562 [task-resp] captured mtop.taobao.idle.homehint.list
+15:14:23.576 [pair] MATCHED api=mtop.taobao.idle.user.strategy.list elapsed=432ms req={"apiName":"mtop.taobao.idle.user.strategy.list","apiVersioin":"1.0","args":"{\"listPreFilter\":{\"_channel\":\"700502\",\"background2foreground_enter\":true,\"...(len=462) resp={"api":"mtop.taobao.idle.user.strategy.list","data":{"serverTime":"2026-11-03 15:14:23","strategies":[{"appSourceId":"native","bizTypeId":19,"channelId":"0AQyhu...(len=9747)
+15:14:23.578 [pair] MATCHED api=mtop.taobao.idle.homehint.list elapsed=582ms req={"currentCity":"武汉"} resp={"api":"mtop.taobao.idle.homehint.list","data":{"followHints":[{"avatarUrl":"http://img.alicdn.com/bao/uploaded/i1/O1CN01uLFSp91GahlqwajZM_!!0-mtopupload.jpg","...(len=508)
+15:14:23.801 [mtop-req] api = mtop.taobao.idlemtopsearch.search.shade
+15:14:23.815 [mtop-req] version = 4.0
+15:14:23.827 [mtop-req] data = {"apiName":"mtop.taobao.idlemtopsearch.search.shade","apiVersioin":"4.0","bizCode":"main","fromNewMainTab":false,"imei":"","oaid":"6c95ab28b99a9167","originJson":false}
+15:14:24.486 [task-resp] captured mtop.taobao.idlemtopsearch.search.shade
+15:14:24.502 [pair] MATCHED api=mtop.taobao.idlemtopsearch.search.shade elapsed=658ms req={"apiName":"mtop.taobao.idlemtopsearch.search.shade","apiVersioin":"4.0","bizCode":"main","fromNewMainTab":false,"imei":"","oaid":"6c95ab28b99a9167","originJson...(len=168) resp={"api":"mtop.taobao.idlemtopsearch.search.shade","data":{"addActivatePage":"true","aiSeekSearchBoxVersion":"2.0","bucketId":"32","doubleShadeStyle":"false","mul...(len=4634)
+15:14:24.545 [mtop-req] api = mtop.taobao.idlecommerce.splash.async.ads
+15:14:24.587 [mtop-req] version = 1.0
+15:14:24.588 [mtop-req] data = {"apiName":"mtop.taobao.idlecommerce.splash.async.ads","apiVersioin":"1.0","originJson":false,"requestStr":"{\"ad\":{\"height\":2340,\"width\":1080},\"app\":{\"bundle\":\"com.taobao.idlefish\"},\"device\":{\"appstore_version\":\"\",\"hms_version\":\"\",\"ua\":\"Mozilla/5.0 (Linux; Android 17; Redmi ...(len=550)
+15:14:24.654 [mtop-req] api = mtop.taobao.idle.user.strategy.report
+15:14:24.678 [mtop-req] version = 1.0
+15:14:24.697 [mtop-req] data = {"apiName":"mtop.taobao.idle.user.strategy.report","apiVersioin":"1.0","args":"{\"trackParams\":{\"__RECORD_ID__\":\"0990918a9fbb4fdfbbcf87a502803935\",\"args\":\"{\\\"appVersion\\\":\\\"7.28.40\\\",\\\"_secondsRegistered_\\\":493669481,\\\"_fuzzyInfo_\\\":\\\"Redmi K20 Pro_17_111.60.19.174\\\",\\\"...(len=4094)
+15:14:24.823 [exch] 抢购 RP26062455762188072328322 benefitId attempt0 timeout, retry
+15:14:24.935 [task-resp] captured mtop.taobao.idle.user.strategy.report
+15:14:24.945 [pair] MATCHED api=mtop.taobao.idle.user.strategy.report elapsed=240ms req={"apiName":"mtop.taobao.idle.user.strategy.report","apiVersioin":"1.0","args":"{\"trackParams\":{\"__RECORD_ID__\":\"0990918a9fbb4fdfbbcf87a502803935\",\"args\"...(len=4094) resp={"api":"mtop.taobao.idle.user.strategy.report","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+15:14:24.981 [task-resp] captured mtop.taobao.idlecommerce.splash.async.ads
+15:14:24.991 [pair] MATCHED api=mtop.taobao.idlecommerce.splash.async.ads elapsed=358ms req={"apiName":"mtop.taobao.idlecommerce.splash.async.ads","apiVersioin":"1.0","originJson":false,"requestStr":"{\"ad\":{\"height\":2340,\"width\":1080},\"app\":{\"...(len=550) resp={"api":"mtop.taobao.idlecommerce.splash.async.ads","data":{"adMap":{"20261103":[{"adTypeCode":"2","beginTime":"0","campaignDate":"20261103","clickParam":{"args"...(len=12094)
+15:14:25.095 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:14:25.101 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:14:25.115 [mtop-req] version = 1.0
+15:14:25.117 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26062455762188072328322","giftId":"RP26062455762188072328322","goodsId":"RP26062455762188072328322","itemId":"RP26062455762188072328322","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP260...(len=349)
+15:14:25.384 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:14:25.385 [pair] TIMEOUT api=mtop.taobao.idle.point.pointbank.shoppingmall.upload waited=108045ms
+15:14:25.386 [pair] TIMEOUT api=mtop.taobao.idle.point.pointbank.shoppingmall.upload waited=92690ms
+15:14:25.386 [pair] TIMEOUT api=mtop.taobao.idle.point.pointbank.shoppingmall.upload waited=77326ms
+15:14:25.396 [pair] TIMEOUT api=mtop.taobao.idle.point.pointbank.shoppingmall.upload waited=61931ms
+15:14:25.407 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall.upload elapsed=46557ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26062455762188072328324","giftId":"RP26062455762188072328324","goodsId":"RP26062455762188072328324","itemId":"RP...(len=349) resp={"api":"mtop.taobao.idle.point.pointbank.shoppingmall.upload","data":{},"ret":["FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId"],"v":"1.0"}
+15:14:34.878 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:14:35.292 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:14:35.353 [hijack] pending set: __ENGINE_ON__ data=null (waiting next request)
+15:14:35.385 [direct] sent: __ENGINE_ON__ v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:14:35.388 [hijack] request replaced -> api=__ENGINE_ON__ v=1.0 data={}
+15:14:35.390 [direct] done, hijack cancelled
+15:14:35.397 [mtop-req] api = __ENGINE_ON__
+15:14:35.405 [mtop-req] version = 1.0
+15:14:35.410 [mtop-req] data = {}
+15:14:35.764 [report-server] conn accepted
+15:14:35.771 [report-server] req=SHELF FISH_POND_ANT_ENERGY
+15:14:35.776 [direct] sent: mtop.taobao.idle.forest.shoppingmall.extra v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:14:35.779 [mtop-req] api = mtop.taobao.idle.forest.shoppingmall.extra
+15:14:35.781 [mtop-req] version = 1.0
+15:14:35.782 [mtop-req] data = {"categoryId":140001,"coinExchangeMall":true,"pageNum":1,"pageNumber":1,"pageSize":30,"pointProductCode":"FISH_POND_ANT_ENERGY","startId":""}
+15:14:36.077 [task-resp] captured mtop.taobao.idle.forest.shoppingmall.extra
+15:14:36.099 [pair] MATCHED api=mtop.taobao.idle.forest.shoppingmall.extra elapsed=292ms req={"categoryId":140001,"coinExchangeMall":true,"pageNum":1,"pageNumber":1,"pageSize":30,"pointProductCode":"FISH_POND_ANT_ENERGY","startId":""} resp={"api":"mtop.taobao.idle.forest.shoppingmall.extra","data":{"energyIssueDays":"11","exchangeTimeUnit":"DAY","greenLevel":"3","remainExchangeTimes":"1","totalEne...(len=235)
+15:14:36.100 [report-server] responded 235 chars
+15:14:36.111 [report-server] conn accepted
+15:14:36.119 [report-server] req=EXCHANGE_LIST medal
+15:14:36.149 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:14:36.150 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:14:36.156 [mtop-req] version = 1.0
+15:14:36.157 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:14:36.277 [task-resp] captured mtop.taobao.idle.medal.goods.list
+15:14:36.285 [pair] TIMEOUT api=mtop.taobao.idle.medal.goods.list waited=155316ms
+15:14:36.288 [pair] TIMEOUT api=mtop.taobao.idle.medal.goods.list waited=145305ms
+15:14:36.299 [pair] TIMEOUT api=mtop.taobao.idle.medal.goods.list waited=135300ms
+15:14:36.310 [pair] TIMEOUT api=mtop.taobao.idle.medal.goods.list waited=125297ms
+15:14:36.331 [pair] TIMEOUT api=mtop.taobao.idle.medal.goods.list waited=115285ms
+15:14:36.354 [pair] TIMEOUT api=mtop.taobao.idle.medal.goods.list waited=113751ms
+15:14:36.356 [pair] MATCHED api=mtop.taobao.idle.medal.goods.list elapsed=53734ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false} resp={"api":"","v":"","ret":["FAIL_SYS_API_NOT_FOUNDED::请求API不存在"],"data":{}}
+15:14:40.265 [exch] 抢购 RP26062455762188072328322 benefitId attempt1 timeout, retry
+15:14:40.531 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:14:40.533 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:14:40.538 [mtop-req] version = 1.0
+15:14:40.541 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26062455762188072328322","giftId":"RP26062455762188072328322","goodsId":"RP26062455762188072328322","itemId":"RP26062455762188072328322","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26062455762188072328322","skuId":"RP260...(len=349)
+15:14:40.679 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:14:40.697 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall.upload elapsed=46486ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26062455762188072328324","giftId":"RP26062455762188072328324","goodsId":"RP26062455762188072328324","itemId":"RP...(len=349) resp={"api":"mtop.taobao.idle.point.pointbank.shoppingmall.upload","data":{},"ret":["FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId"],"v":"1.0"}
+15:14:41.763 [tasks] timeout: 探测
+15:14:41.768 [probe] fail, retry in 3min
+15:14:45.537 [tasks] timeout: 币余额
+15:14:45.852 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:14:45.855 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:14:45.864 [mtop-req] version = 1.0
+15:14:45.867 [mtop-req] data = {"version":4}
+15:14:46.153 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+15:14:46.163 [pair] TIMEOUT api=mtop.taobao.idle.treasure.hunt.map.init waited=212929ms
+15:14:46.171 [pair] TIMEOUT api=mtop.taobao.idle.treasure.hunt.map.init waited=182565ms
+15:14:46.179 [pair] TIMEOUT api=mtop.taobao.idle.treasure.hunt.map.init waited=152207ms
+15:14:46.187 [pair] TIMEOUT api=mtop.taobao.idle.treasure.hunt.map.init waited=121849ms
+15:14:46.191 [pair] TIMEOUT api=mtop.taobao.idle.treasure.hunt.map.init waited=91485ms
+15:14:46.219 [pair] TIMEOUT api=mtop.taobao.idle.treasure.hunt.map.init waited=61124ms
+15:14:46.239 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30617ms req={"version":4} resp={"api":"mtop.taobao.idle.treasure.hunt.map.init","data":{"abResult":{"displayFishCircle":"false","displayTreasure":"false","newFishCircle":"false"},"buffTags":[...(len=8076)
+15:14:46.261 [tasks] 币余额 -> SUCCESS::调用成功
+15:14:46.301 [coinlog] 2026.11.03 15:14:46 284451
+15:14:47.572 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:14:48.001 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:14:51.275 [report-server] responded 21 chars
+15:14:51.314 [report-server] conn accepted
+15:14:51.318 [report-server] req=SHOP_COUNTS
+15:14:51.321 [report-server] responded 0 chars
+15:14:55.682 [exch] 抢购 RP26062455762188072328322 benefitId attempt2 timeout, retry
+15:14:55.691 [exch] timeout: 抢购 RP26062455762188072328322 benefitId
+15:14:55.708 [exch] [抢购 RP26062455762188072328322] mtop.taobao.idle.point.pointbank.shoppingmall.upload {benefitId:RP26062455762188072328322} -> 无响应
+15:14:55.987 [direct] setDomain not found; domain-ish methods: 
+15:14:56.001 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:14:56.011 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+15:14:56.029 [mtop-req] version = 2.0
+15:14:56.032 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+15:14:56.372 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall
+15:14:56.422 [pair] TIMEOUT api=mtop.taobao.idle.point.pointbank.shoppingmall waited=231317ms
+15:14:56.427 [pair] TIMEOUT api=mtop.taobao.idle.point.pointbank.shoppingmall waited=215950ms
+15:14:56.429 [pair] TIMEOUT api=mtop.taobao.idle.point.pointbank.shoppingmall waited=200568ms
+15:14:56.435 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall elapsed=355ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true} resp={"api":"mtop.taobao.idle.point.pointbank.shoppingmall","data":{"currentPage":"1","data":[],"hasNextPage":"false"},"ret":["SUCCESS::调用成功"],"v":"2.0"}
+15:15:00.273 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:15:00.726 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:15:08.856 [report-server] conn accepted
+15:15:08.877 [report-server] req=SHELF FISH_POND_ANT_ENERGY
+15:15:08.980 [direct] sent: mtop.taobao.idle.forest.shoppingmall.extra v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:15:08.993 [mtop-req] api = mtop.taobao.idle.forest.shoppingmall.extra
+15:15:09.035 [mtop-req] version = 1.0
+15:15:09.039 [mtop-req] data = {"categoryId":140001,"coinExchangeMall":true,"pageNum":1,"pageNumber":1,"pageSize":30,"pointProductCode":"FISH_POND_ANT_ENERGY","startId":""}
+15:15:09.768 [task-resp] captured mtop.taobao.idle.forest.shoppingmall.extra
+15:15:09.775 [pair] MATCHED api=mtop.taobao.idle.forest.shoppingmall.extra elapsed=506ms req={"categoryId":140001,"coinExchangeMall":true,"pageNum":1,"pageNumber":1,"pageSize":30,"pointProductCode":"FISH_POND_ANT_ENERGY","startId":""} resp={"api":"mtop.taobao.idle.forest.shoppingmall.extra","data":{"energyIssueDays":"11","exchangeTimeUnit":"DAY","greenLevel":"3","remainExchangeTimes":"1","totalEne...(len=235)
+15:15:09.907 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:15:09.909 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:15:09.917 [mtop-req] version = 1.0
+15:15:09.921 [report-server] responded 235 chars
+15:15:09.925 [mtop-req] data = {"version":4}
+15:15:10.225 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+15:15:10.235 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=24355ms req={"version":4} resp={"api":"mtop.taobao.idle.treasure.hunt.map.init","data":{"abResult":{"displayFishCircle":"false","displayTreasure":"false","newFishCircle":"false"},"buffTags":[...(len=8076)
+15:15:10.327 [tasks] 币余额 -> SUCCESS::调用成功
+15:15:11.194 [exch] 兑好礼列表 attempt0 timeout, retry
+15:15:11.472 [direct] setDomain not found; domain-ish methods: 
+15:15:11.481 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:15:11.487 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+15:15:11.503 [mtop-req] version = 2.0
+15:15:11.511 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+15:15:11.747 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall
+15:15:11.767 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall elapsed=219ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true} resp={"api":"mtop.taobao.idle.point.pointbank.shoppingmall","data":{"currentPage":"1","data":[],"hasNextPage":"false"},"ret":["SUCCESS::调用成功"],"v":"2.0"}
+15:15:12.964 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:15:13.725 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:15:25.882 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:15:26.735 [exch] 兑好礼列表 attempt1 timeout, retry
+15:15:26.986 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:15:27.049 [direct] setDomain not found; domain-ish methods: 
+15:15:27.071 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:15:27.078 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+15:15:27.097 [mtop-req] version = 2.0
+15:15:27.100 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+15:15:27.618 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall
+15:15:27.620 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall elapsed=491ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true} resp={"api":"mtop.taobao.idle.point.pointbank.shoppingmall","data":{"currentPage":"1","data":[],"hasNextPage":"false"},"ret":["SUCCESS::调用成功"],"v":"2.0"}
+15:15:35.815 [report-server] conn accepted
+15:15:35.819 [report-server] req=EXCHANGE_LIST medal
+15:15:35.864 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:15:35.869 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:15:35.879 [mtop-req] version = 1.0
+15:15:35.881 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:15:36.061 [task-resp] captured mtop.taobao.idle.medal.goods.list
+15:15:36.063 [pair] MATCHED api=mtop.taobao.idle.medal.goods.list elapsed=59904ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false} resp={"api":"","v":"","ret":["FAIL_SYS_API_NOT_FOUNDED::请求API不存在"],"data":{}}
+15:15:39.323 [cainiao] timeout: parcel (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:15:39.935 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:15:39.948 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:15:39.963 [mtop-req] version = 1.0
+15:15:39.971 [mtop-req] data = {"version":4}
+15:15:40.291 [cainiao] hijack broadcast sent -> mtop.cainiao.interact.sdk.gateway.packageStar.cn (waiting cainiao natural request)
+15:15:40.339 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:15:40.595 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:15:40.599 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=0 head=)
+15:15:40.651 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:15:40.699 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+15:15:42.364 [exch] 兑好礼列表 attempt2 timeout, retry
+15:15:42.373 [exch] timeout: 兑好礼列表
+15:15:42.487 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:15:42.503 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:15:42.520 [mtop-req] version = 1.0
+15:15:42.526 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:15:42.695 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:15:42.724 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall.upload
+15:15:42.756 [mtop-req] version = 1.0
+15:15:42.771 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26072055762188072328372","giftId":"RP26072055762188072328372","goodsId":"RP26072055762188072328372","itemId":"RP26072055762188072328372","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_MEDAL","prizeId":"RP26072055762188072328372","skuId":"RP260...(len=349)
+15:15:42.843 [learn] template captured: mtop.taobao.idle.point.pointbank.shoppingmall.upload v1.0 tags=[pond.exchange, coin.exchange] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","benefitId":"RP26072055762188072328372","giftId":"RP26072055762188072328372","goodsId":"RP26072055762188072328372","itemId":"RP...(len=349)
+15:15:42.933 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:15:42.953 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall.upload (len=0 head=)
+15:15:43.067 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:15:43.123 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+15:15:43.259 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:15:43.450 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:15:51.116 [report-server] responded 21 chars
+15:15:51.151 [report-server] conn accepted
+15:15:51.166 [report-server] req=SHOP_COUNTS
+15:15:51.179 [report-server] responded 0 chars
+15:15:52.460 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:15:52.477 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+15:15:52.504 [mtop-req] version = 1.0
+15:15:52.519 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+15:15:52.653 [cainiao] timeout: bean (mtop.cainiao.interact.sdk.gateway.packageStar.cn) eff=12000ms
+15:15:52.791 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:15:52.854 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=0 head=)
+15:15:52.923 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+15:15:52.934 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)

@@ -260,6 +260,30 @@ public class GrabListActivity extends Activity {
         // v1.3.11 固化直调版: 只走 SHELF 固化接口实时拉取(最直接, 无缓存/快照/学习回退)
         String live = shelfFromEngine();
         if (live != null) { dataSource = "来源: 固化接口直调"; return live; }
+        // AUTO_BORROW: 直调空 -> 自动借壳打开对应官方页(它自己的会话刷新真实货架并捕获), 9s 后重取
+        try {
+            android.content.Intent vi = null;
+            if (label != null && label.contains("一分兑")) {
+                vi = new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://h5.m.goofish.com/wow/moyu/moyu-project/xianyu-coin/pages/home?spm=a2170"));
+                vi.setPackage("com.taobao.idlefish");
+            } else if (label != null && (label.contains("勋章") || label.contains("包裹星球")
+                    || label.contains("秒杀") || label.contains("裹酱商城"))) {
+                vi = new android.content.Intent();
+                vi.setComponent(new android.content.ComponentName("com.cainiao.wireless",
+                        "com.cainiao.wireless.thirdroute.OpenGuoGuoUrlActivity"));
+            }
+            if (vi != null) {
+                vi.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(vi);
+                Thread.sleep(9000L);
+                String cap = shelfFromEngine();
+                if (cap != null && cap.length() > 100) {
+                    dataSource = "来源: 官方页借壳自动刷新";
+                    return cap;
+                }
+            }
+        } catch (Throwable ignored) { }
         dataSource = "来源: 官方当前无商品/接口无响应";
         // 实时拉不到 -> 清本地可能过期的档, 显示真实空态
         try {
