@@ -2261,3 +2261,1157 @@
 10:53:58.120 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
 10:54:01.079 [direct] WARN: mtop.cncreditmarket.sign.signin.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
 10:54:01.282 [mtsdk-async] bytedata still null after 4s
+10:54:05.393 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:54:05.396 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:05.417 [mtop-req] version = 1.0
+10:54:05.423 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:54:05.472 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:54:06.011 [cooldown] verify response detected -> list refresh paused 30min
+10:54:06.208 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:06.277 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:54:06.369 [mtsdk-rpc] mtop.cncreditmarket.sign.signin.cn -> 28 bytes : {"success":false,"code":401}
+10:54:06.381 [mtop-req] api = mtop.cnactivitycenter.common.task.querytaskandprogress.cn
+10:54:06.391 [mtop-req] version = 1.0
+10:54:06.396 [mtop-req] data = {"requestLog":"","apiName":"mtop.cnactivitycenter.common.task.querytaskandprogress.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+10:54:06.430 [resp-diag] getApi null, using directSentApi=mtop.cnactivitycenter.common.task.querytaskandprogress.cn
+10:54:06.455 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:54:06.461 [task-resp] discard non-json body for mtop.cnactivitycenter.common.task.querytaskandprogress.cn (len=451 head=4d 74 6f 70 52 65 73 70)
+10:54:06.465 [mtsdk] async sent (listener-registered): mtop.cnactivitycenter.common.task.querytaskandprogress.cn v1.0
+10:54:06.491 [mtsdk-async] onFinished called, args=2
+10:54:07.497 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:54:10.418 [direct] WARN: mtop.cnactivitycenter.common.task.querytaskandprogress.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:54:10.707 [mtsdk-async] bytedata still null after 4s
+10:54:14.649 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:14.655 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:14.668 [mtop-req] version = 1.0
+10:54:14.698 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:14.744 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:14.755 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:54:14.764 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=442 head=4d 74 6f 70 52 65 73 70)
+10:54:14.774 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+10:54:14.787 [mtsdk-async] onFinished called, args=2
+10:54:18.728 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:54:19.078 [mtsdk-async] bytedata still null after 4s
+10:54:21.128 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:21.151 [mtop-req] version = 1.0
+10:54:21.164 [mtop-req] data = {}
+10:54:21.717 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:54:21.821 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:54:21.825 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:21.842 [mtop-req] version = 1.0
+10:54:21.919 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:54:21.951 [mtop-build] ttid=700159@cainiao_android_8.11.605
+10:54:22.721 [cooldown] verify response detected -> list refresh paused 30min
+10:54:23.038 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:23.057 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:54:23.739 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":407}
+10:54:24.510 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:54:25.257 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:25.259 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:25.282 [mtop-req] version = 1.0
+10:54:25.287 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:25.311 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:25.348 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:54:25.360 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=442 head=4d 74 6f 70 52 65 73 70)
+10:54:25.375 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+10:54:25.409 [mtsdk-async] onFinished called, args=2
+10:54:29.311 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:54:29.456 [mtsdk-async] bytedata still null after 4s
+10:54:31.463 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:31.477 [mtop-req] version = 1.0
+10:54:31.478 [mtop-req] data = {}
+10:54:32.076 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+10:54:32.084 [mtop-req] version = 1.0
+10:54:32.088 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\...(len=2412)
+10:54:32.098 [mtop-build] ttid=700159@cainiao_android_8.11.605
+10:54:33.293 [task-resp] captured mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:33.325 [pair] UNMATCHED api=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn resp={"api":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+10:54:33.336 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":406}
+10:54:34.868 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:34.899 [mtop-req] version = 1.0
+10:54:34.929 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+10:54:34.970 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:34.993 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:54:35.017 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+10:54:35.025 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+10:54:35.027 [mtsdk-async] onFinished called, args=2
+10:54:37.983 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:54:38.967 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:54:39.136 [mtsdk-async] bytedata still null after 4s
+10:54:41.202 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:41.205 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:41.219 [mtop-req] version = 1.0
+10:54:41.238 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:41.327 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:41.590 [cooldown] verify response detected -> list refresh paused 30min
+10:54:41.858 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:41.862 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:54:41.909 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":401}
+10:54:43.431 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:43.448 [mtop-req] version = 1.0
+10:54:43.450 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+10:54:43.469 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:43.483 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:54:43.498 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+10:54:43.501 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+10:54:43.508 [mtsdk-async] onFinished called, args=2
+10:54:43.677 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:54:47.471 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:54:47.491 [mtsdk-async] bytedata still null after 4s
+10:54:49.565 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:49.573 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:49.584 [mtop-req] version = 1.0
+10:54:49.591 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:49.805 [cooldown] verify response detected -> list refresh paused 30min
+10:54:50.210 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:50.250 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:54:50.284 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":401}
+10:54:51.789 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:51.797 [mtop-req] version = 1.0
+10:54:51.799 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+10:54:51.808 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:51.814 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:54:51.827 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+10:54:51.843 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+10:54:51.849 [mtsdk-async] onFinished called, args=2
+10:54:52.316 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:54:55.812 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:54:56.031 [mtsdk-async] bytedata still null after 4s
+10:54:57.960 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:54:57.961 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:57.966 [mtop-req] version = 1.0
+10:54:57.969 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:54:57.988 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:54:58.195 [cooldown] verify response detected -> list refresh paused 30min
+10:54:58.228 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:58.236 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:54:58.250 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":401}
+10:54:59.589 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:54:59.753 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:59.754 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:54:59.760 [mtop-req] version = 1.0
+10:54:59.768 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:54:59.793 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:54:59.803 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:54:59.815 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=442 head=4d 74 6f 70 52 65 73 70)
+10:54:59.835 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+10:54:59.844 [mtsdk-async] onFinished called, args=2
+10:55:03.792 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:55:04.414 [mtsdk-async] bytedata still null after 4s
+10:55:05.930 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:05.954 [mtop-req] version = 1.0
+10:55:05.962 [mtop-req] data = {}
+10:55:06.658 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+10:55:06.693 [mtop-req] version = 1.0
+10:55:06.699 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\...(len=2044)
+10:55:06.752 [mtop-build] ttid=700159@cainiao_android_8.11.605
+10:55:08.367 [task-resp] captured mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:08.376 [pair] UNMATCHED api=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn resp={"api":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+10:55:08.400 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":406}
+10:55:09.915 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:09.920 [mtop-req] version = 1.0
+10:55:09.926 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+10:55:09.942 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:09.956 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:55:09.964 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+10:55:09.970 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+10:55:09.974 [mtsdk-async] onFinished called, args=2
+10:55:12.316 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:55:13.938 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:55:14.002 [mtsdk-async] bytedata still null after 4s
+10:55:16.012 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:55:16.013 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:55:16.018 [mtop-req] version = 1.0
+10:55:16.019 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:55:16.029 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:55:16.131 [cooldown] verify response detected -> list refresh paused 30min
+10:55:16.179 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:55:16.187 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:55:16.197 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":401}
+10:55:17.082 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:55:17.700 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:55:17.702 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:55:17.707 [mtop-req] version = 1.0
+10:55:17.709 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:55:17.718 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:17.726 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:55:17.733 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=415 head=4d 74 6f 70 52 65 73 70)
+10:55:17.737 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+10:55:17.753 [mtsdk-async] onFinished called, args=2
+10:55:21.701 [mtsdk-async] bytedata still null after 4s
+10:55:21.716 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:55:23.800 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:23.806 [mtop-req] version = 1.0
+10:55:23.811 [mtop-req] data = {}
+10:55:23.918 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+10:55:23.923 [mtop-req] version = 1.0
+10:55:23.925 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\...(len=2046)
+10:55:23.930 [mtop-build] ttid=700159@cainiao_android_8.11.605
+10:55:24.778 [task-resp] captured mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:24.782 [pair] UNMATCHED api=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn resp={"api":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+10:55:24.798 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":406}
+10:55:26.304 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:26.312 [mtop-req] version = 1.0
+10:55:26.314 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+10:55:26.336 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:26.368 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:55:26.418 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+10:55:26.421 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+10:55:26.423 [mtsdk-async] onFinished called, args=2
+10:55:29.537 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:55:30.321 [mtsdk-async] bytedata still null after 4s
+10:55:30.323 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:55:32.451 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:55:32.452 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:55:32.456 [mtop-req] version = 1.0
+10:55:32.458 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:55:32.567 [cooldown] verify response detected -> list refresh paused 30min
+10:55:32.591 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:55:32.592 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:55:32.610 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":401}
+10:55:33.521 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:55:34.115 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:55:34.117 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:55:34.123 [mtop-req] version = 1.0
+10:55:34.125 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:55:34.135 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:34.140 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:55:34.151 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=415 head=4d 74 6f 70 52 65 73 70)
+10:55:34.157 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+10:55:34.166 [mtsdk-async] onFinished called, args=2
+10:55:38.012 [mtsdk-async] bytedata still null after 4s
+10:55:38.134 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:55:40.209 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:40.219 [mtop-req] version = 1.0
+10:55:40.221 [mtop-req] data = {}
+10:55:40.349 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+10:55:40.354 [mtop-req] version = 1.0
+10:55:40.356 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\...(len=2030)
+10:55:40.362 [mtop-build] ttid=700159@cainiao_android_8.11.605
+10:55:41.239 [task-resp] captured mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+10:55:41.240 [pair] UNMATCHED api=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn resp={"api":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+10:55:41.248 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":406}
+10:55:42.762 [mtop-req] api = mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+10:55:42.769 [mtop-req] version = 2.0
+10:55:42.772 [mtop-req] data = {"pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+10:55:42.784 [learn] template captured: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0 tags=[cainiao.find] data={"pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+10:55:42.788 [mtop-req] data = {"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pageNumber\":1,\"pageSize\":23,\"pointProductCode\":\"XIANYU_BEAN\",\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}
+10:55:42.803 [resp-diag] getApi null, using directSentApi=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+10:55:42.812 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:55:42.821 [task-resp] discard non-json body for mtop.com.cainiao.longquan.place.getpageresourcecontent.cn (len=549 head=4d 74 6f 70 52 65 73 70)
+10:55:42.826 [mtsdk] async sent (listener-registered): mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+10:55:42.829 [mtsdk-async] onFinished called, args=2
+10:55:46.089 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:55:46.673 [mtsdk-async] bytedata still null after 4s
+10:55:46.796 [direct] WARN: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:55:54.894 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:55:54.896 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:55:54.902 [mtop-req] version = 1.0
+10:55:54.904 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:55:55.011 [cooldown] verify response detected -> list refresh paused 30min
+10:55:55.032 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:55:55.033 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:55:55.060 [mtsdk-rpc] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn -> 28 bytes : {"success":false,"code":401}
+10:55:55.064 [mtop-req] api = mtop.cncreditmarket.task.getaward.cn
+10:55:55.075 [mtop-req] version = 1.0
+10:55:55.078 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.task.getaward.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+10:55:55.102 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.task.getaward.cn
+10:55:55.143 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:55:55.153 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.task.getaward.cn v1.0
+10:55:55.170 [mtsdk-async] onFinished called, args=2
+10:55:56.241 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:55:59.099 [direct] WARN: mtop.cncreditmarket.task.getaward.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:55:59.151 [mtsdk-async] bytedata still null after 4s
+10:56:03.354 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:56:03.357 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:56:03.364 [mtop-req] version = 1.0
+10:56:03.366 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:56:03.475 [cooldown] verify response detected -> list refresh paused 30min
+10:56:03.520 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:56:03.522 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:56:03.560 [mtsdk-rpc] mtop.cncreditmarket.task.getaward.cn -> 28 bytes : {"success":false,"code":401}
+10:56:04.563 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:56:04.763 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:56:04.765 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:56:04.770 [mtop-req] version = 1.0
+10:56:04.772 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:56:04.784 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.task.getaward.cn
+10:56:04.789 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:56:04.791 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.task.getaward.cn v1.0
+10:56:04.791 [mtsdk-async] onFinished called, args=2
+10:56:08.640 [mtsdk-async] bytedata still null after 4s
+10:56:08.779 [direct] WARN: mtop.cncreditmarket.task.getaward.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:56:12.928 [mtop-req] api = mtop.cncreditmarket.task.getaward.cn
+10:56:12.933 [mtop-req] version = 1.0
+10:56:12.935 [mtop-req] data = {}
+10:56:13.066 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+10:56:13.072 [mtop-req] version = 1.0
+10:56:13.075 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cncreditmarket.task.getaward.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\\\":\\\"1.0\\\"}\"}","u...(len=2025)
+10:56:13.086 [mtop-build] ttid=700159@cainiao_android_8.11.605
+10:56:14.020 [mtsdk-rpc] mtop.cncreditmarket.task.getaward.cn -> 28 bytes : {"success":false,"code":406}
+10:56:15.233 [mtop-req] api = mtop.cncreditmarket.task.getaward.cn
+10:56:15.259 [mtop-req] version = 1.0
+10:56:15.286 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.task.getaward.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+10:56:15.342 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.task.getaward.cn
+10:56:15.363 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:56:15.367 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.task.getaward.cn v1.0
+10:56:15.376 [mtsdk-async] onFinished called, args=2
+10:56:17.466 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:56:19.343 [direct] WARN: mtop.cncreditmarket.task.getaward.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:56:19.508 [mtsdk-async] bytedata still null after 4s
+10:56:23.636 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:56:23.657 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:56:23.681 [mtop-req] version = 1.0
+10:56:23.692 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+10:56:24.139 [cooldown] verify response detected -> list refresh paused 30min
+10:56:24.271 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:56:24.273 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:56:24.368 [mtsdk-rpc] mtop.cncreditmarket.task.getaward.cn -> 28 bytes : {"success":false,"code":401}
+10:56:25.580 [mtop-req] api = mtop.cncreditmarket.credits.queryusercredits.cn
+10:56:25.586 [mtop-req] version = 1.0
+10:56:25.589 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.credits.queryusercredits.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+10:56:25.599 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.credits.queryusercredits.cn
+10:56:25.616 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+10:56:25.619 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.credits.queryusercredits.cn v1.0
+10:56:25.622 [mtsdk-async] onFinished called, args=2
+10:56:25.777 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:56:29.595 [direct] WARN: mtop.cncreditmarket.credits.queryusercredits.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+10:56:29.641 [mtsdk-async] bytedata still null after 4s
+10:56:33.778 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:56:33.779 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:56:33.784 [mtop-req] version = 1.0
+10:56:33.786 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:56:33.798 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+10:56:33.903 [cooldown] verify response detected -> list refresh paused 30min
+10:56:33.918 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:56:33.919 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+10:56:33.929 [mtsdk-rpc] mtop.cncreditmarket.credits.queryusercredits.cn -> 28 bytes : {"success":false,"code":401}
+10:56:35.295 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:56:47.805 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:57:00.432 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:57:12.948 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:57:25.467 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:57:38.021 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:57:50.551 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:58:03.079 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:58:15.591 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:58:28.097 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:58:40.633 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+10:58:53.148 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:59:05.686 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:59:18.201 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:59:30.817 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+10:59:43.348 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+10:59:55.866 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:00:08.386 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:00:21.034 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:00:33.554 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:00:46.068 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:00:58.582 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:01:11.083 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:01:23.576 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:01:36.087 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:01:48.598 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:02:01.108 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:02:13.640 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:02:26.137 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:02:38.638 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:02:51.175 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:03:03.689 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:03:16.219 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:03:28.734 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:03:41.247 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:03:53.729 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:04:06.325 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:04:18.845 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:04:31.372 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:04:44.252 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:04:56.784 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:05:09.430 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:05:21.966 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:05:34.490 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:05:37.794 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:05:37.796 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:05:37.807 [mtop-req] version = 1.0
+11:05:37.810 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:05:37.824 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:05:37.832 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.interact.sdk.gateway.packageStar.cn","data":"{\"asac\":\"2A24A15RJ6Q2Z171J4TFXC\",\"exchangeType\":\"NORMAL\",\"tabCode\":\"normal\",\"kind\":\"redpacket\",\"pageNumber\":1,\"pageSize\":23,\"goodsType\":\"REDPACKET\"}","needSession":"false","version":"1.0","n...(len=318)
+11:05:37.862 [resp-diag] getApi null, using directSentApi=mtop.cainiao.guajiang.mall.seckill.list
+11:05:37.874 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:05:37.882 [task-resp] discard non-json body for mtop.cainiao.guajiang.mall.seckill.list (len=612 head=4d 74 6f 70 52 65 73 70)
+11:05:37.892 [mtsdk-async] onFinished called, args=2
+11:05:37.896 [mtsdk] async sent (listener-registered): mtop.cainiao.guajiang.mall.seckill.list v1.0
+11:05:41.725 [mtsdk-async] bytedata still null after 4s
+11:05:41.841 [direct] WARN: mtop.cainiao.guajiang.mall.seckill.list 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:05:47.107 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:06:31.284 mtop invoker armed: am broadcast -a caiyu.MTOP_CALL --es api <api> [--es data <json> 或 push rh_data.json]
+11:06:31.305 [invoker] registered by fallback
+11:06:32.128 [hijack] pending file expired: mtop.cainiao.guajiang.redpacket.list.cn
+11:06:32.196 [probe] armed mtopsdk.mtop.domain.MtopRequest
+11:06:32.209 [probe] armed mtopsdk.mtop.intf.Mtop
+11:06:32.217 [probe] armed mtopsdk.mtop.domain.MtopResponse
+11:06:32.219 [probe] armed com.cainiao.wireless.network.CNMtopBusinessUtils
+11:06:32.227 [probe] armed com.cainiao.wireless.mtop.combine.a
+11:06:32.228 [probe] armed com.cainiao.wireless.mtop.combine.b
+11:06:32.231 [probe] armed com.cainiao.wireless.mtop.combine.c
+11:06:32.237 [probe] armed com.cainiao.wireless.mvp.model.impl.mtop.common.ECNMtopRequestType
+11:06:32.238 [probe] armed com.cainiao.wireless.mvp.model.impl.mtop.AppVersionAPIAtlasImpl
+11:06:32.242 [probe] armed com.cainiao.wireless.mtop.response.MtopResponse
+11:06:32.245 [probe] armed com.cainiao.wireless.components.hybrid.helper.ProtocolHelper
+11:06:35.903 [mtop-build] ttid=700159@cainiao_android_8.11.605
+11:06:35.912 [mtop-req] version = 1.0
+11:06:36.036 [mtop-req] api = mtop.client.mudp.update
+11:06:36.436 [mtop-req] data = {"dexpatchVersion":"0","identifier":"cainiao4android","appVersion":"8.11.605","isYunos":"false","patchVersion":"0","updateTypes":"[\"main\",\"dynamic\",\"instantpatch\",\"bundles\",\"andfix\",\"dexpatch\"]","model":"Redmi K20 Pro","apiLevel":"37","brand":"Xiaomi"}
+11:06:37.587 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.show.cn
+11:06:37.590 [mtop-req] version = 1.0
+11:06:37.592 [mtop-req] data = {"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.5736\",\"longitude\":\"114.025795\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\"}}","appName":"GUOGUO","pit":"2538","account":"0"}
+11:06:37.601 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.show.cn v1.0 tags=[cainiao.find] data={"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.5736\",\"longitude\":...(len=277)
+11:06:38.082 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.show.cn
+11:06:38.083 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.show.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"2538#60615#121001#e4db42b0-5a33-440b-8980-f190d61128e6#0|-1|platformPrincipal#...(len=848) (无 pending：跨进程发起 / TTL 超时)
+11:06:41.209 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.show.cn
+11:06:41.222 [mtop-req] version = 1.0
+11:06:41.230 [mtop-req] data = {"condition":"{\"option\":{\"CNUserAgent\":\"Dalvik/2.1.0 (Linux; U; Android 17; Redmi K20 Pro Build/CP2A.260605.016) AliApp(CN/8.11.605) TTID/700159@cainiao_android_8.11.605\",\"androidId\":\"0e98f67482eb2610\",\"app\":{\"bundle\":\"com.cainiao.wireless\",\"name\":\"cainiao\",\"themeVersion\":\"ORI...(len=9346)
+11:06:41.243 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.show.cn v1.0 tags=[cainiao.find] data={"condition":"{\"option\":{\"CNUserAgent\":\"Dalvik/2.1.0 (Linux; U; Android 17; Redmi K20 Pro Build/CP2A.260605.016) AliApp(CN/8.11.605) TTID/700159@cainiao_an...(len=9346)
+11:06:41.316 [mtop-req] version = 1.0
+11:06:41.320 [mtop-req] api = mtop.cainiao.nbcommerce.recommend.feedback.forbid.query.cn
+11:06:41.323 [mtop-req] data = {}
+11:06:41.578 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+11:06:41.581 [mtop-req] version = 1.0
+11:06:41.582 [mtop-req] data = {"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.5736\",\"longitude\":\"114.025795\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\"}}","account":"0","scene":"88888916"}
+11:06:41.591 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn v1.0 tags=[cainiao.find] data={"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.5736\",\"longitude\":...(len=264)
+11:06:41.790 [mtop-req] version = 1.0
+11:06:41.793 [mtop-req] api = mtop.cainiao.guoguo.ads.click.reply.cn
+11:06:41.795 [mtop-req] data = {"utArgs":"2499#57019#120913#9413875a-6839-4034-9e23-baed3e6c15ba#0|-1|platformPrincipal#null#false#-1#-1#2#[57019]#NORMAL#","account":""}
+11:06:41.800 [learn] template captured: mtop.cainiao.guoguo.ads.click.reply.cn v1.0 tags=[cainiao.find] data={"utArgs":"2499#57019#120913#9413875a-6839-4034-9e23-baed3e6c15ba#0|-1|platformPrincipal#null#false#-1#-1#2#[57019]#NORMAL#","account":""}
+11:06:41.822 [mtop-req] version = 1.0
+11:06:41.824 [mtop-req] api = mtop.cainiao.app.e2e.engine.page.fetch
+11:06:41.829 [mtop-req] version = 1.0
+11:06:41.830 [mtop-req] data = {"extension":"{\"channel\":\"ORIGINAL\"}","pageId":"1400"}
+11:06:41.835 [learn] template captured: mtop.cainiao.app.e2e.engine.page.fetch v1.0 tags=[cainiao.find] data={"extension":"{\"channel\":\"ORIGINAL\"}","pageId":"1400"}
+11:06:41.846 [mtop-req] version = 1.0
+11:06:41.847 [mtop-req] api = mtop.cainiao.cboss.cnaccount.base.info.query
+11:06:41.849 [mtop-req] data = {}
+11:06:41.857 [mtop-req] api = mtop.cainiao.app.home.v90.bottom.area
+11:06:41.860 [mtop-req] data = {"tabs":"homepage,hudong,daogou,im,personal_center_h5","edition":"ORIGINAL"}
+11:06:41.904 [mtop-req] version = 1.0
+11:06:41.932 [mtop-req] api = mtop.cainiao.app.e2e.engine.page.fetch
+11:06:42.420 [mtop-req] data = {"extension":"{\"edition\":\"ORIGINAL\"}","pageId":"1700"}
+11:06:42.543 [mtop-req] version = 1.0
+11:06:42.544 [mtop-req] api = mtop.cainiao.guoguo.user.edition.get.cn
+11:06:42.699 [learn] template captured: mtop.cainiao.app.e2e.engine.page.fetch v1.0 tags=[cainiao.find] data={"extension":"{\"edition\":\"ORIGINAL\"}","pageId":"1700"}
+11:06:42.752 [mtop-req] data = {}
+11:06:42.764 [mtop-req] api = mtop.cainiao.app.e2e.engine.page.fetch
+11:06:42.766 [mtop-req] version = 1.0
+11:06:42.767 [mtop-req] data = {"extension":"{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"homeVersion\":\"mergeV2\",\"imei\":\"\",\"isIconV3\":\"true\",\"isNewUserV2\":\"true\",\"isNewUserV3\":\"true\",\"lat\":\"30.5736\",\"lng\":\"114.025795\",\"newHome202510\":true,\"oaid\":\"6c95ab28b99a9167\",\"pushEnabled\"...(len=325)
+11:06:42.821 [learn] template captured: mtop.cainiao.app.e2e.engine.page.fetch v1.0 tags=[cainiao.find] data={"extension":"{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"homeVersion\":\"mergeV2\",\"imei\":\"\",\"isIconV3\":\"true\",\"isNewUserV2\":\"tru...(len=325)
+11:06:42.831 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+11:06:42.833 [mtop-req] version = 1.0
+11:06:42.834 [mtop-req] data = {"condition":"{\"lat\":30.5736,\"lng\":114.025795,\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.5736\",\"longitude\":\"114.025795\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\"}}","account":"0","scene":"88888907"}
+11:06:42.840 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn v1.0 tags=[cainiao.find] data={"condition":"{\"lat\":30.5736,\"lng\":114.025795,\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"la...(len=299)
+11:06:42.844 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+11:06:42.846 [mtop-req] version = 1.0
+11:06:42.848 [mtop-req] data = {"condition":"{\"lat\":30.5736,\"lng\":114.025795,\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.5736\",\"longitude\":\"114.025795\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\"}}","account":"0","scene":"88888913"}
+11:06:42.852 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn v1.0 tags=[cainiao.find] data={"condition":"{\"lat\":30.5736,\"lng\":114.025795,\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"la...(len=299)
+11:06:42.904 [mtop-req] api = mtop.cainiao.nbmensa.research.researchservice.acquire.cn
+11:06:42.906 [mtop-req] version = 1.0
+11:06:42.907 [mtop-req] data = {"sceneId":"10000","sourceFrom":"GUOGUOAPP"}
+11:06:43.091 [mtop-req] api = mtop.cainiao.guoguouser.edition.older.get.cn
+11:06:43.107 [mtop-req] version = 1.0
+11:06:43.109 [mtop-req] data = {}
+11:06:43.175 [mtop-req] api = mtop.cainiao.nbcolumba.mifocus.option.set
+11:06:43.179 [mtop-req] version = 1.0
+11:06:43.180 [mtop-req] data = {"state":"0"}
+11:06:43.191 [task-resp] captured mtop.cainiao.app.home.v90.bottom.area
+11:06:43.192 [pair] UNMATCHED api=mtop.cainiao.app.home.v90.bottom.area resp={"api":"mtop.cainiao.app.home.v90.bottom.area","data":{"operation_bottom_list":[{"bizData":[{"key":"IM^key","special":"false","tabName":"im","tabType":"redpoint...(len=224) (无 pending：跨进程发起 / TTL 超时)
+11:06:44.446 [task-resp] captured mtop.cainiao.cboss.cnaccount.base.info.query
+11:06:44.551 [pair] UNMATCHED api=mtop.cainiao.cboss.cnaccount.base.info.query resp={"api":"mtop.cainiao.cboss.cnaccount.base.info.query","data":{"action":"NONE","data":{"accountId":"680568076","auth":"true","avatarFileName":"[cn-wireless-oss]d...(len=575) (无 pending：跨进程发起 / TTL 超时)
+11:06:44.587 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+11:06:44.663 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn","data":{"1827":[{"adUtArgs":"1827#36793#100955#8123d6e5-7529-4ca8-8bfb-7d4e63928b99#0|-1|platformPrincipal#n...(len=23894) (无 pending：跨进程发起 / TTL 超时)
+11:06:44.941 [mtop-req] api = mtop.cainiao.nbcps.presentation.fetch.cn
+11:06:44.943 [mtop-req] version = 1.0
+11:06:44.950 [mtop-req] data = {"abilities":"[\"CPS\",\"JBB\",\"TASK\",\"CPC\"]","asac":"2A24C11XRDGL33S4M0ASVZ","code":"app_homepage"}
+11:06:45.103 [mtop-req] api = mtop.cainiao.nbcps.subject.recommend.cn
+11:06:45.111 [mtop-req] version = 1.0
+11:06:45.114 [mtop-req] data = {"asac":"2A24C11XRDGL33S4M0ASVZ","pid":"NBCPS_001_005_007"}
+11:06:45.330 [task-resp] captured mtop.cainiao.guoguo.ads.click.reply.cn
+11:06:45.360 [pair] UNMATCHED api=mtop.cainiao.guoguo.ads.click.reply.cn resp={"api":"mtop.cainiao.guoguo.ads.click.reply.cn","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:06:45.477 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+11:06:45.485 [mtop-req] version = 1.0
+11:06:45.486 [mtop-req] data = {"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.5736\",\"longitude\":\"114.025795\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\",\"scene\":\"home\"}}","account":"0","scene":"88888909"}
+11:06:45.490 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn v1.0 tags=[cainiao.find] data={"condition":"{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.5736\",\"longitude\":...(len=283)
+11:06:45.499 [mtop-req] version = 1.0
+11:06:45.504 [mtop-req] api = mtop.cainiao.nbopen.miniapp.user.agreement.get.cn
+11:06:45.508 [mtop-req] data = {}
+11:06:46.307 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn
+11:06:46.311 [mtop-req] version = 1.0
+11:06:46.312 [mtop-req] data = {"appName":"GUOGUO","pitItemList":"[{\"option\":{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"isCold\":\"true\",\"latitude\":\"30.5736\",\"longitude\":\"114.025795\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\",\"scene\":\"home\"...(len=1392)
+11:06:46.319 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn v1.0 tags=[cainiao.find] data={"appName":"GUOGUO","pitItemList":"[{\"option\":{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"isC...(len=1392)
+11:06:46.410 [mtop-req] api = mtop.cainiao.nbpresentation.homepage.merge.get.cn
+11:06:46.412 [mtop-req] version = 1.0
+11:06:46.413 [mtop-req] data = {"params":"{\"mtop.cainiao.guoguo.user.edition.get.cn@1@219204971\":{\"factorName\":\"mtop.cainiao.guoguo.user.edition.get.cn\",\"params\":{\"apiName\":\"mtop.cainiao.guoguo.user.edition.get.cn\",\"data\":\"{}\",\"dataParams\":{},\"needEcode\":true,\"needSession\":true,\"requestLog\":\"\",\"serialVe...(len=1808)
+11:06:46.421 [learn] template captured: mtop.cainiao.nbpresentation.homepage.merge.get.cn v1.0 tags=[cainiao.find] data={"params":"{\"mtop.cainiao.guoguo.user.edition.get.cn@1@219204971\":{\"factorName\":\"mtop.cainiao.guoguo.user.edition.get.cn\",\"params\":{\"apiName\":\"mtop.c...(len=1808)
+11:06:46.626 [task-resp] captured mtop.cainiao.app.e2e.engine.page.fetch
+11:06:46.633 [pair] UNMATCHED api=mtop.cainiao.app.e2e.engine.page.fetch resp={"api":"mtop.cainiao.app.e2e.engine.page.fetch","data":{"config":{"mode":"SEPARATION"},"data":{"modalList":{"data":{"data":{"items":[{"adsShowDTOList":[{"adUtAr...(len=28898) (无 pending：跨进程发起 / TTL 超时)
+11:06:47.322 [mtop-req] api = mtop.cainiao.guoguouser.account.authorized.batch.get.cn
+11:06:47.326 [mtop-req] version = 1.0
+11:06:47.328 [mtop-req] data = {"sceneCodes":"[\"f0000t0078s000301\",\"f0000t0078s000401\"]"}
+11:06:47.506 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.show.cn
+11:06:47.550 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.show.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show.cn","data":{"result":[{"adUtArgs":"553#29524#0#c677bda7-225a-413f-99e2-15a7b5ad5ebe#0|-1|platformPrincipal#null#f...(len=40298) (无 pending：跨进程发起 / TTL 超时)
+11:06:47.609 [mtop-req] api = mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn
+11:06:47.613 [mtop-req] version = 1.0
+11:06:47.615 [mtop-req] data = {"needCombineOrder":"true","needRefund":true,"terminalSource":0}
+11:06:47.689 [mtop-req] version = 1.0
+11:06:47.704 [mtop-req] api = mtop.cainiao.cboss.cnaccount.base.info.query
+11:06:47.740 [mtop-req] data = {}
+11:06:47.753 [mtop-req] api = mtop.cainiao.guoguouser.br.cache.page.query.cn
+11:06:47.757 [mtop-req] version = 1.0
+11:06:47.758 [mtop-req] data = {"currPage":1}
+11:06:47.800 [mtop-req] api = mtop.cainiao.cncommunity.station.recommend.index.query.cn
+11:06:47.802 [mtop-req] version = 1.0
+11:06:47.803 [mtop-req] data = {}
+11:06:47.814 [mtop-req] api = mtop.cainiao.nbfriend.msgbox.info.get.cn
+11:06:47.817 [mtop-req] version = 1.0
+11:06:47.827 [mtop-req] data = {"impassAppKey":"e022d440bc49e09674d63cb22229f101"}
+11:06:47.862 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+11:06:47.863 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn","data":{"2114":[{"adUtArgs":"2114#43174#107484#fefe8ede-4f55-44a8-b4d5-66cb0b0e58ef#0|-1|platformPrincipal#n...(len=75438) (无 pending：跨进程发起 / TTL 超时)
+11:06:47.939 [task-resp] captured mtop.cainiao.app.e2e.engine.page.fetch
+11:06:47.940 [pair] UNMATCHED api=mtop.cainiao.app.e2e.engine.page.fetch resp={"api":"mtop.cainiao.app.e2e.engine.page.fetch","data":{"data":[{"config":{"type":"search_2025"},"data":{"title":{"data":{"data":{"items":[{"adUtArgs":"2486#570...(len=25731) (无 pending：跨进程发起 / TTL 超时)
+11:06:47.953 [mtop-req] api = mtop.cainiao.caps.package.manage.config.query.cn
+11:06:47.959 [mtop-req] version = 1.0
+11:06:47.965 [mtop-req] data = {"appName":"GUOGUO","configGroup":"PackageListConfig"}
+11:06:48.271 [task-resp] captured mtop.cainiao.app.e2e.engine.page.fetch
+11:06:48.272 [pair] UNMATCHED api=mtop.cainiao.app.e2e.engine.page.fetch resp={"api":"mtop.cainiao.app.e2e.engine.page.fetch","data":{"config":{"mode":"SEPARATION"},"data":{"2242":{"data":{"data":{"items":[{"adUtArgs":"2500#57021#120925#c...(len=6150) (无 pending：跨进程发起 / TTL 超时)
+11:06:48.310 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+11:06:48.319 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn","data":{"1475":[],"1412":[{"adUtArgs":"1412#31769#33117#709543a4-c12d-49cb-9dd3-c6902a45058b#0|-1|platformPr...(len=9249) (无 pending：跨进程发起 / TTL 超时)
+11:06:48.383 [task-resp] captured mtop.cainiao.nbcolumba.mifocus.option.set
+11:06:48.394 [pair] UNMATCHED api=mtop.cainiao.nbcolumba.mifocus.option.set resp={"api":"mtop.cainiao.nbcolumba.mifocus.option.set","data":{"data":"true"},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:06:48.476 [task-resp] captured mtop.cainiao.nbcps.presentation.fetch.cn
+11:06:48.478 [pair] UNMATCHED api=mtop.cainiao.nbcps.presentation.fetch.cn resp={"api":"mtop.cainiao.nbcps.presentation.fetch.cn","data":{},"ret":["SERVER_BUSY::服务器正忙，请稍后重试"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:06:48.508 [task-resp] captured mtop.cainiao.nbcps.subject.recommend.cn
+11:06:48.511 [pair] UNMATCHED api=mtop.cainiao.nbcps.subject.recommend.cn resp={"api":"mtop.cainiao.nbcps.subject.recommend.cn","data":{"component":{"properties":{"visible":"false"}}},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:06:48.565 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+11:06:48.574 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn","data":{"1410":[],"1411":[],"2188":[],"2189":[{"adUtArgs":"2189#62329#125710#681fee2f-48d8-46b2-bdec-0d04b05...(len=68479) (无 pending：跨进程发起 / TTL 超时)
+11:06:48.576 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn
+11:06:48.581 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn","data":{"1018#5":[{"adUtArgs":"1018#22533#26091#de79019c-9690-473c-a2e6-01d4890255cb#0|-1|platformPr...(len=1077) (无 pending：跨进程发起 / TTL 超时)
+11:06:48.598 [mtop-req] version = 1.0
+11:06:48.599 [mtop-req] api = mtop.cainiao.app.user.identifier.report.cn
+11:06:48.601 [mtop-req] data = {"oaid":"6c95ab28b99a9167"}
+11:06:48.616 [mtop-req] api = mtop.cainiao.pcs.packageservice.querypackagedynlist.cn
+11:06:48.626 [mtop-req] version = 1.0
+11:06:48.644 [mtop-req] data = {"needDynInfo":"{\"needCommunityHomeDeliveryExtendInfo\":true,\"needFindTemporality\":true,\"needAppointment\":true,\"needStationDlivery\":true,\"needConfirmService\":true,\"isSupportOneClickOrder\":false,\"needStationInfo\":false}","needTemporality":"true","packageIdList":"[\"8267344507278448640\",...(len=951)
+11:06:48.653 [learn] template captured: mtop.cainiao.pcs.packageservice.querypackagedynlist.cn v1.0 tags=[cainiao.find] data={"needDynInfo":"{\"needCommunityHomeDeliveryExtendInfo\":true,\"needFindTemporality\":true,\"needAppointment\":true,\"needStationDlivery\":true,\"needConfirmSer...(len=951)
+11:06:48.795 [mtop-req] api = mtop.cainiao.bff.engine.station.capcaity
+11:06:48.799 [mtop-req] version = 1.0
+11:06:48.806 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+11:06:48.807 [mtop-req] data = {"extParams":"{\"requestConfig\":true,\"stationIds\":[\"1828668\"],\"channel\":\"ORIGINAL\"}"}
+11:06:48.809 [mtop-req] version = 1.0
+11:06:48.812 [mtop-req] data = {"condition":"{\"lat\":30.573604,\"lng\":114.025785,\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.573604\",\"longitude\":\"114.025785\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\",\"rewardSessionId\":\"50a434ba-d3...(len=358)
+11:06:48.822 [learn] template captured: mtop.cainiao.bff.engine.station.capcaity v1.0 tags=[cainiao.find] data={"extParams":"{\"requestConfig\":true,\"stationIds\":[\"1828668\"],\"channel\":\"ORIGINAL\"}"}
+11:06:48.825 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn v1.0 tags=[cainiao.find] data={"condition":"{\"lat\":30.573604,\"lng\":114.025785,\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"...(len=358)
+11:06:48.829 [task-resp] captured mtop.cainiao.nbpresentation.homepage.merge.get.cn
+11:06:48.830 [pair] UNMATCHED api=mtop.cainiao.nbpresentation.homepage.merge.get.cn resp={"api":"mtop.cainiao.nbpresentation.homepage.merge.get.cn","data":{"mtop.cainiao.nbmensa.research.researchservice.acquire.cn@2@219204971":{"data":{},"key":"mtop...(len=807) (无 pending：跨进程发起 / TTL 超时)
+11:06:48.836 [task-resp] captured mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn
+11:06:48.852 [pair] UNMATCHED api=mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn resp={"api":"mtop.cainiao.tdtradeplatform.guoguo.unfinished.count.cn","data":{"total":"0"},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:06:48.907 [mtop-req] api = mtop.cainiao.cncommunity.my.station.query.cn
+11:06:48.910 [mtop-req] version = 1.0
+11:06:48.912 [mtop-req] data = {"channel":"ORIGINAL","cnFriendOpen":true,"dataVersion":"V8790","homePageStationInfo":"[{\"stationId\":\"1828668\",\"stationType\":\"UNKNOWN\",\"packageStatus\":[\"AGENT_SIGN\"],\"deliveryTag\":false}]","needQueryStationAgent":false,"packageInfoUpgrade":true,"skipMainStation":true,"source":"1","spli...(len=330)
+11:06:48.919 [learn] template captured: mtop.cainiao.cncommunity.my.station.query.cn v1.0 tags=[cainiao.find] data={"channel":"ORIGINAL","cnFriendOpen":true,"dataVersion":"V8790","homePageStationInfo":"[{\"stationId\":\"1828668\",\"stationType\":\"UNKNOWN\",\"packageStatus\"...(len=330)
+11:06:49.009 [mtop-req] api = mtop.cainiao.guoguo.user.edition.recommend.cn
+11:06:49.015 [mtop-req] version = 1.0
+11:06:49.018 [mtop-req] data = {"latitude":"30.573604","longitude":"114.025785"}
+11:06:49.035 [learn] template captured: mtop.cainiao.guoguo.user.edition.recommend.cn v1.0 tags=[cainiao.find] data={"latitude":"30.573604","longitude":"114.025785"}
+11:06:49.060 [mtop-req] api = mtop.cainiao.app.open.event.upload.cn
+11:06:49.063 [mtop-req] version = 1.0
+11:06:49.065 [mtop-req] data = {"event":{"syncPackageTime":1793670809225,"visit":"0"},"eventType":"package_list_start_cold"}
+11:06:49.072 [learn] template captured: mtop.cainiao.app.open.event.upload.cn v1.0 tags=[cainiao.find] data={"event":{"syncPackageTime":1793670809225,"visit":"0"},"eventType":"package_list_start_cold"}
+11:06:49.114 [task-resp] captured mtop.cainiao.cboss.cnaccount.base.info.query
+11:06:49.128 [pair] UNMATCHED api=mtop.cainiao.cboss.cnaccount.base.info.query resp={"api":"mtop.cainiao.cboss.cnaccount.base.info.query","data":{"action":"NONE","data":{"accountId":"680568076","auth":"true","avatarFileName":"[cn-wireless-oss]d...(len=575) (无 pending：跨进程发起 / TTL 超时)
+11:06:49.131 [task-resp] captured mtop.cainiao.nbfriend.msgbox.info.get.cn
+11:06:49.132 [pair] UNMATCHED api=mtop.cainiao.nbfriend.msgbox.info.get.cn resp={"api":"mtop.cainiao.nbfriend.msgbox.info.get.cn","data":{"data":{"redDot":"true","showType":"redDot","success":"true","unreadCount":"0","unreadCountOnDesktop":...(len=214) (无 pending：跨进程发起 / TTL 超时)
+11:06:49.189 [task-resp] captured mtop.cainiao.caps.package.manage.config.query.cn
+11:06:49.189 [pair] UNMATCHED api=mtop.cainiao.caps.package.manage.config.query.cn resp={"api":"mtop.cainiao.caps.package.manage.config.query.cn","data":{"result":[{"configGroup":"PackageListConfig","configType":"selectedPlatformList","configValue"...(len=1767) (无 pending：跨进程发起 / TTL 超时)
+11:06:49.191 [task-resp] captured mtop.cainiao.nbopen.miniapp.user.agreement.get.cn
+11:06:49.192 [pair] UNMATCHED api=mtop.cainiao.nbopen.miniapp.user.agreement.get.cn resp={"api":"mtop.cainiao.nbopen.miniapp.user.agreement.get.cn","data":{"data":{"appAuths":[{"agreementCode":"appAgreementYTO","appId":"2021002116659482","appLogo":"...(len=1781) (无 pending：跨进程发起 / TTL 超时)
+11:06:49.252 [task-resp] captured mtop.cainiao.app.user.identifier.report.cn
+11:06:49.252 [pair] UNMATCHED api=mtop.cainiao.app.user.identifier.report.cn resp={"api":"mtop.cainiao.app.user.identifier.report.cn","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:06:49.269 [task-resp] captured mtop.cainiao.pcs.packageservice.querypackagedynlist.cn
+11:06:49.270 [pair] UNMATCHED api=mtop.cainiao.pcs.packageservice.querypackagedynlist.cn resp={"api":"mtop.cainiao.pcs.packageservice.querypackagedynlist.cn","data":{"result":[{"id":"2906653575287097344","packageDynInfo":{},"uuid":"2906653575287097344"},...(len=5338) (无 pending：跨进程发起 / TTL 超时)
+11:06:49.296 [task-resp] captured mtop.cainiao.bff.engine.station.capcaity
+11:06:49.308 [pair] UNMATCHED api=mtop.cainiao.bff.engine.station.capcaity resp={"api":"mtop.cainiao.bff.engine.station.capcaity","data":{"headers":{},"httpStatusCode":"200","model":{"capacity":{"1828668":{}},"config":{"1412":{"adUtArgs":"1...(len=652) (无 pending：跨进程发起 / TTL 超时)
+11:06:49.410 [task-resp] captured mtop.cainiao.app.open.event.upload.cn
+11:06:49.415 [pair] UNMATCHED api=mtop.cainiao.app.open.event.upload.cn resp={"api":"mtop.cainiao.app.open.event.upload.cn","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:06:49.443 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn
+11:06:49.457 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn","data":{"259":[],"1988":[],"2756":[{"adUtArgs":"2756#70166#132360#c91593ac-d576-47fc-989c-46240a7bacf0#0|-1|...(len=22312) (无 pending：跨进程发起 / TTL 超时)
+11:06:49.516 [mtop-req] version = 1.0
+11:06:49.518 [mtop-req] api = mtop.cnactivitycenter.feedsactivity.queryexpandProgress.cn
+11:06:49.523 [mtop-req] data = {"activityId":"feedsRedPacketActivity","playConfigCode":"PCI241125556555625552004"}
+11:06:49.649 [task-resp] captured mtop.cnactivitycenter.feedsactivity.queryexpandProgress.cn
+11:06:49.650 [pair] UNMATCHED api=mtop.cnactivitycenter.feedsactivity.queryexpandprogress.cn resp={"api":"mtop.cnactivitycenter.feedsactivity.queryexpandprogress.cn","data":{"canRetry":"false"},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:06:49.809 [mtop-req] api = mtop.cainiao.nbpresentation.homepage.merge.get.cn
+11:06:49.812 [mtop-req] version = 1.0
+11:06:49.814 [mtop-req] data = {"params":"{\"mtop.cainiao.cncommunity.my.station.query.cn@1@75254327\":{\"factorName\":\"mtop.cainiao.cncommunity.my.station.query.cn\",\"params\":{\"apiName\":\"mtop.cainiao.cncommunity.my.station.query.cn\",\"channel\":\"ORIGINAL\",\"cnFriendOpen\":true,\"data\":\"{\\\"channel\\\":\\\"ORIGINAL\\\...(len=2098)
+11:06:49.826 [learn] template captured: mtop.cainiao.nbpresentation.homepage.merge.get.cn v1.0 tags=[cainiao.find] data={"params":"{\"mtop.cainiao.cncommunity.my.station.query.cn@1@75254327\":{\"factorName\":\"mtop.cainiao.cncommunity.my.station.query.cn\",\"params\":{\"apiName\"...(len=2098)
+11:06:49.926 [task-resp] captured mtop.cainiao.nbpresentation.homepage.merge.get.cn
+11:06:49.928 [pair] UNMATCHED api=mtop.cainiao.nbpresentation.homepage.merge.get.cn resp={"api":"mtop.cainiao.nbpresentation.homepage.merge.get.cn","data":{"mtop.cainiao.cncommunity.station.recommend.index.query.cn@0@75254327":{"data":{"allowFlag":"...(len=910) (无 pending：跨进程发起 / TTL 超时)
+11:06:50.100 [mtop-req] api = mtop.cainiao.bff.engine.station.capcaity
+11:06:50.102 [mtop-req] version = 1.0
+11:06:50.103 [mtop-req] data = {"extParams":"{\"requestConfig\":true,\"stationIds\":[\"1828668\"],\"channel\":\"ORIGINAL\"}"}
+11:06:50.122 [mtop-req] api = mtop.cainiao.cncommunity.my.station.query.cn
+11:06:50.124 [mtop-req] version = 1.0
+11:06:50.125 [mtop-req] data = {"channel":"ORIGINAL","cnFriendOpen":true,"dataVersion":"V8790","homePageStationInfo":"[{\"stationId\":\"1828668\",\"stationType\":\"UNKNOWN\",\"packageStatus\":[\"AGENT_SIGN\"],\"deliveryTag\":false}]","needQueryStationAgent":false,"packageInfoUpgrade":true,"skipMainStation":true,"source":"1","spli...(len=330)
+11:06:50.205 [task-resp] captured mtop.cainiao.bff.engine.station.capcaity
+11:06:50.211 [pair] UNMATCHED api=mtop.cainiao.bff.engine.station.capcaity resp={"api":"mtop.cainiao.bff.engine.station.capcaity","data":{"headers":{},"httpStatusCode":"200","model":{"capacity":{"1828668":{}},"config":{"1412":{"adUtArgs":"1...(len=652) (无 pending：跨进程发起 / TTL 超时)
+11:06:52.149 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:06:52.152 [mtop-req] version = 1.0
+11:06:52.153 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:06:52.159 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:06:52.164 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:06:52.172 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+11:06:52.179 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:06:52.184 [mtsdk-async] onFinished called, args=2
+11:06:52.206 [task-resp] captured mtop.cainiao.cncommunity.my.station.query.cn
+11:06:52.211 [pair] UNMATCHED api=mtop.cainiao.cncommunity.my.station.query.cn resp={"api":"mtop.cainiao.cncommunity.my.station.query.cn","data":{"abTestInfo":{"pickupFlowBucket":"old","pickupCodeBucket":"show"},"expandThirdStation":"true","isS...(len=276) (无 pending：跨进程发起 / TTL 超时)
+11:06:52.342 [mtop-req] api = mtop.cainiao.nbpresentation.homepage.merge.get.cn
+11:06:52.349 [mtop-req] version = 1.0
+11:06:52.351 [mtop-req] data = {"params":"{\"mtop.cainiao.guoguo.user.edition.recommend.cn@2@8198537\":{\"factorName\":\"mtop.cainiao.guoguo.user.edition.recommend.cn\",\"params\":{\"apiName\":\"mtop.cainiao.guoguo.user.edition.recommend.cn\",\"data\":\"{\\\"latitude\\\":\\\"30.573604\\\",\\\"longitude\\\":\\\"114.025785\\\"}\",\...(len=1693)
+11:06:52.358 [learn] template captured: mtop.cainiao.nbpresentation.homepage.merge.get.cn v1.0 tags=[cainiao.find] data={"params":"{\"mtop.cainiao.guoguo.user.edition.recommend.cn@2@8198537\":{\"factorName\":\"mtop.cainiao.guoguo.user.edition.recommend.cn\",\"params\":{\"apiName\...(len=1693)
+11:06:52.477 [task-resp] captured mtop.cainiao.nbpresentation.homepage.merge.get.cn
+11:06:52.480 [pair] UNMATCHED api=mtop.cainiao.nbpresentation.homepage.merge.get.cn resp={"api":"mtop.cainiao.nbpresentation.homepage.merge.get.cn","data":{"mtop.cainiao.guoguouser.br.cache.page.query.cn@1@8198537":{"data":{"currPage":"1","data":[{"...(len=2725) (无 pending：跨进程发起 / TTL 超时)
+11:06:52.811 [mtop-req] api = mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn
+11:06:52.813 [mtop-req] version = 1.0
+11:06:52.814 [mtop-req] data = {"appName":"GUOGUO","pitItemList":"[{\"option\":{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"latitude\":\"30.5736\",\"longitude\":\"114.025795\",\"oaid\":\"6c95ab28b99a9167\",\"operator\":\"Other\"}},\"pit\":481,\"uniqueFlag\":\"6\"},{\...(len=827)
+11:06:52.817 [learn] template captured: mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn v1.0 tags=[cainiao.find] data={"appName":"GUOGUO","pitItemList":"[{\"option\":{\"option\":{\"androidId\":\"0e98f67482eb2610\",\"channel\":\"ORIGINAL\",\"deviceModel\":\"Redmi K20 Pro\",\"lat...(len=827)
+11:06:52.950 [task-resp] captured mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn
+11:06:52.951 [pair] UNMATCHED api=mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn resp={"api":"mtop.cainiao.guoguo.nbnetflow.ads.batch.show.v2.cn","data":{"1431#8":[],"481#6":[],"894#7":[{"adUtArgs":"894#52741#42868#0cae4e35-b0f0-46f1-b731-bb583df...(len=2546) (无 pending：跨进程发起 / TTL 超时)
+11:06:56.012 [mtsdk-async] bytedata still null after 4s
+11:06:56.157 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:06:56.303 [compat] self-check @25s: ctorHits=35 methodHits=44
+11:06:57.297 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:06:57.302 [mtop-req] version = 1.0
+11:06:57.308 [mtop-req] data = {}
+11:06:57.475 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+11:06:57.482 [mtop-req] version = 1.0
+11:06:57.483 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\...(len=2048)
+11:06:57.486 [mtop-build] ttid=700159@cainiao_android_8.11.605
+11:06:57.919 [mtop-req] api = mtop.cainiao.pcs.package.check.cn
+11:06:57.924 [mtop-req] version = 1.0
+11:06:57.926 [mtop-req] data = {"pkgCheckContent":"[{\"pid\":\"2647555817886838786\",\"status\":\"CREATE\",\"mailNo\":null,\"isXiniao\":false,\"sequence\":\"1792166086549000\"},{\"pid\":\"8193457304552155138\",\"status\":\"CREATE\",\"mailNo\":null,\"isXiniao\":false,\"sequence\":\"1793001559275000\"},{\"pid\":\"781656232952606720...(len=2256)
+11:06:57.932 [learn] template captured: mtop.cainiao.pcs.package.check.cn v1.0 tags=[cainiao.find] data={"pkgCheckContent":"[{\"pid\":\"2647555817886838786\",\"status\":\"CREATE\",\"mailNo\":null,\"isXiniao\":false,\"sequence\":\"1792166086549000\"},{\"pid\":\"819...(len=2256)
+11:06:58.044 [task-resp] captured mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:06:58.047 [pair] UNMATCHED api=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn resp={"api":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:06:58.061 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":406}
+11:06:58.063 [mtop-req] api = mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:06:58.069 [mtop-req] version = 2.0
+11:06:58.072 [mtop-req] data = {"pointProductCode":"XIANYU_MEDAL","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+11:06:58.078 [learn] template captured: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0 tags=[cainiao.find] data={"pointProductCode":"XIANYU_MEDAL","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+11:06:58.084 [mtop-req] data = {"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"XIANYU_MEDAL\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}
+11:06:58.089 [resp-diag] getApi null, using directSentApi=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:06:58.116 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:06:58.126 [task-resp] discard non-json body for mtop.com.cainiao.longquan.place.getpageresourcecontent.cn (len=550 head=4d 74 6f 70 52 65 73 70)
+11:06:58.128 [mtsdk] async sent (listener-registered): mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+11:06:58.131 [mtsdk-async] onFinished called, args=2
+11:06:58.198 [task-resp] captured mtop.cainiao.pcs.package.check.cn
+11:06:58.207 [pair] UNMATCHED api=mtop.cainiao.pcs.package.check.cn resp={"api":"mtop.cainiao.pcs.package.check.cn","data":{"result":"true"},"ret":["SUCCESS::调用成功"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:07:02.070 [mtsdk-async] bytedata still null after 4s
+11:07:02.090 [direct] WARN: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:07:13.275 [mtop-req] api = mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:07:13.295 [mtop-req] version = 2.0
+11:07:13.302 [mtop-req] data = {"pointProductCode":"XIANYU_MEDAL","pageNumber":"1","pageSize":"23","withInventoryDetail":"true"}
+11:07:13.351 [learn] template captured: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0 tags=[cainiao.find] data={"pointProductCode":"XIANYU_MEDAL","pageNumber":"1","pageSize":"23","withInventoryDetail":"true"}
+11:07:13.511 [task-resp] captured mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:07:13.522 [pair] UNMATCHED api=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn resp={"api":"","v":"","ret":["FAIL_SYS_API_NOT_FOUNDED::请求API不存在"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:07:13.581 [mtsdk-rpc] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn -> 28 bytes : {"success":false,"code":406}
+11:07:13.585 [mtop-req] api = mtop.cncreditmarket.seckill.detail.cn
+11:07:13.607 [mtop-req] version = 1.0
+11:07:13.616 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.seckill.detail.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:07:13.637 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.seckill.detail.cn
+11:07:13.667 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:07:13.673 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.seckill.detail.cn v1.0
+11:07:13.698 [mtsdk-async] onFinished called, args=2
+11:07:17.636 [direct] WARN: mtop.cncreditmarket.seckill.detail.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:07:17.815 [mtsdk-async] bytedata still null after 4s
+11:07:18.661 [mtop-req] api = mtop.cncreditmarket.seckill.detail.cn
+11:07:18.668 [mtop-req] version = 1.0
+11:07:18.670 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.seckill.detail.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:07:18.678 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.seckill.detail.cn
+11:07:18.690 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:07:18.692 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.seckill.detail.cn v1.0
+11:07:18.694 [mtsdk-async] onFinished called, args=2
+11:07:22.680 [direct] WARN: mtop.cncreditmarket.seckill.detail.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:07:22.877 [mtsdk-async] bytedata still null after 4s
+11:07:28.879 [mtop-req] api = mtop.cncreditmarket.seckill.detail.cn
+11:07:28.895 [mtop-req] version = 1.0
+11:07:28.904 [mtop-req] data = {}
+11:07:29.922 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+11:07:29.949 [mtop-req] version = 1.0
+11:07:29.958 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cncreditmarket.seckill.detail.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\\\":\\\"1.0\\\"}\"}","...(len=2026)
+11:07:29.969 [mtop-build] ttid=700159@cainiao_android_8.11.605
+11:07:31.096 [mtsdk-rpc] mtop.cncreditmarket.seckill.detail.cn -> 28 bytes : {"success":false,"code":406}
+11:07:31.100 [mtop-req] api = mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:07:31.105 [mtop-req] version = 2.0
+11:07:31.108 [mtop-req] data = {"pointProductCode":"XIANYU_MEDAL","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+11:07:31.135 [learn] template captured: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0 tags=[cainiao.find] data={"pointProductCode":"XIANYU_MEDAL","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+11:07:31.139 [mtop-req] data = {"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"XIANYU_MEDAL\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}
+11:07:31.152 [resp-diag] getApi null, using directSentApi=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:07:31.167 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:07:31.172 [task-resp] discard non-json body for mtop.com.cainiao.longquan.place.getpageresourcecontent.cn (len=550 head=4d 74 6f 70 52 65 73 70)
+11:07:31.175 [mtsdk] async sent (listener-registered): mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+11:07:31.177 [mtsdk-async] onFinished called, args=2
+11:07:35.174 [direct] WARN: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:07:35.329 [mtsdk-async] bytedata still null after 4s
+11:07:46.401 [mtop-req] api = mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:07:46.428 [mtop-req] version = 2.0
+11:07:46.430 [mtop-req] data = {"pointProductCode":"XIANYU_MEDAL","pageNumber":"1","pageSize":"23","withInventoryDetail":"true"}
+11:07:46.473 [learn] template captured: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0 tags=[cainiao.find] data={"pointProductCode":"XIANYU_MEDAL","pageNumber":"1","pageSize":"23","withInventoryDetail":"true"}
+11:07:47.627 [task-resp] captured mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:07:47.657 [pair] UNMATCHED api=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn resp={"api":"","v":"","ret":["FAIL_SYS_API_NOT_FOUNDED::请求API不存在"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:07:47.737 [mtsdk-rpc] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn -> 28 bytes : {"success":false,"code":406}
+11:07:47.740 [mtop-req] api = mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:07:47.772 [mtop-req] version = 2.0
+11:07:47.777 [mtop-req] data = {"pointProductCode":"PARCEL_FRAGMENT","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+11:07:47.793 [learn] template captured: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0 tags=[cainiao.find] data={"pointProductCode":"PARCEL_FRAGMENT","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+11:07:47.796 [mtop-req] data = {"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"PARCEL_FRAGMENT\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}
+11:07:47.811 [resp-diag] getApi null, using directSentApi=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:07:47.831 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:07:47.856 [task-resp] discard non-json body for mtop.com.cainiao.longquan.place.getpageresourcecontent.cn (len=553 head=4d 74 6f 70 52 65 73 70)
+11:07:47.862 [mtsdk] async sent (listener-registered): mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+11:07:47.880 [mtsdk-async] onFinished called, args=2
+11:07:51.808 [direct] WARN: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:07:52.112 [mtsdk-async] bytedata still null after 4s
+11:07:54.711 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:08:03.063 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:08:03.068 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:03.077 [mtop-req] version = 1.0
+11:08:03.094 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:08:03.127 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:08:03.902 [cooldown] verify response detected -> list refresh paused 30min
+11:08:04.358 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:04.377 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:08:04.448 [mtsdk-rpc] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn -> 28 bytes : {"success":false,"code":401}
+11:08:04.451 [mtop-req] api = mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:08:04.459 [mtop-req] version = 2.0
+11:08:04.466 [mtop-req] data = {"pointProductCode":"XIANYU_COIN","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+11:08:04.483 [learn] template captured: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0 tags=[cainiao.find] data={"pointProductCode":"XIANYU_COIN","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+11:08:04.487 [mtop-req] data = {"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"XIANYU_COIN\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}
+11:08:04.497 [resp-diag] getApi null, using directSentApi=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:08:04.507 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:08:04.514 [task-resp] discard non-json body for mtop.com.cainiao.longquan.place.getpageresourcecontent.cn (len=549 head=4d 74 6f 70 52 65 73 70)
+11:08:04.519 [mtsdk] async sent (listener-registered): mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+11:08:04.557 [mtsdk-async] onFinished called, args=2
+11:08:06.035 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:08:08.496 [direct] WARN: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:08:08.626 [mtsdk-async] bytedata still null after 4s
+11:08:19.503 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:19.709 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:08:19.718 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:19.755 [mtop-req] version = 1.0
+11:08:19.768 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:08:19.800 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:08:20.025 [cooldown] verify response detected -> list refresh paused 30min
+11:08:20.346 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:20.413 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:08:20.444 [mtsdk-rpc] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn -> 28 bytes : {"success":false,"code":401}
+11:08:20.453 [mtop-req] api = mtop.cainiao.cnactivitycenter.flyad.getad.cn
+11:08:20.472 [mtop-req] version = 1.0
+11:08:20.487 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cnactivitycenter.flyad.getad.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:08:20.501 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cnactivitycenter.flyad.getad.cn
+11:08:20.507 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:08:20.533 [task-resp] discard non-json body for mtop.cainiao.cnactivitycenter.flyad.getad.cn (len=438 head=4d 74 6f 70 52 65 73 70)
+11:08:20.553 [mtsdk] async sent (listener-registered): mtop.cainiao.cnactivitycenter.flyad.getad.cn v1.0
+11:08:20.715 [mtsdk-async] onFinished called, args=2
+11:08:21.801 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:08:24.503 [direct] WARN: mtop.cainiao.cnactivitycenter.flyad.getad.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:08:24.710 [mtsdk-async] bytedata still null after 4s
+11:08:28.715 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:08:28.716 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:28.722 [mtop-req] version = 1.0
+11:08:28.724 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:08:28.874 [cooldown] verify response detected -> list refresh paused 30min
+11:08:29.066 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:29.067 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:08:29.083 [mtsdk-rpc] mtop.cainiao.cnactivitycenter.flyad.getad.cn -> 28 bytes : {"success":false,"code":401}
+11:08:29.104 [mtop-req] api = mtop.cainiao.cncreditmarket.lucky.flip.cn
+11:08:29.119 [mtop-req] version = 1.0
+11:08:29.123 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.lucky.flip.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:08:29.139 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.lucky.flip.cn
+11:08:29.159 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:08:29.191 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.lucky.flip.cn (len=435 head=4d 74 6f 70 52 65 73 70)
+11:08:29.194 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.lucky.flip.cn v1.0
+11:08:29.197 [mtsdk-async] onFinished called, args=2
+11:08:30.687 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:08:33.141 [direct] WARN: mtop.cainiao.cncreditmarket.lucky.flip.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:08:33.407 [mtsdk-async] bytedata still null after 4s
+11:08:37.375 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:08:37.380 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:37.389 [mtop-req] version = 1.0
+11:08:37.394 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:08:37.445 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:08:37.711 [cooldown] verify response detected -> list refresh paused 30min
+11:08:37.978 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:37.980 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:08:38.022 [mtsdk-rpc] mtop.cainiao.cncreditmarket.lucky.flip.cn -> 28 bytes : {"success":false,"code":401}
+11:08:38.035 [mtop-req] api = mtop.cncreditmarket.credits.queryusercredits.cn
+11:08:38.058 [mtop-req] version = 1.0
+11:08:38.079 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.credits.queryusercredits.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:08:38.109 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.credits.queryusercredits.cn
+11:08:38.115 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:08:38.117 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.credits.queryusercredits.cn v1.0
+11:08:38.164 [mtsdk-async] onFinished called, args=2
+11:08:39.794 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:08:42.105 [direct] WARN: mtop.cncreditmarket.credits.queryusercredits.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:08:42.182 [mtsdk-async] bytedata still null after 4s
+11:08:46.339 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:08:46.351 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:46.383 [mtop-req] version = 1.0
+11:08:46.399 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:08:46.447 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:08:46.726 [cooldown] verify response detected -> list refresh paused 30min
+11:08:46.920 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:46.922 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:08:46.939 [mtsdk-rpc] mtop.cncreditmarket.credits.queryusercredits.cn -> 28 bytes : {"success":false,"code":401}
+11:08:46.951 [mtop-req] api = mtop.cncreditmarket.sign.signin.cn
+11:08:46.966 [mtop-req] version = 1.0
+11:08:46.974 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.sign.signin.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:08:46.984 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.sign.signin.cn
+11:08:46.993 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:08:47.027 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.sign.signin.cn v1.0
+11:08:47.030 [mtsdk-async] onFinished called, args=2
+11:08:48.309 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:08:50.991 [direct] WARN: mtop.cncreditmarket.sign.signin.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:08:51.164 [mtsdk-async] bytedata still null after 4s
+11:08:55.245 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:08:55.253 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:55.276 [mtop-req] version = 1.0
+11:08:55.283 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:08:55.319 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:08:55.523 [cooldown] verify response detected -> list refresh paused 30min
+11:08:55.731 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:08:55.736 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:08:55.755 [mtsdk-rpc] mtop.cncreditmarket.sign.signin.cn -> 28 bytes : {"success":false,"code":401}
+11:08:55.763 [mtop-req] api = mtop.cnactivitycenter.common.task.querytaskandprogress.cn
+11:08:55.768 [mtop-req] version = 1.0
+11:08:55.770 [mtop-req] data = {"requestLog":"","apiName":"mtop.cnactivitycenter.common.task.querytaskandprogress.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:08:55.778 [resp-diag] getApi null, using directSentApi=mtop.cnactivitycenter.common.task.querytaskandprogress.cn
+11:08:55.790 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:08:55.808 [task-resp] discard non-json body for mtop.cnactivitycenter.common.task.querytaskandprogress.cn (len=451 head=4d 74 6f 70 52 65 73 70)
+11:08:55.819 [mtsdk] async sent (listener-registered): mtop.cnactivitycenter.common.task.querytaskandprogress.cn v1.0
+11:08:55.831 [mtsdk-async] onFinished called, args=2
+11:08:57.580 [hijack] pending set: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC"} (waiting next request)
+11:08:59.776 [direct] WARN: mtop.cnactivitycenter.common.task.querytaskandprogress.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:08:59.999 [mtsdk-async] bytedata still null after 4s
+11:09:04.030 [hijack] request replaced -> api=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC"}
+11:09:04.049 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:04.061 [mtop-req] version = 1.0
+11:09:04.064 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC"}
+11:09:04.102 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:04.107 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:09:04.131 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=327 head=4d 74 6f 70 52 65 73 70)
+11:09:04.135 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:09:04.161 [mtsdk-async] onFinished called, args=2
+11:09:08.092 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:09:08.225 [mtsdk-async] bytedata still null after 4s
+11:09:10.198 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:10.217 [mtop-req] version = 1.0
+11:09:10.223 [mtop-req] data = {}
+11:09:10.783 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:09:10.950 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:09:10.971 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:10.997 [mtop-req] version = 1.0
+11:09:11.005 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:09:11.042 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:09:11.049 [mtop-build] ttid=700159@cainiao_android_8.11.605
+11:09:11.741 [cooldown] verify response detected -> list refresh paused 30min
+11:09:11.881 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:11.883 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:09:12.602 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":407}
+11:09:13.494 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:09:14.111 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:09:14.113 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:14.131 [mtop-req] version = 1.0
+11:09:14.136 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:09:14.166 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:14.220 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:09:14.243 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=442 head=4d 74 6f 70 52 65 73 70)
+11:09:14.250 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:09:14.253 [mtsdk-async] onFinished called, args=2
+11:09:18.175 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:09:18.344 [mtsdk-async] bytedata still null after 4s
+11:09:20.324 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:20.365 [mtop-req] version = 1.0
+11:09:20.367 [mtop-req] data = {}
+11:09:20.574 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+11:09:20.579 [mtop-req] version = 1.0
+11:09:20.580 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\...(len=2412)
+11:09:20.585 [mtop-build] ttid=700159@cainiao_android_8.11.605
+11:09:21.694 [task-resp] captured mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:21.696 [pair] UNMATCHED api=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn resp={"api":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:09:21.705 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":406}
+11:09:23.210 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:23.218 [mtop-req] version = 1.0
+11:09:23.220 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:09:23.234 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:23.256 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:09:23.261 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+11:09:23.264 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:09:23.270 [mtsdk-async] onFinished called, args=2
+11:09:26.445 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:09:27.216 [mtsdk-async] bytedata still null after 4s
+11:09:27.231 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:09:29.313 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:09:29.314 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:29.319 [mtop-req] version = 1.0
+11:09:29.320 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:09:29.330 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:09:29.461 [cooldown] verify response detected -> list refresh paused 30min
+11:09:29.542 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:29.552 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:09:29.573 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":401}
+11:09:30.721 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:09:31.076 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:09:31.077 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:31.081 [mtop-req] version = 1.0
+11:09:31.083 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:09:31.090 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:31.094 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:09:31.099 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=415 head=4d 74 6f 70 52 65 73 70)
+11:09:31.101 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:09:31.107 [mtsdk-async] onFinished called, args=2
+11:09:34.972 [mtsdk-async] bytedata still null after 4s
+11:09:35.089 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:09:37.199 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:37.230 [mtop-req] version = 1.0
+11:09:37.235 [mtop-req] data = {}
+11:09:37.431 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+11:09:37.436 [mtop-req] version = 1.0
+11:09:37.438 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\...(len=2045)
+11:09:37.446 [mtop-build] ttid=700159@cainiao_android_8.11.605
+11:09:38.411 [task-resp] captured mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:38.414 [pair] UNMATCHED api=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn resp={"api":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:09:38.455 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":406}
+11:09:39.981 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:39.996 [mtop-req] version = 1.0
+11:09:40.003 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:09:40.078 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:40.137 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:09:40.172 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+11:09:40.198 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:09:40.207 [mtsdk-async] onFinished called, args=2
+11:09:43.736 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:09:44.050 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:09:44.293 [mtsdk-async] bytedata still null after 4s
+11:09:46.300 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:09:46.311 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:46.332 [mtop-req] version = 1.0
+11:09:46.337 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:09:46.349 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:09:46.566 [cooldown] verify response detected -> list refresh paused 30min
+11:09:46.974 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:46.977 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:09:47.028 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":401}
+11:09:48.548 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:48.572 [mtop-req] version = 1.0
+11:09:48.574 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:09:48.637 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:48.715 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:09:48.762 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+11:09:48.793 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:09:48.802 [mtsdk-async] onFinished called, args=2
+11:09:48.846 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:09:52.624 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:09:52.772 [mtsdk-async] bytedata still null after 4s
+11:09:54.905 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:09:54.911 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:54.916 [mtop-req] version = 1.0
+11:09:54.920 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:09:54.935 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:09:55.148 [cooldown] verify response detected -> list refresh paused 30min
+11:09:55.267 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:55.272 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:09:55.311 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":401}
+11:09:56.614 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:09:56.819 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:09:56.820 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:09:56.827 [mtop-req] version = 1.0
+11:09:56.831 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:09:56.843 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:09:56.851 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:09:56.858 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=442 head=4d 74 6f 70 52 65 73 70)
+11:09:56.861 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:09:56.863 [mtsdk-async] onFinished called, args=2
+11:10:00.847 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:10:01.055 [mtsdk-async] bytedata still null after 4s
+11:10:02.929 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:10:02.940 [mtop-req] version = 1.0
+11:10:02.943 [mtop-req] data = {}
+11:10:04.149 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+11:10:04.212 [mtop-req] version = 1.0
+11:10:04.227 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\...(len=2047)
+11:10:04.255 [mtop-build] ttid=700159@cainiao_android_8.11.605
+11:10:06.501 [task-resp] captured mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:10:06.526 [pair] UNMATCHED api=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn resp={"api":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:10:06.611 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":406}
+11:10:08.145 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:10:08.173 [mtop-req] version = 1.0
+11:10:08.187 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:10:08.233 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:10:08.245 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:10:08.321 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+11:10:08.328 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:10:08.331 [mtsdk-async] onFinished called, args=2
+11:10:09.999 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:10:12.240 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:10:12.444 [mtsdk-async] bytedata still null after 4s
+11:10:14.446 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:10:14.448 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:10:14.465 [mtop-req] version = 1.0
+11:10:14.468 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:10:14.838 [cooldown] verify response detected -> list refresh paused 30min
+11:10:15.030 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:10:15.135 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:10:15.183 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":401}
+11:10:16.359 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:10:16.699 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:10:16.702 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:10:16.723 [mtop-req] version = 1.0
+11:10:16.737 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:10:16.750 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:10:16.778 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:10:16.794 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=415 head=4d 74 6f 70 52 65 73 70)
+11:10:16.807 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:10:16.827 [mtsdk-async] onFinished called, args=2
+11:10:20.756 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:10:20.955 [mtsdk-async] bytedata still null after 4s
+11:10:22.909 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:10:22.935 [mtop-req] version = 1.0
+11:10:22.937 [mtop-req] data = {}
+11:10:23.847 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+11:10:23.860 [mtop-req] version = 1.0
+11:10:23.875 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\...(len=2045)
+11:10:23.933 [mtop-build] ttid=700159@cainiao_android_8.11.605
+11:10:25.303 [task-resp] captured mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:10:25.319 [pair] UNMATCHED api=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn resp={"api":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"} (无 pending：跨进程发起 / TTL 超时)
+11:10:25.415 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":406}
+11:10:26.925 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:10:26.932 [mtop-req] version = 1.0
+11:10:26.936 [mtop-req] data = {"requestLog":"","apiName":"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:10:26.945 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+11:10:26.971 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:10:26.992 [task-resp] discard non-json body for mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn (len=453 head=4d 74 6f 70 52 65 73 70)
+11:10:27.002 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+11:10:27.019 [mtsdk-async] onFinished called, args=2
+11:10:30.206 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:10:30.958 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:10:31.206 [mtsdk-async] bytedata still null after 4s
+11:10:33.105 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:10:33.117 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:10:33.163 [mtop-req] version = 1.0
+11:10:33.195 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:10:33.285 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:10:33.534 [cooldown] verify response detected -> list refresh paused 30min
+11:10:33.836 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:10:33.837 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:10:33.860 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":401}
+11:10:35.371 [mtop-req] api = mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:10:35.381 [mtop-req] version = 2.0
+11:10:35.388 [mtop-req] data = {"pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+11:10:35.411 [learn] template captured: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0 tags=[cainiao.find] data={"pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+11:10:35.414 [mtop-req] data = {"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pageNumber\":1,\"pageSize\":23,\"pointProductCode\":\"XIANYU_BEAN\",\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}
+11:10:35.423 [resp-diag] getApi null, using directSentApi=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+11:10:35.443 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:10:35.467 [task-resp] discard non-json body for mtop.com.cainiao.longquan.place.getpageresourcecontent.cn (len=549 head=4d 74 6f 70 52 65 73 70)
+11:10:35.479 [mtsdk] async sent (listener-registered): mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+11:10:35.499 [mtsdk-async] onFinished called, args=2
+11:10:35.780 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:10:39.425 [direct] WARN: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:10:39.745 [mtsdk-async] bytedata still null after 4s
+11:10:47.773 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:10:47.778 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:10:47.787 [mtop-req] version = 1.0
+11:10:47.790 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:10:47.819 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:10:48.339 [cooldown] verify response detected -> list refresh paused 30min
+11:10:48.863 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:10:48.882 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:10:48.968 [mtsdk-rpc] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn -> 28 bytes : {"success":false,"code":401}
+11:10:48.979 [mtop-req] api = mtop.cncreditmarket.task.getaward.cn
+11:10:48.987 [mtop-req] version = 1.0
+11:10:49.013 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.task.getaward.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:10:49.034 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.task.getaward.cn
+11:10:49.047 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:10:49.053 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.task.getaward.cn v1.0
+11:10:49.087 [mtsdk-async] onFinished called, args=2
+11:10:49.312 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:10:51.380 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:10:53.028 [direct] WARN: mtop.cncreditmarket.task.getaward.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:10:53.208 [mtsdk-async] bytedata still null after 4s
+11:10:57.083 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:10:57.085 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:10:57.092 [mtop-req] version = 1.0
+11:10:57.105 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:10:57.164 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:10:57.366 [cooldown] verify response detected -> list refresh paused 30min
+11:10:57.707 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:10:57.709 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:10:57.733 [mtsdk-rpc] mtop.cncreditmarket.task.getaward.cn -> 28 bytes : {"success":false,"code":401}
+11:10:58.937 [mtop-req] api = mtop.cncreditmarket.task.getaward.cn
+11:10:58.942 [mtop-req] version = 1.0
+11:10:58.952 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.task.getaward.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:10:58.965 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.task.getaward.cn
+11:10:58.990 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:10:58.993 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.task.getaward.cn v1.0
+11:10:59.011 [mtsdk-async] onFinished called, args=2
+11:10:59.383 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:11:02.938 [mtsdk-async] bytedata still null after 4s
+11:11:02.967 [direct] WARN: mtop.cncreditmarket.task.getaward.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:11:07.161 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:11:07.165 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:11:07.173 [mtop-req] version = 1.0
+11:11:07.175 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:11:07.367 [cooldown] verify response detected -> list refresh paused 30min
+11:11:07.448 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:11:07.450 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:11:07.500 [mtsdk-rpc] mtop.cncreditmarket.task.getaward.cn -> 28 bytes : {"success":false,"code":401}
+11:11:08.704 [mtop-req] api = mtop.cncreditmarket.task.getaward.cn
+11:11:08.709 [mtop-req] version = 1.0
+11:11:08.715 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.task.getaward.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:11:08.738 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.task.getaward.cn
+11:11:08.760 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:11:08.762 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.task.getaward.cn v1.0
+11:11:08.766 [mtsdk-async] onFinished called, args=2
+11:11:09.002 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:11:12.736 [direct] WARN: mtop.cncreditmarket.task.getaward.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:11:12.878 [mtsdk-async] bytedata still null after 4s
+11:11:16.972 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:11:16.975 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:11:16.984 [mtop-req] version = 1.0
+11:11:16.989 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"}
+11:11:17.263 [cooldown] verify response detected -> list refresh paused 30min
+11:11:17.507 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:11:17.509 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:11:17.534 [mtsdk-rpc] mtop.cncreditmarket.task.getaward.cn -> 28 bytes : {"success":false,"code":401}
+11:11:18.773 [mtop-req] api = mtop.cncreditmarket.credits.queryusercredits.cn
+11:11:18.875 [mtop-req] version = 1.0
+11:11:18.891 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.credits.queryusercredits.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+11:11:18.991 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.credits.queryusercredits.cn
+11:11:19.033 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+11:11:19.066 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.credits.queryusercredits.cn v1.0
+11:11:19.074 [mtsdk-async] onFinished called, args=2
+11:11:19.525 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:11:22.963 [direct] WARN: mtop.cncreditmarket.credits.queryusercredits.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+11:11:23.511 [mtsdk-async] bytedata still null after 4s
+11:11:27.291 [hijack] request replaced -> api=mtop.cainiao.interact.sdk.gateway.packageStar.cn v=1.0 data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:11:27.295 [mtop-req] api = mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:11:27.304 [mtop-req] version = 1.0
+11:11:27.307 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:11:27.344 [learn] template captured: mtop.cainiao.interact.sdk.gateway.packageStar.cn v1.0 tags=[cainiao.find] data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23}
+11:11:27.511 [cooldown] verify response detected -> list refresh paused 30min
+11:11:27.713 [task-resp] captured mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:11:27.756 [pair] UNMATCHED api=mtop.cainiao.interact.sdk.gateway.packagestar.cn resp={"ret":["FAIL_SYS_USER_VALIDATE::亲,访问被拒绝了哦!请检查是否使用了代理软件或VPN哦~"],"data":{}} (无 pending：跨进程发起 / TTL 超时)
+11:11:27.812 [mtsdk-rpc] mtop.cncreditmarket.credits.queryusercredits.cn -> 28 bytes : {"success":false,"code":401}
+11:11:29.037 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:11:41.919 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:11:54.560 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)
+11:12:07.481 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:12:20.172 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"redpacket","pageNumber":1,"pageSize":23,"goodsType":"REDPACKET"} (waiting next request)
+11:12:39.912 [hijack] pending busy (mtop.cainiao.interact.sdk.gateway.packageStar.cn), reject new: mtop.cainiao.interact.sdk.gateway.packageStar.cn
+11:12:55.365 [hijack] pending set: mtop.cainiao.interact.sdk.gateway.packageStar.cn data={"asac":"2A24A15RJ6Q2Z171J4TFXC","exchangeType":"NORMAL","tabCode":"normal","kind":"normal","pageNumber":1,"pageSize":23} (waiting next request)

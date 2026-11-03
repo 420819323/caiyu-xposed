@@ -840,11 +840,48 @@ public final class RhUiMatrix {
 
     /** v1.3.4 预约写引擎配置：按 label 路由（GrabListActivity 亦走此方法） */
 
-    /** v1.3.11 已设置的抢购时间(从引擎配置回读) */
+    /** v1.3.11 UI 上下文(预约时间读写同源: 应用自身 shared_prefs, 零 su 依赖) */
+    public static volatile android.content.Context sUiCtx;
+
+    /** 从应用自身 shared_prefs 读时间键(与 writeEngineValue 同源) */
+    private static String timeFromPrefs(String timeKey) {
+        try {
+            android.content.Context c = sUiCtx;
+            if (c == null) return "";
+            android.content.SharedPreferences sp =
+                    c.getSharedPreferences("config", android.content.Context.MODE_PRIVATE);
+            String raw = sp.getString("config_json", null);
+            if (raw == null || raw.length() < 3) return "";
+            return new org.json.JSONObject(raw).optString(timeKey, "");
+        } catch (Throwable ignored) {
+        }
+        return "";
+    }
+
+    /** v1.3.11 已设置的抢购时间(优先自身 prefs, 兜底引擎覆盖文件) */
     public static String reservedTimeOf(String swKey) {
         try {
+            String tk = "";
+            if ("swRush".equals(swKey)) tk = "rushTime";
+            else if ("swOneCent".equals(swKey)) tk = "oneCentTime";
+            else if ("swMedal".equals(swKey)) tk = "medalTime";
+            else if ("swParcel".equals(swKey)) tk = "parcelTime";
+            else if ("swBean".equals(swKey)) tk = "beanTime";
+            if (tk.length() == 0) return "";
+            String t = timeFromPrefs(tk);
+            if (t != null && !t.trim().isEmpty()) return "⏰ 已预约 " + t.trim();
             ConfigManager c = ConfigManager.load();
             if (c == null) return "";
+            if ("swRush".equals(swKey)) t = c.rushTime;
+            else if ("swOneCent".equals(swKey)) t = c.oneCentTime;
+            else if ("swMedal".equals(swKey)) t = c.medalTime;
+            else if ("swParcel".equals(swKey)) t = c.parcelTime;
+            else if ("swBean".equals(swKey)) t = c.beanTime;
+            if (t != null && !t.trim().isEmpty()) return "⏰ 已预约 " + t.trim();
+        } catch (Throwable ignored) {
+        }
+        return "";
+    }
             String t = "";
             if ("swRush".equals(swKey)) t = c.rushTime;
             else if ("swOneCent".equals(swKey)) t = c.oneCentTime;
@@ -865,13 +902,18 @@ public final class RhUiMatrix {
     /** v1.3.11 刷新所有磁贴上的已预约时间(回到主页/配置变化后调用) */
     public static void refreshReservationTimes() {
         try {
+            String src = timeFromPrefs("rushTime") + "|"
+                    + timeFromPrefs("oneCentTime") + "|"
+                    + timeFromPrefs("medalTime") + "|"
+                    + timeFromPrefs("parcelTime") + "|"
+                    + timeFromPrefs("beanTime");
             ConfigManager c = ConfigManager.load();
-            if (c == null) return;
+            if (c == null && src.trim().equals("||||")) return;
             synchronized (sTimeViews) {
                 for (java.util.Map.Entry<String, android.widget.TextView> e : sTimeViews.entrySet()) {
                     String sw = e.getKey();
                     String t = "";
-                    if ("swRush".equals(sw)) t = c.rushTime;
+                    if ("swRush".equals(sw)) { t = timeFromPrefs("rushTime"); if (t == null || t.trim().isEmpty()) t = c.rushTime; }
                     else if ("swOneCent".equals(sw)) t = c.oneCentTime;
                     else if ("swMedal".equals(sw)) t = c.medalTime;
                     else if ("swParcel".equals(sw)) t = c.parcelTime;

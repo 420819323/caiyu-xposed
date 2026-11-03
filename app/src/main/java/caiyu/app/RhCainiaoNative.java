@@ -100,6 +100,9 @@ public final class RhCainiaoNative {
     /** v1.3.11 读自己 cache 里最新且带商品数组的真实响应(关键词过滤) */
 
     /** v1.3.11 秒杀单件货架: 读最新 seckill.detail 真实响应 -> 合成 items */
+    /** v1.3.11 秒杀列表最近一次失败原因(诊断用) */
+    public static String lastSeckillListErr = "";
+
     private static String synthesizeSeckill(Context ctx) {
         try {
             java.io.File dir = ctx.getExternalCacheDir();
@@ -124,6 +127,11 @@ public final class RhCainiaoNative {
                 } catch (Throwable ignored) { }
                 String lb = ApiDirect.sendWait(clx,
                         "mtop.cainiao.guajiang.mall.seckill.list", "1.0", tpl, 15000L);
+                if (lb == null) lastSeckillListErr = "null resp";
+                else if (!lb.contains("SUCCESS")) {
+                    try { lastSeckillListErr = String.valueOf(new org.json.JSONObject(lb).optJSONArray("ret")); }
+                    catch (Throwable e2) { lastSeckillListErr = lb.length() + "B non-success"; }
+                }
                 if (lb != null && lb.contains("SUCCESS")) {
                     org.json.JSONArray ra = firstArr(new org.json.JSONObject(lb), 0);
                     if (ra != null && ra.length() > 1) {
@@ -154,6 +162,7 @@ public final class RhCainiaoNative {
             org.json.JSONObject out = new org.json.JSONObject();
             out.put("items", arr);
             out.put("source", "cainiao-native");
+            if (lastSeckillListErr.length() > 0) out.put("listErr", lastSeckillListErr);
             return out.toString();
         } catch (Throwable t) {
             return null;

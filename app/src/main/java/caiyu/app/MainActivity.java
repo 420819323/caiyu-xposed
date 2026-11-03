@@ -660,6 +660,7 @@ public class MainActivity extends Activity {
         // 每次回到前台重检模块状态（闲鱼可能在后台被启停，一次检测会过期误导）
         startStateCheck();
         startCoinUiLoop(); // 前台同步：每 10s 重算今日领取，引擎采集写入后最迟 10s 上屏
+        RhUiMatrix.sUiCtx = this;
         try { RhUiMatrix.refreshReservationTimes(); } catch (Throwable ignored) { }
     }
 

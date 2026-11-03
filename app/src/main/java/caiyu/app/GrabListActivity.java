@@ -233,7 +233,7 @@ public class GrabListActivity extends Activity {
         if (lab.contains("一分兑")) return "XIANYU_BEAN";
         if (lab.contains("鱼塘")) return "FISH_POND_ANT_ENERGY";
         if (lab.contains("勋章")) return "XIANYU_MEDAL";
-        if (lab.contains("包裹星球")) return "XIANYU_COIN";
+        if (lab.contains("包裹星球")) return "PARCEL_SHOP";
         if (lab.contains("秒杀")) return "CN_SECKILL";
         if (lab.contains("裹酱商城")) return "CN_MALL";
         return null;
