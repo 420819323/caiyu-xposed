@@ -356,14 +356,9 @@ public class GrabListActivity extends Activity {
         new Thread(() -> {
             String json = null;
             if (cacheFirst) {
-                // 0) 引擎内存缓存（最新货架，优先）
-                String cached = MainActivity.socketCmd("LIST_CACHE " + label);
-                if (cached != null && cached.contains("\"items\":[{")) {
-                    json = cached;
-                    saveOffline(cached);
-                }
-                // 1) 本地离线缓存（引擎不在线时兜底显示）
-                if (json == null) json = readOffline();
+                // v1.3.11 统一入口: 官方页面捕获 -> 引擎直调 -> 页面快照 -> 档案(优先级全在 readOffline)
+                json = readOffline();
+                if (json != null) saveOffline(json);
             }
             final boolean fromCache = json != null;
             if (json == null) {

@@ -1216,6 +1216,15 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "";
                                         }
+                                    } else if (req != null && req.startsWith("SHELF_FILE ")) {
+                                        // v1.3.11 官方页面捕获(WebCap 按码归档) —— 最高优先级真源
+                                        try {
+                                            String code = req.substring("SHELF_FILE ".length()).trim();
+                                            String f = readCacheFile("rh_shelf_" + code + ".json");
+                                            body = (f == null || f.length() < 60) ? "" : f;
+                                        } catch (Throwable t2) {
+                                            body = "";
+                                        }
                                     } else if (req != null && req.startsWith("SHELF ")) {
                                         // v1.3.11 货架接口【固化·第二版以当前文件为准】
                                         //   一分兑(XIANYU_BEAN)/勋章(XIANYU_MEDAL)/碎片(XIANYU_COIN)
