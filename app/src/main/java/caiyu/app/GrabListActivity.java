@@ -270,10 +270,14 @@ public class GrabListActivity extends Activity {
         // v1.3.12 按官方真实接口(勿改):
         //   一分兑 -> pointbank.shoppingmall.UPLOAD (上架抢购列表, 官方调用 19363 次)
         //   鱼塘   -> forest.shoppingmall.extra (鱼塘商店, 官方调用 31 次)
+        // v1.3.13 实测定案(按码分档归档 + 官方调用次数):
+        //   四家积分商城共用 pointbank.shoppingmall, 靠 pointProductCode 区分:
+        //   一分兑=XIANYU_BEAN(官方2956次) 鱼塘=FISH_POND_ANT_ENERGY(65次, 实测12961B完整清单)
+        //   勋章=XIANYU_MEDAL(8153次) 碎片=XIANYU_COIN(264次)
         if (lab.contains("一分兑")) return "mtop.taobao.idle.point.pointbank.shoppingmall";
-        if (lab.contains("鱼塘")) return "mtop.taobao.idle.forest.animal.benefit.list";
-        if (lab.contains("碎片") || lab.contains("包裹星球")) return "mtop.taobao.idle.parcel.exchange.list";
-        if (lab.contains("勋章")) return "mtop.taobao.idle.medal.goods.list";
+        if (lab.contains("鱼塘")) return "mtop.taobao.idle.point.pointbank.shoppingmall";
+        if (lab.contains("碎片") || lab.contains("包裹星球")) return "mtop.taobao.idle.point.pointbank.shoppingmall";
+        if (lab.contains("勋章")) return "mtop.taobao.idle.point.pointbank.shoppingmall";
         return "";
     }
 
