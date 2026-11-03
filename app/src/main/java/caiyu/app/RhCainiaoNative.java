@@ -439,7 +439,7 @@ public final class RhCainiaoNative {
         if (cl == null) cl = RhCainiaoNative.class.getClassLoader();
 
         /* 1. 积分余额 */
-        String balBody = ApiDirect.sendWaitDirect(cl, API_POINT_BALANCE, VER_1, "{}", 8000L);
+        String balBody = ApiDirect.sendWaitDirect(cl, API_POINT_BALANCE, VER_1, ApiDirect.replayBody(null, API_POINT_BALANCE), 8000L);
         if (!respOk(balBody)) balBody = readRespFile(ctx, API_POINT_BALANCE);
         if (balBody != null) {
             try {
@@ -463,7 +463,7 @@ public final class RhCainiaoNative {
         }
 
         /* 2. 每日签到状态 */
-        String signBody2 = ApiDirect.sendWaitDirect(cl, API_SIGN_STATUS, VER_1, "{}", 8000L);
+        String signBody2 = ApiDirect.sendWaitDirect(cl, API_SIGN_STATUS, VER_1, ApiDirect.replayBody(null, API_SIGN_STATUS), 8000L);
         if (signBody2 != null) {
             try {
                 JSONObject j = new JSONObject(signBody2);
@@ -473,7 +473,7 @@ public final class RhCainiaoNative {
         }
 
         /* 3. 活动进度（喂鸟任务） */
-        String progBody = ApiDirect.sendWaitDirect(cl, API_EXPAND_PROGRESS, VER_1, "{}", 8000L);
+        String progBody = ApiDirect.sendWaitDirect(cl, API_EXPAND_PROGRESS, VER_1, ApiDirect.replayBody(null, API_EXPAND_PROGRESS), 8000L);
         if (progBody != null) {
             sb.append("[进度] 已查询（").append(progBody.length()).append(" 字节）\n");
         }
@@ -483,7 +483,7 @@ public final class RhCainiaoNative {
         int taskOk = 0;
         for (int i = 0; i < 10; i++) {
             // 通道A：进程内直调
-            String body = ApiDirect.sendWaitDirect(cl, API_TASK_FINISH, VER_1, "{}", 6000L);
+            String body = ApiDirect.sendWaitDirect(cl, API_TASK_FINISH, VER_1, ApiDirect.replayBody(null, API_TASK_FINISH), 6000L);
         if (!respOk(body)) body = readRespFile(ctx, API_TASK_FINISH);
             // 通道B：挂 pending，等页面载体（喂小鸟页面自然请求触发）
             if (body == null) {
@@ -565,7 +565,7 @@ public final class RhCainiaoNative {
         /* 5.7 自动领奖 ×3 */
         int awardOk = 0;
         for (int i = 0; i < 3; i++) {
-            String body = ApiDirect.sendWaitDirect(cl, API_AUTO_AWARD, VER_1, "{}", 8000L);
+            String body = ApiDirect.sendWaitDirect(cl, API_AUTO_AWARD, VER_1, ApiDirect.replayBody(null, API_AUTO_AWARD), 8000L);
             if (body == null) break;
             try {
                 JSONObject j = new JSONObject(body);
@@ -579,7 +579,7 @@ public final class RhCainiaoNative {
         sb.append("[步骤 5/5 领奖] 自动领取 ").append(awardOk).append(" 次\n");
 
         /* 6. 最终余额 */
-        String bal2 = ApiDirect.sendWaitDirect(cl, API_POINT_BALANCE, VER_1, "{}", 8000L);
+        String bal2 = ApiDirect.sendWaitDirect(cl, API_POINT_BALANCE, VER_1, ApiDirect.replayBody(null, API_POINT_BALANCE), 8000L);
         if (bal2 != null) {
             try {
                 JSONObject j = new JSONObject(bal2);

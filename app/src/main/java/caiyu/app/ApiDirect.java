@@ -101,6 +101,65 @@ public final class ApiDirect {
         }
     }
 
+    /**
+     * v1.3.11 原样重放【宿主 App 自己捕获的请求体】
+     *   菜鸟接口的真身参数(含 body.apiName)只存在于 App 的真实请求里,
+     *   自造信封/空 body 会被服务端判无效 -> 直调无响应。
+     */
+    public static String replayBody(android.content.Context ctx, String api) {
+        try {
+            if (ctx == null) ctx = FishMtopHook.appCtx;   // 进程级上下文(菜鸟进程内=菜鸟的 ctx)
+            if (ctx == null || api == null) return "{}";
+            // v1.3.11 直读学习器文件: 账本模板 data 常是 {} (菜鸟侧即如此),
+            //   而学习器里存着 App 真实请求体(含 body.apiName) -> 直接按 api 精确匹配
+            try {
+                java.io.File lf = new java.io.File(ctx.getFilesDir(), "rh_apis_learned.json");
+                if (lf.exists() && lf.length() > 20) {
+                    byte[] lb = new byte[(int) lf.length()];
+                    java.io.FileInputStream lin = new java.io.FileInputStream(lf);
+                    int ln = lin.read(lb);
+                    lin.close();
+                    if (ln > 20) {
+                        org.json.JSONObject lo = new org.json.JSONObject(
+                                new String(lb, 0, ln, "UTF-8"));
+                        org.json.JSONObject slots = lo.optJSONObject("slots");
+                        if (slots != null) {
+                            java.util.Iterator<String> it = slots.keys();
+                            while (it.hasNext()) {
+                                org.json.JSONArray arr = slots.optJSONArray(it.next());
+                                if (arr == null) continue;
+                                for (int i = 0; i < arr.length(); i++) {
+                                    org.json.JSONObject e = arr.optJSONObject(i);
+                                    if (e == null) continue;
+                                    if (!api.equals(e.optString("api", ""))) continue;
+                                    String d = e.optString("data", "");
+                                    if (d != null && d.length() > 3 && !d.equals("{}")) {
+                                        log("[replay] body from learner for " + api
+                                                + " len=" + d.length());
+                                        return d;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable ignored) { }
+            String learned = null;
+            try { learned = RhApiLearner.lastData(ctx, api); } catch (Throwable ignored) { }
+            if (learned != null && learned.length() > 3 && learned.contains("\"apiName\"")) {
+                return learned;
+            }
+            try {
+                org.json.JSONObject tpl = RhProtoBook.templateByApiAny(api);
+                if (tpl != null) {
+                    String d = tpl.optString("data", "");
+                    if (d != null && d.length() > 3) return d;
+                }
+            } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { }
+        return "{}";
+    }
+
     /** v1.3.11 自动登录一次(菜鸟/闲鱼通用, 用宿主自己的登录态刷新 session) */
     public static void autoLogin(ClassLoader hostCl) {
         try {

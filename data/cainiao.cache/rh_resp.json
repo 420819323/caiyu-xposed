@@ -1,1 +1,1 @@
-{"api":"mtop.cainiao.cncommunity.my.station.query.cn","data":{"abTestInfo":{"pickupFlowBucket":"old","pickupCodeBucket":"show"},"expandThirdStation":"true","isStationUser":"false","schoolmateInsteadOfDeliveryTakeInfos":{},"stationInfos":{}},"ret":["SUCCESS::接口调用成功"],"v":"1.0"}
+{"api":"mtop.cainiao.pcs.package.check.cn","data":{"result":"true"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
