@@ -1,37 +1,5 @@
-374614007} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:25 [抢购 RP26103055697445174566014] mtop.taobao.idle.point.pointbank.shoppingmall.upload {giftId:RP26103055697445174566014} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:27 [抢购 RP25112855762188069950077] mtop.taobao.idle.point.pointbank.shoppingmall.upload {giftId:RP25112855762188069950077} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:29 [抢购 RP26081919319647573518086] mtop.taobao.idle.point.pointbank.shoppingmall.upload {benefitId:RP26081919319647573518086} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:31 [抢购 RP26030455409457371226222] mtop.taobao.idle.point.pointbank.shoppingmall.upload {giftId:RP26030455409457371226222} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:33 [抢购 RP26103055889675874662002] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26103055889675874662002} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:35 [抢购 RP26103055647825574608001] mtop.taobao.idle.point.pointbank.shoppingmall.upload {prizeId:RP26103055647825574608001} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:37 [会员签到] mtop.taobao.idle.user.member.signin -> FAIL_SYS_API_NOT_FOUNDED::请求API不存在
-11-03 15:25:39 [抢购 RP26072055409457372324321] mtop.taobao.idle.point.pointbank.shoppingmall.upload {benefitId:RP26072055409457372324321} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:40 [抢购 RP26081919319647573518085] mtop.taobao.idle.point.pointbank.shoppingmall.upload {benefitId:RP26081919319647573518085} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:42 [抢购 RP26062455762188072328322] mtop.taobao.idle.point.pointbank.shoppingmall.upload {giftId:RP26062455762188072328322} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:44 [抢购 RP25112055762188069950053] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP25112055762188069950053} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:46 [抢购 RP26103055417079774538013] mtop.taobao.idle.point.pointbank.shoppingmall.upload {giftId:RP26103055417079774538013} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:48 [抢购 RP26092419319647573886129] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26092419319647573886129} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:50 [抢购 RP26072055762188072328372] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26072055762188072328372} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:52 [抢购 RP26062455762188072328324] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26062455762188072328324} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:54 [抢购 RP26062455762188072328327] mtop.taobao.idle.point.pointbank.shoppingmall.upload {prizeId:RP26062455762188072328327} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:55 [抢购 RP26082055414059973584002] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26082055414059973584002} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:25:58 [抢购 RP26102955762342374614007] mtop.taobao.idle.point.pointbank.shoppingmall.upload {giftId:RP26102955762342374614007} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:26:00 [抢购 RP26103055697445174566014] mtop.taobao.idle.point.pointbank.shoppingmall.upload {benefitId:RP26103055697445174566014} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:26:02 [抢购 RP25112855762188069950077] mtop.taobao.idle.point.pointbank.shoppingmall.upload {benefitId:RP25112855762188069950077} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:26:34 [抢购 RP26081919319647573518086] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26081919319647573518086} -> FAIL_SYS_BIZPARAM_TYPE_ERROR::业务参数类型错误benefitId
-11-03 15:27:20 [抢购 RP26030455409457371226222] mtop.taobao.idle.point.pointbank.shoppingmall.upload {benefitId:RP26030455409457371226222} -> 无响应
-11-03 15:28:07 [抢购 RP26103055889675874662002] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26103055889675874662002} -> 无响应
-11-03 15:28:53 [抢购 RP26103055647825574608001] mtop.taobao.idle.point.pointbank.shoppingmall.upload {giftId:RP26103055647825574608001} -> 无响应
-11-03 15:29:40 [抢购 RP26072055409457372324321] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26072055409457372324321} -> 无响应
-11-03 15:30:27 [抢购 RP26081919319647573518085] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26081919319647573518085} -> 无响应
-11-03 15:31:13 [抢购 RP26062455762188072328324] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26062455762188072328324} -> 无响应
-11-03 15:32:00 [抢购 RP26103055697445174566014] mtop.taobao.idle.point.pointbank.shoppingmall.upload {itemId:RP26103055697445174566014} -> 无响应
-11-03 15:32:46 [抢购 RP26082055414059973584002] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26082055414059973584002} -> 无响应
-11-03 15:33:33 [抢购 RP26072055409457372324321] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26072055409457372324321} -> 无响应
-11-03 15:34:19 [抢购 RP26092419319647573886129] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26092419319647573886129} -> 无响应
-11-03 15:35:05 [抢购 RP26081919319647573518086] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26081919319647573518086} -> 无响应
-11-03 15:36:38 [抢购 RP26072055762188072328372] mtop.taobao.idle.point.pointbank.shoppingmall.upload {goodsId:RP26072055762188072328372} -> 无响应
-11-03 15:37:24 [抢购 RP26062455762188072328324] mtop.taobao.idle.point.pointbank.shoppingmall.upload {skuId:RP26062455762188072328324} -> 无响应
-11-03 15:38:10 [抢购 RP26062455762188072328322] mtop.taobao.idle.point.pointbank.shoppingmall.upload {benefitId:RP26062455762188072328322} -> 无响应
-11-03 15:38:57 [抢购 RP26062455762188072328327] mtop.taobao.idle.point.pointbank.shoppingmall.upload {giftId:RP26062455762188072328327} -> 无响应
+11-03 16:19:52 [medal] 定时自动抢 目标 5 项，6 线程
+11-03 16:19:52 [medal] 档案直发
+⏱ 抢购[XIANYU_MEDAL] 走公共档案(不现拉)
+  档案缺失: caiyu_shelf_XIANYU_MEDAL.json
+

@@ -2320,18 +2320,20 @@ public final class FishMtopHook {
         boolean badBody = body == null || body.length() < 40
                 || body.contains("FAIL_SYS_") || body.contains("\"api\":\"\"");
         if (badBody) {
-            java.io.File keep = cacheFile("rh_resp_" + (api == null ? "unknown" : api) + ".json");
-            if (keep != null && keep.exists() && keep.length() > 40) {
-                byte[] ob = new byte[(int) keep.length()];
-                java.io.FileInputStream oin = new java.io.FileInputStream(keep);
-                int on = oin.read(ob);
-                oin.close();
-                String os = new String(ob, 0, Math.max(on, 0), "UTF-8");
-                if (!os.contains("FAIL_SYS_")) {
-                    logLimit("[resp-keep] keep good resp for " + api);
-                    return true;   // 保留官方好数据
+            try {
+                java.io.File keep = cacheFile("rh_resp_" + (api == null ? "unknown" : api) + ".json");
+                if (keep != null && keep.exists() && keep.length() > 40) {
+                    byte[] ob = new byte[(int) keep.length()];
+                    java.io.FileInputStream oin = new java.io.FileInputStream(keep);
+                    int on = oin.read(ob);
+                    oin.close();
+                    String os = new String(ob, 0, Math.max(on, 0), "UTF-8");
+                    if (!os.contains("FAIL_SYS_")) {
+                        logLimit("[resp-keep] keep good resp for " + api);
+                        return true;   // 保留官方好数据
+                    }
                 }
-            }
+            } catch (Throwable ignored) { }
         }
         writeCacheFile("rh_resp.json", body);
         // fix62: 完整 api 名做文件名(所有 .cn 接口写同一个 rh_resp_cn.json 会互相覆盖)
