@@ -1,1 +1,1 @@
-{"api":"mtop.taobao.idle.point.pointbank.shoppingmall","data":{"currentPage":"1","data":[],"hasNextPage":"false"},"ret":["SUCCESS::调用成功"],"v":"2.0"}
+{"api":"","v":"","ret":["FAIL_SYS_API_NOT_FOUNDED::请求API不存在"],"data":{}}

@@ -882,18 +882,6 @@ public final class RhUiMatrix {
         }
         return "";
     }
-            String t = "";
-            if ("swRush".equals(swKey)) t = c.rushTime;
-            else if ("swOneCent".equals(swKey)) t = c.oneCentTime;
-            else if ("swMedal".equals(swKey)) t = c.medalTime;
-            else if ("swParcel".equals(swKey)) t = c.parcelTime;
-            else if ("swBean".equals(swKey)) t = c.beanTime;
-            if (t == null || t.trim().isEmpty()) return "";
-            return "⏰ 已预约 " + t.trim();
-        } catch (Throwable ignored) {
-        }
-        return "";
-    }
 
     /** v1.3.11 磁贴时间行注册表(swKey -> TextView), onResume 刷新 */
     private static final java.util.HashMap<String, android.widget.TextView> sTimeViews =
