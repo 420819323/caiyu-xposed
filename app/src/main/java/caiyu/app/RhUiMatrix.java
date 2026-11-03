@@ -938,6 +938,8 @@ public final class RhUiMatrix {
         writeEngineValue(act, itemKey, joined);
         if (hhmm != null && !hhmm.isEmpty()) writeEngineValue(act, timeKey, hhmm);
         writeEngineValue(act, onKey, "true");
+        // v1.3.11 可追踪: 写入即记日志(键+值), 供对账
+        try { android.util.Log.i("RhUiMatrix", "RESV-WRITE " + timeKey + "=" + hhmm + " items=" + joined); } catch (Throwable ignored) { }
     }
 
     /** v1.3.4 预约写引擎配置：按 label 路由 <kind>Item + 时间/开关键 */
