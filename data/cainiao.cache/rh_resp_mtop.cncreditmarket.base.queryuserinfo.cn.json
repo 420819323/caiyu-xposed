@@ -1,1 +1,1 @@
-{"api":"mtop.cncreditmarket.base.queryuserinfo.cn","data":{"result":{"accountType":"cainiao_toc","auditor":false,"bindTaoBao":true,"bizType":1,"isNewUser":false,"isVip":false}},"ret":["SUCCESS::调用成功"],"traceId":"215046ed17935870613466486e0aac","v":"1.0"}
+{"api":"mtop.cncreditmarket.base.queryuserinfo.cn","data":{"result":{"accountType":"cainiao_toc","auditor":false,"bindTaoBao":true,"bizType":1,"isNewUser":false,"isVip":false}},"ret":["SUCCESS::调用成功"],"traceId":"213e018d17936817768307135e0aea","v":"1.0"}

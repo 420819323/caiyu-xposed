@@ -1255,6 +1255,21 @@ public final class FishMtopHook {
                                                         "mtop.taobao.idle.forest.animal.benefit.material",
                                                         "1.0", d.toString(), 15000L);
                                                 body = normalizeShelf(body);
+                                            } else if ("MEDAL_SHOP".equals(code)) {
+                                                // v1.3.11 勋章商店: 官方页面捕获归档优先, 退直调 medal.goods.list
+                                                String cap = readCacheFile("rh_shelf_XIANYU_MEDAL.json");
+                                                if (cap != null && cap.length() > 100 && !cap.contains("FAIL_SYS_")) {
+                                                    body = cap;
+                                                } else {
+                                                    String mt = RhApiLearner.lastData(appCtx,
+                                                            "mtop.taobao.idle.medal.goods.list");
+                                                    org.json.JSONObject md = new org.json.JSONObject(
+                                                            mt == null || mt.length() < 3 ? "{}" : mt);
+                                                    body = ApiDirect.sendWait(appCtx.getClassLoader(),
+                                                            "mtop.taobao.idle.medal.goods.list",
+                                                            "1.0", md.toString(), 15000L);
+                                                    body = normalizeShelf(body);
+                                                }
                                             } else if ("PARCEL_SHOP".equals(code)) {
                                                 String pt = RhApiLearner.lastData(appCtx,
                                                         "mtop.taobao.idle.parcel.shop.list");
