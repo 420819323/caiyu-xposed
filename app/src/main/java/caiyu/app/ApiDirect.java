@@ -86,9 +86,30 @@ public final class ApiDirect {
                                         String jsonParams, long timeoutMs) {
         FishMtopHook.directCallDepth++;
         try {
-            return sendWait(hostCl, api, version, jsonParams, timeoutMs);
+            String r = sendWait(hostCl, api, version, jsonParams, timeoutMs);
+            // SESSION_RETRY: session 过期 -> 触发一次自动登录后重试一次
+            if (r != null && (r.contains("SESSION_EXPIRED") || r.contains("SESSION_EXPIRE"))) {
+                log("[session] expired for " + api + " -> relogin & retry");
+                try { autoLogin(hostCl); } catch (Throwable ignored) { }
+                try { Thread.sleep(1200L); } catch (Throwable ignored) { }
+                String r2 = sendWait(hostCl, api, version, jsonParams, timeoutMs);
+                if (r2 != null && r2.length() > 4) return r2;
+            }
+            return r;
         } finally {
             FishMtopHook.directCallDepth--;
+        }
+    }
+
+    /** v1.3.11 自动登录一次(菜鸟/闲鱼通用, 用宿主自己的登录态刷新 session) */
+    public static void autoLogin(ClassLoader hostCl) {
+        try {
+            String body = sendWait(hostCl, "com.taobao.mtop.mloginunitservice.autologin", "1.0",
+                    "{\"api\":\"com.taobao.mtop.mloginunitservice.autologin\",\"data\":{\"actionType\":\"SUCCESS\"}}",
+                    15000L);
+            log("[session] autologin -> " + (body == null ? "null" : body.substring(0, Math.min(80, body.length()))));
+        } catch (Throwable t) {
+            log("[session] autologin fail: " + t);
         }
     }
 
@@ -663,7 +684,9 @@ public final class ApiDirect {
                 catch (Throwable e1) { log("[mtsdk] setData fail: " + e1); }
             }
             try { Reflect.callMethod(mreq, "setNeedEcode", Boolean.FALSE); } catch (Throwable ignored) { }
-            try { Reflect.callMethod(mreq, "setNeedSession", Boolean.FALSE); } catch (Throwable ignored) { }
+            // SESSION_RETRY: 必须带 session —— 直调不带 session 会被服务端判 SESSION_EXPIRED
+            //   (证据: 菜鸟 9 个任务全部 FAIL_SYS_SESSION_EXPIRED, 而 App 侧 autoLogin SUCCESS)
+            try { Reflect.callMethod(mreq, "setNeedSession", Boolean.TRUE); } catch (Throwable ignored) { }
             // new MtopBuilder(mtopRequest, ttid)
             Object builder = null;
             for (java.lang.reflect.Constructor<?> c : buildCls.getDeclaredConstructors()) {
