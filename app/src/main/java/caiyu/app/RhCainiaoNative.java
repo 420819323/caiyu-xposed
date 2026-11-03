@@ -242,6 +242,22 @@ public final class RhCainiaoNative {
 
     private interface Supp { String run(); }
 
+
+    /** GUOGUO_BORROW: 在菜鸟进程内打开裹酱主页(让它自己的 mtop 流程跑起来, 带真 session) */
+    private static void openGuoGuoPage(android.content.Context ctx) {
+        try {
+            android.content.Intent i = new android.content.Intent();
+            i.setComponent(new android.content.ComponentName("com.cainiao.wireless",
+                    "com.cainiao.wireless.thirdroute.OpenGuoGuoUrlActivity"));
+            i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK
+                    | android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            ctx.startActivity(i);
+            log("[native] guoguo page opened for borrow");
+        } catch (Throwable t) {
+            log("[native] guoguo page open fail: " + t);
+        }
+    }
+
     /** v1.3.11 证据: 菜鸟任务每次尝试都留痕(接口/参数/返回长度/成功与否) */
     private static void evidCnTask(String tag, String api, String body) {
         try {
@@ -500,6 +516,17 @@ public final class RhCainiaoNative {
                     log("[native] pendingInvoke set for " + API_TASK_FINISH);
                 } catch (Throwable t) {
                     log("[native] pending set fail: " + t);
+                }
+            }
+            if (body == null) {
+                // GUOGUO_BORROW: 直调无响应 -> 让菜鸟 App 自己发这条请求(真 session)
+                //   ① 打开裹酱页(触发 App 自身 mtop 流程) ② pendingInvoke 已改写 api
+                //   ③ 等 App 的请求回来, 从响应文件读取
+                try { openGuoGuoPage(ctx); } catch (Throwable ignored) { }
+                try { Thread.sleep(9000L); } catch (Throwable ignored) { }
+                try { body = readRespFile(ctx, API_TASK_FINISH); } catch (Throwable ignored) { }
+                if (body != null) {
+                    sb.append("[步骤 3/5 任务] #").append(i + 1).append(" 借壳载体完成\n");
                 }
             }
             if (body == null) { sb.append("[步骤 3/5 任务] #").append(i + 1).append(" 直调无响应，已挂页面载体\n"); break; }

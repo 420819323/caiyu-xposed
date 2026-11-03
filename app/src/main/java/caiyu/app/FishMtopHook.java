@@ -1220,11 +1220,27 @@ public final class FishMtopHook {
                                             body = "";
                                         }
                                     } else if (req != null && req.startsWith("SHELF_RAW ")) {
-                                        // v1.3.11 读引擎捕获的【官方原始响应】(不做直调, 不被失败覆盖)
+                                        // v1.3.12 读【官方原始响应】: 先读持久副本 rh_keep, 再读 external cache
                                         try {
                                             String api = req.substring("SHELF_RAW ".length()).trim();
-                                            String f = readCacheFile("rh_resp_" + api + ".json");
-                                            body = (f == null || f.length() < 40) ? "" : f;
+                                            String body2 = "";
+                                            try {
+                                                java.io.File kf = new java.io.File(
+                                                        new java.io.File(appCtx.getFilesDir(), "rh_keep"),
+                                                        "rh_resp_" + api.replace('.', '_') + ".json");
+                                                if (kf.exists() && kf.length() > 40) {
+                                                    byte[] kb = new byte[(int) kf.length()];
+                                                    java.io.FileInputStream kin = new java.io.FileInputStream(kf);
+                                                    int kn = kin.read(kb);
+                                                    kin.close();
+                                                    if (kn > 40) body2 = new String(kb, 0, kn, "UTF-8");
+                                                }
+                                            } catch (Throwable ignored) { }
+                                            if (body2.length() < 40) {
+                                                String f = readCacheFile("rh_resp_" + api + ".json");
+                                                if (f != null && f.length() > 40) body2 = f;
+                                            }
+                                            body = body2;
                                         } catch (Throwable t3) {
                                             body = "";
                                         }
@@ -1252,14 +1268,17 @@ public final class FishMtopHook {
                                                 body = cnProxy("CNLIST " +
                                                         ("CN_SECKILL".equals(code) ? "seckill" : "mall"));
                                             } else if ("FISH_POND_ANT_ENERGY".equals(code)) {
-                                                // FOREST_LIST_SHELF: 鱼塘真身 = forest.animal.benefit.list
-                                                //   (官方 12KB 真数据; shoppingmall.extra 只是附加信息)
+                                                // v1.3.12 鱼塘真身 = forest.shoppingmall.extra(鱼塘商店)
                                                 String fl = RhApiLearner.lastData(appCtx,
-                                                        "mtop.taobao.idle.forest.animal.benefit.list");
+                                                        "mtop.taobao.idle.forest.shoppingmall.extra");
                                                 org.json.JSONObject fd2 = new org.json.JSONObject(
-                                                        fl == null || fl.length() < 3 ? "{}" : fl);
+                                                        fl == null || fl.length() < 3
+                                                                ? "{\"pageNum\":1,\"pageSize\":30,\"startId\":\"\"}"
+                                                                : fl);
+                                                fd2.put("pageNum", 1);
+                                                fd2.put("pageSize", 30);
                                                 body = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
-                                                        "mtop.taobao.idle.forest.animal.benefit.list",
+                                                        "mtop.taobao.idle.forest.shoppingmall.extra",
                                                         "1.0", fd2.toString(), 15000L);
                                                 body = normalizeShelf(body);
                                             } else if ("FISH_POND_OLD".equals(code)) {
@@ -1323,6 +1342,22 @@ public final class FishMtopHook {
                                                 body = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
                                                         "mtop.taobao.idle.parcel.shop.list",
                                                         "1.0", pd.toString(), 15000L);
+                                                body = normalizeShelf(body);
+                                            } else if ("XIANYU_BEAN".equals(code)) {
+                                                // SHELF_UPLOAD: 一分兑真身 = pointbank.shoppingmall.upload(上架抢购列表)
+                                                String ut = RhApiLearner.lastData(appCtx,
+                                                        "mtop.taobao.idle.point.pointbank.shoppingmall.upload");
+                                                org.json.JSONObject ud = new org.json.JSONObject(
+                                                        ut == null || ut.length() < 3
+                                                                ? "{\"pageNumber\":1,\"pageSize\":23,\"pointProductCode\":\"XIANYU_BEAN\",\"withInventoryDetail\":true}"
+                                                                : ut);
+                                                ud.put("pointProductCode", "XIANYU_BEAN");
+                                                ud.put("pageNumber", 1);
+                                                ud.put("pageSize", 30);
+                                                ud.put("withInventoryDetail", true);
+                                                body = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
+                                                        "mtop.taobao.idle.point.pointbank.shoppingmall.upload",
+                                                        "1.0", ud.toString(), 15000L);
                                                 body = normalizeShelf(body);
                                             } else {
                                                 String tpl = RhApiLearner.lastData(appCtx,
@@ -2388,6 +2423,17 @@ public final class FishMtopHook {
                     }
                 }
             }
+        } catch (Throwable ignored) { }
+        // v1.3.12 持久副本: external cache 会被系统/自身清理, 内部 files 目录稳定
+        try {
+            java.io.File kd = new java.io.File(appCtx.getFilesDir(), "rh_keep");
+            if (!kd.exists()) kd.mkdirs();
+            java.io.File kf = new java.io.File(kd, "rh_resp_"
+                    + (api == null ? "unknown" : api.replace('.', '_')) + ".json");
+            java.io.FileOutputStream ko = new java.io.FileOutputStream(kf, false);
+            ko.write(body.getBytes("UTF-8"));
+            ko.flush();
+            ko.close();
         } catch (Throwable ignored) { }
         writeCacheFile("rh_resp.json", body);
         // fix62: 完整 api 名做文件名(所有 .cn 接口写同一个 rh_resp_cn.json 会互相覆盖)

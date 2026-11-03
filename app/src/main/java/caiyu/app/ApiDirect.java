@@ -195,15 +195,18 @@ public final class ApiDirect {
             }
         } catch (Throwable ignored) {
         }
-        // v1.3.7 发送前先清掉旧响应文件(否则会把上次的响应当本次结果)
+        // v1.3.12 不再预删响应文件!
+        //   直调失败时删掉的就是【官方 App 抓到的真实响应】-> 商店数据被我们自己清空(实测 15 分钟内全消失)
+        //   改为记录发送时间, 轮询时只接受比发送时间更新的文件
+        long sendBefore = System.currentTimeMillis();
         try {
             File old = new File(respFilePath(api));
-            if (old.exists()) old.delete();
+            if (old.exists()) sendBefore = Math.min(sendBefore, old.lastModified() - 1);
         } catch (Throwable ignored) {
         }
         String path = sendInternal(hostCl, api, version, jsonParams);
         if (path == null) return null;
-        // 轮询响应文件（全局 hook 已落盘）
+        // 轮询响应文件（全局 hook 已落盘）—— 只接受本次发送后更新的文件
         long deadline = System.currentTimeMillis() + timeoutMs;
         File f = new File(path);
         try {
@@ -743,9 +746,9 @@ public final class ApiDirect {
                 catch (Throwable e1) { log("[mtsdk] setData fail: " + e1); }
             }
             try { Reflect.callMethod(mreq, "setNeedEcode", Boolean.FALSE); } catch (Throwable ignored) { }
-            // SESSION_RETRY: 必须带 session —— 直调不带 session 会被服务端判 SESSION_EXPIRED
+            // v1.3.11 直调用 FALSE: TRUE 时请求会卡在本地不进 mtop 构建层(实测 WARN)
             //   (证据: 菜鸟 9 个任务全部 FAIL_SYS_SESSION_EXPIRED, 而 App 侧 autoLogin SUCCESS)
-            try { Reflect.callMethod(mreq, "setNeedSession", Boolean.TRUE); } catch (Throwable ignored) { }
+            try { Reflect.callMethod(mreq, "setNeedSession", Boolean.FALSE); } catch (Throwable ignored) { }
             // new MtopBuilder(mtopRequest, ttid)
             Object builder = null;
             for (java.lang.reflect.Constructor<?> c : buildCls.getDeclaredConstructors()) {

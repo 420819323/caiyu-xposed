@@ -267,8 +267,11 @@ public class GrabListActivity extends Activity {
         //   鱼塘   -> forest.animal.benefit.list (官方 12KB 真数据)
         //   碎片   -> parcel.exchange.list (菜鸟系, ApiProtocol 信封)
         //   勋章   -> medal.goods.list (菜鸟系, ApiProtocol 信封)
-        if (lab.contains("一分兑")) return "mtop.taobao.idle.point.pointbank.shoppingmall";
-        if (lab.contains("鱼塘")) return "mtop.taobao.idle.forest.animal.benefit.list";
+        // v1.3.12 按官方真实接口(勿改):
+        //   一分兑 -> pointbank.shoppingmall.UPLOAD (上架抢购列表, 官方调用 19363 次)
+        //   鱼塘   -> forest.shoppingmall.extra (鱼塘商店, 官方调用 31 次)
+        if (lab.contains("一分兑")) return "mtop.taobao.idle.point.pointbank.shoppingmall.upload";
+        if (lab.contains("鱼塘")) return "mtop.taobao.idle.forest.shoppingmall.extra";
         if (lab.contains("碎片") || lab.contains("包裹星球")) return "mtop.taobao.idle.parcel.exchange.list";
         if (lab.contains("勋章")) return "mtop.taobao.idle.medal.goods.list";
         return "";
@@ -276,6 +279,36 @@ public class GrabListActivity extends Activity {
 
 
     private String readOffline() {
+        // v1.3.12 本地缓存优先: 按【码】取(caiyu_shelf_<码>.json), 绝不按 label 混档
+        try {
+            String ccode = shelfCodeOfLabel(label);
+            java.io.File cf = (ccode == null || ccode.length() == 0)
+                    ? offlineFile()
+                    : new java.io.File(getFilesDir(), "caiyu_shelf_" + ccode + ".json");
+            // 一次性清理按 label hash 的旧混档(曾串店)
+            try {
+                java.io.File[] olds = getFilesDir().listFiles();
+                if (olds != null) {
+                    for (java.io.File of : olds) {
+                        if (of.getName().startsWith("shelf_")) of.delete();
+                    }
+                }
+            } catch (Throwable ignored) { }
+            if (cf != null && cf.exists() && cf.length() > 200) {
+                byte[] cb = new byte[(int) cf.length()];
+                java.io.FileInputStream cin = new java.io.FileInputStream(cf);
+                int cn = cin.read(cb);
+                cin.close();
+                if (cn > 200) {
+                    String cs = new String(cb, 0, cn, "UTF-8");
+                    if (cs.contains("\"items\":[{")) {
+                        dataSource = "来源: 本地缓存(" + new java.text.SimpleDateFormat("HH:mm", java.util.Locale.CHINA)
+                                .format(new java.util.Date()) + ")";
+                        return cs;
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
         // v1.3.11 固化直调(不再自动借壳——借壳会抢前台把用户拽走, 已撤)
         String live = shelfFromEngine();
         if (live != null) { dataSource = "来源: 固化接口直调"; return live; }
@@ -303,6 +336,10 @@ public class GrabListActivity extends Activity {
             }
         } catch (Throwable ignored) { }
         dataSource = "来源: 官方当前无商品/接口无响应";
+        try {
+            String oa2 = officialApiOf(label);
+            if (oa2.length() > 0) dataSource = dataSource + " · 接口 " + oa2;
+        } catch (Throwable ignored) { }
         return null;
     }
 
@@ -337,7 +374,7 @@ public class GrabListActivity extends Activity {
     private void saveOffline(String json) {
         try {
             if (json == null || !json.contains("\"items\":[{")) return;
-            java.io.FileWriter w = new java.io.FileWriter(offlineFile(), false);
+            java.io.FileWriter w = new java.io.FileWriter((shelfCodeOfLabel(label) == null ? offlineFile() : new java.io.File(getFilesDir(), "caiyu_shelf_" + shelfCodeOfLabel(label) + ".json")), false);
             w.write(json); w.close();
         } catch (Throwable ignored) { }
     }
@@ -348,14 +385,11 @@ public class GrabListActivity extends Activity {
         new Thread(() -> {
             String json = null;
             if (cacheFirst) {
-                // 0) 引擎缓存秒显(昨天验证好用的状态)
-                String cached = MainActivity.socketCmd("LIST_CACHE " + label);
-                if (cached != null && cached.contains("\"items\":[{")) {
-                    json = cached;
-                    saveOffline(cached);
-                }
-                // 1) 固化直调/快照/离线 兜底
-                if (json == null) json = readOffline();
+                // v1.3.12 不用 LIST_CACHE: 引擎标签->模块路由有误(鱼塘曾被路由到勋章),
+                //   会把别的店的商品存进本页缓存 -> 一分兑/鱼塘互相串货。
+                //   只走 readOffline: 本店按码缓存 -> 固化直调 -> 官方原始响应
+                json = readOffline();
+                if (json != null) saveOffline(json);
             }
             final boolean fromCache = json != null;
             if (json == null) {
