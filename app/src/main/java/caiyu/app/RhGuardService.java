@@ -191,6 +191,13 @@ public class RhGuardService extends Service {
     }
 
     /** 排下一次定时唤醒 */
+    /** v1.3.11 每轮守护重注册闹钟(防被系统/重启清除) */
+    private void rearmAlarm() {
+        try {
+            scheduleNext(15 * 60 * 1000L);
+        } catch (Throwable ignored) { }
+    }
+
     private void scheduleNext(long delayMs) {
         try {
             android.app.PendingIntent pi = android.app.PendingIntent.getBroadcast(
@@ -198,8 +205,7 @@ public class RhGuardService extends Service {
                             .setAction("caiyu.GUARD_TICK"),
                     android.app.PendingIntent.FLAG_UPDATE_CURRENT
                             | (android.os.Build.VERSION.SDK_INT >= 23
-                            ? android.app.PendingIntent.FLAG_IMMUTABLE : 0));
-            android.app.AlarmManager am = (android.app.AlarmManager) getSystemService(
+                            ? android.app.PendingIntent.FLAG_IMMUTABLE : 0));            android.app.AlarmManager am = (android.app.AlarmManager) getSystemService(
                     android.content.Context.ALARM_SERVICE);
             if (am == null) return;
             long intervalMs = 2 * 60_000L;
