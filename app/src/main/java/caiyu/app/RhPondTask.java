@@ -117,6 +117,11 @@ public final class RhPondTask {
     private static final String SRC_API_ANIMAL_LIST = "mtop.taobao.idle.forest.animal.benefit.list";
     // POND_SRC_FLOW: 照抄 小黄鱼 v1.2.7 CoinTaskEngine 1904 行: 头部信息取 feedId 与剩余饲料
     private static final String SRC_API_FOREST_HEAD = "mtop.taobao.idle.forest.head.extra";
+    // POND_FEED_ACTIVITY_104042: 鱼塘「领饲料」走 joy.community.activity.task.award
+    //   活动 ID = 104042 (小黄鱼 v1.2.6 抓包实锤), 参数含 fishAdCode/gps/taskId
+    //   (此前误用会员活动 102178 -> 领到的是会员经验, 所以鱼塘饲料一个都领不到)
+    private static final String POND_FEED_ACTIVITY_ID = "104042";
+    private static final String POND_FEED_AWARD_API = "mtop.taobao.idle.joy.community.activity.task.award";
     // POND_INBOX_ID: 饲料 inbox(官方抓包: mtop.idle.play.inbox.fetch {"inboxId":"1221"})
     private static final String SRC_API_INBOX = "mtop.idle.play.inbox.fetch";
     private static final String SRC_API_FOREST_FEED = "mtop.taobao.idle.forest.animal.feed";
@@ -344,6 +349,82 @@ public final class RhPondTask {
                     sb.append("  [喂食] 跳过(剩余饲料不足 10g 或无 feedId)\n");
                 }
             } catch (Throwable ignored) { }
+            // POND_FEED_ACTIVITY_104042: 领饲料 = joy.community.activity.task.award
+            //   参数(抓包实锤): {activityId:104042, asac, awardIndexList:"1", fishAdCode, gps, taskId}
+            try {
+                String asac = "";
+                try { asac = RhLocationContext.asac(); } catch (Throwable ignored) { }
+                String fish2 = "";
+                try { fish2 = RhLocationContext.fishAdCode(); } catch (Throwable ignored) { }
+                String gps2 = "";
+                try { gps2 = RhLocationContext.gps(); } catch (Throwable ignored) { }
+                if (asac == null) asac = "";
+                if (fish2 == null) fish2 = "";
+                if (gps2 == null) gps2 = "";
+                org.json.JSONArray tl2 = null;
+                try {
+                    String lj2 = ApiDirect.sendWaitDirect(cl, "mtop.taobao.idle.oliver.show", "2.0",
+                            "{\"activityId\":\"" + POND_FEED_ACTIVITY_ID + "\",\"needBenefits\":true,\"needHadWin\":false,"
+                                    + "\"showEmptyInventory\":false,\"withInventoryDetail\":false}", 15000L);
+                    if (lj2 != null) {
+                        org.json.JSONObject jo2 = new org.json.JSONObject(lj2);
+                        org.json.JSONObject dd2 = jo2.optJSONObject("data");
+                        if (dd2 != null) tl2 = dd2.optJSONArray("taskList");
+                    }
+                } catch (Throwable ignored) { }
+                int awardOk = 0, awardFail = 0, gained2 = 0;
+                if (tl2 != null) {
+                    for (int i = 0; i < tl2.length(); i++) {
+                        try {
+                            org.json.JSONObject it = tl2.getJSONObject(i);
+                            String st2 = it.optString("idleTaskStatus", "");
+                            if (!"AWARD".equals(st2) && !"ACCEPTED".equals(st2)) continue;
+                            String tid2 = it.optString("taskInstanceId", it.optString("taskId", ""));
+                            if (tid2.length() == 0) continue;
+                            org.json.JSONObject ad = new org.json.JSONObject();
+                            ad.put("activityId", POND_FEED_ACTIVITY_ID);
+                            ad.put("asac", asac);
+                            ad.put("awardIndexList", "1");
+                            ad.put("fishAdCode", fish2);
+                            ad.put("gps", gps2);
+                            ad.put("taskId", Long.parseLong(tid2));
+                            String ar = ApiDirect.sendWaitDirect(cl, POND_FEED_AWARD_API, "1.0",
+                                    ad.toString(), 12000L);
+                            boolean ok2 = ar != null && ar.contains("SUCCESS");
+                            if (ok2) {
+                                awardOk++;
+                                try {
+                                    org.json.JSONObject jo3 = new org.json.JSONObject(ar);
+                                    org.json.JSONObject dd3 = jo3.optJSONObject("data");
+                                    if (dd3 != null) {
+                                        org.json.JSONObject map2 = dd3.optJSONObject("awardInfoDTOMap");
+                                        if (map2 != null) {
+                                            org.json.JSONObject one2 = map2.optJSONObject("1");
+                                            if (one2 != null) {
+                                                org.json.JSONObject ex2 = one2.optJSONObject("extend");
+                                                if (ex2 != null) {
+                                                    gained2 += ex2.optInt("expNumber", ex2.optInt("feedNum", 0));
+                                                }
+                                            }
+                                        }
+                                    }
+                                } catch (Throwable ignored) { }
+                                sb.append("  收集能量 🌾 领饲料[").append(tid2).append("] 成功")
+                                        .append(gained2 > 0 ? (" +" + gained2) : "").append('\n');
+                            } else {
+                                awardFail++;
+                                sb.append("  收集能量 🌾 领饲料[").append(tid2).append("] 失败 ")
+                                        .append(ar == null ? "(无响应)" : "").append('\n');
+                            }
+                            try { Thread.sleep(800L); } catch (Throwable ignored) { }
+                        } catch (Throwable ignored) { }
+                    }
+                }
+                sb.append("  [领饲料] 成功 ").append(awardOk).append(" 失败 ").append(awardFail)
+                        .append(" 本次获得 ").append(gained2).append('\n');
+            } catch (Throwable tAw) {
+                sb.append("  [领饲料] 异常 ").append(tAw.getClass().getSimpleName()).append('\n');
+            }
             sb.append("[结果] 本次获得饲料 ").append(feedGained)
                     .append(" 个(上限 ").append(feedLimit).append("), 调用成功 ").append(feedOk)
                     .append("(失败 ").append(feedFail)
