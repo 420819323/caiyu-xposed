@@ -395,7 +395,7 @@ public class RhGuardService extends Service {
         java.net.Socket s = null;
         try {
             s = new java.net.Socket();
-            s.connect(new java.net.InetSocketAddress("127.0.0.1", 27715), 4000);
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", RhUser.port()), 4000);
             s.setSoTimeout(2000);
             s.getOutputStream().write("PING\n".getBytes("UTF-8"));
             s.getOutputStream().flush();

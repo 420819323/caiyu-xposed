@@ -460,10 +460,19 @@ public final class RhOlivertask {
                     // idempotentKey：客户端毫秒戳，服务端不校验；按任务序号 +i 保证互不相同
                     d.put("idempotentKey", System.currentTimeMillis() + i);
                     d.put("taskInstanceId", Long.parseLong(tid));
-                    JSONObject rj = parse(RhPondTask.callAndWait(ctx,
-                            "mtop.taobao.idle.cube.task.trigger", "1.0",
-                            d.toString(), "trigger", 6000));
-                    boolean ok = rj != null && hasSuccess(rj);
+                    JSONObject rj = null;
+                    boolean ok = false;
+                    // v1.3.13 串行重试: 4 条会员任务连发会被服务端限流(回非 JSON 限流页),
+                    //   每次间隔 2s 最多 3 次; 只有拿到 SUCCESS 才算上报成功(不拿旧响应冒充)
+                    for (int tryN = 0; tryN < 3 && !ok; tryN++) {
+                        if (tryN > 0) {
+                            sleep(2000);
+                        }
+                        rj = parse(RhPondTask.callAndWait(ctx,
+                                "mtop.taobao.idle.cube.task.trigger", "1.0",
+                                d.toString(), "trigger", 6000));
+                        ok = rj != null && hasSuccess(rj);
+                    }
                     if (ok) {
                         okTrigger++;
                         sb.append("     ✓ 上报完成 → AWARD\n");
@@ -568,12 +577,21 @@ public final class RhOlivertask {
             d.put("needHadWin", false);
             d.put("showEmptyInventory", false);
             d.put("withInventoryDetail", false);
-            String body = RhPondTask.callAndWait(ctx, "mtop.taobao.idle.oliver.show", "2.0",
+            String body = null;
+            // OLIVER_CAPTURED_LIST: 直调常回"响应非 JSON"(并发/限流),
+            //   先用【官方 App 捕获的 oliver.show 响应】兜底(与鱼塘任务同一套路)
+            try {
+                String cap = FishMtopHook.readOfficialResp("mtop.taobao.idle.oliver.show");
+                if (cap != null && cap.length() > 200 && cap.contains("taskList")) body = cap;
+            } catch (Throwable ignored) { }
+            if (body == null) {
+                body = RhPondTask.callAndWait(ctx, "mtop.taobao.idle.oliver.show", "2.0",
                     d.toString(), "show", 6000);
             // 非 JSON 时留前 160 字符：限流/风控页只在这行能看出来
             if (body != null && body.length() > 0 && parse(body) == null) {
                 RhFileLog.write("[oliver] show non-json(" + body.length() + "): "
                         + body.substring(0, Math.min(160, body.length())));
+            }
             }
             return body;
         } catch (Throwable t) {

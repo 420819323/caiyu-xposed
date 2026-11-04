@@ -203,11 +203,20 @@ public class ConfigManager {
     public static final String OVERRIDE_PATH =
             "/sdcard/Android/data/com.taobao.idlefish/files/rh_config.json";
 
+    /** v1.3.13 分身隔离: 覆盖配置路径按用户空间(主空间 0 / 分身 10、11、12...) */
+    public static String overridePath() {
+        try {
+            return RhUser.overridePath();
+        } catch (Throwable t) {
+            return OVERRIDE_PATH;
+        }
+    }
+
     /** 配置读取优先级（2026-10-19 调整）：闲鱼私有覆盖文件（模块 App su 双写，实时最新） -> 模块 App SharedPreferences(XSharedPreferences，LSPosed 快照可能滞后) -> 代码内置默认。sdcard 公共区被闲鱼 Scoped Storage 拦（canRead=false 实测），弃用 */
     public static ConfigManager load() {
         // 1) 覆盖文件通道：模块 App persistSilent 时经 su 双写，实时最新
         try {
-            File f = new File(OVERRIDE_PATH);
+            File f = new File(overridePath());
             if (f.exists() && f.canRead() && f.length() > 0) {
                 StringBuilder sb = new StringBuilder();
                 BufferedReader br = new BufferedReader(new FileReader(f));
@@ -217,7 +226,7 @@ public class ConfigManager {
                 // v1.3.1：与内置默认合并后再解析。旧版本/旧 UI 写出的覆盖文件会缺新键
                 // （如 cainiaoOn/cainiaoFindOn/targets 里的菜鸟），全量替换会让这些功能
                 // 静默失效；合并后缺失键回落默认值，targets 兜底补回两个宿主。
-                return parse(mergeWithDefaults(sb.toString()), OVERRIDE_PATH + " (merged)");
+                return parse(mergeWithDefaults(sb.toString()), overridePath() + " (merged)");
             }
         } catch (Throwable ignored) {
         }

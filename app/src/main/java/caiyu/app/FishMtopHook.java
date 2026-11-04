@@ -1011,9 +1011,20 @@ public final class FishMtopHook {
             public void run() {
                 java.net.ServerSocket ss = null;
                 try {
-                    ss = new java.net.ServerSocket(27715, 50,
+                    ss = new java.net.ServerSocket(RhUser.port(), 50,
                             java.net.InetAddress.getByName("127.0.0.1"));
-                    log("[report-server] listening 127.0.0.1:27715");
+                    try { writeInjectedMark(); } catch (Throwable ignored) { }
+                    // v1.3.13 照抄 piggyhand v1.1.10 FishMtopHook 345-349 行:
+                    //   会员 4 条任务 -> 延迟 45s; 会员页顶部「500 每日经验」-> 延迟 20s
+                    //   两路错开, 不抢同一条 mtop 通道
+                    try {
+                        RhOlivertask.autoRunDailyExp(appCtx);
+                    } catch (Throwable ignored) { }
+                    try {
+                        RhOlivertask.autoRunDaily(appCtx);
+                    } catch (Throwable ignored) { }
+                    log("[report-server] listening 127.0.0.1:" + RhUser.port()
+                        + " (user=" + RhUser.userId() + ")");
                     while (true) {
                         final java.net.Socket s = ss.accept();
                         // 每连接独立线程：单连接挂起不能堵死服务（串行循环曾致 CLOSE_WAIT 堆积）
@@ -2800,5 +2811,19 @@ public final class FishMtopHook {
             log("[hijack] arm from file fail: " + t);
         }
     }
+
+    /** v1.3.13 写注入标记(按用户空间隔离, 供 App 判定本分身是否激活) */
+    public static void writeInjectedMark() {
+        try {
+            Context c = appCtx;
+            if (c == null) return;
+            java.io.File d = new java.io.File(c.getFilesDir(), "rh_injected.txt");
+            java.io.FileWriter w = new java.io.FileWriter(d, false);
+            w.write("user=" + RhUser.userId() + " at=" + System.currentTimeMillis() + "\n");
+            w.close();
+        } catch (Throwable ignored) {
+        }
+    }
+
 
 }

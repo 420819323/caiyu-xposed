@@ -1042,8 +1042,8 @@ public final class RhUiMatrix {
                 o.put(key, val);
                 sp.edit().putString("config_json", o.toString()).apply();
                 java.lang.Process p = Runtime.getRuntime().exec(new String[]{
-                        "su", "-c", "mkdir -p /sdcard/Android/data/com.taobao.idlefish/files"
-                                + " && cat > " + ConfigManager.OVERRIDE_PATH});
+                        "su", "-c", "mkdir -p " + RhUser.hostDir() + ""
+                                + " && cat > " + ConfigManager.overridePath()});
                 java.io.OutputStream os = p.getOutputStream();
                 os.write(o.toString().getBytes("UTF-8"));
                 os.flush();
@@ -1246,8 +1246,8 @@ public final class RhUiMatrix {
                 o.put(cfgKey, val);
                 sp.edit().putString("config_json", o.toString()).apply();
                 java.lang.Process p = Runtime.getRuntime().exec(new String[]{
-                        "su", "-c", "mkdir -p /sdcard/Android/data/com.taobao.idlefish/files"
-                                + " && cat > " + ConfigManager.OVERRIDE_PATH});
+                        "su", "-c", "mkdir -p " + RhUser.hostDir() + ""
+                                + " && cat > " + ConfigManager.overridePath()});
                 java.io.OutputStream os = p.getOutputStream();
                 os.write(o.toString().getBytes("UTF-8"));
                 os.flush();

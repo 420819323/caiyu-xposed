@@ -726,7 +726,19 @@ public class MainActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        tvLspState.setText(okF ? "LSPosed：已激活" : "LSPosed：未激活(分身需单独挂载)");
+                        // v1.3.13 分身隔离: 激活判定按【本用户空间】的引擎注入标记 + 本端口 PING,
+    //   不再让主空间的激活状态串到分身
+    boolean meInjected = false;
+    try {
+        java.io.File mk = new java.io.File(RhUser.injectedMarkerPath());
+        meInjected = mk.exists() && mk.length() > 0;
+    } catch (Throwable ignored) { }
+    boolean okF2 = okF && (RhUser.isClone() ? meInjected : true);
+    tvLspState.setText(okF2 ? "LSPosed：已激活" : "LSPosed：未激活(分身需单独挂载)");
+    if (RhUser.isClone()) {
+        tvLspState.setText(okF2 ? "LSPosed：已激活(分身 user=" + RhUser.userId() + ")"
+                : "LSPosed：未激活(分身 user=" + RhUser.userId() + " 需单独挂载)");
+    }
                         tvLspState.setTextColor(okF ? 0xFF0DB85A : 0xFFD32F2F);
                     }
                 });
@@ -2309,7 +2321,7 @@ public class MainActivity extends Activity {
         java.net.Socket s = null;
         try {
             s = new java.net.Socket();
-            s.connect(new java.net.InetSocketAddress("127.0.0.1", 27715), 3000);
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", RhUser.port()), 3000);
             s.setSoTimeout((int) timeoutMs);
             java.io.OutputStream os = s.getOutputStream();
             os.write((cmd + "\n").getBytes("UTF-8"));
@@ -2360,8 +2372,8 @@ public class MainActivity extends Activity {
                 int exit = -1;
                 try {
                     java.lang.Process p = Runtime.getRuntime().exec(new String[]{
-                            "su", "-c", "mkdir -p /sdcard/Android/data/com.taobao.idlefish/files"
-                                    + " && cat > " + ConfigManager.OVERRIDE_PATH});
+                            "su", "-c", "mkdir -p " + RhUser.hostDir() + ""
+                                    + " && cat > " + ConfigManager.overridePath()});
                     java.io.OutputStream os = p.getOutputStream();
                     os.write(o.toString().getBytes("UTF-8"));
                     os.flush();
@@ -2666,7 +2678,7 @@ public class MainActivity extends Activity {
         java.net.Socket s = null;
         try {
             s = new java.net.Socket();
-            s.connect(new java.net.InetSocketAddress("127.0.0.1", 27715), 1500);
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", RhUser.port()), 1500);
             s.setSoTimeout(4000);
             java.io.OutputStream os = s.getOutputStream();
             os.write((cmd + "\n").getBytes("UTF-8"));
@@ -2687,7 +2699,7 @@ public class MainActivity extends Activity {
         java.net.Socket s = null;
         try {
             s = new java.net.Socket();
-            s.connect(new java.net.InetSocketAddress("127.0.0.1", 27715), 1500);
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", RhUser.port()), 1500);
             s.setSoTimeout(4000);
             java.io.OutputStream os = s.getOutputStream();
             os.write("REPORT\n".getBytes("UTF-8"));
