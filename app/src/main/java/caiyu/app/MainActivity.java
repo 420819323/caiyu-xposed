@@ -482,36 +482,40 @@ public class MainActivity extends Activity {
             }
         });
         // ===== v1.3.0 日志分类切换：钓鱼（闲鱼）/ 收菜（菜鸟）/ 抓包（v1.3.4） =====
-        final TextView segFish = findViewById(R.id.segLogFish);
-        final TextView segCainiao = findViewById(R.id.segLogCainiao);
-        final TextView segCap = findViewById(R.id.segLogCap);
-        if (segFish != null && segCainiao != null) {
+        // LOG_SEVEN_CATS: 七个分类(森林/其他/调试/记录/庄园/运行/错误)
+        final int[] catIds = {R.id.segLogForest, R.id.segLogOther, R.id.segLogDebug,
+                R.id.segLogRecord, R.id.segLogFarm, R.id.segLogRun, R.id.segLogErr};
+        final String[] catKinds = {"forest", "other", "debug", "record", "farm", "run", "err"};
+        final TextView[] segFish = new TextView[catIds.length];
+        if (segFish != null) {
             View.OnClickListener segClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     int id = v.getId();
-                    if (id == R.id.segLogCap) logKind = "cap";
-                    else logKind = id == R.id.segLogCainiao ? "cainiao" : "fish";
-                    boolean fish = "fish".equals(logKind);
-                    boolean cap = "cap".equals(logKind);
-                    boolean cainiao = "cainiao".equals(logKind);
-                    segFish.setBackground(fish ? getDrawable(R.drawable.bg_glass_pill) : null);
-                    segCainiao.setBackground(cainiao ? getDrawable(R.drawable.bg_glass_pill) : null);
-                    if (segCap != null) segCap.setBackground(cap ? getDrawable(R.drawable.bg_glass_pill) : null);
-                    segFish.setTextColor(fish ? 0xFFB35F00 : 0xFF6E655E);
-                    segFish.setTypeface(fish ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-                    segCainiao.setTextColor(cainiao ? 0xFFB35F00 : 0xFF6E655E);
-                    segCainiao.setTypeface(cainiao ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-                    if (segCap != null) {
-                        segCap.setTextColor(cap ? 0xFFB35F00 : 0xFF6E655E);
-                        segCap.setTypeface(cap ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                    for (int ci = 0; ci < catIds.length; ci++) {
+                        if (id == catIds[ci]) { logKind = catKinds[ci]; break; }
+                    }
+                    // 选中态: 高亮当前分类
+                    for (int ci = 0; ci < catIds.length; ci++) {
+                        try {
+                            TextView tv = segFish[ci];
+                            if (tv == null) continue;
+                            boolean on = catKinds[ci].equals(logKind);
+                            tv.setTextColor(on ? 0xFFB35F00 : 0xFF6E655E);
+                            tv.setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                            tv.setBackground(on ? getDrawable(R.drawable.bg_glass_pill) : null);
+                        } catch (Throwable ignored) { }
                     }
                     refreshLog();
                 }
             };
-            segFish.setOnClickListener(segClick);
-            segCainiao.setOnClickListener(segClick);
-            if (segCap != null) segCap.setOnClickListener(segClick);
+            for (int ci = 0; ci < catIds.length; ci++) {
+                try {
+                    TextView tv = findViewById(catIds[ci]);
+                    segFish[ci] = tv;
+                    if (tv != null) tv.setOnClickListener(segClick);
+                } catch (Throwable ignored) { }
+            }
         }
         // ===== v1.3.5 抓包控制条：开始/停止 + 清空 =====
         final TextView btnCapToggle = findViewById(R.id.btnCapToggle);
@@ -2416,15 +2420,77 @@ public class MainActivity extends Activity {
 
     /* ============================ 报告四通道读取 ============================ */
 
+
+    /** LOG_SEVEN_CATS: 七个分类的判定与标题 */
+    private static int catIndexOf(String kind) {
+        if (kind == null) return 3;
+        if (kind.equals("forest")) return 0;
+        if (kind.equals("other")) return 1;
+        if (kind.equals("debug")) return 2;
+        if (kind.equals("record")) return 3;
+        if (kind.equals("farm")) return 4;
+        if (kind.equals("run")) return 5;
+        if (kind.equals("err")) return 6;
+        return 3;
+    }
+
+    private static String catHead(String kind) {
+        String[] names = {"🌲 森林日志", "📎 其他日志", "🛠 调试日志", "📒 记录日志",
+                "🏡 庄园日志", "▶ 运行日志", "❌ 错误日志"};
+        return names[catIndexOf(kind)];
+    }
+
+    /** 该行是否属于当前分类 */
+    private static boolean catOf(String line, String kind) {
+        if (line == null) return false;
+        String l = line.trim();
+        if (l.length() == 0) return false;
+        int idx = catIndexOf(kind);
+        if (idx == 6) {
+            return l.contains("FAIL") || l.contains("失败") || l.contains("异常")
+                    || l.contains("错误") || l.contains("无响应") || l.contains("✗")
+                    || l.contains("未完成") || l.contains("超时") || l.contains("跳过")
+                    || l.contains("中止") || l.contains("参数不合法");
+        }
+        if (idx == 2) {
+            return l.contains("[mtop-req]") || l.contains("[pair]") || l.contains("[learn]")
+                    || l.contains("[direct") || l.contains("[hijack") || l.contains("[pending")
+                    || l.contains("[resp-") || l.contains("[setter-") || l.contains("[token]")
+                    || l.contains("[oliver-step]") || l.contains("[shared]")
+                    || l.contains("elapsed=") || l.contains("[report-server]");
+        }
+        if (idx == 0) {
+            return l.contains("鱼塘") || l.contains("神奇森林") || l.contains("蚂蚁森林")
+                    || l.contains("饲料") || l.contains("收集能量") || l.contains("能量")
+                    || l.contains("森林") || l.contains("钓鱼") || l.contains("鱼");
+        }
+        if (idx == 4) return l.contains("庄园");
+        if (idx == 5) {
+            return l.contains("引擎") || l.contains("自动跑") || l.contains("调度")
+                    || l.contains("启动") || l.contains("耗时") || l.contains("小计")
+                    || l.contains("补跑");
+        }
+        if (idx == 3) {
+            return l.contains("领取") || l.contains("签到") || l.contains("擦亮")
+                    || l.contains("浏览") || l.contains("上报") || l.contains("任务")
+                    || l.contains("记录") || l.contains("奖励") || l.contains("经验")
+                    || l.contains("代币") || l.contains("积分") || l.contains("获取");
+        }
+        // 其他: 不属于上面任何明确类的行
+        return !(l.contains("FAIL") || l.contains("失败") || l.contains("异常"))
+                && !l.contains("[mtop-req]") && !l.contains("[pair]") && !l.contains("[direct")
+                && !l.contains("鱼塘") && !l.contains("能量") && !l.contains("领取")
+                && !l.contains("签到") && !l.contains("擦亮") && !l.contains("任务")
+                && !l.contains("耗时") && !l.contains("引擎");
+    }
+
     /** v1.3.0 日志分类：fish=钓鱼（闲鱼）/ cainiao=收菜（菜鸟） */
-    private String logKind = "fish";
+    private String logKind = "record";
 
     private void refreshLog() {
         // v1.3.4 分类头：钓鱼/收菜/抓包严格分流，日志页顶部明确当前分类
         String head;
-        if ("cap".equals(logKind)) head = "🕵️ 抓包日志（实时 mtop + H5 流量）\n━━━━━━━━━━━━━━━━━━\n";
-        else if ("cainiao".equals(logKind)) head = "📦 收菜日志（菜鸟·仅菜鸟信息）\n━━━━━━━━━━━━━━━━━━\n";
-        else head = "🐟 钓鱼日志（闲鱼·仅闲鱼信息）\n━━━━━━━━━━━━━━━━━━\n";
+        head = catHead(logKind) + "\n━━━━━━━━━━━━━━━━━━\n";
         tvReport.setText(head + "加载中…");
         // v1.3.6 定时刷新：立即读一次, 之后每 20 秒自动重读
         try { tvReport.removeCallbacks(logPoller); } catch (Throwable ignored) { }
@@ -2455,8 +2521,16 @@ public class MainActivity extends Activity {
     private void renderReport(ReadResult r) {
         if (r == null) return;
         if (r.text != null) {
+            // LOG_SEVEN_CATS: 按分类过滤(森林/其他/调试/记录/庄园/运行/错误)
+            if (!"debug".equals(logKind)) {
+                StringBuilder fb2 = new StringBuilder();
+                for (String ln : r.text.split("\n")) {
+                    if (catOf(ln, logKind)) fb2.append(ln).append('\n');
+                }
+                r.text = fb2.toString();
+            }
             // v1.3.7 严格分流: 收菜页剔除闲鱼行, 钓鱼页剔除菜鸟行
-            if ("cainiao".equals(logKind)) {
+            if (false) {
                 StringBuilder cb = new StringBuilder();
                 for (String ln : r.text.split("\n")) {
                     if (ln.contains("闲鱼") || ln.contains("idlefish") || ln.contains("mtop.taobao.idle")
@@ -2464,7 +2538,7 @@ public class MainActivity extends Activity {
                     cb.append(ln).append('\n');
                 }
                 r.text = cb.toString();
-            } else if (!"cap".equals(logKind) && !"cainiao".equals(logKind)) {
+            } else if (!"debug".equals(logKind)) {
                 StringBuilder fb = new StringBuilder();
                 for (String ln : r.text.split("\n")) {
                     if (ln.contains("菜鸟") || ln.contains("cainiao") || ln.contains("裹酱")
@@ -2476,7 +2550,7 @@ public class MainActivity extends Activity {
             lastReportCache = r.text;
             lastReportVia = r.via;
             lastReportAt = System.currentTimeMillis();
-            if (!"cap".equals(logKind)) cacheReportToPrefs(r.text);
+            if (!"debug".equals(logKind)) cacheReportToPrefs(r.text);
             String head = logHead();
             tvReport.setText(head + "· 读取通道: " + r.via + "\n\n" + r.text);
         } else {
@@ -2493,9 +2567,7 @@ public class MainActivity extends Activity {
     }
 
     private String logHead() {
-        if ("cap".equals(logKind)) return "🕵️ 抓包日志（实时 mtop + H5 流量）\n━━━━━━━━━━━━━━━━━━\n";
-        if ("cainiao".equals(logKind)) return "📦 收菜日志（菜鸟·仅菜鸟信息）\n━━━━━━━━━━━━━━━━━━\n";
-        return "🐟 钓鱼日志（闲鱼·仅闲鱼信息）\n━━━━━━━━━━━━━━━━━━\n";
+        return catHead(logKind) + "\n━━━━━━━━━━━━━━━━━━\n";
     }
 
     /** 轮询读报告（socket 秒回；v1.3.1 重试 6→3 + 缓存兜底） */
@@ -2513,7 +2585,7 @@ public class MainActivity extends Activity {
                             public void run() {
                                 if (r.text != null) {
                                     // v1.3.5 钓鱼页签严格分流：剔除菜鸟相关行
-                                    if (!"cap".equals(logKind) && !"cainiao".equals(logKind)) {
+                                    if (!"debug".equals(logKind)) {
                                         StringBuilder fb = new StringBuilder();
                                         for (String ln : r.text.split("\n")) {
                                             if (ln.contains("菜鸟") || ln.contains("cainiao") || ln.contains("裹酱")
@@ -2525,11 +2597,10 @@ public class MainActivity extends Activity {
                                     lastReportCache = r.text;
                                     lastReportVia = r.via;
                                     lastReportAt = System.currentTimeMillis();
-                                    if (!"cap".equals(logKind)) cacheReportToPrefs(r.text);
+                                    if (!"debug".equals(logKind)) cacheReportToPrefs(r.text);
                                     String head;
-                                    if ("cap".equals(logKind)) head = "🕵️ 抓包日志（实时 mtop + H5 流量）\n━━━━━━━━━━━━━━━━━━\n";
-                                    else if ("cainiao".equals(logKind)) head = "📦 收菜日志（菜鸟·仅菜鸟信息）\n━━━━━━━━━━━━━━━━━━\n";
-                                    else head = "🐟 钓鱼日志（闲鱼·仅闲鱼信息）\n━━━━━━━━━━━━━━━━━━\n";
+                                    head = catHead(logKind) + "\n━━━━━━━━━━━━━━━━━━\n";
+
                                     tvReport.setText(head + "· 读取通道: " + r.via + "\n\n" + r.text);
                                 } else if (attempt >= 1) {
                                     StringBuilder sb = new StringBuilder(r.diag);
@@ -2606,7 +2677,7 @@ public class MainActivity extends Activity {
 
     private static ReadResult tryReadReport(String logKind) {
         // v1.3.4 抓包日志：socket 拉引擎内置抓包缓冲（闲鱼主进程 RhPacketCap）
-        if ("cap".equals(logKind)) {
+        if ("debug".equals(logKind)) {
             ReadResult r = new ReadResult();
             StringBuilder diag = new StringBuilder("无法读取抓包日志\n\n逐通道诊断：\n");
             String body = socketCmdLong("CAP_LOG 300", 20000L);
@@ -2619,7 +2690,7 @@ public class MainActivity extends Activity {
             r.diag = diag.toString();
             return r;
         }
-        boolean cainiao = "cainiao".equals(logKind);
+        boolean cainiao = false;
         // v1.3.6 收菜日志读【菜鱼自身私有目录】(收割器以 root 搬运进去, App 一定有权限;
         //         公共目录 /sdcard/Download 是 660 root 组权限, App 读不到)
         String path = cainiao

@@ -286,9 +286,11 @@ public class GrabListActivity extends Activity {
         // v1.3.12 本地缓存优先: 按【码】取(caiyu_shelf_<码>.json), 绝不按 label 混档
         try {
             String ccode = shelfCodeOfLabel(label);
+            // CACHE_CODE_GUARD: 同时看内部按码目录与 offlineFile(外部), 且校验归属码
             java.io.File cf = (ccode == null || ccode.length() == 0)
                     ? offlineFile()
                     : new java.io.File(getFilesDir(), "caiyu_shelf_" + ccode + ".json");
+            if (!cf.exists()) cf = offlineFile();
             // 一次性清理按 label hash 的旧混档(曾串店)
             try {
                 java.io.File[] olds = getFilesDir().listFiles();
@@ -305,21 +307,46 @@ public class GrabListActivity extends Activity {
                 cin.close();
                 if (cn > 200) {
                     String cs = new String(cb, 0, cn, "UTF-8");
-                    if (cs.contains("\"items\":[{")) {
-                        dataSource = "来源: 本地缓存(" + new java.text.SimpleDateFormat("HH:mm", java.util.Locale.CHINA)
-                                .format(new java.util.Date()) + ")";
-                        return cs;
-                    }
+                    // CACHE_CODE_GUARD: 归属码不符 -> 丢弃(不显示别店的货)
+                    boolean sameShop = true;
+                    try {
+                        org.json.JSONObject co = new org.json.JSONObject(cs);
+                        String ck = co.optString("__code", "");
+                        if (ck.length() == 0) {
+                            // CACHE_OLD_DROP: 旧缓存(无归属码)直接丢弃, 防止跨店串货
+                            sameShop = false;
+                        } else if (ccode != null && ccode.length() > 0 && !ck.equals(ccode)) {
+                            sameShop = false;
+                        }
+                        if (sameShop) {
+                            org.json.JSONArray ia = co.optJSONArray("items");
+                            if (ia == null) {
+                                org.json.JSONObject dd = co.optJSONObject("data");
+                                if (dd != null) ia = dd.optJSONArray("data");
+                            }
+                            if (ia != null && ia.length() > 0) {
+                                org.json.JSONObject out = new org.json.JSONObject();
+                                out.put("items", ia);
+                                dataSource = "来源: 本地缓存(" + new java.text.SimpleDateFormat("HH:mm", java.util.Locale.CHINA)
+                                        .format(new java.util.Date()) + ")";
+                                return out.toString();
+                            }
+                        }
+                    } catch (Throwable ignored) { }
                 }
             }
         } catch (Throwable ignored) { }
-        // v1.3.12 先读【按码归档的官方清单】(商品列表, 与有货无关)
+        // v1.3.13 SHELF_CODE_PRIO: 商店只按【码】取清单(一分兑/鱼塘/勋章/碎片 各自独立),
+        //   引擎侧文件名 rh_shelf_<码>.json 与 rh_keep/rh_code_<api>__<码>.json 都会被读到,
+        //   绝不跨码取用 —— 避免"一分兑显示鱼塘商品"这类串档。
         try {
             String cc2 = shelfCodeOfLabel(label);
             String oa3 = officialApiOf(label);
             if (cc2 != null && oa3 != null && oa3.length() > 0) {
                 String lst = MainActivity.socketCmd("SHELF_CODE " + oa3 + " " + cc2);
-                if (lst != null && lst.length() > 100 && lst.contains("\"items\":[{")) {
+                // SHELF_LOOSE_CHECK: 引擎已规范化为 {"items":[...]}，同时兼容 data.data 形态
+                if (lst != null && lst.length() > 100
+                        && (lst.contains("\"items\":[") || lst.contains("\"data\":["))) {
                     dataSource = "来源: 官方清单(" + cc2 + ")";
                     return lst;
                 }
@@ -389,9 +416,29 @@ public class GrabListActivity extends Activity {
 
     private void saveOffline(String json) {
         try {
-            if (json == null || !json.contains("\"items\":[{")) return;
-            java.io.FileWriter w = new java.io.FileWriter((shelfCodeOfLabel(label) == null ? offlineFile() : new java.io.File(getFilesDir(), "caiyu_shelf_" + shelfCodeOfLabel(label) + ".json")), false);
-            w.write(json); w.close();
+            if (json == null) return;
+            if (!(json.contains("\"items\":[") || json.contains("\"data\":["))) return;
+            String code = shelfCodeOfLabel(label);
+            // CACHE_CODE_GUARD: 缓存文件里写入归属码, 读取时码不符直接丢弃, 杜绝跨店串货
+            org.json.JSONObject wrap = new org.json.JSONObject();
+            wrap.put("__code", code == null ? (label == null ? "" : label) : code);
+            wrap.put("__label", label == null ? "" : label);
+            wrap.put("__at", System.currentTimeMillis());
+            try {
+                org.json.JSONObject body = new org.json.JSONObject(json);
+                wrap.put("items", body.optJSONArray("items") != null ? body.optJSONArray("items")
+                        : (body.optJSONObject("data") != null && body.getJSONObject("data")
+                                .optJSONArray("data") != null
+                                ? body.getJSONObject("data").getJSONArray("data")
+                                : body.optJSONArray("data")));
+            } catch (Throwable ignored) {
+                wrap.put("raw", json);
+            }
+            java.io.File f = code == null ? offlineFile()
+                    : new java.io.File(getFilesDir(), "caiyu_shelf_" + code + ".json");
+            java.io.FileWriter w = new java.io.FileWriter(f, false);
+            w.write(wrap.toString());
+            w.close();
         } catch (Throwable ignored) { }
     }
 

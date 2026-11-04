@@ -52,6 +52,10 @@ public final class FishTaskAuto {
     private static final String PROP_USE_API = "mtop.taobao.idle.play.prop.use";
     private static final String POLISH_API = "mtop.taobao.idle.item.polish";
     private static final String SHOP_BENEFIT_API = "mtop.taobao.idle.startup.shop.daily.benefit";
+    /** PENDING_TOP2: 上轮未完成任务(下次自动补跑前 2 条) */
+    private final java.util.ArrayList<String> pendingTasks = new java.util.ArrayList<>();
+    private static final String PENDING_FILE = "rh_pending_tasks.txt";
+
     private static final String LOTTERY_FEEDS_API = "mtop.taobao.idle.coin.lottery.feeds";
     private static final String LOTTERY_BET_API = "mtop.taobao.idle.coin.lottery.bet";
 
@@ -415,6 +419,10 @@ public final class FishTaskAuto {
         long t0 = System.currentTimeMillis();
         log("=== task auto run start ===");
         org.json.JSONObject extras = parseObj(extrasJson);
+        // PENDING_TOP2: 每次任务自动执行时, 先检测并补跑【上轮未完成的前 2 条任务】
+        try { runPendingTop2(); } catch (Throwable tPend) {
+            log("[pending-top2] fail: " + tPend);
+        }
         boolean doSignin = extras.has("signin") ? extras.optBoolean("signin") : signinOn; // v1.2.1 默认值改读配置 signinOn（面板开关直接控制）
         boolean doMapRoll = extras.has("mapRoll") ? extras.optBoolean("mapRoll") : mapRollOn; // v1.2.1 默认值改读配置 mapRollOn
         boolean doPolish = extras.has("polish") ? extras.optBoolean("polish") : polishOn;
@@ -1621,7 +1629,76 @@ public final class FishTaskAuto {
 
     /* ============================ 领奖 ============================ */
 
+
+    /** PENDING_TOP2: 读取上轮未完成任务, 取前 2 条立即补跑; 执行后写回剩余未完成 */
+    private void runPendingTop2() {
+        try {
+            java.io.File pf = new java.io.File(cacheDir, PENDING_FILE);
+            java.util.ArrayList<String> last = new java.util.ArrayList<>();
+            if (pf.exists() && pf.length() > 4) {
+                byte[] b = new byte[(int) pf.length()];
+                java.io.FileInputStream in = new java.io.FileInputStream(pf);
+                int n = in.read(b);
+                in.close();
+                if (n > 4) {
+                    for (String l : new String(b, 0, n, "UTF-8").split("\n")) {
+                        if (l.trim().length() > 0) last.add(l.trim());
+                    }
+                }
+            }
+            if (last.isEmpty()) {
+                savePending();
+                return;
+            }
+            int limit = Math.min(2, last.size());
+            log("[pending-top2] 上轮未完成 " + last.size() + " 条, 本轮补跑前 " + limit + " 条");
+            java.util.List<String> dd = new java.util.ArrayList<>();
+            java.util.List<String> ff = new java.util.ArrayList<>();
+            for (int i = 0; i < limit; i++) {
+                String item = last.get(i);
+                int sp = item.indexOf('|');
+                String did = sp > 0 ? item.substring(0, sp) : item;
+                String title = sp > 0 ? item.substring(sp + 1) : ("任务" + (i + 1));
+                try {
+                    claimOne(did, title, dd, ff);
+                } catch (Throwable t) {
+                    log("[pending-top2] " + title + " 补跑异常: " + t);
+                }
+                try { Thread.sleep(800L); } catch (Throwable ignored) { }
+            }
+            // 本轮新产生的未完成 + 上轮剩余(去掉已补跑成功的) -> 写回
+            java.util.ArrayList<String> next = new java.util.ArrayList<>();
+            for (int i = limit; i < last.size(); i++) next.add(last.get(i));
+            for (String x : pendingTasks) next.add(x);
+            pendingTasks.clear();
+            StringBuilder sb2 = new StringBuilder();
+            int cap = Math.min(20, next.size());
+            for (int i = 0; i < cap; i++) sb2.append(next.get(i)).append('\n');
+            java.io.FileWriter w = new java.io.FileWriter(pf, false);
+            w.write(sb2.toString());
+            w.close();
+            log("[pending-top2] 补跑完成, 剩余未完成 " + next.size() + " 条");
+        } catch (Throwable t) {
+            log("[pending-top2] fail: " + t);
+        }
+    }
+
+    /** PENDING_TOP2: 写回当前未完成任务(不含本轮已补跑成功的) */
+    private void savePending() {
+        try {
+            java.io.File pf = new java.io.File(cacheDir, PENDING_FILE);
+            StringBuilder sb2 = new StringBuilder();
+            int cap = Math.min(20, pendingTasks.size());
+            for (int i = 0; i < cap; i++) sb2.append(pendingTasks.get(i)).append('\n');
+            java.io.FileWriter w = new java.io.FileWriter(pf, false);
+            w.write(sb2.toString());
+            w.close();
+        } catch (Throwable ignored) {
+        }
+    }
+
     private void claimOne(String deliveryId, String title, List<String> done, List<String> fail) {
+        final long claimT0 = System.currentTimeMillis();
         org.json.JSONObject resp = callApi(TASK_BENEFIT_API, "1.0",
                 objJson("sceneId", "496", "deliveryId", deliveryId,
                         "fishAdCode", RhLocationContext.fishAdCode(), "gps", RhLocationContext.gps()),
@@ -1640,12 +1717,42 @@ public final class FishTaskAuto {
         // SUCCESS 即视为成功（rewards 空可能是非币奖励或当日已领的幂等响应）
         if (ok) {
             done.add(title + "(" + deliveryId + ")");
-            report.append("[领取] ").append(title).append(" -> ").append(ret)
-                    .append(" rewards=").append(rewardDesc).append('\n');
+            // LOGFMT_CLAIM: 统一日志格式: 时间(外层加) 分类 动作[对象] +Ng耗时[NNNms]
+            {
+                long cost = Math.max(0L, System.currentTimeMillis() - claimT0);
+                report.append("领取奖励 🌾 获取[").append(title).append("] ")
+                        .append(rewardDesc.isEmpty() ? "已领" : rewardDesc)
+                        .append("耗时[").append(cost).append("ms]\n");
+            }
+            // CLAIM_TOKEN_LINE: 领取成功时输出本次所得代币(供日志页"随任务条目实时显示")
+            try {
+                int got = 0;
+                try {
+                    org.json.JSONObject jj = null;
+                    try { jj = new org.json.JSONObject(ret == null ? "{}" : ret); } catch (Throwable ignored) { }
+                    org.json.JSONObject dd = jj == null ? null : jj.optJSONObject("data");
+                    if (dd != null) {
+                        org.json.JSONArray rw = dd.optJSONArray("rewards");
+                        if (rw != null) {
+                            for (int ri = 0; ri < rw.length(); ri++) {
+                                org.json.JSONObject one = rw.optJSONObject(ri);
+                                if (one == null) continue;
+                                got += one.optInt("amount", one.optInt("num", 0));
+                            }
+                        }
+                        if (got == 0) got = dd.optInt("amount", 0);
+                    }
+                } catch (Throwable ignored) { }
+                if (got > 0) {
+                    log("        所得 +" + got + " 币");
+                }
+            } catch (Throwable ignored) { }
             toast("✓ " + title + coinSuffix(rewardDesc));
         } else {
             fail.add(title + "(" + deliveryId + ")");
-            report.append("[领取] ").append(title).append(" -> ").append(ret == null ? "无响应" : ret).append('\n');
+            try { pendingTasks.add(deliveryId + "|" + title); } catch (Throwable ignored) { }
+            report.append("领取奖励 🌾 获取[").append(title).append("] 失败 ")
+                    .append(ret == null ? "无响应" : ret).append('\n');
         }
     }
 
@@ -1670,6 +1777,58 @@ public final class FishTaskAuto {
     /* ============================ 请求与文件通道 ============================ */
 
     /** direct 发请求 + 轮询响应分文件。返回解析后的 JSON 或 null */
+
+    /**
+     * v1.3.14 已验证可用的调用器(闲鱼币任务链 31/32 SUCCESS 就靠它), 暴露给会员/鱼塘/大转盘链复用。
+     *   关键: ApiDirect.send 异步发出 + 轮询【直调独立响应文件 rh_direct_<api>.json】的指纹变化。
+     */
+    public static org.json.JSONObject callApiShared(String api, String ver, String paramsJson, String tag) {
+        try {
+            if (FishMtopHook.appCtx == null) return null;
+            java.io.File dir = FishMtopHook.appCtx.getExternalCacheDir();
+            java.io.File f = new java.io.File(dir, "rh_direct_" + api + ".json");
+            if (!f.exists()) f = new java.io.File(dir, "rh_resp_" + api + ".json");
+            String fp0 = fileFpStatic(f);
+            boolean sent = ApiDirect.send(FishMtopHook.hostCl, api, ver, paramsJson);
+            if (!sent) {
+                log("[shared] send failed: " + api);
+                return null;
+            }
+            long deadline = System.currentTimeMillis() + 15000L;
+            while (System.currentTimeMillis() < deadline) {
+                Thread.sleep(350);
+                String fp = fileFpStatic(f);
+                if (fp != null && !fp.equals(fp0)) {
+                    byte[] b = new byte[(int) f.length()];
+                    java.io.FileInputStream in = new java.io.FileInputStream(f);
+                    int n = in.read(b);
+                    in.close();
+                    if (n > 8) {
+                        try {
+                            return new org.json.JSONObject(new String(b, 0, n, "UTF-8"));
+                        } catch (Throwable e) {
+                            return null;
+                        }
+                    }
+                }
+            }
+            log("[shared] timeout: " + tag + " " + api);
+            return null;
+        } catch (Throwable t) {
+            log("[shared] err " + api + ": " + t);
+            return null;
+        }
+    }
+
+    private static String fileFpStatic(java.io.File f) {
+        try {
+            if (f == null || !f.exists()) return null;
+            return f.lastModified() + ":" + f.length();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private org.json.JSONObject callApi(String api, String ver, String paramsJson, String tag) {
         String f = respFile(api);
         sleep(300); // 让指纹稳定
@@ -1702,7 +1861,12 @@ public final class FishTaskAuto {
 
     private String respFile(String api) {
         // v1.3.7 模块按【完整 api 名】落盘(fix62), 这里必须优先用完整名, 尾段名仅作回退
-        String full = cacheDir + "/rh_resp_" + api + ".json";
+        String full = cacheDir + "/rh_direct_" + api + ".json";   // DIRECT_FILE_READ: 直调自己的响应
+        try {
+            if (new java.io.File(full).exists()) return full;
+        } catch (Throwable ignored) {
+        }
+        full = cacheDir + "/rh_resp_" + api + ".json";
         try {
             if (new java.io.File(full).exists()) return full;
         } catch (Throwable ignored) {

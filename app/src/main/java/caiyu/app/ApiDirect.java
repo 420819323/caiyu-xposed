@@ -71,7 +71,13 @@ public final class ApiDirect {
             }
         } catch (Throwable ignored) {
         }
-        return sendInternal(hostCl, api, version, jsonParams) != null;
+        // SEND_DEPTH_MARK: send 路径同样标记为直调, 避免直调响应覆盖官方捕获
+        FishMtopHook.directCallDepth++;
+        try {
+            return sendInternal(hostCl, api, version, jsonParams) != null;
+        } finally {
+            FishMtopHook.directCallDepth--;
+        }
     }
 
     /**
@@ -158,6 +164,42 @@ public final class ApiDirect {
             } catch (Throwable ignored) { }
         } catch (Throwable ignored) { }
         return "{}";
+    }
+
+
+    /**
+     * v1.3.14 直调无响应兜底: 很多宿主接口直调拿不到响应(缺签名/会话),
+     *   此时改用【官方 App 自己抓到、且是本次调用之后写入】的响应作为结果,
+     *   绝不用旧响应冒充(否则会误报成功)。
+     */
+    public static String sendWaitOrCaptured(android.content.Context ctx, String api,
+                                             String version, String jsonParams, long timeoutMs) {
+        String r = sendWaitDirect(ctx == null ? null : ctx.getClassLoader(),
+                api, version, jsonParams, timeoutMs);
+        if (r != null && r.length() > 20) return r;
+        try {
+            java.io.File kf = new java.io.File(new java.io.File(
+                    FishMtopHook.appCtx.getFilesDir(), "rh_keep"),
+                    "rh_resp_" + api.replace('.', '_') + ".json");
+            if (kf.exists() && kf.length() > 40) {
+                long age = System.currentTimeMillis() - kf.lastModified();
+                if (age < 120000L) {   // 2 分钟内的新鲜捕获才认
+                    byte[] kb = new byte[(int) kf.length()];
+                    java.io.FileInputStream kin = new java.io.FileInputStream(kf);
+                    int kn = kin.read(kb);
+                    kin.close();
+                    if (kn > 40) {
+                        String body2 = new String(kb, 0, kn, "UTF-8");
+                        if (!body2.contains("FAIL_SYS_")) {
+                            log("[captured-fallback] " + api + " age=" + age + "ms len=" + kn);
+                            return body2;
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return r;
     }
 
     /** v1.3.11 自动登录一次(菜鸟/闲鱼通用, 用宿主自己的登录态刷新 session) */
@@ -290,6 +332,36 @@ public final class ApiDirect {
             // v1.3.5 反编译实证：pointbank 货架接口页面真实走 guide-acs.m.taobao.com 网关
             //（goofish 网关同接口返回空/错误货架）→ 请求对象 setDomain 切网关
             boolean isBean = jsonParams != null && jsonParams.contains("XIANYU_BEAN");
+            // GOOFISH_GATEWAY: 会员链官方走 acs.m.goofish.com/gw/(抓包实证),
+            //   与默认网关不同会被服务端判风控 -> "返回无结果"; 这里按官方网关对齐
+            boolean needGoofish = api.contains("cube.task.trigger")
+                    || api.contains("joy.community.activity.task.award")
+                    || api.contains("oliver.show");
+            if (needGoofish) {
+                try {
+                    boolean done = false;
+                    Class<?> k = req.getClass();
+                    outer2:
+                    while (k != null && k != Object.class) {
+                        for (Method m : k.getDeclaredMethods()) {
+                            String mn = m.getName();
+                            if (("setDomain".equals(mn) || "setHost".equals(mn))
+                                    && m.getParameterTypes().length == 1
+                                    && m.getParameterTypes()[0] == String.class) {
+                                m.setAccessible(true);
+                                m.invoke(req, "acs.m.goofish.com");
+                                log("[direct] domain set -> acs.m.goofish.com via " + k.getSimpleName() + "." + mn);
+                                done = true;
+                                break outer2;
+                            }
+                        }
+                        k = k.getSuperclass();
+                    }
+                    if (!done) log("[direct] setDomain not found for " + api);
+                } catch (Throwable t) {
+                    log("[direct] setDomain(goofish) fail: " + t);
+                }
+            }
             if (api.contains("point.pointbank.shoppingmall") && isBean) {
                 try {
                     boolean done = false;

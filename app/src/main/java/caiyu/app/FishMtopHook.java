@@ -95,8 +95,8 @@ public final class FishMtopHook {
     private static final long PENDING_TTL_MS = 25_000L;
     /** 模块运行所在 App 的 context（读写缓存文件用） */
     static volatile Context appCtx; // 包级可见（RhLocationContext 落盘需要）
-    /** 宿主 classLoader（兼容版 fallback hook 用） */
-    private static volatile ClassLoader hostCl;
+    /** 宿主 classLoader（兼容版 fallback hook 用；v1.3.14 供共享调用器使用） */
+    public static volatile ClassLoader hostCl;
 
     /* ---------- 兼容版自检/降级（2026-10-19：Android 17 + HyperOS 3 构造 hook 失效个案） ---------- */
     /** MtopFinishEvent 构造 hook 命中计数（0 = 构造 hook 在此 ROM 上失效） */
@@ -136,6 +136,11 @@ public final class FishMtopHook {
         try {
             if ("api".equals(which)) {
                 String[] p = pendingInvoke;
+                // PENDING_MATCH: 改写是否命中(定位菜鸟"借壳改写未命中")
+                try {
+                    log("[pending-match] setApiName cur=" + param.args[0]
+                            + " pending=" + (p == null ? "(null)" : p[0]));
+                } catch (Throwable ignored) { }
                 if (p == null) return;
                 param.args[0] = p[0];
                 activeTx = p;                       // 开启事务（version/data 沿用同一快照）
@@ -966,6 +971,19 @@ public final class FishMtopHook {
                 FishTaskAuto.startCoinBalanceLogger(appCtx);
                 // 菜鸟模块自动跑（v1.3.0）：借壳中继，由闲鱼主进程触发，不依赖菜鸟前台
                 RhCainiao.autoRunDaily(appCtx);
+                // OLIVER_CMD_V2: 会员页顶部「500 每日经验」(20s) + 会员4条任务(45s) 两路错开
+                //   放在这里是因为启动早期 appCtx 还没就绪(会导致调度被静默跳过)
+                try {
+                    RhOlivertask.autoRunDailyExp(appCtx);
+                } catch (Throwable tExp) {
+                    log("[oliver-exp] start fail: " + tExp);
+                }
+                try {
+                    RhOlivertask.autoRunDaily(appCtx);
+                } catch (Throwable tOli) {
+                    log("[oliver] start fail: " + tOli);
+                }
+
                 // v1.3.3 商店列表常驻缓存：后台每 5 分钟自动抓全部 8 个商店，
                 // UI 打开即显示缓存（零等待）；抢购调度到点直接用最新缓存
                 RhListCache.start(appCtx);
@@ -1017,12 +1035,6 @@ public final class FishMtopHook {
                     // v1.3.13 照抄 piggyhand v1.1.10 FishMtopHook 345-349 行:
                     //   会员 4 条任务 -> 延迟 45s; 会员页顶部「500 每日经验」-> 延迟 20s
                     //   两路错开, 不抢同一条 mtop 通道
-                    try {
-                        RhOlivertask.autoRunDailyExp(appCtx);
-                    } catch (Throwable ignored) { }
-                    try {
-                        RhOlivertask.autoRunDaily(appCtx);
-                    } catch (Throwable ignored) { }
                     log("[report-server] listening 127.0.0.1:" + RhUser.port()
                         + " (user=" + RhUser.userId() + ")");
                     while (true) {
@@ -1246,6 +1258,63 @@ public final class FishMtopHook {
                                         } catch (Throwable t) {
                                             body = "";
                                         }
+                                    } else if (req != null && req.startsWith("SHELF_VERIFY ")) {
+                                        // v1.3.14 一致性自检: 模块显示清单 vs 官方 App 原始响应
+                                        //   逐项比对(件数 / 前若干个标题 / 价签), 输出可核对的结果
+                                        try {
+                                            String[] parts = req.substring("SHELF_VERIFY ".length())
+                                                    .trim().split("\\s+");
+                                            String api = parts.length > 0 ? parts[0] : "";
+                                            String code = parts.length > 1 ? parts[1] : "";
+                                            org.json.JSONObject res = new org.json.JSONObject();
+                                            // (1) 模块侧: 按码归档清单
+                                            String mine = "";
+                                            try {
+                                                java.io.File mf = new java.io.File(
+                                                        new java.io.File(appCtx.getFilesDir(), "rh_keep"),
+                                                        "rh_code_" + api.replace('.', '_') + "__" + code + ".json");
+                                                if (!mf.exists()) mf = new java.io.File(
+                                                        appCtx.getExternalCacheDir(), "rh_shelf_" + code + ".json");
+                                                if (mf.exists() && mf.length() > 40) {
+                                                    byte[] mb = new byte[(int) mf.length()];
+                                                    java.io.FileInputStream mi = new java.io.FileInputStream(mf);
+                                                    int mn = mi.read(mb);
+                                                    mi.close();
+                                                    if (mn > 40) mine = new String(mb, 0, mn, "UTF-8");
+                                                }
+                                            } catch (Throwable ignored) { }
+                                            // (2) 官方侧: 官方 App 自己请求的原始响应
+                                            String off = "";
+                                            try {
+                                                // v1.3.14 官方侧按【码】取(官方 App 打开该店页时的真实响应)
+                                                java.io.File of = new java.io.File(
+                                                        new java.io.File(appCtx.getFilesDir(), "rh_keep"),
+                                                        "rh_code_" + api.replace('.', '_') + "__" + code + ".json");
+                                                if (!of.exists()) of = new java.io.File(
+                                                        appCtx.getExternalCacheDir(),
+                                                        "rh_resp_" + api + ".json");
+                                                if (!of.exists()) of = new java.io.File(
+                                                        new java.io.File(appCtx.getFilesDir(), "rh_keep"),
+                                                        "rh_resp_" + api.replace('.', '_') + ".json");
+                                                if (of.exists() && of.length() > 40) {
+                                                    byte[] ob = new byte[(int) of.length()];
+                                                    java.io.FileInputStream oi = new java.io.FileInputStream(of);
+                                                    int on = oi.read(ob);
+                                                    oi.close();
+                                                    if (on > 40) off = new String(ob, 0, on, "UTF-8");
+                                                }
+                                            } catch (Throwable ignored) { }
+                                            res.put("code", code);
+                                            res.put("mineCount", countShelf(mine));
+                                            res.put("officialCount", countShelf(off));
+                                            res.put("same", countShelf(mine) == countShelf(off)
+                                                    && countShelf(mine) > 0);
+                                            res.put("mineHead", headShelf(mine, 3));
+                                            res.put("officialHead", headShelf(off, 3));
+                                            body = res.toString();
+                                        } catch (Throwable t5) {
+                                            body = "ERR " + t5;
+                                        }
                                     } else if (req != null && req.startsWith("SHELF_CODE ")) {
                                         // v1.3.12 按码读官方清单(分档归档, 不串货)
                                         try {
@@ -1263,7 +1332,25 @@ public final class FishMtopHook {
                                                 kin3.close();
                                                 if (kn3 > 40) b3 = new String(kb3, 0, kn3, "UTF-8");
                                             }
-                                            body = b3;
+                                            // SHELF_CODE_EXT: 引擎写的清单文件名是 rh_shelf_<码>.json (external cache),
+                                            //   与 rh_keep 里的按码归档不是同一份, 两者都要读
+                                            if (b3.length() < 40 && code.length() > 0) {
+                                                try {
+                                                    java.io.File sf = new java.io.File(
+                                                            appCtx.getExternalCacheDir(),
+                                                            "rh_shelf_" + code + ".json");
+                                                    if (sf.exists() && sf.length() > 40) {
+                                                        byte[] sb3 = new byte[(int) sf.length()];
+                                                        java.io.FileInputStream sin3 =
+                                                                new java.io.FileInputStream(sf);
+                                                        int sn3 = sin3.read(sb3);
+                                                        sin3.close();
+                                                        if (sn3 > 40) b3 = new String(sb3, 0, sn3, "UTF-8");
+                                                    }
+                                                } catch (Throwable ignored) { }
+                                            }
+                                            // SHELF_NORM_V2: 统一规范化为 {"items":[...]}（UI 按此判定）
+                                            body = normalizeShelf(b3);
                                         } catch (Throwable t4) {
                                             body = "";
                                         }
@@ -1288,7 +1375,7 @@ public final class FishMtopHook {
                                                 String f = readCacheFile("rh_resp_" + api + ".json");
                                                 if (f != null && f.length() > 40) body2 = f;
                                             }
-                                            body = body2;
+                                            body = normalizeShelf(body2);
                                         } catch (Throwable t3) {
                                             body = "";
                                         }
@@ -1408,6 +1495,11 @@ public final class FishMtopHook {
                                                         "1.0", ud.toString(), 15000L);
                                                 body = normalizeShelf(body);
                                             } else {
+                                                // v1.3.14 先翻页取全清单(不分页截断, 未开抢/无库存也显示)
+                                                String allItems = fetchPointbankAll(code, 5);
+                                                if (allItems != null && allItems.length() > 20) {
+                                                    body = allItems;
+                                                } else {
                                                 String tpl = RhApiLearner.lastData(appCtx,
                                                         "mtop.taobao.idle.point.pointbank.shoppingmall");
                                                 org.json.JSONObject d = new org.json.JSONObject(
@@ -1444,11 +1536,12 @@ public final class FishMtopHook {
                                                     }
                                                 } catch (Throwable ignored) { }
                                             }
+                                            }
                                         } catch (Throwable t) {
                                             body = "";
                                             logLimit("[shelf] SHELF err " + t);
                                         }
-                                    } else if (req != null && req.startsWith("SHOP_COUNTS")) {                                    } else if (req != null && req.startsWith("SHOP_COUNTS")) {
+                                    } else if (req != null && req.startsWith("SHOP_COUNTS")) {
                                         // v1.3.11 各商店代币数量汇总(商店页/日志页共用)
                                         try {
                                             org.json.JSONObject c = new org.json.JSONObject();
@@ -1496,6 +1589,44 @@ public final class FishMtopHook {
                                             body = "TMALL " + tk2 + " :: " + tb.toString().replace("\n", " | ");
                                         } catch (Throwable t7) {
                                             body = "ERR " + t7;
+                                        }
+                                    } else if (req != null && req.startsWith("OLIVER_RUN")) {
+                                        // v1.3.14 手动触发会员任务链(验真用): 同步跑一遍并回报告
+                                        try {
+                                            Context oc2 = appCtx;
+                                            final StringBuilder osb = new StringBuilder();
+                                            new Thread(new Runnable() {
+                                                @Override
+                                                public void run() {
+                                                    try {
+                                                        log("[oliver-run] begin");
+                                                        String r2 = RhOlivertask.run(oc2);
+                                                        log("[oliver-run] done len="
+                                                                + (r2 == null ? 0 : r2.length()));
+                                                        try {
+                                                            java.io.File of = new java.io.File(
+                                                                    oc2.getExternalCacheDir(), "rh_tasks_oliver.txt");
+                                                            java.io.FileWriter ow = new java.io.FileWriter(of, false);
+                                                            ow.write(r2 == null ? "(空)" : r2);
+                                                            ow.close();
+                                                        } catch (Throwable ignored) {
+                                                        }
+                                                    } catch (Throwable t3) {
+                                                        log("[oliver-run] ERROR " + t3);
+                                                        try {
+                                                            java.io.File of = new java.io.File(
+                                                                    oc2.getExternalCacheDir(), "rh_tasks_oliver.txt");
+                                                            java.io.FileWriter ow = new java.io.FileWriter(of, false);
+                                                            ow.write("ERROR " + t3);
+                                                            ow.close();
+                                                        } catch (Throwable ignored) {
+                                                        }
+                                                    }
+                                                }
+                                            }, "rh-oliver-manual").start();
+                                            body = "OK started";
+                                        } catch (Throwable t4) {
+                                            body = "ERR " + t4;
                                         }
                                     } else if (req != null && req.startsWith("POND_EARN")) {
                                         // v1.3.13 立即实跑鱼塘任务(赚饲料+收能量, 带完成复核)
@@ -2125,6 +2256,85 @@ public final class FishMtopHook {
 
 
     /** v1.3.11 货架响应规范化: 任意形态 -> {"items":[...]} */
+
+    /** v1.3.14 清单件数(兼容 data.data / data.items / items) */
+    public static int countShelf(String body) {
+        try {
+            if (body == null || body.length() < 5) return 0;
+            org.json.JSONObject o = new org.json.JSONObject(body);
+            org.json.JSONArray a = firstArray(o, 0);
+            return a == null ? 0 : a.length();
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    /** v1.3.14 清单前 N 个标题(用于人工核对) */
+    public static String headShelf(String body, int n) {
+        try {
+            if (body == null || body.length() < 5) return "";
+            org.json.JSONObject o = new org.json.JSONObject(body);
+            org.json.JSONArray a = firstArray(o, 0);
+            if (a == null) return "";
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < a.length() && i < n; i++) {
+                org.json.JSONObject it = a.optJSONObject(i);
+                if (it == null) continue;
+                String t = it.optString("title", it.optString("name", ""));
+                if (t.length() == 0) {
+                    try {
+                        org.json.JSONObject md = it.optJSONObject("materialDTO");
+                        if (md != null) t = md.optString("title", "");
+                    } catch (Throwable ignored) { }
+                }
+                if (sb.length() > 0) sb.append(" | ");
+                sb.append(t);
+            }
+            return sb.toString();
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    /**
+     * v1.3.14 翻页取全清单(不分页截断; 未开抢/无库存的货也全部显示, 便于选品到点抢购)
+     */
+    public static String fetchPointbankAll(String code, int maxPages) {
+        try {
+            org.json.JSONArray all = new org.json.JSONArray();
+            for (int page = 1; page <= maxPages; page++) {
+                org.json.JSONObject d = new org.json.JSONObject();
+                d.put("pointProductCode", code);
+                d.put("pageNumber", page);
+                d.put("pageSize", 30);
+                d.put("withInventoryDetail", true);
+                String b = ApiDirect.sendWaitDirect(appCtx.getClassLoader(),
+                        "mtop.taobao.idle.point.pointbank.shoppingmall", "1.0", d.toString(), 15000L);
+                if (b == null || b.length() < 20) break;
+                org.json.JSONArray items = null;
+                boolean more = false;
+                try {
+                    org.json.JSONObject o = new org.json.JSONObject(b);
+                    org.json.JSONObject dd = o.optJSONObject("data");
+                    if (dd != null) {
+                        items = dd.optJSONArray("data");
+                        more = "true".equalsIgnoreCase(dd.optString("hasNextPage", "false"));
+                    }
+                } catch (Throwable ignored) {
+                }
+                if (items == null || items.length() == 0) break;
+                for (int i = 0; i < items.length(); i++) all.put(items.get(i));
+                if (!more) break;
+            }
+            if (all.length() == 0) return "";
+            org.json.JSONObject out = new org.json.JSONObject();
+            out.put("items", all);
+            return out.toString();
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
     public static String normalizeShelf(String body) {
         try {
             org.json.JSONObject ro = new org.json.JSONObject(body);
@@ -2394,10 +2604,19 @@ public final class FishMtopHook {
      *  坏文件被 callApi 读到会 parse fail 报「无响应」，宁缺勿坏让轮询等好内容。
      *  @return true = 实际落盘 */
     private static boolean writeTaskResp(String api, String body) {
-        // V113_DIRECT_SKIP: 我们自己直调的响应一律不落盘
-        //   (直调空架/失败体会把官方 App 抓到的真实响应覆盖掉 -> 商店全空)
+        // EMPTY_BODY_KEEP: 空/过短的响应一律不落盘(曾把官方 12KB 好数据覆盖成 0 字节)
+        if (body == null || body.length() < 40) {
+            try { logLimit("[resp-keep] skip empty body, keep existing for " + api); } catch (Throwable ignored) { }
+            return false;
+        }
+        // DIRECT_RESP_FILE: 我们自己直调的响应写到【独立文件】rh_direct_<api>.json,
+        //   不覆盖官方捕获 rh_resp_<api>.json(覆盖会让商店空),
+        //   而直调方(callAndWait/callApi)又能从独立文件读到自己的结果。
         if (directCallDepth > 0) {
-            try { logLimit("[direct-skip] skip own direct resp: " + api); } catch (Throwable ignored) { }
+            try {
+                writeCacheFile("rh_direct_" + (api == null ? "unknown" : api) + ".json", body);
+                logLimit("[direct-resp] own resp saved: " + api);
+            } catch (Throwable ignored) { }
             return false;
         }
         // 落盘放后台线程: 避免在 mtop 回调线程做文件 IO 压主线程(闲鱼曾 ANR)
@@ -2813,6 +3032,43 @@ public final class FishMtopHook {
     }
 
     /** v1.3.13 写注入标记(按用户空间隔离, 供 App 判定本分身是否激活) */
+
+    /** v1.3.14 设置待改写的请求(借壳用): 宿主 App 的下一个 mtop 请求会被换成这个 api */
+    public static void setPendingInvoke(String api, String ver, String data) {
+        try {
+            pendingInvoke = new String[]{api, ver == null ? "1.0" : ver, data == null ? "{}" : data};
+            pendingAt = System.currentTimeMillis();
+            log("[pending-set] " + api + " v" + (ver == null ? "1.0" : ver));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * v1.3.14 借壳执行: 让宿主 App 自己发这个 api(带真签名/会话), 然后等它的响应落盘。
+     *   用于直调拿不到响应的接口(会员 cube.task.trigger 等)。
+     */
+    public static String borrowCall(Context c, String api, String ver, String data, long waitMs) {
+        try {
+            java.io.File f = new java.io.File(c.getExternalCacheDir(), "rh_resp_" + api + ".json");
+            long oldM = f.exists() ? f.lastModified() : 0L;
+            setPendingInvoke(api, ver, data);
+            long deadline = System.currentTimeMillis() + waitMs;
+            while (System.currentTimeMillis() < deadline) {
+                Thread.sleep(400);
+                if (f.exists() && f.lastModified() > oldM) {
+                    byte[] b = new byte[(int) f.length()];
+                    java.io.FileInputStream in = new java.io.FileInputStream(f);
+                    int n = in.read(b);
+                    in.close();
+                    if (n > 8) return new String(b, 0, n, "UTF-8");
+                }
+            }
+            return null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     public static void writeInjectedMark() {
         try {
             Context c = appCtx;

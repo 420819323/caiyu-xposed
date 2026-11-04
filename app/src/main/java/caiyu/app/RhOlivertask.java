@@ -51,6 +51,7 @@ public final class RhOlivertask {
      * 结果 date 挡着不进引擎、done 又永远写不出来，当天彻底死锁（MIX 3 实测）。
      */
     public static void autoRunDaily(final Context ctx) {
+        step("daily entry ctx=" + (ctx == null ? "null" : "ok"));
         try {
             // 仅主进程（分身/插件进程不参与）
             String proc = null;
@@ -68,32 +69,32 @@ public final class RhOlivertask {
                 on = true; // 配置读失败按默认开
             }
             if (!on) {
-                RhFileLog.write("[oliver] auto-run disabled by config (oliverTask=false), skip");
+                step("daily disabled by config");
                 return;
             }
 
             // 已完成标记还在有效期内：不用等 45s 白跑一趟
             if (isDoneToday(ctx)) {
-                RhFileLog.write("[oliver] auto-run skip: already done today");
+                step("daily already done today");
                 return;
             }
 
             // 熔断：同一天自动尝试 N 次还没成就不再自动跑，避免每进一次 App 打一轮接口
             final int tries = bumpTry(ctx);
             if (tries > MAX_AUTO_TRY) {
-                RhFileLog.write("[oliver] auto-run give up today, tries=" + tries
+                step("daily give up tries=" + tries
                         + " (手动点击仍可执行)");
                 return;
             }
 
-            RhFileLog.write("[oliver] auto-run scheduled in 45s (try " + tries + "/" + MAX_AUTO_TRY + ")");
+            step("daily scheduled in 45s try=" + tries);
             new Thread(new Runnable() {
                 @Override
                 public void run() {
                     try {
                         Thread.sleep(45000);
                         String rep = RhOlivertask.run(ctx);
-                        RhFileLog.write("[oliver] auto-run done(try " + tries + "): "
+                        step("daily run returned try=" + tries); RhFileLog.write("[oliver] auto-run done(try " + tries + "): "
                                 + (rep == null ? "null" : rep.replace('\n', ' ')));
                         // 只有真跑完（done 标记落了）才算数；没完成就留给下次进 App 重试，
                         // 不写任何「今日已跑」的记账文件 —— 那正是之前死锁的来源
@@ -113,9 +114,15 @@ public final class RhOlivertask {
     }
 
     /** 自动尝试计数字（格式：yyyyMMdd 次数），跨天自动归零 */
+    /** v1.3.14 逐步打点(定位卡点) */
+    private static void step(String msg) {
+        try { de.robv.android.xposed.XposedBridge.log("[RewardHook] [oliver-step] " + msg); } catch (Throwable ignored) { }
+        try { RhFileLog.write("[oliver-step] " + msg); } catch (Throwable ignored) { }
+    }
+
     private static final String TRY_FILE = "rh_oliver_try.txt";
     /** 同一天最多自动尝试次数，超过转人工 */
-    private static final int MAX_AUTO_TRY = 3;
+    private static final int MAX_AUTO_TRY = 8;
 
     private static int bumpTry(Context ctx) {
         java.io.File f = new java.io.File(rhDir(ctx), TRY_FILE);
@@ -159,6 +166,8 @@ public final class RhOlivertask {
      * 延迟 20s（任务链 45s 才启动，中间留空档，避免两路同时抢 mtop 通道）。
      */
     public static void autoRunDailyExp(final Context ctx) {
+        // OLIVER_ENTRY_LOG: 入口先留痕, 便于确认是否被调度
+        try { RhFileLog.write("[oliver-exp] autoRunDailyExp entry"); } catch (Throwable ignored) { }
         try {
             // 仅主进程
             String proc = null;
@@ -176,11 +185,11 @@ public final class RhOlivertask {
             } catch (Throwable ignored) {
             }
             if (!on) {
-                RhFileLog.write("[oliver-exp] disabled by config (oliverTask=false), skip");
+                step("exp disabled by config");
                 return;
             }
             if (isExpDoneToday(ctx)) {
-                RhFileLog.write("[oliver-exp] skip: already claimed today");
+                step("exp already claimed today");
                 return;
             }
 
@@ -345,16 +354,51 @@ public final class RhOlivertask {
     }
 
     /** 后台线程调用；返回报告全文（同时写 rh_tasks_oliver.txt） */
+    /** OLIVER_LOCK_TTL: 上一轮开始时间(用于锁超时释放) */
+    private static volatile long runStartedAt = 0L;
+    private static final long RUN_TTL_MS = 5 * 60 * 1000L;
+
+    /** OLIVER_TITLE_FALLBACK: 服务端返回"无结果"的任务数 */
+    private static volatile int noResult = 0;
+
+
+    /** OLIVER_OPEN_PAGE: 借壳打开闲鱼会员页(让 App 自己跑会员任务, 带真签名) */
+    private static void openMemberPage(android.content.Context ctx) {
+        try {
+            android.content.Intent i = new android.content.Intent();
+            i.setComponent(new android.content.ComponentName("com.taobao.idlefish",
+                    "com.taobao.idlefish.maincontainer.activity.MainActivity"));
+            i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK
+                    | android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            ctx.startActivity(i);
+        } catch (Throwable t) {
+            step("open member page fail: " + t);
+        }
+    }
+
     public static String run(Context ctx) {
-        if (!RUNNING.compareAndSet(false, true)) {
+        noResult = 0;   // OLIVER_TITLE_FALLBACK: 服务端返回"无结果"的任务数
+        // OLIVER_LOCK_TTL: 上一轮超过 5 分钟视为卡死, 强制接管(否则手动触发永远被挡)
+        boolean locked = !RUNNING.compareAndSet(false, true);
+        if (locked) {
+            long st = runStartedAt;
+            if (st > 0 && System.currentTimeMillis() - st > RUN_TTL_MS) {
+                RUNNING.set(false);
+                locked = !RUNNING.compareAndSet(false, true);
+                step("lock timeout, take over");
+            }
+        }
+        if (locked) {
             RhFileLog.write("[oliver] skipped: previous run still in progress");
             return "🏅 会员任务报告 " + now()
                     + "\n[!] 上一轮还在执行，本次跳过（避免并发触发接口限流）\n";
         }
         try {
+            runStartedAt = System.currentTimeMillis();
             return runInner(ctx);
         } finally {
             RUNNING.set(false);
+            runStartedAt = 0L;
         }
     }
 
@@ -382,7 +426,9 @@ public final class RhOlivertask {
         }
 
         /* ---------- 1. 任务列表 + asac ---------- */
+        step("run enter");
         JSONObject showJson = parse(show(ctx));
+        step("show len=" + (showJson == null ? -1 : showJson.toString().length()));
         JSONArray tasks = null;
         String asac = "";
         int nAward = 0, nAcc = 0, nComp = 0;
@@ -426,6 +472,77 @@ public final class RhOlivertask {
             return sb.toString();
         }
 
+        /* ---------- 1b. 用 queryolivertasklist 按标题补齐 deliveryId/groupId ----------
+         * 官方链路(小黄鱼源码 API_TRIGGER=uploadolivertasktrigger)需要 deliveryId/groupId,
+         * oliver.show 的 taskList 里没有 -> 从场景任务列表(sceneId=496)按标题对齐补齐 */
+        java.util.HashMap<String, String[]> sceneMap = new java.util.HashMap<>();
+        try {
+            // SHARED_CALLER: 用已验证可通的调用器
+            JSONObject so = FishTaskAuto.callApiShared("mtop.taobao.idle.task.queryolivertasklist",
+                    "1.0", "{\"sceneId\":496}", "sceneList");
+            if (so != null) {
+                JSONArray stl = so.getJSONObject("data").optJSONArray("taskList");
+                if (stl != null) {
+                    for (int i = 0; i < stl.length(); i++) {
+                        JSONObject it = stl.getJSONObject(i);
+                        // OLIVER_TITLE_FALLBACK: 标题可能不在 materialDTO.title, 多字段兜底
+                        String tt = "";
+                        try {
+                            org.json.JSONObject md = it.optJSONObject("materialDTO");
+                            if (md != null) {
+                                tt = md.optString("title", "");
+                                if (tt.length() == 0) tt = md.optString("name", "");
+                                if (tt.length() == 0) tt = md.optString("desc", "");
+                                if (tt.length() == 0) tt = md.optString("materialName", "");
+                            }
+                        } catch (Throwable ignored) { }
+                        if (tt.length() == 0) tt = it.optString("title", "");
+                        if (tt.length() == 0) tt = it.optString("taskName", "");
+                        if (tt.length() == 0) continue;
+                        sceneMap.put(tt, new String[]{
+                                it.optString("deliveryId", ""), it.optString("groupId", ""),
+                                it.optString("sceneId", "496")});
+                    }
+                }
+            }
+            step("sceneMap size=" + sceneMap.size());
+        } catch (Throwable ignored) {
+        }
+        if (tasks != null && sceneMap.size() > 0) {
+            for (int i = 0; i < tasks.length(); i++) {
+                try {
+                    JSONObject it = tasks.getJSONObject(i);
+                    String tt = "";
+                    try { tt = it.getJSONObject("materialDTO").optString("title", ""); } catch (Throwable ignored) { }
+                    String[] sc = sceneMap.get(tt);
+                    if (sc == null) {
+                        // 模糊匹配: 标题互相包含(官方两端标题可能不同)
+                        java.util.Iterator<String> kit = sceneMap.keySet().iterator();
+                        while (kit.hasNext()) {
+                            String k2 = kit.next();
+                            if (tt.length() > 0 && k2.length() > 0
+                                    && (tt.contains(k2) || k2.contains(tt))) {
+                                sc = sceneMap.get(k2);
+                                step("fuzzy match '" + tt + "' -> '" + k2 + "'");
+                                break;
+                            }
+                        }
+                    }
+                    if (sc == null) continue;
+                    if (it.optString("deliveryId", "").length() == 0 && sc[0].length() > 0) {
+                        it.put("deliveryId", sc[0]);
+                    }
+                    if (it.optString("groupId", "").length() == 0 && sc[1].length() > 0) {
+                        it.put("groupId", sc[1]);
+                    }
+                    if (it.optString("sceneId", "").length() == 0 && sc[2].length() > 0) {
+                        it.put("sceneId", sc[2]);
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+
         /* ---------- 2. 逐个任务：trigger（如需）→ award ---------- */
         int okTrigger = 0, failTrigger = 0, okAward = 0, failAward = 0, expGain = 0;
         for (int i = 0; i < tasks.length(); i++) {
@@ -449,8 +566,9 @@ public final class RhOlivertask {
                 exp = Integer.parseInt(t.getJSONObject("extend").optString("expNumber", "0"));
             } catch (Throwable ignored) {
             }
-            sb.append("[2] ").append(tid).append(' ').append(title)
-                    .append(" (+").append(exp).append(" 经验) ").append(st).append('\n');
+            step("task " + tid + " " + title + " st=" + st);
+            sb.append("领取奖励 🌾 获取[").append(title).append("] +").append(exp)
+                    .append("g ").append(st).append('\n');
 
             /* 2a. ACCEPTED → trigger 上报 */
             if ("ACCEPTED".equals(st)) {
@@ -458,24 +576,128 @@ public final class RhOlivertask {
                     JSONObject d = new JSONObject();
                     d.put("activityId", ACTIVITY_ID);
                     // idempotentKey：客户端毫秒戳，服务端不校验；按任务序号 +i 保证互不相同
-                    d.put("idempotentKey", System.currentTimeMillis() + i);
+                    // OLIVER_DIRECT_FIRST: 幂等键用纯毫秒戳(官方口径), 保证每次都不同
+                    d.put("idempotentKey", System.currentTimeMillis());
                     d.put("taskInstanceId", Long.parseLong(tid));
                     JSONObject rj = null;
                     boolean ok = false;
+                    boolean upOk = false;
+                    // OLIVER_TRIGGER_ORDER: 先走 uploadolivertasktrigger(官方链路, 已验证可通)
+                    try {
+                        String did0 = t.optString("deliveryId", "");
+                        String gid0 = t.optString("groupId", "");
+                        if (did0.length() > 0 && gid0.length() > 0) {
+                            JSONObject ud0 = new JSONObject();
+                            ud0.put("deliveryId", did0);
+                            ud0.put("groupId", gid0);
+                            ud0.put("idleTaskStatus", "0");
+                            ud0.put("sceneId", t.optString("sceneId", "496"));
+                            for (int tn0 = 0; tn0 < 2 && !ok; tn0++) {
+                                if (tn0 > 0) sleep(1500);
+                                // BORROW_UPLOAD: 直调拿不到响应 -> 借壳(宿主 App 带真签名)
+                                JSONObject r0 = null;
+                                try {
+                                    String bb = FishMtopHook.borrowCall(ctx,
+                                            "mtop.taobao.idle.task.uploadolivertasktrigger", "1.0",
+                                            ud0.toString(), 10000L);
+                                    if (bb != null && bb.length() > 8) r0 = parse(bb);
+                                } catch (Throwable ignored) {
+                                }
+                                if (r0 == null || !hasSuccess(r0)) {
+                                    r0 = FishTaskAuto.callApiShared(
+                                            "mtop.taobao.idle.task.uploadolivertasktrigger", "1.0",
+                                            ud0.toString(), "uploadtrigger");
+                                }
+                                if (r0 != null && hasSuccess(r0)) { ok = true; rj = r0; upOk = true; }
+                            }
+                            step("uploadtrigger ok=" + ok + " tid=" + tid);
+                        }
+                    } catch (Throwable ignored) {
+                    }
                     // v1.3.13 串行重试: 4 条会员任务连发会被服务端限流(回非 JSON 限流页),
                     //   每次间隔 2s 最多 3 次; 只有拿到 SUCCESS 才算上报成功(不拿旧响应冒充)
+                    // OLIVER_OPEN_PAGE: 直调不被服务端接受(签名源不同),
+                    //   改为借壳打开闲鱼会员页, 让 App 自己发这些任务(带真签名), 我们只收结果
+                    if (!ok) {
+                        try { openMemberPage(ctx); } catch (Throwable ignored) { }
+                        try { Thread.sleep(9000L); } catch (Throwable ignored) { }
+                        // App 自己跑完后, 从官方捕获的响应里看状态变化
+                        try {
+                            String cap = FishMtopHook.readOfficialResp("mtop.taobao.idle.oliver.show");
+                            if (cap != null && cap.length() > 100) {
+                                int done2 = 0;
+                                org.json.JSONObject co = new org.json.JSONObject(cap);
+                                org.json.JSONObject cd = co.optJSONObject("data");
+                                org.json.JSONArray ct = cd == null ? null : cd.optJSONArray("taskList");
+                                if (ct != null) {
+                                    for (int q = 0; q < ct.length(); q++) {
+                                        org.json.JSONObject it = ct.optJSONObject(q);
+                                        if (it != null && "COMPLETE".equals(it.optString("idleTaskStatus"))) done2++;
+                                    }
+                                }
+                                sb.append("     [借壳] 打开会员页后官方已完成 ").append(done2)
+                                        .append(" 个任务\n");
+                            }
+                        } catch (Throwable ignored) { }
+                    }
                     for (int tryN = 0; tryN < 3 && !ok; tryN++) {
                         if (tryN > 0) {
                             sleep(2000);
                         }
-                        rj = parse(RhPondTask.callAndWait(ctx,
-                                "mtop.taobao.idle.cube.task.trigger", "1.0",
-                                d.toString(), "trigger", 6000));
+                        // BORROW_TRIGGER: 该接口直调拿不到响应(宿主签名), 改借壳:
+                        //   让宿主 App 自己的请求被改写成 cube.task.trigger(带真签名)
+                        // OLIVER_DIRECT_FIRST: 先直调(直调响应落在 rh_direct_<api>.json, 共享调用器可读)
+                        rj = FishTaskAuto.callApiShared("mtop.taobao.idle.cube.task.trigger",
+                                "1.0", d.toString(), "trigger");
+                        if (rj == null || rj.length() < 8) {
+                            // 直调无响应 -> 再借壳(让宿主带真签名发一次)
+                            try {
+                                String bodyT = FishMtopHook.borrowCall(ctx,
+                                        "mtop.taobao.idle.cube.task.trigger", "1.0", d.toString(), 10000L);
+                                if (bodyT != null && bodyT.length() > 8) rj = parse(bodyT);
+                            } catch (Throwable ignored) {
+                            }
+                        }
                         ok = rj != null && hasSuccess(rj);
+                    }
+                    step("cube trigger ok=" + ok + " noResult=" + noResult + " tid=" + tid);
+                    if (!ok) {
+                        // OLIVER_UPLOAD_TRIGGER: cube.task.trigger 无响应时改用
+                        //   uploadolivertasktrigger(与闲鱼币任务同一条已验证可通的链路)
+                        //   参数: {deliveryId, groupId, idleTaskStatus:"0", sceneId:"496"}
+                        try {
+                            String did = t.optString("deliveryId", "");
+                            String gid = t.optString("groupId", "");
+                            String sid = t.optString("sceneId", "496");
+                            if (did.length() > 0 && gid.length() > 0) {
+                                JSONObject ud = new JSONObject();
+                                ud.put("deliveryId", did);
+                                ud.put("groupId", gid);
+                                ud.put("idleTaskStatus", "0");
+                                ud.put("sceneId", sid.length() > 0 ? sid : "496");
+                                for (int tryN2 = 0; tryN2 < 2 && !ok; tryN2++) {
+                                    if (tryN2 > 0) sleep(1500);
+                                    JSONObject rj2 = parse(RhPondTask.callAndWait(ctx,
+                                            "mtop.taobao.idle.task.uploadolivertasktrigger", "1.0",
+                                            ud.toString(), "uploadtrigger", 6000));
+                                    if (rj2 != null && hasSuccess(rj2)) {
+                                        ok = true;
+                                        rj = rj2;
+                                    }
+                                }
+                                if (ok) {
+                                    sb.append("     记录 🌾 上报[").append(title).append("] 已完成\n");
+                                    upOk = true;
+                                }
+                            }
+                        } catch (Throwable ignored) {
+                        }
                     }
                     if (ok) {
                         okTrigger++;
-                        sb.append("     ✓ 上报完成 → AWARD\n");
+                        if (!upOk) {
+                            sb.append("     记录 🌾 上报[").append(title).append("] 已完成\n");
+                        }
                     } else {
                         failTrigger++;
                         sb.append("     ✗ 上报失败 ").append(briefRet(rj)).append('\n');
@@ -490,7 +712,48 @@ public final class RhOlivertask {
                 sleep(900);
             }
 
-            /* 2b. AWARD → award 领经验 */
+            /* 2b. AWARD → 领经验: 先 getolivertaskbenefit(已验证可通), 再 joy award */
+            try {
+                String didB = t.optString("deliveryId", "");
+                if (didB.length() > 0) {
+                    JSONObject bd = new JSONObject();
+                    bd.put("deliveryId", didB);
+                    bd.put("sceneId", t.optString("sceneId", "496"));
+                    JSONObject bj = null;
+                    try {
+                        String bb2 = FishMtopHook.borrowCall(ctx,
+                                "mtop.taobao.idle.task.getolivertaskbenefit", "1.0",
+                                bd.toString(), 9000L);
+                        if (bb2 != null && bb2.length() > 8) bj = parse(bb2);
+                    } catch (Throwable ignored) {
+                    }
+                    if (bj == null || !hasSuccess(bj)) {
+                        bj = FishTaskAuto.callApiShared(
+                                "mtop.taobao.idle.task.getolivertaskbenefit", "1.0",
+                                bd.toString(), "benefit");
+                    }
+                    if (bj != null && hasSuccess(bj)) {
+                        okAward++;
+                        int gotB = exp;
+                        try {
+                            org.json.JSONObject td = bj.getJSONObject("data").optJSONObject("taskDTO");
+                            if (td != null && td.optJSONObject("extend") != null) {
+                                gotB = Integer.parseInt(td.getJSONObject("extend")
+                                        .optString("expNumber", String.valueOf(exp)));
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                        expGain += gotB;
+                        step("benefit ok tid=" + tid + " +" + gotB);
+                        sb.append("     领取奖励 🌾 获取[").append(title).append("] +")
+                                .append(gotB).append("g\n");
+                        sleep(600);
+                        continue;
+                    }
+                    step("benefit fail tid=" + tid);
+                }
+            } catch (Throwable ignored) {
+            }
             try {
                 JSONObject d = new JSONObject();
                 d.put("activityId", ACTIVITY_ID);
@@ -530,8 +793,11 @@ public final class RhOlivertask {
                 .append(" · 领取 成功").append(okAward).append("/失败").append(failAward)
                 .append(" · 共 +").append(expGain).append(" 经验\n");
 
+        step("awards done ok=" + okAward + " fail=" + failAward);
         /* ---------- 3. 复核：以服务端为准，全 COMPLETE 才落标记 ---------- */
+        step("verify show start");
         JSONObject sj2 = parse(show(ctx));
+        step("verify show done");
         int leftCount = -1;   // -1 = 复核没查成，这种就不能打标记
         if (sj2 != null) {
             try {

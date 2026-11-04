@@ -25,6 +25,11 @@ public class LogActivity extends android.app.Activity {
     private TextView tvLog;
     private LinearLayout box;
     private LinearLayout statBox;
+    /** LOG_CATEGORIES: 七个分类(森林/其他/调试/记录/庄园/运行/错误) */
+    private static final String[] CATS = {"森林", "其他", "调试", "记录", "庄园", "运行", "错误"};
+    private static final int[] CAT_IDS = {0, 1, 2, 3, 4, 5, 6};
+    private final java.util.HashMap<Integer, TextView> catViews = new java.util.HashMap<>();
+    private int curCat = 3;   // 默认"记录"
     private final Handler h = new Handler(Looper.getMainLooper());
 
     @Override
@@ -42,6 +47,27 @@ public class LogActivity extends android.app.Activity {
                     reload();
                 }
             });
+            // 绑定七个分类
+            int[] ids = {R.id.logCatForest, R.id.logCatOther, R.id.logCatDebug,
+                    R.id.logCatRecord, R.id.logCatFarm, R.id.logCatRun, R.id.logCatErr};
+            for (int i = 0; i < ids.length; i++) {
+                final int idx = i;
+                try {
+                    TextView tv = findViewById(ids[i]);
+                    if (tv == null) continue;
+                    catViews.put(i, tv);
+                    tv.setOnClickListener(new View.OnClickListener() {
+                        @Override public void onClick(View v) { curCat = idx; reload(); }
+                    });
+                } catch (Throwable ignored) { }
+            }
+            // 统计卡与代币表不再显示(任务获取数据改为随任务条目实时显示)
+            try { if (statBox != null) statBox.setVisibility(View.GONE); } catch (Throwable ignored) { }
+            try {
+                View tk = findViewById(R.id.logTokenTitle);
+                if (tk != null) tk.setVisibility(View.GONE);
+                if (box != null) box.setVisibility(View.GONE);
+            } catch (Throwable ignored) { }
             View back = findViewById(R.id.logBack);
             if (back != null) back.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { finish(); }
@@ -109,6 +135,62 @@ public class LogActivity extends android.app.Activity {
         }, "rh-log-page").start();
     }
 
+
+    /** LOG_TWO_TABS: 抓包分类内容(引擎 CAP_LOG) */
+    private String readCap() {
+        StringBuilder sb = new StringBuilder();
+        try {
+            String cap = MainActivity.socketCmd("CAP_LOG");
+            if (cap != null && cap.trim().length() > 3) {
+                for (String raw : cap.split("\n", -1)) {
+                    String l = raw.replace("\r", "").trim();
+                    if (l.length() == 0) continue;
+                    // 抓包页保留报文/接口/参数, 这是抓包分类的用途
+                    sb.append(l).append('\n');
+                }
+            }
+        } catch (Throwable ignored) { }
+        if (sb.length() == 0) {
+            sb.append("暂无抓包记录。\n\n");
+            sb.append("· 抓包内容来自引擎 CAP_LOG(需要闲鱼/菜鸟进程在运行)\n");
+        }
+        return sb.toString();
+    }
+
+
+    /** LOG_CATEGORIES: 判断一行属于哪个分类(0森林 1其他 2调试 3记录 4庄园 5运行 6错误) */
+    private static int categoryOf(String line) {
+        if (line == null) return 1;
+        String l = line.trim();
+        if (l.length() == 0) return 1;
+        // 错误优先
+        if (l.contains("FAIL") || l.contains("失败") || l.contains("异常") || l.contains("错误")
+                || l.contains("无响应") || l.contains("✗") || l.contains("未完成")
+                || l.contains("超时") || l.contains("timeout")) return 6;
+        // 调试
+        if (l.contains("[mtop-req]") || l.contains("[pair]") || l.contains("[learn]")
+                || l.contains("[direct") || l.contains("[hijack") || l.contains("[pending")
+                || l.contains("[resp-") || l.contains("[setter-") || l.contains("[token]")
+                || l.contains("[oliver-step]") || l.contains("[shared]")
+                || l.contains("elapsed=") || l.contains("[debug]")) return 2;
+        // 森林(鱼塘/神奇鱼塘/饲料/能量)
+        if (l.contains("鱼塘") || l.contains("神奇森林") || l.contains("蚂蚁森林")
+                || l.contains("饲料") || l.contains("收集能量") || l.contains("鱼")
+                || l.contains("森林") || l.contains("能量")) return 0;
+        // 庄园
+        if (l.contains("庄园")) return 4;
+        // 记录(任务领取/签到/擦亮/浏览/上报)
+        if (l.contains("领取") || l.contains("签到") || l.contains("擦亮") || l.contains("浏览")
+                || l.contains("上报") || l.contains("任务") || l.contains("记录")
+                || l.contains("奖励") || l.contains("经验") || l.contains("代币")
+                || l.contains("积分")) return 3;
+        // 运行
+        if (l.contains("[report-server]") || l.contains("引擎") || l.contains("自动跑")
+                || l.contains("调度") || l.contains("启动") || l.contains("运行")
+                || l.contains("完成 ") || l.contains("小计")) return 5;
+        return 1;   // 其他
+    }
+
     /** 读日志: 引擎当天日志(私有/公共/外部 cache) + 任务报告 */
     private String readLog() {
         // v1.3.11 全天合并日志: 闲鱼+菜鸟 -> 按时间排序 -> 时间后跟 [闲鱼]/[菜鸟] 来路
@@ -168,8 +250,29 @@ public class LogActivity extends android.app.Activity {
             }
         });
         StringBuilder sb = new StringBuilder();
-        sb.append("【全天合并日志】闲鱼 ").append(fishLines).append(" 行 · 菜鸟 ")
-                .append(cnLines).append(" 行 (时间升序)\n\n");
+        // 单一合并日志 + 任务汇总(完成/失败/代币)
+        int okN = 0, failN = 0;
+        for (String[] r : rows) {
+            String l = r[1];
+            if (l.contains("FAIL") || l.contains("失败") || l.contains("✗")
+                    || l.contains("异常") || l.contains("未完成")) {
+                failN++;
+            } else {
+                okN++;
+            }
+        }
+        String tokenSum = "";
+        try {
+            String tk = MainActivity.socketCmd("TOKEN_STAT");
+            if (tk != null && tk.trim().length() > 2) tokenSum = summarizeTokens(tk);
+        } catch (Throwable ignored) { }
+        sb.append("【").append(CATS[curCat]).append("·闲鱼+菜鸟合并】完成 ").append(okN)
+                .append(" · 失败 ").append(failN).append(" · 共 ").append(rows.size())
+                .append(" 条(时间升序)\n");
+        if (tokenSum.length() > 0) {
+            sb.append("【代币汇总】").append(tokenSum.replace("\n", " · ")).append('\n');
+        }
+        sb.append('\n');
         // 正序输出, 超长保尾部
         StringBuilder body = new StringBuilder();
         int total = 0;
@@ -186,6 +289,70 @@ public class LogActivity extends android.app.Activity {
             sb.append("· 全天日志由收割器合并到 rh_all_log.txt(打开闲鱼后 1 分钟内生成)\n");
         }
         return sb.toString();
+    }
+
+
+
+    /** TOKEN_SUMMARY: 把引擎的代币统计表解析成"各功能代币数量"一行(去掉表头/分隔线) */
+    private static String summarizeTokens(String raw) {
+        try {
+            StringBuilder sb = new StringBuilder();
+            for (String raw2 : raw.split("\n", -1)) {
+                String l = raw2.trim();
+                if (l.length() == 0) continue;
+                if (l.startsWith("每日代币") || l.startsWith("===") || l.startsWith("---")) continue;
+                if (l.startsWith("获得明细") || l.contains("本次统计获得合计")) continue;
+                if (sb.length() > 0) sb.append(" · ");
+                sb.append(l);
+            }
+            return sb.toString();
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    /** TASK_ONLY_FILTER: 判断一行是否属于"任务执行结果" */
+    private static boolean isTaskLine(String line) {
+        if (line == null) return false;
+        String l = line.trim();
+        if (l.length() == 0) return false;
+        // 明确剔除: 调试报文/内部流程/提醒/环境信息
+        String[] drop = {"[mtop-req]", "[pair]", "[learn]", "[direct]", "[hijack]",
+                "[pending", "[resp-diag]", "[setter-resp]", "[task-resp]", "[token]",
+                "[report-server]", "[oliver-step]", "[shared]", "[resp-keep]", "[direct-skip]",
+                "[direct-resp]", "[pending-set]", "[pending-match]", "[oliver-run]",
+                "elapsed=", "all fields:", "buildClone", "[rh-env]", "环境:", "[环境",
+                "[oliver-exp] scheduled", "[oliver] auto-run", "[oliver-step]",
+                "[pond] ", "[captured-fallback]"};
+        for (String d : drop) {
+            if (l.contains(d)) return false;
+        }
+        // 保留: 任务执行与结果关键词
+        String[] keep = {"[领取]", "[签到]", "[擦亮]", "[玩一玩", "[任务]", "[会员]", "[鱼塘]",
+                "[赚饲料]", "[收能量]", "[大转盘]", "[天猫", "[步骤", "[小计]", "[结果]",
+                "[结论]", "[余额]", "[商城]", "[进度]", "[复核]", "[今日币变化]",
+                "[领取成功", "[领取失败", "SUCCESS", "FAIL", "成功", "失败",
+                "完成", "经验", "代币", "闲鱼币", "积分", "饲料", "能量", "碎片", "勋章"};
+        for (String k : keep) {
+            if (l.contains(k)) return true;
+        }
+        return false;
+    }
+
+    /** TASK_ONLY_FILTER: 统计任务成功/失败条数(供汇总面板) */
+    private static int countTask(String text, String[] kwFail) {
+        int n = 0;
+        if (text == null) return 0;
+        for (String raw : text.split("\n", -1)) {
+            String l = raw.trim();
+            if (l.length() == 0 || !isTaskLine(l)) continue;
+            boolean fail = false;
+            for (String f : kwFail) {
+                if (l.contains(f)) { fail = true; break; }
+            }
+            if (!fail) n++;
+        }
+        return n;
     }
 
     /** 给一段日志的每行打上 [来路] 标签(紧跟时间戳后), 返回行数; 排序键=HH:mm:ss */
@@ -207,13 +374,8 @@ public class LogActivity extends android.app.Activity {
             } else {
                 out = "        [" + tag + "] " + line;
             }
-            // v1.3.11 显示过滤: 原始 mtop 报文/配对等调试行折叠, 只留有效事件
-            boolean noise = line.contains("[mtop-req]") || line.contains("[pair]")
-                    || line.contains("elapsed=") || line.contains("[learn]")
-                    || line.contains("all fields:") || line.contains("buildClone");
-            boolean keep = !noise || line.contains("FAIL") || line.contains("错误")
-                    || line.contains("异常");
-            if (!keep) continue;
+            // LOG_CATEGORIES: 只显示当前分类的行
+            if (categoryOf(line) != curCat) continue;
             rows.add(new String[]{key.length() == 0 ? "00:00:00" : (key + "  ".substring(0, 2 - Math.min(2, key.length()))), out});
             n++;
             if (n > 4000) break;   // 单来源上限, 防卡顿
