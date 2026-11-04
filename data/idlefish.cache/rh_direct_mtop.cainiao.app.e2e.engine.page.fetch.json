@@ -1,1 +1,1 @@
-{"api":"mtop.cainiao.app.e2e.engine.page.fetch","data":{},"ret":["FAIL_SYS_SESSION_EXPIRED::Session过期"],"v":"1.0"}
+MtopResponse[ api=mtop.cainiao.app.e2e.engine.page.fetch,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=-205,headerFields=null,bytedata=null]

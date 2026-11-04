@@ -1,1 +1,1 @@
-{"api":"mtop.taobao.idlemessage.receive.classify.query","data":{"receiveClassify":[]},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+MtopResponse[ api=mtop.taobao.idlemessage.receive.classify.query,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=-205,headerFields=null,bytedata=null]

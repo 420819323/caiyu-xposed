@@ -812,7 +812,23 @@ public final class RhExchange {
             String last = readFile(mark);
             if (today.equals(last != null ? last.trim() : "")) return "今日已签过（幂等跳过）";
             JSONObject rs = resolve(RhProtoBook.TAG_MEMBER_SIGN, CAND_MEMBER_SIGN, "{}");
-            if (rs == null) return "会员签到接口未解析（先在闲鱼会员页手动签到一次让模块学会）";
+            if (rs == null) {
+                // MEMBER_SIGN_LEARNED: 账本没有模板时, 直接用接口学习器里【App 自己发出过的】真实参数
+                try {
+                    String[] cands = CAND_MEMBER_SIGN;
+                    for (int ci = 0; ci < cands.length; ci++) {
+                        String learned = RhApiLearner.lastData(FishMtopHook.appCtx, cands[ci]);
+                        if (learned != null && learned.length() > 3) {
+                            rs = new JSONObject();
+                            rs.put("api", cands[ci]);
+                            rs.put("version", "1.0");
+                            rs.put("data", learned);
+                            break;
+                        }
+                    }
+                } catch (Throwable ignored) { }
+            }
+            if (rs == null) return "会员签到接口未解析（学习器里也没有该接口的真实参数）";
             String data = RhProtoBook.replayData(rs.optString("data"), null);
             org.json.JSONObject resp = callApi(rs.optString("api"), rs.optString("version", "1.0"),
                     data, "会员签到", REQ_TIMEOUT_MS);

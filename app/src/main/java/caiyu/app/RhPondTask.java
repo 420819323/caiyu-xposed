@@ -115,6 +115,8 @@ public final class RhPondTask {
     // POND_ANIMAL_FEED: 官方"赚饲料"真接口(官方请求体 {"feedId":...}) + 饲料来源列表
     private static final String SRC_API_ANIMAL_FEED = "mtop.taobao.idle.forest.animal.feed";
     private static final String SRC_API_ANIMAL_LIST = "mtop.taobao.idle.forest.animal.benefit.list";
+    // POND_SRC_FLOW: 照抄 小黄鱼 v1.2.7 CoinTaskEngine 1904 行: 头部信息取 feedId 与剩余饲料
+    private static final String SRC_API_FOREST_HEAD = "mtop.taobao.idle.forest.head.extra";
     // POND_INBOX_ID: 饲料 inbox(官方抓包: mtop.idle.play.inbox.fetch {"inboxId":"1221"})
     private static final String SRC_API_INBOX = "mtop.idle.play.inbox.fetch";
     private static final String SRC_API_FOREST_FEED = "mtop.taobao.idle.forest.animal.feed";
@@ -204,7 +206,7 @@ public final class RhPondTask {
                     try {
                         fb2 = ApiDirect.replayBody(ctx, SRC_API_FEED_TASK_EXTRA);
                     } catch (Throwable ignored) { }
-                    String useBody2 = "{\"inboxId\":\"" + inboxId + "\"}";
+                    String useBody2 = "{}";   // POND_SRC_FLOW: 源码 2063 行 data=null
                     String r3 = null;
                     // POND_SHARED_CALLER: 用共享调用器(读直调独立响应文件 rh_direct_<api>.json);
                     //   证据: 同一接口手动直调返回 SUCCESS, 而旧路径读不到自己的响应
@@ -307,6 +309,41 @@ public final class RhPondTask {
             } else {
                 sb.append("[收能量] 无能量气泡 ").append(brief(el)).append('\n');
             }
+            // POND_SRC_FLOW: ① head.extra 取 feedId/剩余饲料(源码1904-1926) ⑤ 喂食(源码2108, 需10g)
+            try {
+                String headFeedId = "";
+                int remainFeed = -1;
+                try {
+                    org.json.JSONObject hd = FishTaskAuto.callApiShared(SRC_API_FOREST_HEAD, "1.0",
+                            "{}", "pondHead");
+                    if (hd != null) {
+                        org.json.JSONObject dd = hd.optJSONObject("data");
+                        if (dd != null) {
+                            headFeedId = dd.optString("feedId", "");
+                            remainFeed = dd.optInt("feedNum", dd.optInt("remainFeed", -1));
+                            if (headFeedId.length() == 0) {
+                                org.json.JSONObject h2 = dd.optJSONObject("head");
+                                if (h2 != null) headFeedId = h2.optString("feedId", "");
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) { }
+                sb.append("  神奇鱼塘头部 feedId=")
+                        .append(headFeedId.length() > 0 ? headFeedId : "(无)")
+                        .append(" 剩余饲料=").append(remainFeed).append("g\n");
+                if (headFeedId.length() > 0 && remainFeed >= 10) {
+                    org.json.JSONObject fd2 = new org.json.JSONObject();
+                    fd2.put("feedId", headFeedId);
+                    org.json.JSONObject fr2 = FishTaskAuto.callApiShared(SRC_API_ANIMAL_FEED, "1.0",
+                            fd2.toString(), "pondFeed");
+                    boolean okF2 = fr2 != null && respSuccess(fr2.toString());
+                    sb.append("  收集能量 🌾 喂食[").append(headFeedId).append("] ")
+                            .append(okF2 ? "成功" : "失败")
+                            .append(brief(fr2 == null ? null : fr2.toString())).append('\n');
+                } else {
+                    sb.append("  [喂食] 跳过(剩余饲料不足 10g 或无 feedId)\n");
+                }
+            } catch (Throwable ignored) { }
             sb.append("[结果] 本次获得饲料 ").append(feedGained)
                     .append(" 个(上限 ").append(feedLimit).append("), 调用成功 ").append(feedOk)
                     .append("(失败 ").append(feedFail)

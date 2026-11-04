@@ -1,1 +1,1 @@
-{"api":"mtop.taobao.idle.bootstrap.config.get","data":{"myTabNewAlert":"false","needDecryptKeys":[],"needDecryptKeysV2":[],"serverDecryptKeys":[],"serverTime":"2026-11-04 14:44:03"},"ret":["SUCCESS::调用成功"],"v":"1.0"}
+MtopResponse[ api=mtop.taobao.idle.bootstrap.config.get,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,responseCode=-205,headerFields=null,bytedata=null]

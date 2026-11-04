@@ -334,9 +334,14 @@ public final class ApiDirect {
             boolean isBean = jsonParams != null && jsonParams.contains("XIANYU_BEAN");
             // GOOFISH_GATEWAY: 会员链官方走 acs.m.goofish.com/gw/(抓包实证),
             //   与默认网关不同会被服务端判风控 -> "返回无结果"; 这里按官方网关对齐
+            // MEMBER_SIGN_GATEWAY: 会员签到与会员任务同网关(官方抓包: acs.m.goofish.com)
             boolean needGoofish = api.contains("cube.task.trigger")
                     || api.contains("joy.community.activity.task.award")
-                    || api.contains("oliver.show");
+                    || api.contains("oliver.show")
+                    || api.contains("membersign.in")
+                    || api.contains("member.signin")
+                    || api.contains("member.sign.in")
+                    || api.contains("user.member.signin");
             if (needGoofish) {
                 try {
                     boolean done = false;
