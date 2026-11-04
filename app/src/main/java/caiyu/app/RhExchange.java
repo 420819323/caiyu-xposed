@@ -826,6 +826,20 @@ public final class RhExchange {
                             break;
                         }
                     }
+                    // MEMBER_SIGN_PRIORITY: 学习器里若 membersign.in 有真实参数, 优先用它
+                    if (rs == null || !"mtop.taobao.idle.membersign.in".equals(rs.optString("api"))) {
+                        try {
+                            String l3 = RhApiLearner.lastData(FishMtopHook.appCtx,
+                                    "mtop.taobao.idle.membersign.in");
+                            if (l3 != null && l3.length() > 3) {
+                                rs = new JSONObject();
+                                rs.put("api", "mtop.taobao.idle.membersign.in");
+                                rs.put("version", "1.0");
+                                rs.put("data", l3);
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                    }
                 } catch (Throwable ignored) { }
             }
             if (rs == null) return "会员签到接口未解析（学习器里也没有该接口的真实参数）";
