@@ -376,6 +376,46 @@ public final class RhOlivertask {
         }
     }
 
+
+    /** v1.3.14 逐条定位: 只跑指定 taskInstanceId 的一条会员任务, 返回单行结果 */
+    public static String runSingleTask(Context ctx, String taskId) {
+        try {
+            String body = ApiDirect.sendWaitDirect(ctx.getClassLoader(), "mtop.taobao.idle.oliver.show", "2.0",
+                    "{\"activityId\":\"102178\",\"needBenefits\":true,\"needHadWin\":false,"
+                            + "\"showEmptyInventory\":false,\"withInventoryDetail\":false}", 15000L);
+            org.json.JSONObject o = parse(body);
+            if (o == null) return "列表无响应";
+            org.json.JSONArray tl = o.getJSONObject("data").optJSONArray("taskList");
+            if (tl == null) return "列表无 taskList";
+            for (int i = 0; i < tl.length(); i++) {
+                org.json.JSONObject it = tl.optJSONObject(i);
+                if (it == null) continue;
+                String tid = it.optString("taskInstanceId", "");
+                if (!tid.equals(taskId)) continue;
+                String title = "";
+                try { title = it.getJSONObject("materialDTO").optString("title", ""); } catch (Throwable ignored) { }
+                String st = it.optString("idleTaskStatus", "");
+                int exp = it.optJSONObject("extend") == null ? 0
+                        : it.getJSONObject("extend").optInt("expNumber", 0);
+                org.json.JSONObject d = new org.json.JSONObject();
+                d.put("activityId", "102178");
+                d.put("idempotentKey", System.currentTimeMillis());
+                d.put("taskInstanceId", Long.parseLong(tid));
+                String xs = ApiDirect.sendViaXmcSync(ctx.getClassLoader(),
+                        "mtop.taobao.idle.cube.task.trigger", "1.0", d.toString(), 15000L);
+                if (xs == null) {
+                    xs = ApiDirect.sendWaitDirect(ctx.getClassLoader(),
+                            "mtop.taobao.idle.cube.task.trigger", "1.0", d.toString(), 12000L);
+                }
+                return "[" + tid + "|" + title + "|st=" + st + "|exp=" + exp + "] 上报->"
+                        + (xs == null ? "无响应" : (xs.length() > 180 ? xs.substring(0, 180) : xs));
+            }
+            return "未找到 taskInstanceId=" + taskId;
+        } catch (Throwable t) {
+            return "异常: " + t;
+        }
+    }
+
     public static String run(Context ctx) {
         noResult = 0;   // OLIVER_TITLE_FALLBACK: 服务端返回"无结果"的任务数
         // OLIVER_LOCK_TTL: 上一轮超过 5 分钟视为卡死, 强制接管(否则手动触发永远被挡)
@@ -389,9 +429,22 @@ public final class RhOlivertask {
             }
         }
         if (locked) {
-            RhFileLog.write("[oliver] skipped: previous run still in progress");
-            return "🏅 会员任务报告 " + now()
-                    + "\n[!] 上一轮还在执行，本次跳过（避免并发触发接口限流）\n";
+            // OLIVER_WAIT_LOCK: 手动触发时等上一轮跑完(最多 120s), 而不是直接跳过
+            long waitEnd = System.currentTimeMillis() + 120000L;
+            while (RUNNING.get() && System.currentTimeMillis() < waitEnd) {
+                try { Thread.sleep(1500L); } catch (Throwable ignored) { }
+            }
+            if (RUNNING.get()) {
+                RhFileLog.write("[oliver] skipped: previous run still in progress");
+                return "🏅 会员任务报告 " + now()
+                        + "\n[!] 上一轮仍在执行，等待超时后跳过（避免并发触发接口限流）\n";
+            }
+            locked = !RUNNING.compareAndSet(false, true);
+            if (locked) {
+                RhFileLog.write("[oliver] skipped: previous run still in progress");
+                return "🏅 会员任务报告 " + now()
+                        + "\n[!] 上一轮仍在执行，本次跳过（避免并发触发接口限流）\n";
+            }
         }
         try {
             runStartedAt = System.currentTimeMillis();

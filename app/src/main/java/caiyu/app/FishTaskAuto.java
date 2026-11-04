@@ -509,6 +509,12 @@ public final class FishTaskAuto {
 
                 if ("COMPLETE".equals(status) && needBenefit || "AWARD".equals(status)) {
                     claimList.add(new String[]{did, title});
+                    // CLAIM_POINT_MAP: 登记该任务可得代币数, 供日志页按模板显示 +N
+                    try {
+                        int pn = t.optInt("pointNum", 0);
+                        if (pn <= 0 && tb != null) pn = tb.optInt("pointNum", 0);
+                        if (pn > 0) CLAIM_POINT.put(did, pn);
+                    } catch (Throwable ignored) { }
                 } else if ("ACCEPTED".equals(status) && action.contains("showAds") && action.contains("adType=ecMall")) {
                     // ecMall 广告任务（10-15 纯协议破防 104637：query 拿服务端 token → 等 rewardDuration
                     // → event.query 预检 → event.push 提交 award。伪造 token 报 CSJ_TOKEN_MISMATCH，
@@ -1697,6 +1703,22 @@ public final class FishTaskAuto {
         }
     }
 
+    /** CLAIM_POINT_MAP: 任务 deliveryId -> 该任务可得代币数(日志页按模板显示 +N) */
+    private static final java.util.concurrent.ConcurrentHashMap<String, Integer> CLAIM_POINT =
+            new java.util.concurrent.ConcurrentHashMap<String, Integer>();
+
+
+    /** CLAIM_POINT_MAP: 取该任务的代币数(格式化 +N); 未知则空串 */
+    private static String claimPointOf(String deliveryId) {
+        try {
+            Integer v = CLAIM_POINT.get(deliveryId);
+            if (v == null || v <= 0) return "";
+            return "+" + v;
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
     private void claimOne(String deliveryId, String title, List<String> done, List<String> fail) {
         final long claimT0 = System.currentTimeMillis();
         org.json.JSONObject resp = callApi(TASK_BENEFIT_API, "1.0",
@@ -1721,6 +1743,8 @@ public final class FishTaskAuto {
             {
                 long cost = Math.max(0L, System.currentTimeMillis() - claimT0);
                 report.append("领取奖励 🌾 获取[").append(title).append("] ")
+                        .append(" ")
+                        .append(claimPointOf(deliveryId))
                         .append(rewardDesc.isEmpty() ? "已领" : rewardDesc)
                         .append("耗时[").append(cost).append("ms]\n");
             }

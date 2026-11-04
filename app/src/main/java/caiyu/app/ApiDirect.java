@@ -354,6 +354,47 @@ public final class ApiDirect {
                 } catch (Throwable ignored) {
                 }
             }
+            // NOTE_PROTO_NAME: 记录【协议栈 api 名】(apiNameAndVersion 解析出的真实名)
+            //   会员签到等接口用 mtop 名在协议栈查不到(FAIL_SYS_API_NOT_FOUNDED), 必须用这个名字
+            try {
+                String protoName = null;
+                // PROTO_NAME_WIDE: 协议栈名可能在 getApiName / getApi / getName 或字段里
+                String[] getters = {"getApiName", "getApi", "getName", "getTarget"};
+                for (int gi = 0; gi < getters.length && protoName == null; gi++) {
+                    for (java.lang.reflect.Method mm : payload.getClass().getMethods()) {
+                        if (getters[gi].equals(mm.getName()) && mm.getParameterTypes().length == 0) {
+                            try {
+                                Object v = mm.invoke(payload);
+                                if (v != null) {
+                                    String sv = String.valueOf(v);
+                                    if (sv.length() > 3) { protoName = sv; break; }
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    }
+                }
+                if (protoName == null) {
+                    try {
+                        for (java.lang.reflect.Field ff : payload.getClass().getFields()) {
+                            if (ff.getName().toLowerCase().contains("api")
+                                    || ff.getName().toLowerCase().contains("target")) {
+                                Object v = ff.get(payload);
+                                if (v != null) {
+                                    String sv = String.valueOf(v);
+                                    if (sv.length() > 3 && sv.contains(".")) { protoName = sv; break; }
+                                }
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+                if (protoName != null && protoName.length() > 3 && !protoName.equals(api)) {
+                    RhApiLearner.noteProto(FishMtopHook.appCtx, api, protoName);
+                    log("[proto-name] " + api + " -> " + protoName);
+                }
+            } catch (Throwable ignored) {
+            }
             // ③ 自定义请求头(asac): 有就加
             try {
                 // IDLE_ASAC_USED: 用闲鱼 asac(与 RhLocationContext/RhExchange 同源)
@@ -364,6 +405,7 @@ public final class ApiDirect {
             } catch (Throwable ignored) {
             }
             // ④ 发送(带回调)
+            long t0 = System.currentTimeMillis();
             Class<?> center = Class.forName("com.taobao.idlefish.xmc.XModuleCenter", true, host);
             Class<?> papi = Class.forName("com.taobao.idlefish.protocol.net.PApiContext", true, host);
             java.lang.reflect.Method forProtocol = center.getDeclaredMethod("moduleForProtocol", Class.class);
@@ -379,36 +421,64 @@ public final class ApiDirect {
                 System.setProperty("caiyu.self.at", String.valueOf(System.currentTimeMillis()));
             } catch (Throwable ignored) {
             }
-            final Object cb = java.lang.reflect.Proxy.newProxyInstance(
-                    host,
-                    new Class<?>[]{Class.forName("com.taobao.idlefish.protocol.net.ApiCallBack", true, host)},
-                    new java.lang.reflect.InvocationHandler() {
-                        @Override
-                        public Object invoke(Object proxy, java.lang.reflect.Method m, Object[] args) {
-                            try {
-                                if (args != null && args.length > 0 && args[0] != null) {
-                                    Object rsp = args[0];
-                                    String body = rspToJson(rsp);
-                                    if (body != null && body.length() > 4) {
-                                        synchronized (lock) {
-                                            holder[0] = body;
-                                            lock.notifyAll();
-                                        }
-                                    }
-                                }
-                            } catch (Throwable ignored) {
-                            }
-                            return null;
-                        }
-                    });
-            sendM.invoke(module, payload, cb);
+            // 照抄小黄鱼: ApiCallBack 是【抽象类】, 不能用 Proxy(会 IllegalArgumentException)
+            // 回退: 宿主 send 的第二参类型是宿主抽象类, 我们无法构造 -> 传 null, 响应靠我方 hook 落盘
+            // XMC_SEND_ONLY: 宿主 send 的第二个参数类型是【宿主自己的】ApiCallBack,
+            //   我们无法构造同类型实例 -> 改用不带回调的重载, 响应由我方响应 hook 落盘后按 mtime 取
+            boolean sent = false;
+            for (java.lang.reflect.Method mm : module.getClass().getMethods()) {
+                if ("send".equals(mm.getName()) && mm.getParameterTypes().length == 1) {
+                    mm.invoke(module, payload);
+                    sent = true;
+                    break;
+                }
+            }
+            if (!sent) {
+                for (java.lang.reflect.Method mm : module.getClass().getMethods()) {
+                    if ("send".equals(mm.getName()) && mm.getParameterTypes().length == 2) {
+                        mm.invoke(module, payload, null);
+                        sent = true;
+                        break;
+                    }
+                }
+            }
+            if (!sent) {
+                log("[xmc-sync] no usable send() on " + module.getClass().getName());
+                return null;
+            }
             long deadline = System.currentTimeMillis() + (timeoutMs > 0 ? timeoutMs : 12000L);
             synchronized (lock) {
                 while (holder[0] == null && System.currentTimeMillis() < deadline) {
                     lock.wait(300);
                 }
             }
-            return holder[0];
+            if (holder[0] != null) return holder[0];
+            // XMC_SEND_ONLY: 回调没来 -> 从我方响应落盘文件取"本次发送之后"的新响应
+            try {
+                java.io.File rf = new java.io.File(FishMtopHook.appCtx.getExternalCacheDir(),
+                        "rh_resp_" + api + ".json");
+                long newest = 0L;
+                java.io.File dir = FishMtopHook.appCtx.getExternalCacheDir();
+                java.io.File[] all = dir.listFiles();
+                if (all != null) {
+                    for (java.io.File f2 : all) {
+                        if (f2.getName().startsWith("rh_resp_") && f2.getName().contains(api)
+                                && f2.lastModified() > newest) {
+                            newest = f2.lastModified();
+                            rf = f2;
+                        }
+                    }
+                }
+                if (rf.exists() && rf.length() > 20 && rf.lastModified() >= t0 - 1500L) {
+                    byte[] b = new byte[(int) rf.length()];
+                    java.io.FileInputStream in = new java.io.FileInputStream(rf);
+                    int n = in.read(b);
+                    in.close();
+                    if (n > 20) return new String(b, 0, n, "UTF-8");
+                }
+            } catch (Throwable ignored) {
+            }
+            return null;
         } catch (Throwable t) {
             log("[xmc-sync] fail " + api + ": " + t);
             return null;
@@ -460,9 +530,18 @@ public final class ApiDirect {
         try {
             if (rsp == null) return null;
             for (java.lang.reflect.Method m : rsp.getClass().getMethods()) {
-                if ("getMtopRetResponse".equals(m.getName()) || "getResponse".equals(m.getName())) {
-                    Object inner = m.invoke(rsp);
-                    if (inner != null) return String.valueOf(inner);
+                String mn = m.getName();
+                if ("getMtopRetResponse".equals(mn) || "getResponse".equals(mn)
+                        || "getMtopRetResponse".equals(mn) || "getRetCode".equals(mn)
+                        || "getRetMsg".equals(mn) || "getData".equals(mn)) {
+                    try {
+                        Object inner = m.invoke(rsp);
+                        if (inner != null) {
+                            String sv = String.valueOf(inner);
+                            if (sv.length() > 4) return sv;
+                        }
+                    } catch (Throwable ignored) {
+                    }
                 }
             }
             return String.valueOf(rsp);

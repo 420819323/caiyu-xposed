@@ -25,11 +25,9 @@ public class LogActivity extends android.app.Activity {
     private TextView tvLog;
     private LinearLayout box;
     private LinearLayout statBox;
-    /** LOG_CATEGORIES: 七个分类(森林/其他/调试/记录/庄园/运行/错误) */
-    private static final String[] CATS = {"森林", "其他", "调试", "记录", "庄园", "运行", "错误"};
-    private static final int[] CAT_IDS = {0, 1, 2, 3, 4, 5, 6};
-    private final java.util.HashMap<Integer, TextView> catViews = new java.util.HashMap<>();
-    private int curCat = 3;   // 默认"记录"
+    /** LOG_TWO_ONLY: 只保留两个分类: 记录 / 抓包 */
+    private static final String[] CATS = {"记录", "抓包"};
+    private int curCat = 0;   // 0=记录 1=抓包
     private final Handler h = new Handler(Looper.getMainLooper());
 
     @Override
@@ -47,20 +45,15 @@ public class LogActivity extends android.app.Activity {
                     reload();
                 }
             });
-            // 绑定七个分类
-            int[] ids = {R.id.logCatForest, R.id.logCatOther, R.id.logCatDebug,
-                    R.id.logCatRecord, R.id.logCatFarm, R.id.logCatRun, R.id.logCatErr};
-            for (int i = 0; i < ids.length; i++) {
-                final int idx = i;
-                try {
-                    TextView tv = findViewById(ids[i]);
-                    if (tv == null) continue;
-                    catViews.put(i, tv);
-                    tv.setOnClickListener(new View.OnClickListener() {
-                        @Override public void onClick(View v) { curCat = idx; reload(); }
-                    });
-                } catch (Throwable ignored) { }
-            }
+            // LOG_TWO_ONLY: 只绑定 记录 / 抓包
+            View tabRec = findViewById(R.id.logTabRecord);
+            View tabCap = findViewById(R.id.logTabCap);
+            if (tabRec != null) tabRec.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { curCat = 0; reload(); }
+            });
+            if (tabCap != null) tabCap.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { curCat = 1; reload(); }
+            });
             // 统计卡与代币表不再显示(任务获取数据改为随任务条目实时显示)
             try { if (statBox != null) statBox.setVisibility(View.GONE); } catch (Throwable ignored) { }
             try {
@@ -94,7 +87,8 @@ public class LogActivity extends android.app.Activity {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                final String txt = readLog();
+                // LOG_TWO_ONLY: 记录页 = 任务执行与结果; 抓包页 = CAP_LOG
+                final String txt = (curCat == 1) ? readCap() : readLog();
                 final List<RhTokenTable.Row> rows = RhTokenTable.build(LogActivity.this);
                 // v1.3.9 多次重试: 引擎报告可能尚未落盘(首次进入时通常还没跑完)
                 String rep = null;
@@ -266,7 +260,7 @@ public class LogActivity extends android.app.Activity {
             String tk = MainActivity.socketCmd("TOKEN_STAT");
             if (tk != null && tk.trim().length() > 2) tokenSum = summarizeTokens(tk);
         } catch (Throwable ignored) { }
-        sb.append("【").append(CATS[curCat]).append("·闲鱼+菜鸟合并】完成 ").append(okN)
+        sb.append("【任务记录·闲鱼+菜鸟合并】完成 ").append(okN)
                 .append(" · 失败 ").append(failN).append(" · 共 ").append(rows.size())
                 .append(" 条(时间升序)\n");
         if (tokenSum.length() > 0) {
@@ -374,8 +368,8 @@ public class LogActivity extends android.app.Activity {
             } else {
                 out = "        [" + tag + "] " + line;
             }
-            // LOG_CATEGORIES: 只显示当前分类的行
-            if (categoryOf(line) != curCat) continue;
+            // LOG_TWO_ONLY: 记录页只保留【任务执行与结果】行(模板: 时间 动作[对象] +数量 耗时)
+            if (!isTaskLine(line)) continue;
             rows.add(new String[]{key.length() == 0 ? "00:00:00" : (key + "  ".substring(0, 2 - Math.min(2, key.length()))), out});
             n++;
             if (n > 4000) break;   // 单来源上限, 防卡顿

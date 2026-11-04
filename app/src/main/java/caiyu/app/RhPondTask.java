@@ -122,6 +122,9 @@ public final class RhPondTask {
     //   (此前误用会员活动 102178 -> 领到的是会员经验, 所以鱼塘饲料一个都领不到)
     private static final String POND_FEED_ACTIVITY_ID = "104042";
     private static final String POND_FEED_AWARD_API = "mtop.taobao.idle.joy.community.activity.task.award";
+    // POND_TRIGGER_104042: 鱼塘上报(昨天 11-03 09:53 实测有响应的形态):
+    //   cube.task.trigger v1.0 {"activityId":"104042","idempotentKey":<毫秒>,"taskInstanceId":"1040423630"}
+    private static final String POND_TRIGGER_API = "mtop.taobao.idle.cube.task.trigger";
     // POND_INBOX_ID: 饲料 inbox(官方抓包: mtop.idle.play.inbox.fetch {"inboxId":"1221"})
     private static final String SRC_API_INBOX = "mtop.idle.play.inbox.fetch";
     private static final String SRC_API_FOREST_FEED = "mtop.taobao.idle.forest.animal.feed";
@@ -215,11 +218,19 @@ public final class RhPondTask {
                     String r3 = null;
                     // POND_SHARED_CALLER: 用共享调用器(读直调独立响应文件 rh_direct_<api>.json);
                     //   证据: 同一接口手动直调返回 SUCCESS, 而旧路径读不到自己的响应
+                    // POND_XMC_SYNC: 改走照抄小黄鱼的高层协议栈同步通道
                     try {
-                        org.json.JSONObject rj3 = FishTaskAuto.callApiShared(
-                                SRC_API_FEED_TASK_EXTRA, "1.0", useBody2, "pondFeed");
-                        if (rj3 != null) r3 = rj3.toString();
+                        String rRaw = ApiDirect.sendViaXmcSync(cl, SRC_API_FEED_TASK_EXTRA, "1.0",
+                                useBody2, 15000L);
+                        if (rRaw != null && rRaw.length() > 8) r3 = rRaw;
                     } catch (Throwable ignored) { }
+                    if (r3 == null || r3.length() < 8) {
+                        try {
+                            org.json.JSONObject rj3 = FishTaskAuto.callApiShared(
+                                    SRC_API_FEED_TASK_EXTRA, "1.0", useBody2, "pondFeed");
+                            if (rj3 != null) r3 = rj3.toString();
+                        } catch (Throwable ignored) { }
+                    }
                     if (r3 == null || r3.length() < 8) {
                         try {
                             r3 = ApiDirect.sendWaitDirect(cl, SRC_API_FEED_TASK_EXTRA, "1.0",
@@ -319,13 +330,19 @@ public final class RhPondTask {
                 String headFeedId = "";
                 int remainFeed = -1;
                 try {
-                    org.json.JSONObject hd = FishTaskAuto.callApiShared(SRC_API_FOREST_HEAD, "1.0",
-                            "{}", "pondHead");
+                    // POND_FEED_CANFEEDTIME: 照抄 小黄鱼 2229 行 send(API_FOREST_HEAD_EXTRA, API_VERSION, null, ...)
+                    //   参数必须是 null(传 {} 会破坏宿主签名); 剩余饲料字段是 canFeedTime(每次 -10g)
+                    // POND_XMC_SYNC: 走照抄小黄鱼的高层协议栈同步通道(回调取响应)
+                    String hdRaw = ApiDirect.sendViaXmcSync(cl, SRC_API_FOREST_HEAD, "1.0", null, 15000L);
+                    org.json.JSONObject hd = null;
+                    try { if (hdRaw != null && hdRaw.length() > 8) hd = new org.json.JSONObject(hdRaw); }
+                    catch (Throwable ignored) { }
                     if (hd != null) {
                         org.json.JSONObject dd = hd.optJSONObject("data");
                         if (dd != null) {
                             headFeedId = dd.optString("feedId", "");
-                            remainFeed = dd.optInt("feedNum", dd.optInt("remainFeed", -1));
+                            // canFeedTime = 剩余饲料克数(小黄鱼 2219 行注释: 每次 -10g)
+                            remainFeed = dd.optInt("canFeedTime", dd.optInt("feedNum", -1));
                             if (headFeedId.length() == 0) {
                                 org.json.JSONObject h2 = dd.optJSONObject("head");
                                 if (h2 != null) headFeedId = h2.optString("feedId", "");
@@ -333,22 +350,93 @@ public final class RhPondTask {
                         }
                     }
                 } catch (Throwable ignored) { }
+                sb.append("  [头部] feedId=").append(headFeedId)
+                        .append(" 剩余饲料=").append(remainFeed).append("g\n");
                 sb.append("  神奇鱼塘头部 feedId=")
                         .append(headFeedId.length() > 0 ? headFeedId : "(无)")
                         .append(" 剩余饲料=").append(remainFeed).append("g\n");
+                int feedTimes = 0;
                 if (headFeedId.length() > 0 && remainFeed >= 10) {
-                    org.json.JSONObject fd2 = new org.json.JSONObject();
-                    fd2.put("feedId", headFeedId);
-                    org.json.JSONObject fr2 = FishTaskAuto.callApiShared(SRC_API_ANIMAL_FEED, "1.0",
-                            fd2.toString(), "pondFeed");
-                    boolean okF2 = fr2 != null && respSuccess(fr2.toString());
-                    sb.append("  收集能量 🌾 喂食[").append(headFeedId).append("] ")
-                            .append(okF2 ? "成功" : "失败")
-                            .append(brief(fr2 == null ? null : fr2.toString())).append('\n');
+                    // POND_XMC_SYNC: 照抄 小黄鱼 2218 行 —— 逐次投喂, 每次 -10g, 直到不足 10g
+                    for (int fi = 0; fi < 20; fi++) {
+                        org.json.JSONObject fd2 = new org.json.JSONObject();
+                        fd2.put("feedId", headFeedId);
+                        String frRaw = ApiDirect.sendViaXmcSync(cl, SRC_API_ANIMAL_FEED, "1.0",
+                                fd2.toString(), 15000L);
+                        boolean okF2 = frRaw != null && frRaw.contains("SUCCESS");
+                        if (!okF2) {
+                            sb.append("  收集能量 🌾 投喂[").append(headFeedId).append("] 第")
+                                    .append(fi + 1).append("次失败 ")
+                                    .append(frRaw == null ? "(无响应)" : "").append('\n');
+                            break;
+                        }
+                        feedTimes++;
+                        if (remainFeed >= 10) remainFeed -= 10;
+                        sb.append("  收集能量 🌾 投喂[").append(headFeedId).append("] 第")
+                                .append(fi + 1).append("次成功, 剩余约 ").append(remainFeed).append("g\n");
+                        if (remainFeed < 10) break;
+                        try { Thread.sleep(800L); } catch (Throwable ignored) { }
+                    }
                 } else {
-                    sb.append("  [喂食] 跳过(剩余饲料不足 10g 或无 feedId)\n");
+                    sb.append("  [投喂] 跳过(剩余饲料 ").append(remainFeed)
+                            .append("g 不足 10g 或无 feedId)\n");
                 }
+                sb.append("  [投喂] 共 ").append(feedTimes).append(" 次\n");
             } catch (Throwable ignored) { }
+            // POND_TRIGGER_104042: 先按昨天(11-03 09:53 实测 282ms 有响应)的形态上报
+            try {
+                String asac0 = "";
+                try { asac0 = RhLocationContext.asac(); } catch (Throwable ignored) { }
+                if (asac0 == null) asac0 = "";
+                String fish0 = "";
+                try { fish0 = RhLocationContext.fishAdCode(); } catch (Throwable ignored) { }
+                String gps0 = "";
+                try { gps0 = RhLocationContext.gps(); } catch (Throwable ignored) { }
+                if (fish0 == null) fish0 = "";
+                if (gps0 == null) gps0 = "";
+                String tl0 = ApiDirect.sendWaitDirect(cl, "mtop.taobao.idle.oliver.show", "2.0",
+                        "{\"activityId\":\"" + POND_FEED_ACTIVITY_ID + "\",\"needBenefits\":true,\"needHadWin\":false,"
+                                + "\"showEmptyInventory\":false,\"withInventoryDetail\":false}", 15000L);
+                org.json.JSONArray tarr = null;
+                try {
+                    if (tl0 != null) {
+                        org.json.JSONObject jo0 = new org.json.JSONObject(tl0);
+                        org.json.JSONObject dd0 = jo0.optJSONObject("data");
+                        if (dd0 != null) tarr = dd0.optJSONArray("taskList");
+                    }
+                } catch (Throwable ignored) { }
+                int trigOk = 0, trigFail = 0;
+                if (tarr != null) {
+                    for (int i = 0; i < tarr.length(); i++) {
+                        try {
+                            org.json.JSONObject it = tarr.getJSONObject(i);
+                            String st0 = it.optString("idleTaskStatus", "");
+                            if (!"ACCEPTED".equals(st0) && !"AWARD".equals(st0)) continue;
+                            String tid0 = it.optString("taskInstanceId", "");
+                            if (tid0.length() == 0) continue;
+                            org.json.JSONObject td = new org.json.JSONObject();
+                            td.put("activityId", POND_FEED_ACTIVITY_ID);
+                            td.put("idempotentKey", System.currentTimeMillis());
+                            td.put("taskInstanceId", Long.parseLong(tid0));
+                            String tr = ApiDirect.sendWaitDirect(cl, POND_TRIGGER_API, "1.0",
+                                    td.toString(), 12000L);
+                            boolean ok0 = tr != null && tr.contains("SUCCESS");
+                            if (ok0) {
+                                trigOk++;
+                                sb.append("  收集能量 🌾 上报[").append(tid0).append("] 成功\n");
+                            } else {
+                                trigFail++;
+                                sb.append("  收集能量 🌾 上报[").append(tid0).append("] 失败 ")
+                                        .append(tr == null ? "(无响应)" : "").append('\n');
+                            }
+                            try { Thread.sleep(600L); } catch (Throwable ignored) { }
+                        } catch (Throwable ignored) { }
+                    }
+                }
+                sb.append("  [上报] 成功 ").append(trigOk).append(" 失败 ").append(trigFail).append('\n');
+            } catch (Throwable tTr) {
+                sb.append("  [上报] 异常 ").append(tTr.getClass().getSimpleName()).append('\n');
+            }
             // POND_FEED_ACTIVITY_104042: 领饲料 = joy.community.activity.task.award
             //   参数(抓包实锤): {activityId:104042, asac, awardIndexList:"1", fishAdCode, gps, taskId}
             try {
@@ -432,9 +520,9 @@ public final class RhPondTask {
                     .append("), 复核通过 ").append(verified).append('\n');
             // POND_VERDICT_TNUM: 收益以【服务端 tnum 累计】为准(复核用的是任务列表状态, 与饲料无关)
             if (feedGained > 0) {
-                sb.append("[结论] 本轮鱼塘任务【完成】: 获得饲料 ").append(feedGained)
-                        .append(" 个(服务端 tnum 计量, 上限 ").append(feedLimit)
-                        .append("), 计入收益\n");
+                sb.append("[结论] 本轮鱼塘【已投喂】").append(feedGained)
+                        .append("/").append(feedLimit)
+                        .append(" 次(服务端 tnum 计量); 饲料到账需以剩余饲料变化为准\n");
             } else if (feedOk + energyOk == 0) {
                 sb.append("[结论] 本轮鱼塘任务【未完成】(不计入收益)\n");
             } else if (verified == 0 && feedOk > 0) {

@@ -697,7 +697,13 @@ public class MainActivity extends Activity {
                         public void run() {
                             try {
                                 if (tvStatus != null) {
-                                    tvStatus.setText("闲鱼未运行 · 请手动打开闲鱼以激活引擎");
+                                    // v1.3.14 无响应时给出明确原因与可执行动作(不再静默空白)
+                                    String why = "闲鱼未运行 · 请手动打开闲鱼以激活引擎";
+                                    if (RhUser.isClone()) {
+                                        why = "分身内引擎无响应 · 请确认该分身已在 LSPosed 中单独挂载本模块"
+                                                + "(user=" + RhUser.userId() + ")";
+                                    }
+                                    tvStatus.setText(why);
                                     tvStatus.setTextColor(0xFFE2552D);
                                 }
                             } catch (Throwable ignored) {
@@ -714,35 +720,30 @@ public class MainActivity extends Activity {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                boolean ok = socketCmd("PING") != null;
-                if (!ok) {
-                    // 闲鱼未运行时引擎必然不在——回查 LSPosed 模块日志留痕
-                    // fix: 包名已由 piggyhand 改为 caiyu, 两边都匹配(旧日志也能命中)
+                // v1.3.14 分身判定: 连【本用户空间】的引擎端口(27715+uid)。
+                //   分身未挂载时该端口无引擎 -> PING 失败 -> 显示未挂载(不再被主空间"已激活"串味)。
+                boolean ok = false;
+                try {
+                    ok = socketPing(RhUser.port());
+                } catch (Throwable ignored) {
+                }
+                if (!ok && !RhUser.isClone()) {
+                    // 闲鱼未运行时引擎必然不在——回查 LSPosed 模块日志留痕(仅主空间参考;
+                    //   分身不用这个全局兜底, 否则主空间"已激活"会串到分身)
                     String out = suExec("grep -c -E 'caiyu|piggyhand' $(ls -t /data/adb/lspd/log/modules_*.log 2>/dev/null | head -1) 2>/dev/null");
                     ok = parseIntSafe(out) > 0;
-                }
-                if (!ok) {
-                    // 兜底: 直接查 LSPosed 模块配置库(模块已启用即算激活; 分身未挂载会另提示)
-                    String cfgOut = suExec("grep -c 'caiyu.app' /data/adb/lspd/config/modules_config.db 2>/dev/null");
-                    ok = parseIntSafe(cfgOut) > 0;
                 }
                 final boolean okF = ok;
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        // v1.3.13 分身隔离: 激活判定按【本用户空间】的引擎注入标记 + 本端口 PING,
-    //   不再让主空间的激活状态串到分身
-    boolean meInjected = false;
-    try {
-        java.io.File mk = new java.io.File(RhUser.injectedMarkerPath());
-        meInjected = mk.exists() && mk.length() > 0;
-    } catch (Throwable ignored) { }
-    boolean okF2 = okF && (RhUser.isClone() ? meInjected : true);
-    tvLspState.setText(okF2 ? "LSPosed：已激活" : "LSPosed：未激活(分身需单独挂载)");
-    if (RhUser.isClone()) {
-        tvLspState.setText(okF2 ? "LSPosed：已激活(分身 user=" + RhUser.userId() + ")"
-                : "LSPosed：未激活(分身 user=" + RhUser.userId() + " 需单独挂载)");
-    }
+                        // v1.3.14 分身隔离: 判定只认【本用户空间引擎是否在跑】
+                        boolean okF2 = okF;
+                        tvLspState.setText(okF2 ? "LSPosed：已激活" : "LSPosed：未激活(分身需单独挂载)");
+                        if (RhUser.isClone()) {
+                            tvLspState.setText(okF2 ? "LSPosed：已激活(分身 user=" + RhUser.userId() + ")"
+                                    : "LSPosed：未激活(分身 user=" + RhUser.userId() + " 需单独挂载)");
+                        }
                         tvLspState.setTextColor(okF ? 0xFF0DB85A : 0xFFD32F2F);
                     }
                 });
@@ -2742,6 +2743,37 @@ public class MainActivity extends Activity {
         diag.append("· su (root)：").append(p2[1]).append('\n');
         r.diag = diag.toString();
         return r;
+    }
+
+    /** v1.3.14 分身判定: 连指定端口的引擎(27715+uid)并 PING, 成功说明该用户空间已挂载模块 */
+    static boolean socketPing(int port) {
+        try {
+            String r = socketCmdOn(port, "PING");
+            return r != null && r.contains("PONG");
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** 指定端口的指令通道 */
+    static String socketCmdOn(int port, String cmd) {
+        java.net.Socket s = null;
+        try {
+            s = new java.net.Socket();
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", port), 1500);
+            s.setSoTimeout(4000);
+            java.io.OutputStream os = s.getOutputStream();
+            os.write((cmd + "\n").getBytes("UTF-8"));
+            os.flush();
+            return readAll(s.getInputStream());
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            try {
+                if (s != null) s.close();
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     /** 向报告服务发指令（RUN / REPORT），返回响应全文，失败返回 null。v1.3.1：超时 5000/8000→1500/4000 提速 */

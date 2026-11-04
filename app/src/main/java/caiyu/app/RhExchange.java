@@ -812,6 +812,22 @@ public final class RhExchange {
             String last = readFile(mark);
             if (today.equals(last != null ? last.trim() : "")) return "今日已签过（幂等跳过）";
             JSONObject rs = resolve(RhProtoBook.TAG_MEMBER_SIGN, CAND_MEMBER_SIGN, "{}");
+            // MEMBER_SIGN_PROTO_NAME: mtop 名在协议栈里查不到(FAIL_SYS_API_NOT_FOUNDED),
+            //   必须用学习器记下的【协议栈 api 名】; 找不到再退回 mtop 名
+            if (rs == null) {
+                try {
+                    String proto = RhApiLearner.protoOf(FishMtopHook.appCtx, CAND_MEMBER_SIGN[0]);
+                    if (proto != null && proto.length() > 2 && !proto.equals(CAND_MEMBER_SIGN[0])) {
+                        String learned2 = RhApiLearner.lastData(FishMtopHook.appCtx, CAND_MEMBER_SIGN[0]);
+                        rs = new JSONObject();
+                        rs.put("api", proto);
+                        rs.put("version", "1.0");
+                        rs.put("data", learned2 == null ? "{}" : learned2);
+                        appendReport("[会员签到] 使用协议栈名 " + proto);
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
             if (rs == null) {
                 // MEMBER_SIGN_LEARNED: 账本没有模板时, 直接用接口学习器里【App 自己发出过的】真实参数
                 try {
@@ -855,6 +871,18 @@ public final class RhExchange {
             if (resp == null) {
                 resp = callApi(rs.optString("api"), rs.optString("version", "1.0"),
                         data, "会员签到", REQ_TIMEOUT_MS);
+            }
+            if (resp == null) {
+                // MEMBER_SIGN_BORROW: 直调不被接受时改走借壳(改写宿主自己的请求, 带真实 body)
+                try {
+                    String br = FishMtopHook.borrowViaPending(FishMtopHook.appCtx,
+                            rs.optString("api"), rs.optString("version", "1.0"), data, 12000L);
+                    if (br != null && br.length() > 8) {
+                        resp = new org.json.JSONObject(br);
+                        appendReport("[会员签到] 借壳执行 -> " + br.substring(0, Math.min(120, br.length())));
+                    }
+                } catch (Throwable ignored) {
+                }
             }
             String ret = firstRet(resp);
             appendReport("[会员签到] " + rs.optString("api") + " -> " + (ret == null ? "无响应" : ret));
