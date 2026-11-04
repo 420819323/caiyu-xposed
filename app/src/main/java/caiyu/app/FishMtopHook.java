@@ -1205,6 +1205,13 @@ public final class FishMtopHook {
                                                 }
                                                 // v1.3.13 照抄 小黄鱼源码的鱼塘任务(赚饲料+收能量+复核)
                                                 try {
+                                                    // FROZEN_POND: 把配置开关传给鱼塘任务
+                                                    try {
+                                                        ConfigManager pcfg = ConfigManager.load();
+                                                        RhPondTask.setPondSwitches(pcfg != null && pcfg.pondClaimOn,
+                                                                pcfg != null && pcfg.pondFeedOn);
+                                                    } catch (Throwable ignored) {
+                                                    }
                                                     StringBuilder psb2 = new StringBuilder();
                                                     String pr2 = RhPondTask.earnFeedAndEnergy(pc, psb2);
                                                     String txt2 = (pr2 == null || pr2.length() < 4) ? psb2.toString() : pr2;

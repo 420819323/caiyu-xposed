@@ -1,0 +1,1 @@
+{"api":"mtop.taobao.idle.forest.energy.list","data":{"data":[{"bizType":"lvsechuanbo","bubbleId":"1006580259","energy":3,"secondScene":"senlinfenxiang","status":"AVAILABLE","title":"绿色传播"},{"bizType":"lvsechuanbo","bubbleId":"1006564046","energy":3,"secondScene":"senlinfenxiang","status":"AVAILABLE","title":"绿色传播"}],"hasNextPage":false},"ret":["SUCCESS::调用成功"],"v":"1.0"}

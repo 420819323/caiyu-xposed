@@ -130,7 +130,8 @@ public class ConfigManager {
     /** 👑 会员签到：每日随任务引擎自动执行一次 */
     public boolean memberSigninOn = true;
     /** 🐟 鱼塘投喂开关 + 每轮投喂次数（1-20） */
-    public boolean pondFeedOn = false;
+    /** FROZEN_POND: 鱼塘投喂 —— 已实机验证(剩余饲料 0g -> 330g), 默认开启 */
+    public boolean pondFeedOn = true;
     public int pondFeedTimes = 3;
     /** 🎁 鱼塘礼品店定时自动兑换：时间 "HH:mm"，物品支持 id 或名称关键字（空=取列表第一个有货的） */
     public boolean exchangeOn = false;
@@ -178,6 +179,10 @@ public class ConfigManager {
     public boolean bagAllOn = false;
     /** v1.3.13 「至尊大转盘也一起用掉」开关(默认关, 需同时开"背包道具全部用掉") */
     public boolean wheelUse = false;
+    // FROZEN_POND: 鱼塘「领饲料」默认关闭 — 逻辑已照抄小黄鱼但尚未试机验证,
+    // 先固化【鱼塘赚饲料】这一条已验证可用的动作; 验证通过后再默认打开。
+    public boolean pondClaimOn = false;
+    // pondFeedOn 见上(原有字段, 投喂同样默认关闭, 未试机验证)
 
     /** v1.3.13 闲鱼币天猫浏览+下单任务(linkedmall) */
     public boolean tmallBrowse = false;

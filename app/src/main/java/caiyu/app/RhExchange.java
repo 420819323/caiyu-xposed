@@ -861,12 +861,33 @@ public final class RhExchange {
             if (rs == null) return "会员签到接口未解析（学习器里也没有该接口的真实参数）";
             String data = RhProtoBook.replayData(rs.optString("data"), null);
             org.json.JSONObject resp = null;
-            // MEMBER_SIGN_XMC_SYNC: 照抄 小黄鱼 v1.2.6 的高层协议栈同步通道先试
+            // MEMBER_SIGN_BORROW_CB: 宿主 ApiCallBack 是抽象类, 构造不出同类型实例 ->
+            //   改为【借壳】: 改写宿主自己发出的下一个 mtop 请求, 宿主用自己的回调, 响应由 hook 捕获
             try {
-                String xs = ApiDirect.sendViaXmcSync(FishMtopHook.appCtx.getClassLoader(),
-                        rs.optString("api"), rs.optString("version", "1.0"), data, 15000L);
-                if (xs != null && xs.length() > 8) resp = new org.json.JSONObject(xs);
+                ApiDirect.takeHostCallback();
+                FishMtopHook.setPendingInvoke(rs.optString("api"),
+                        rs.optString("version", "1.0"), data);
+                long dl = System.currentTimeMillis() + 15000L;
+                while (System.currentTimeMillis() < dl) {
+                    Thread.sleep(400);
+                    String cb = ApiDirect.takeHostCallback();
+                    if (cb != null && cb.length() > 8) {
+                        resp = new org.json.JSONObject(cb);
+                        appendReport("[会员签到] 借壳捕获 -> "
+                                + cb.substring(0, Math.min(140, cb.length())));
+                        break;
+                    }
+                }
             } catch (Throwable ignored) {
+            }
+            // MEMBER_SIGN_XMC_SYNC: 退一步用高层协议栈同步通道
+            if (resp == null) {
+                try {
+                    String xs = ApiDirect.sendViaXmcSync(FishMtopHook.appCtx.getClassLoader(),
+                            rs.optString("api"), rs.optString("version", "1.0"), data, 15000L);
+                    if (xs != null && xs.length() > 8) resp = new org.json.JSONObject(xs);
+                } catch (Throwable ignored) {
+                }
             }
             if (resp == null) {
                 resp = callApi(rs.optString("api"), rs.optString("version", "1.0"),
