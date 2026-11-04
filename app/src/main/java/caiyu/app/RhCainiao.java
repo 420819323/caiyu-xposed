@@ -91,6 +91,8 @@ public final class RhCainiao {
      * 菜鸟侧历史上出现过 guajiang / ink（裹酱早期叫"墨水"）/ cc（cainiao community）三种命名，
      * 每个都给 list/home/index/page 多形态，探测时按顺序命中即止。
      */
+    // CN_MALL_PAGE_API: 裹酱商城/秒杀列表的真实数据源(菜鸟进程官方响应 27KB)
+    //   旧的 mtop.cainiao.guajiang.mall.seckill.list 回 FAIL_SYS_API_NOT_FOUNDED(接口不存在)
     private static final String[] CAND_CAINIAO_FIND = {
             "mtop.cainiao.guoguo.user.todo.task.expose.cn",
             "mtop.cainiao.pcs.packageservice.querypackagedynlist.cn",
@@ -202,7 +204,7 @@ public final class RhCainiao {
             "mtop.cainiao.cnactivitycenter.v2.seckill.list.cn",
             "mtop.cainiao.guajiang.seckill.list",
             "mtop.cainiao.cc.seckill.list",
-            "mtop.cainiao.guajiang.mall.seckill.list",
+            "mtop.cainiao.app.e2e.engine.page.fetch",
             "mtop.cainiao.guajiang.seckill.today",
             "mtop.cainiao.ink.seckill.list",
             "mtop.cainiao.guajiang.flashsale.list",

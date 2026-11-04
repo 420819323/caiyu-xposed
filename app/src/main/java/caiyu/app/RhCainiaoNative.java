@@ -494,6 +494,17 @@ public final class RhCainiaoNative {
             sb.append("[进度] 已查询（").append(progBody.length()).append(" 字节）\n");
         }
 
+        /* CN_AUTOLOGIN_BEFORE_TASK: 任务接口回 FAIL_SYS_SESSION_EXPIRED(真机抓包),
+         *   先让宿主做一次 autoLogin 刷新会话, 再做任务 */
+        try {
+            String al = ApiDirect.sendWaitDirect(cl, "com.taobao.mtop.mloginunitservice.autologin",
+                    VER_1, "{\"api\":\"com.taobao.mtop.mloginunitservice.autologin\",\"data\":{\"actionType\":\"SUCCESS\"}}",
+                    12000L);
+            if (al != null && al.length() > 4) {
+                sb.append("[步骤 3/5 任务] 会话已刷新(autoLogin)\n");
+            }
+        } catch (Throwable ignored) { }
+
         /* 4. 任务完成 ×10（stealgj，data={} 每次完成一次）
          * v1.3.5 双通道：直调 + pendingInvoke 页面载体（setApiName hook 已在菜鸟进程实证工作） */
         int taskOk = 0;
