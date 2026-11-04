@@ -142,23 +142,23 @@ public class ConfigManager {
     public String rushItem = "";
     /** 💰 每日一分兑（时间按列表页公示为准，默认 10:00） */
     public boolean oneCentOn = false;
-    public String oneCentTime = "10:00";
+    public String oneCentTime = "20:00";
     public String fishpondTime = "10:00";
     public String mallTime = "20:00";
-    public String seckillTime = "20:00";
+    public String seckillTime = "10:05";
     public String oneCentItem = "";
     /* ===== v1.3.2 商店自动抢购（UI 勾选经 sel_* 自动映射写这里；引擎调度器到点自取列表+抢） ===== */
     /** 🏅 勋章商店定时自动抢（时间 HH:mm；物品 id 逗号分隔，空=不抢） */
     public boolean medalOn = false;
-    public String medalTime = "20:00";
+    public String medalTime = "10:30";
     public String medalItem = "";
     /** 📦 包裹星球兑换定时自动抢 */
     public boolean parcelOn = false;
-    public String parcelTime = "20:00";
+    public String parcelTime = "10:00";
     public String parcelItem = "";
     /** 🫘 金豆兑换定时自动抢 */
     public boolean beanOn = false;
-    public String beanTime = "20:00";
+    public String beanTime = "10:00";
     public String beanItem = "";
     /** 手动接口绑定（最高优先）：{tag: {api, version, data}} */
     public JSONObject apiOverrides = new JSONObject();

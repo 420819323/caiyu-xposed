@@ -94,7 +94,16 @@ public class GrabListActivity extends Activity {
         statusTv.setTextColor(textSub);
         statusTv.setTextSize(11f);
         statusTv.setPadding(dp(4), dp(6), dp(4), dp(6));
-        statusTv.setText("加载中…");
+        statusTv.setText("加载中…");statusTv.setText("加载中…");
+        // SHOP_TIME_LINE: 显示该店抢购时间(固化值)
+        try {
+            String dt = RhShopTime.defaultTimeOf(label);
+            String at = RhShopTime.allTimesOf(label);
+            if (dt.length() > 0) {
+                statusTv.setText(statusTv.getText() + "  ·  抢购 " + dt
+                        + (at.contains(",") ? "（" + at + " 共" + (at.split(",").length) + "场）" : ""));
+            }
+        } catch (Throwable ignored) { }
         root.addView(statusTv);
         root.addView(tokenLine);
 

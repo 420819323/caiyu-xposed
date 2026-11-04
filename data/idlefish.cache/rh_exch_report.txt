@@ -1,2 +1,2 @@
-11-04 14:16:15 [会员签到] mtop.taobao.idle.member.sign.in -> 无响应
-11-04 14:21:32 [会员签到] mtop.taobao.idle.member.sign.in -> FAIL_SYS_API_NOT_FOUNDED::请求API不存在
+11-04 14:43:55 [会员签到] mtop.taobao.idle.member.sign.in -> 无响应
+11-04 14:49:32 [会员签到] mtop.taobao.idle.member.sign.in -> FAIL_SYS_API_NOT_FOUNDED::请求API不存在

@@ -864,6 +864,19 @@ public final class RhUiMatrix {
         return "";
     }
 
+
+    /** v1.3.13 各磁贴的默认抢购时间(用户给定, 固化) */
+    private static String defaultTimeOfKey(String swKey) {
+        if (swKey == null) return "";
+        if ("swOneCent".equals(swKey)) return "20:00";   // 每日一分兑
+        if ("swShop".equals(swKey)) return "10:00";      // 鱼塘礼品店
+        if ("swMedal".equals(swKey)) return "10:30";     // 菜鸟勋章商店
+        if ("swParcel".equals(swKey)) return "10:00";    // 菜鸟包裹星球
+        if ("swBean".equals(swKey)) return "10:00";      // 菜鸟金豆兑换
+        if ("swSeckill".equals(swKey)) return "10:05 / 13:05 / 18:05";  // 菜鸟裹酱今日秒杀(动态三场)
+        return "";
+    }
+
     /** v1.3.11 已设置的抢购时间(优先自身 prefs, 兜底引擎覆盖文件) */
     public static String reservedTimeOf(String swKey) {
         try {
@@ -887,9 +900,13 @@ public final class RhUiMatrix {
             else if ("swParcel".equals(swKey)) t = c.parcelTime;
             else if ("swBean".equals(swKey)) t = c.beanTime;
             if (t != null && !t.trim().isEmpty()) return "⏰ 已预约 " + t.trim();
+            // SHOP_TIME_DEFAULT_TILE: 未预约时也显示该店默认抢购时间(用户给定)
+            String dt = defaultTimeOfKey(swKey);
+            if (dt.length() > 0) return "⏰ 抢购 " + dt;
         } catch (Throwable ignored) {
         }
-        return "";
+        String dt2 = defaultTimeOfKey(swKey);
+        return dt2.length() > 0 ? ("⏰ 抢购 " + dt2) : "";
     }
 
     /** v1.3.11 磁贴时间行注册表(swKey -> TextView), onResume 刷新 */
@@ -918,7 +935,8 @@ public final class RhUiMatrix {
                     android.widget.TextView tv = e.getValue();
                     if (tv == null) continue;
                     if (t != null && !t.trim().isEmpty()) {
-                        tv.setText("⏰ 已预约 " + t.trim());
+                        tv.setText(t.trim().length() > 0 ? ("⏰ 已预约 " + t.trim())
+                                : ("⏰ 抢购 " + defaultTimeOfKey(e.getKey())));
                         tv.setVisibility(android.view.View.VISIBLE);
                     } else {
                         tv.setVisibility(android.view.View.GONE);

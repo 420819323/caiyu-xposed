@@ -1332,8 +1332,11 @@ public final class FishMtopHook {
                                                 kin3.close();
                                                 if (kn3 > 40) b3 = new String(kb3, 0, kn3, "UTF-8");
                                             }
-                                            // SHELF_CODE_EXT: 引擎写的清单文件名是 rh_shelf_<码>.json (external cache),
-                                            //   与 rh_keep 里的按码归档不是同一份, 两者都要读
+                                            // SHELF_FROZEN (2026-11-04): 商店清单读取【固化】
+                                            //   只按"码"取, 且只认两个文件名, 不再改读取逻辑:
+                                            //     1) files/rh_keep/rh_code_<api>__<码>.json  (按码归档)
+                                            //     2) cache/rh_shelf_<码>.json              (引擎按码写入)
+                                            //   鱼塘(FISH_POND_ANT_ENERGY)已实测与官方逐项一致(17件) ✅
                                             if (b3.length() < 40 && code.length() > 0) {
                                                 try {
                                                     java.io.File sf = new java.io.File(
