@@ -406,6 +406,7 @@ public final class ApiDirect {
             }
             // ④ 发送(带回调)
             long t0 = System.currentTimeMillis();
+            HOST_CB_BODY = "";   // HOST_CB_RESP: 清掉上一条, 避免串味
             Class<?> center = Class.forName("com.taobao.idlefish.xmc.XModuleCenter", true, host);
             Class<?> papi = Class.forName("com.taobao.idlefish.protocol.net.PApiContext", true, host);
             java.lang.reflect.Method forProtocol = center.getDeclaredMethod("moduleForProtocol", Class.class);
@@ -453,6 +454,16 @@ public final class ApiDirect {
                 }
             }
             if (holder[0] != null) return holder[0];
+            // HOST_CB_RESP: 优先用 hook 宿主 ApiCallBack.onSuccess 捕获的高层协议栈响应
+            long cbDeadline = System.currentTimeMillis() + 4000L;
+            while (System.currentTimeMillis() < cbDeadline) {
+                String cb = HOST_CB_BODY;
+                if (cb != null && cb.length() > 4) {
+                    HOST_CB_BODY = "";
+                    return cb;
+                }
+                try { Thread.sleep(200L); } catch (Throwable ignored) { }
+            }
             // XMC_SEND_ONLY: 回调没来 -> 从我方响应落盘文件取"本次发送之后"的新响应
             try {
                 java.io.File rf = new java.io.File(FishMtopHook.appCtx.getExternalCacheDir(),
@@ -547,6 +558,21 @@ public final class ApiDirect {
             return String.valueOf(rsp);
         } catch (Throwable t) {
             return null;
+        }
+    }
+
+    // HOST_CB_RESP: 宿主 ApiCallBack.onSuccess 被 hook 后, 高层协议栈的响应落在这里
+    private static volatile String HOST_CB_API = "";
+    private static volatile String HOST_CB_BODY = "";
+
+    /** 由 FishMtopHook 的 hook 调用: 宿主高层协议栈回调带回的响应 */
+    public static void onHostCallback(String api, String body, String code) {
+        try {
+            if (body == null || body.length() < 5) return;
+            HOST_CB_API = api == null ? "" : api;
+            HOST_CB_BODY = body;
+            log("[host-cb] resp api=" + HOST_CB_API + " len=" + body.length());
+        } catch (Throwable ignored) {
         }
     }
 

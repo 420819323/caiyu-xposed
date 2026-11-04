@@ -166,6 +166,49 @@ public final class FishMtopHook {
         // HOOK_MTOPWRAPPER_ENTRY v1.3.7 真借壳入口
         try { log("[hijack-rpc] hook() enter"); hookMtopWrapper(cl); } catch (Throwable t) { log("[hijack-rpc] arm fail: " + t); }
         hostCl = cl;
+        // ---------- 0. 高层协议栈响应捕获 ----------
+        // HOST_CB_HOOK: 宿主 ApiCallBack 是抽象类, 我们构造不出同类型实例(IllegalArgumentException);
+        //   改为 hook 它的 onSuccess(ResponseParameter), 宿主回调被触发时把响应交给我们。
+        try {
+            Class<?> cbCls = Reflect.findClass("com.taobao.idlefish.protocol.net.ApiCallBack", cl);
+            Reflect.hookAllMethods(cbCls, "onSuccess", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) {
+                    try {
+                        Object rsp = param.args != null && param.args.length > 0 ? param.args[0] : null;
+                        if (rsp == null) return;
+                        String api = "";
+                        try {
+                            java.lang.reflect.Method gm = rsp.getClass().getMethod("getApi");
+                            Object v = gm.invoke(rsp);
+                            if (v != null) api = String.valueOf(v);
+                        } catch (Throwable ignored) {
+                        }
+                        String body = "";
+                        try {
+                            java.lang.reflect.Method gd = rsp.getClass().getMethod("getData");
+                            Object v = gd.invoke(rsp);
+                            if (v != null) body = String.valueOf(v);
+                        } catch (Throwable ignored) {
+                        }
+                        String code = "";
+                        try {
+                            java.lang.reflect.Method gc = rsp.getClass().getMethod("getCode");
+                            Object v = gc.invoke(rsp);
+                            if (v != null) code = String.valueOf(v);
+                        } catch (Throwable ignored) {
+                        }
+                        if (body.length() > 4) {
+                            ApiDirect.onHostCallback(api, body, code);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+            log("[host-cb] ApiCallBack.onSuccess hooked");
+        } catch (Throwable t) {
+            log("[host-cb] hook fail: " + t);
+        }
         /* ---------- 1. 请求侧侦察 ---------- */
         try {
             Class<?> reqCls = Reflect.findClass("mtopsdk.mtop.domain.MtopRequest", cl);
@@ -1592,6 +1635,14 @@ public final class FishMtopHook {
                                             body = "TMALL " + tk2 + " :: " + tb.toString().replace("\n", " | ");
                                         } catch (Throwable t7) {
                                             body = "ERR " + t7;
+                                        }
+                                    } else if (req != null && req.startsWith("OLIVER_ONE ")) {
+                                        // v1.3.14 逐条定位会员任务(只跑一条)
+                                        try {
+                                            String tid2 = req.substring("OLIVER_ONE ".length()).trim();
+                                            body = RhOlivertask.runSingleTask(appCtx, tid2);
+                                        } catch (Throwable t6) {
+                                            body = "ERR " + t6;
                                         }
                                     } else if (req != null && req.startsWith("OLIVER_RUN")) {
                                         // v1.3.14 手动触发会员任务链(验真用): 同步跑一遍并回报告
@@ -3035,6 +3086,35 @@ public final class FishMtopHook {
     }
 
     /** v1.3.13 写注入标记(按用户空间隔离, 供 App 判定本分身是否激活) */
+
+
+    /**
+     * v1.3.14 借壳执行: 改写宿主 App 自己的下一个 mtop 请求为指定 api(带真实 body),
+     *   响应由我方响应 hook 捕获落盘 -> 这里按 mtime 取回。
+     *   (XMC 协议栈通道的响应只能靠宿主回调拿, 而宿主回调类型无法构造, 故走 mtopsdk 借壳)
+     */
+    public static String borrowViaPending(Context c, String api, String ver, String data, long waitMs) {
+        try {
+            java.io.File f = new java.io.File(c.getExternalCacheDir(), "rh_resp_" + api + ".json");
+            long old = f.exists() ? f.lastModified() : 0L;
+            setPendingInvoke(api, ver, data);
+            long deadline = System.currentTimeMillis() + (waitMs > 0 ? waitMs : 12000L);
+            while (System.currentTimeMillis() < deadline) {
+                Thread.sleep(500);
+                if (f.exists() && f.lastModified() > old && f.length() > 20) {
+                    byte[] b = new byte[(int) f.length()];
+                    java.io.FileInputStream in = new java.io.FileInputStream(f);
+                    int n = in.read(b);
+                    in.close();
+                    if (n > 20) return new String(b, 0, n, "UTF-8");
+                }
+            }
+            return null;
+        } catch (Throwable t) {
+            log("[borrow] fail " + api + ": " + t);
+            return null;
+        }
+    }
 
     /** v1.3.14 设置待改写的请求(借壳用): 宿主 App 的下一个 mtop 请求会被换成这个 api */
     public static void setPendingInvoke(String api, String ver, String data) {

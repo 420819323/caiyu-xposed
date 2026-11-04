@@ -337,6 +337,14 @@ public final class RhPondTask {
                     org.json.JSONObject hd = null;
                     try { if (hdRaw != null && hdRaw.length() > 8) hd = new org.json.JSONObject(hdRaw); }
                     catch (Throwable ignored) { }
+                    // HEAD_RAW_DUMP: 打印原始响应, 便于定位 feedId 字段位置
+                    try {
+                        if (hdRaw != null && hdRaw.length() > 8) {
+                            sb.append("  [头部原始] ").append(hdRaw.length() > 400
+                                    ? hdRaw.substring(0, 400) : hdRaw).append('\n');
+                            RhFileLog.write("[pond-head] " + hdRaw);
+                        }
+                    } catch (Throwable ignored) { }
                     if (hd != null) {
                         org.json.JSONObject dd = hd.optJSONObject("data");
                         if (dd != null) {

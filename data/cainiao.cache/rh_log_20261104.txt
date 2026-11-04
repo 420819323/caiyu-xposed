@@ -8352,3 +8352,5 @@
 15:30:53.173 [pending-match] setApiName cur=mtop.client.mudp.update pending=(null)
 15:30:53.176 [mtop-req] api = mtop.client.mudp.update
 15:30:53.184 [mtop-req] data = {"dexpatchVersion":"0","identifier":"cainiao4android","appVersion":"8.11.605","isYunos":"false","patchVersion":"0","updateTypes":"[\"main\",\"dynamic\",\"instantpatch\",\"bundles\",\"andfix\",\"dexpatch\"]","model":"Redmi K20 Pro","apiLevel":"37","brand":"Xiaomi"}
+20:53:33.333 mtop invoker armed: am broadcast -a caiyu.MTOP_CALL --es api <api> [--es data <json> 或 push rh_data.json]
+20:53:33.350 [invoker] registered by fallback
