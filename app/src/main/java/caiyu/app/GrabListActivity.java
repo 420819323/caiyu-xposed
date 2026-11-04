@@ -517,6 +517,15 @@ public class GrabListActivity extends Activity {
         String src = fromCache ? "缓存" : "实时";
         statusTv.setText((cnt == null ? "" : cnt + "  ·  ")
                 + "共 " + items.size() + " 件（" + src + "）");
+        // SHOP_TIME_LINE2: 标题行追加该店抢购时间(固化值, 用户给定)
+        try {
+            String dt = RhShopTime.defaultTimeOf(label);
+            String at = RhShopTime.allTimesOf(label);
+            if (dt.length() > 0) {
+                statusTv.setText(statusTv.getText() + "  ·  抢购 " + dt
+                        + (at.contains(",") ? "（" + at + " 共" + at.split(",").length + "场）" : ""));
+            }
+        } catch (Throwable ignored) { }
         if (items.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText("当前无商品（场次未开或候选接口无响应）——稍后点「刷新列表」重试");

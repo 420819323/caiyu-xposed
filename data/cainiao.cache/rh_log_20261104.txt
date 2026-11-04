@@ -7556,3 +7556,63 @@
 14:46:50.260 [hijack] pending set: __ENGINE_ON__ data={"bizCode": "guojiang", "clientType": "GUOGUO", "pageId": "240001"} (waiting next request)
 14:48:06.485 [hijack] pending set: __ENGINE_ON__ data={"bizCode": "guojiang", "clientType": "GUOGUO", "pageId": "240001"} (waiting next request)
 14:48:45.945 [hijack] pending set: __ENGINE_ON__ data={"bizCode": "guojiang", "clientType": "GUOGUO", "pageId": "240001"} (waiting next request)
+14:57:10.973 [hijack] pending set: __ENGINE_ON__ data={"bizCode": "guojiang", "clientType": "GUOGUO", "pageId": "240001"} (waiting next request)
+14:57:17.562 [hijack] pending busy (__ENGINE_ON__), reject new: __ENGINE_ON__
+14:58:56.714 [hijack] pending set: __ENGINE_ON__ data={"bizCode": "guojiang", "clientType": "GUOGUO", "pageId": "240001"} (waiting next request)
+14:59:43.915 [hijack] pending set: __ENGINE_ON__ data={"bizCode": "guojiang", "clientType": "GUOGUO", "pageId": "240001"} (waiting next request)
+14:59:59.376 [pending-match] setApiName cur=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn pending=__ENGINE_ON__
+14:59:59.378 [hijack] request replaced -> api=__ENGINE_ON__ v=1.0 data={"bizCode": "guojiang", "clientType": "GUOGUO", "pageId": "240001"}
+14:59:59.379 [mtop-req] api = __ENGINE_ON__
+14:59:59.395 [mtop-req] version = 1.0
+14:59:59.407 [mtop-req] data = {"bizCode": "guojiang", "clientType": "GUOGUO", "pageId": "240001"}
+14:59:59.464 [resp-diag] getApi null, using directSentApi=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+14:59:59.514 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+14:59:59.538 [direct-resp] own resp saved: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+14:59:59.570 [mtsdk] async sent (listener-registered): mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0
+14:59:59.605 [mtsdk-async] onFinished called, args=2
+15:00:03.421 [direct] WARN: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+15:00:03.654 [mtsdk-async] bytedata still null after 4s
+15:00:04.758 [pending-match] setApiName cur=mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn pending=(null)
+15:00:04.760 [mtop-req] api = mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+15:00:04.764 [mtop-req] version = 1.0
+15:00:04.767 [mtop-req] data = {}
+15:00:04.776 [learn] template captured: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn v1.0 tags=[cainiao.task.trigger] data={}
+15:00:05.470 [pending-match] setApiName cur=com.taobao.mtop.mLoginUnitService.autoLogin pending=(null)
+15:00:05.487 [mtop-req] api = com.taobao.mtop.mLoginUnitService.autoLogin
+15:00:05.509 [mtop-req] version = 1.0
+15:00:05.531 [mtop-req] data = {"ext":"{\"apiReferer\":\"{\\\"apiName\\\":\\\"mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn\\\",\\\"eventName\\\":\\\"SESSION_INVALID\\\",\\\"kDc\\\":\\\"低调默恋\\\",\\\"kDe\\\":false,\\\"msgCode\\\":\\\"FAIL_SYS_SESSION_EXPIRED\\\",\\\"processName\\\":\\\"com.cainiao.wireless\\\",\\\"v\...(len=2048)
+15:00:05.624 [mtop-build] ttid=700159@cainiao_android_8.11.605
+15:00:05.974 [direct-resp] own resp saved: com.taobao.mtop.mloginunitservice.autologin
+15:00:07.318 [direct-resp] own resp saved: mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn
+15:00:07.387 [mtsdk-rpc] mtop.cainiao.cncreditmarket.stealgj.finishtask.fixedtime.cn -> 28 bytes : {"success":false,"code":406}
+15:00:07.391 [pending-match] setApiName cur=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn pending=(null)
+15:00:07.392 [mtop-req] api = mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+15:00:07.396 [mtop-req] version = 2.0
+15:00:07.401 [mtop-req] data = {"pointProductCode":"XIANYU_MEDAL","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+15:00:07.411 [learn] template captured: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0 tags=[cainiao.find] data={"pointProductCode":"XIANYU_MEDAL","pageNumber":1,"pageSize":23,"withInventoryDetail":true}
+15:00:07.431 [mtop-req] data = {"requestLog":"","apiName":"mtop.com.cainiao.longquan.place.getpageresourcecontent.cn","data":"{\"pointProductCode\":\"XIANYU_MEDAL\",\"pageNumber\":1,\"pageSize\":23,\"withInventoryDetail\":true}","needSession":"false","version":"2.0","needEcode":"false"}
+15:00:07.438 [resp-diag] getApi null, using directSentApi=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+15:00:07.443 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+15:00:07.452 [direct-resp] own resp saved: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+15:00:07.455 [mtsdk] async sent (listener-registered): mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0
+15:00:07.459 [mtsdk-async] onFinished called, args=2
+15:00:11.446 [direct] WARN: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+15:00:11.523 [mtsdk-async] bytedata still null after 4s
+15:00:22.602 [pending-match] setApiName cur=mtop.com.cainiao.longquan.place.getpageresourcecontent.cn pending=(null)
+15:00:22.628 [mtop-req] api = mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+15:00:22.642 [mtop-req] version = 2.0
+15:00:22.645 [mtop-req] data = {"pointProductCode":"XIANYU_MEDAL","pageNumber":"1","pageSize":"23","withInventoryDetail":"true"}
+15:00:22.653 [learn] template captured: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn v2.0 tags=[cainiao.find] data={"pointProductCode":"XIANYU_MEDAL","pageNumber":"1","pageSize":"23","withInventoryDetail":"true"}
+15:00:22.765 [direct-resp] own resp saved: mtop.unknown
+15:00:22.770 [direct-resp] own resp saved: mtop.com.cainiao.longquan.place.getpageresourcecontent.cn
+15:00:22.796 [mtsdk-rpc] mtop.com.cainiao.longquan.place.getpageresourcecontent.cn -> 28 bytes : {"success":false,"code":406}
+15:00:22.800 [pending-match] setApiName cur=mtop.cncreditmarket.seckill.detail.cn pending=(null)
+15:00:22.802 [mtop-req] api = mtop.cncreditmarket.seckill.detail.cn
+15:00:22.806 [mtop-req] version = 1.0
+15:00:22.808 [mtop-req] data = {"requestLog":"","apiName":"mtop.cncreditmarket.seckill.detail.cn","data":"{}","needSession":"false","version":"1.0","needEcode":"false"}
+15:00:22.815 [resp-diag] getApi null, using directSentApi=mtop.cncreditmarket.seckill.detail.cn
+15:00:22.823 [resp-body] all fields: SHARP:String TAG:String api:null bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long v:null 
+15:00:22.825 [mtsdk] async sent (listener-registered): mtop.cncreditmarket.seckill.detail.cn v1.0
+15:00:22.827 [mtsdk-async] onFinished called, args=2
+15:00:26.814 [direct] WARN: mtop.cncreditmarket.seckill.detail.cn 发出 4s 未进入 mtop 构建层（send 疑似静默失败，响应监听大概率同时失效）
+15:00:27.101 [mtsdk-async] bytedata still null after 4s

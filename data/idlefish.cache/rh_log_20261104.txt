@@ -69794,3 +69794,734 @@ fishAdCode=(动态缺省) gps=(动态缺省)
 14:49:45.997 [task-resp] captured mtop.taobao.idle.medal.goods.list
 14:49:46.009 [pair] TIMEOUT api=mtop.taobao.idle.medal.goods.list waited=60109ms
 14:49:46.012 [pair] MATCHED api=mtop.taobao.idle.medal.goods.list elapsed=157ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false} resp={"api":"","v":"","ret":["FAIL_SYS_API_NOT_FOUNDED::请求API不存在"],"data":{}}
+14:50:00.882 [report-server] responded 21 chars
+14:50:00.939 [report-server] conn accepted
+14:50:00.970 [report-server] req=SHOP_COUNTS
+14:50:01.079 [report-server] responded 84 chars
+14:50:02.543 [tasks] timeout: 币余额
+14:50:02.865 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:50:02.871 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:50:02.874 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:50:02.883 [mtop-req] version = 1.0
+14:50:02.885 [mtop-req] data = {"version":4}
+14:50:02.947 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:50:03.035 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:50:03.056 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:50:03.105 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:50:03.125 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:50:03.143 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:50:03.145 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30735ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:50:03.156 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:50:03.230 [tasks] timeout: 地图状态
+14:50:03.563 [direct] sent: mtop.taobao.idle.item.polish v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:50:03.598 [pending-match] setApiName cur=mtop.taobao.idle.item.polish pending=(null)
+14:50:03.608 [mtop-req] api = mtop.taobao.idle.item.polish
+14:50:03.655 [mtop-req] version = 2.0
+14:50:03.672 [mtop-req] data = {"type":"originaljson"}
+14:50:03.746 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:50:03.748 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.item.polish
+14:50:03.756 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:50:03.759 [task-resp] captured mtop.taobao.idle.item.polish
+14:50:03.760 [pair] MATCHED api=mtop.taobao.idle.item.polish elapsed=71ms req={"type":"originaljson"} resp=MtopResponse[ api=mtop.taobao.idle.item.polish,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,re...(len=208)
+14:50:03.773 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.item.polish
+14:50:03.783 [task-resp] discard non-json body for mtop.taobao.idle.item.polish (len=208 head=4d 74 6f 70 52 65 73 70)
+14:50:03.791 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.item.polish
+14:50:32.971 [tasks] timeout: 币余额
+14:50:33.291 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:50:33.293 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:50:33.294 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:50:33.298 [mtop-req] version = 1.0
+14:50:33.300 [mtop-req] data = {"version":4}
+14:50:33.352 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:50:33.356 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:50:33.360 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:50:33.363 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:50:33.365 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:50:33.366 [pair] TIMEOUT api=mtop.taobao.idle.treasure.hunt.map.init waited=60214ms
+14:50:33.367 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30472ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:50:33.371 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:50:33.654 [tasks] timeout: 擦亮
+14:50:33.970 [direct] sent: mtop.taobao.idle.task.queryolivertasklist v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:50:33.974 [pending-match] setApiName cur=mtop.taobao.idle.task.queryolivertasklist pending=(null)
+14:50:33.982 [mtop-req] api = mtop.taobao.idle.task.queryolivertasklist
+14:50:33.994 [mtop-req] version = 2.0
+14:50:34.004 [mtop-req] data = {"sceneId":496}
+14:50:34.097 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:50:34.102 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.task.queryolivertasklist
+14:50:34.108 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:50:34.112 [task-resp] discard non-json body for mtop.taobao.idle.task.queryolivertasklist (len=221 head=4d 74 6f 70 52 65 73 70)
+14:50:34.114 [task-resp] captured mtop.taobao.idle.task.queryolivertasklist
+14:50:34.115 [pair] TIMEOUT api=mtop.taobao.idle.task.queryolivertasklist waited=225023ms
+14:50:34.116 [pair] TIMEOUT api=mtop.taobao.idle.task.queryolivertasklist waited=221892ms
+14:50:34.117 [pair] TIMEOUT api=mtop.taobao.idle.task.queryolivertasklist waited=149285ms
+14:50:34.118 [pair] TIMEOUT api=mtop.taobao.idle.task.queryolivertasklist waited=95112ms
+14:50:34.120 [pair] MATCHED api=mtop.taobao.idle.task.queryolivertasklist elapsed=79ms req={"sceneId":496} resp=MtopResponse[ api=mtop.taobao.idle.task.queryolivertasklist,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null...(len=221)
+14:50:34.123 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.task.queryolivertasklist
+14:50:45.826 [report-server] conn accepted
+14:50:45.829 [report-server] req=EXCHANGE_LIST medal
+14:50:45.838 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:50:45.839 [pending-match] setApiName cur=mtop.taobao.idle.medal.goods.list pending=(null)
+14:50:45.840 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+14:50:45.843 [mtop-req] version = 1.0
+14:50:45.844 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+14:50:45.878 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:50:45.882 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:50:45.888 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:50:45.891 [task-resp] captured mtop.taobao.idle.medal.goods.list
+14:50:45.892 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+14:50:45.893 [pair] MATCHED api=mtop.taobao.idle.medal.goods.list elapsed=44ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false} resp=MtopResponse[ api=mtop.taobao.idle.medal.goods.list,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=nu...(len=213)
+14:50:45.896 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:51:00.906 [report-server] responded 21 chars
+14:51:00.915 [report-server] conn accepted
+14:51:00.918 [report-server] req=SHOP_COUNTS
+14:51:00.926 [report-server] responded 84 chars
+14:51:03.397 [tasks] timeout: 币余额
+14:51:03.705 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:51:03.706 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:51:03.707 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:51:03.710 [mtop-req] version = 1.0
+14:51:03.712 [mtop-req] data = {"version":4}
+14:51:03.742 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:03.745 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:51:03.751 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:03.754 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:51:03.755 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:51:03.756 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30447ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:51:03.761 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:51:04.138 [tasks] timeout: 任务列表
+14:51:04.446 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:51:04.448 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:51:04.449 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:51:04.452 [mtop-req] version = 1.0
+14:51:04.454 [mtop-req] data = {"version":4}
+14:51:04.488 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:04.496 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:51:04.500 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:04.503 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:51:04.504 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:51:04.505 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=787ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:51:04.509 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:51:33.748 [tasks] timeout: 币余额
+14:51:34.061 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:51:34.063 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:51:34.064 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:51:34.067 [mtop-req] version = 1.0
+14:51:34.068 [mtop-req] data = {"version":4}
+14:51:34.104 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:34.107 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:51:34.112 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:34.115 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:51:34.116 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:51:34.117 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=29659ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:51:34.122 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:51:34.505 [tasks] timeout: 地图状态
+14:51:34.814 [direct] sent: mtop.taobao.idle.coin.signin v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:51:34.816 [pending-match] setApiName cur=mtop.taobao.idle.coin.signin pending=(null)
+14:51:34.817 [mtop-req] api = mtop.taobao.idle.coin.signin
+14:51:34.819 [mtop-req] version = 1.0
+14:51:34.828 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","originJson":false}
+14:51:34.862 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:34.866 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.coin.signin
+14:51:34.871 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:34.873 [task-resp] discard non-json body for mtop.taobao.idle.coin.signin (len=208 head=4d 74 6f 70 52 65 73 70)
+14:51:34.874 [task-resp] captured mtop.taobao.idle.coin.signin
+14:51:34.875 [pair] TIMEOUT api=mtop.taobao.idle.coin.signin waited=155081ms
+14:51:34.876 [pair] MATCHED api=mtop.taobao.idle.coin.signin elapsed=36ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","originJson":false} resp=MtopResponse[ api=mtop.taobao.idle.coin.signin,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=null,re...(len=208)
+14:51:34.880 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.coin.signin
+14:51:45.843 [report-server] conn accepted
+14:51:45.846 [report-server] req=EXCHANGE_LIST medal
+14:51:45.855 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:51:45.856 [pending-match] setApiName cur=mtop.taobao.idle.medal.goods.list pending=(null)
+14:51:45.857 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+14:51:45.861 [mtop-req] version = 1.0
+14:51:45.864 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+14:51:45.901 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:45.904 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:51:45.913 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:45.916 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+14:51:45.917 [task-resp] captured mtop.taobao.idle.medal.goods.list
+14:51:45.919 [pair] MATCHED api=mtop.taobao.idle.medal.goods.list elapsed=50ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false} resp=MtopResponse[ api=mtop.taobao.idle.medal.goods.list,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=nu...(len=213)
+14:51:45.923 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:51:59.724 [direct] sent: mtop.taobao.idle.task.queryolivertasklist v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:51:59.726 [pending-match] setApiName cur=mtop.taobao.idle.task.queryolivertasklist pending=(null)
+14:51:59.727 [mtop-req] api = mtop.taobao.idle.task.queryolivertasklist
+14:51:59.731 [mtop-req] version = 2.0
+14:51:59.732 [mtop-req] data = {"sceneId":496}
+14:51:59.764 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:59.766 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.task.queryolivertasklist
+14:51:59.770 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:51:59.771 [task-resp] discard non-json body for mtop.taobao.idle.task.queryolivertasklist (len=221 head=4d 74 6f 70 52 65 73 70)
+14:51:59.772 [task-resp] captured mtop.taobao.idle.task.queryolivertasklist
+14:51:59.773 [pair] MATCHED api=mtop.taobao.idle.task.queryolivertasklist elapsed=35ms req={"sceneId":496} resp=MtopResponse[ api=mtop.taobao.idle.task.queryolivertasklist,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null...(len=221)
+14:51:59.776 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.task.queryolivertasklist
+14:52:00.887 [report-server] responded 21 chars
+14:52:00.897 [report-server] conn accepted
+14:52:00.900 [report-server] req=SHOP_COUNTS
+14:52:00.909 [report-server] responded 84 chars
+14:52:04.117 [tasks] timeout: 币余额
+14:52:04.426 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:52:04.428 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:52:04.429 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:52:04.431 [mtop-req] version = 1.0
+14:52:04.433 [mtop-req] data = {"version":4}
+14:52:04.461 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:52:04.464 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:52:04.467 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:52:04.469 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:52:04.470 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:52:04.471 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30396ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:52:04.475 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:52:04.869 [tasks] timeout: 币余额(结束)
+[11-04 14:52:04][闲鱼任务] [签到] 无响应
+[玩一玩签到] FAIL_BIZ_PLAY_SIGNED_IN::当日已签到~
+[会员签到] FAIL_SYS_API_NOT_FOUNDED::请求API不存在
+[前进钓鱼] 地图状态获取失败，跳过
+[擦亮] 无响应，下次重试
+任务列表获取失败
+[前进钓鱼] 地图状态获取失败，跳过
+耗时 185s
+14:52:04.879 === task auto done ===
+[签到] 无响应
+[玩一玩签到] FAIL_BIZ_PLAY_SIGNED_IN::当日已签到~
+[会员签到] FAIL_SYS_API_NOT_FOUNDED::请求API不存在
+[前进钓鱼] 地图状态获取失败，跳过
+[擦亮] 无响应，下次重试
+任务列表获取失败
+[前进钓鱼] 地图状态获取失败，跳过
+耗时 185s
+
+14:52:04.887 notification sent: 钓鱼完成（无领取动作）
+14:52:29.772 [tasks] timeout: 探测
+14:52:29.777 [probe] fail, retry in 3min
+14:52:34.490 [tasks] timeout: 币余额
+14:52:34.800 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:52:34.802 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:52:34.803 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:52:34.808 [mtop-req] version = 1.0
+14:52:34.809 [mtop-req] data = {"version":4}
+14:52:34.845 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:52:34.848 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:52:34.852 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:52:34.853 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:52:34.854 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:52:34.855 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30419ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:52:34.859 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:52:36.053 [exch] rush/onecent send api=shoppingmall data={"pointProductCode":"XIANYU_BEAN","pageNumber":1,"pageSize":23,"withInventoryDetail":true,"asac":"2A24A15RJ6Q2Z171J4TFXC"}
+14:52:36.317 [direct] setDomain not found; domain-ish methods: 
+14:52:36.322 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:52:36.323 [pending-match] setApiName cur=mtop.taobao.idle.point.pointbank.shoppingmall pending=(null)
+14:52:36.325 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+14:52:36.329 [mtop-req] version = 2.0
+14:52:36.330 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+14:52:36.377 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:52:36.380 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:52:36.384 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:52:36.386 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=225 head=4d 74 6f 70 52 65 73 70)
+14:52:36.387 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall
+14:52:36.388 [pair] TIMEOUT api=mtop.taobao.idle.point.pointbank.shoppingmall waited=291304ms
+14:52:36.389 [pair] TIMEOUT api=mtop.taobao.idle.point.pointbank.shoppingmall waited=275762ms
+14:52:36.390 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall elapsed=52ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true} resp=MtopResponse[ api=mtop.taobao.idle.point.pointbank.shoppingmall,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=...(len=225)
+14:52:36.393 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:52:45.845 [report-server] conn accepted
+14:52:45.848 [report-server] req=EXCHANGE_LIST medal
+14:52:45.858 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:52:45.859 [pending-match] setApiName cur=mtop.taobao.idle.medal.goods.list pending=(null)
+14:52:45.861 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+14:52:45.865 [mtop-req] version = 1.0
+14:52:45.867 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+14:52:45.903 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:52:45.906 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:52:45.911 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:52:45.913 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+14:52:45.914 [task-resp] captured mtop.taobao.idle.medal.goods.list
+14:52:45.915 [pair] MATCHED api=mtop.taobao.idle.medal.goods.list elapsed=41ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false} resp=MtopResponse[ api=mtop.taobao.idle.medal.goods.list,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=nu...(len=213)
+14:52:45.919 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:52:51.443 [exch] 兑好礼列表 attempt0 timeout, retry
+14:52:51.701 [direct] setDomain not found; domain-ish methods: 
+14:52:51.705 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:52:51.706 [pending-match] setApiName cur=mtop.taobao.idle.point.pointbank.shoppingmall pending=(null)
+14:52:51.707 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+14:52:51.710 [mtop-req] version = 2.0
+14:52:51.711 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+14:52:51.748 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:52:51.751 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:52:51.755 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:52:51.756 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=225 head=4d 74 6f 70 52 65 73 70)
+14:52:51.757 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall
+14:52:51.758 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall elapsed=43ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true} resp=MtopResponse[ api=mtop.taobao.idle.point.pointbank.shoppingmall,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=...(len=225)
+14:52:51.761 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:53:00.899 [report-server] responded 21 chars
+14:53:00.906 [report-server] conn accepted
+14:53:00.908 [report-server] req=SHOP_COUNTS
+14:53:00.915 [report-server] responded 79 chars
+14:53:04.852 [tasks] timeout: 币余额
+14:53:05.163 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:53:05.165 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:53:05.166 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:53:05.170 [mtop-req] version = 1.0
+14:53:05.171 [mtop-req] data = {"version":4}
+14:53:05.213 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:53:05.217 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:53:05.221 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:53:05.223 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:53:05.224 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:53:05.225 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30408ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:53:05.229 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:53:06.821 [exch] 兑好礼列表 attempt1 timeout, retry
+14:53:07.085 [direct] setDomain not found; domain-ish methods: 
+14:53:07.090 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:53:07.091 [pending-match] setApiName cur=mtop.taobao.idle.point.pointbank.shoppingmall pending=(null)
+14:53:07.092 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+14:53:07.096 [mtop-req] version = 2.0
+14:53:07.098 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+14:53:07.138 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:53:07.141 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:53:07.147 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:53:07.149 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=225 head=4d 74 6f 70 52 65 73 70)
+14:53:07.150 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall
+14:53:07.151 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall elapsed=48ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true} resp=MtopResponse[ api=mtop.taobao.idle.point.pointbank.shoppingmall,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=...(len=225)
+14:53:07.156 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:53:22.214 [exch] 兑好礼列表 attempt2 timeout, retry
+14:53:22.218 [exch] timeout: 兑好礼列表
+14:53:35.218 [tasks] timeout: 币余额
+14:53:35.528 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:53:35.530 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:53:35.531 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:53:35.535 [mtop-req] version = 1.0
+14:53:35.536 [mtop-req] data = {"version":4}
+14:53:35.579 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:53:35.582 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:53:35.587 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:53:35.589 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:53:35.590 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:53:35.591 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30414ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:53:35.595 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:53:45.854 [report-server] conn accepted
+14:53:45.856 [report-server] req=EXCHANGE_LIST medal
+14:53:45.866 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:53:45.867 [pending-match] setApiName cur=mtop.taobao.idle.medal.goods.list pending=(null)
+14:53:45.868 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+14:53:45.871 [mtop-req] version = 1.0
+14:53:45.873 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+14:53:45.906 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:53:45.908 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:53:45.912 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:53:45.914 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+14:53:45.915 [task-resp] captured mtop.taobao.idle.medal.goods.list
+14:53:45.916 [pair] MATCHED api=mtop.taobao.idle.medal.goods.list elapsed=38ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false} resp=MtopResponse[ api=mtop.taobao.idle.medal.goods.list,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=nu...(len=213)
+14:53:45.919 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:54:00.903 [report-server] responded 21 chars
+14:54:00.912 [report-server] conn accepted
+14:54:00.915 [report-server] req=SHOP_COUNTS
+14:54:00.924 [report-server] responded 79 chars
+14:54:05.595 [tasks] timeout: 币余额
+14:54:05.908 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:54:05.910 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:54:05.912 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:54:05.916 [mtop-req] version = 1.0
+14:54:05.917 [mtop-req] data = {"version":4}
+14:54:05.954 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:54:05.957 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:54:05.962 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:54:05.964 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:54:05.965 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:54:05.966 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30424ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:54:05.970 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:54:35.965 [tasks] timeout: 币余额
+14:54:36.278 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:54:36.279 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:54:36.280 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:54:36.284 [mtop-req] version = 1.0
+14:54:36.285 [mtop-req] data = {"version":4}
+14:54:36.314 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:54:36.317 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:54:36.321 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:54:36.323 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:54:36.323 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:54:36.324 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30400ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:54:36.329 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:54:45.893 [report-server] conn accepted
+14:54:45.896 [report-server] req=EXCHANGE_LIST medal
+14:54:45.905 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:54:45.907 [pending-match] setApiName cur=mtop.taobao.idle.medal.goods.list pending=(null)
+14:54:45.909 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+14:54:45.912 [mtop-req] version = 1.0
+14:54:45.916 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+14:54:45.964 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:54:45.967 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:54:45.971 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:54:45.973 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+14:54:45.974 [task-resp] captured mtop.taobao.idle.medal.goods.list
+14:54:45.975 [pair] MATCHED api=mtop.taobao.idle.medal.goods.list elapsed=54ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false} resp=MtopResponse[ api=mtop.taobao.idle.medal.goods.list,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=nu...(len=213)
+14:54:45.978 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:55:00.936 [report-server] responded 21 chars
+14:55:00.953 [report-server] conn accepted
+14:55:00.956 [report-server] req=SHOP_COUNTS
+14:55:00.967 [report-server] responded 79 chars
+14:55:06.333 [tasks] timeout: 币余额
+14:55:06.641 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:55:06.642 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:55:06.643 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:55:06.646 [mtop-req] version = 1.0
+14:55:06.647 [mtop-req] data = {"version":4}
+14:55:06.692 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:55:06.695 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:55:06.699 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:55:06.701 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:55:06.702 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:55:06.703 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30413ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:55:06.707 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:55:30.085 [direct] sent: mtop.taobao.idle.task.queryolivertasklist v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:55:30.086 [pending-match] setApiName cur=mtop.taobao.idle.task.queryolivertasklist pending=(null)
+14:55:30.087 [mtop-req] api = mtop.taobao.idle.task.queryolivertasklist
+14:55:30.090 [mtop-req] version = 2.0
+14:55:30.091 [mtop-req] data = {"sceneId":496}
+14:55:30.128 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:55:30.131 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.task.queryolivertasklist
+14:55:30.135 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:55:30.137 [task-resp] discard non-json body for mtop.taobao.idle.task.queryolivertasklist (len=221 head=4d 74 6f 70 52 65 73 70)
+14:55:30.138 [task-resp] captured mtop.taobao.idle.task.queryolivertasklist
+14:55:30.140 [pair] MATCHED api=mtop.taobao.idle.task.queryolivertasklist elapsed=44ms req={"sceneId":496} resp=MtopResponse[ api=mtop.taobao.idle.task.queryolivertasklist,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null...(len=221)
+14:55:30.144 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.task.queryolivertasklist
+14:55:36.694 [tasks] timeout: 币余额
+14:55:37.002 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:55:37.003 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:55:37.004 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:55:37.007 [mtop-req] version = 1.0
+14:55:37.009 [mtop-req] data = {"version":4}
+14:55:37.040 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:55:37.043 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:55:37.048 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:55:37.050 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:55:37.051 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:55:37.052 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30400ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:55:37.056 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:55:45.939 [report-server] conn accepted
+14:55:45.942 [report-server] req=EXCHANGE_LIST medal
+14:55:45.950 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:55:45.952 [pending-match] setApiName cur=mtop.taobao.idle.medal.goods.list pending=(null)
+14:55:45.953 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+14:55:45.957 [mtop-req] version = 1.0
+14:55:45.960 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+14:55:45.990 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:55:45.993 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:55:45.998 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:55:46.000 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+14:55:46.001 [task-resp] captured mtop.taobao.idle.medal.goods.list
+14:55:46.003 [pair] MATCHED api=mtop.taobao.idle.medal.goods.list elapsed=38ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false} resp=MtopResponse[ api=mtop.taobao.idle.medal.goods.list,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=nu...(len=213)
+14:55:46.006 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:56:00.135 [tasks] timeout: 探测
+14:56:00.137 [probe] fail, retry in 3min
+14:56:00.982 [report-server] responded 21 chars
+14:56:00.991 [report-server] conn accepted
+14:56:00.993 [report-server] req=SHOP_COUNTS
+14:56:01.000 [report-server] responded 79 chars
+14:56:07.050 [tasks] timeout: 币余额
+14:56:07.364 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:56:07.365 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:56:07.367 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:56:07.370 [mtop-req] version = 1.0
+14:56:07.372 [mtop-req] data = {"version":4}
+14:56:07.422 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:56:07.425 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:56:07.430 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:56:07.433 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:56:07.433 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:56:07.434 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30421ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:56:07.438 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:56:37.420 [tasks] timeout: 币余额
+14:56:37.728 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:56:37.730 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:56:37.731 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:56:37.735 [mtop-req] version = 1.0
+14:56:37.737 [mtop-req] data = {"version":4}
+14:56:37.779 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:56:37.781 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:56:37.786 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:56:37.789 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:56:37.791 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:56:37.792 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30414ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:56:37.795 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:56:45.987 [report-server] conn accepted
+14:56:45.989 [report-server] req=EXCHANGE_LIST medal
+14:56:45.997 [direct] sent: mtop.taobao.idle.medal.goods.list v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:56:45.998 [pending-match] setApiName cur=mtop.taobao.idle.medal.goods.list pending=(null)
+14:56:46.000 [mtop-req] api = mtop.taobao.idle.medal.goods.list
+14:56:46.006 [mtop-req] version = 1.0
+14:56:46.009 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false}
+14:56:46.047 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:56:46.050 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:56:46.054 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:56:46.058 [task-resp] discard non-json body for mtop.taobao.idle.medal.goods.list (len=213 head=4d 74 6f 70 52 65 73 70)
+14:56:46.059 [task-resp] captured mtop.taobao.idle.medal.goods.list
+14:56:46.060 [pair] MATCHED api=mtop.taobao.idle.medal.goods.list elapsed=45ms req={"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","asac":"2A24A15RJ6Q2Z171J4TFXC","originJson":false} resp=MtopResponse[ api=mtop.taobao.idle.medal.goods.list,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,data=nu...(len=213)
+14:56:46.063 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.medal.goods.list
+14:57:01.075 [report-server] responded 21 chars
+14:57:07.812 [tasks] timeout: 币余额
+14:57:08.230 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:57:08.237 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:57:08.241 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:57:08.290 [mtop-req] version = 1.0
+14:57:08.296 [mtop-req] data = {"version":4}
+14:57:08.522 [report-server] conn accepted
+14:57:08.527 [report-server] req=LIST_CACHE 商品列表
+14:57:08.533 [report-server] responded 2 chars
+14:57:08.545 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:57:08.573 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:57:08.706 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:57:08.712 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:57:08.763 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:57:08.766 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=31023ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:57:08.804 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:57:10.997 [hijack] pending set: __ENGINE_ON__ data=null (waiting next request)
+14:57:11.010 [direct] sent: __ENGINE_ON__ v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:57:11.012 [pending-match] setApiName cur=__ENGINE_ON__ pending=__ENGINE_ON__
+14:57:11.013 [direct] done, hijack cancelled
+14:57:11.014 [hijack] request replaced -> api=__ENGINE_ON__ v=1.0 data={}
+14:57:11.018 [mtop-req] api = __ENGINE_ON__
+14:57:11.028 [mtop-req] version = 1.0
+14:57:11.040 [mtop-req] data = {}
+14:57:11.158 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:57:16.880 [report-server] conn accepted
+14:57:16.883 [report-server] req=LIST_CACHE 商品列表
+14:57:16.890 [report-server] responded 2 chars
+14:57:17.548 [hijack] pending set: __ENGINE_ON__ data=null (waiting next request)
+14:57:17.574 [pending-match] setApiName cur=__ENGINE_ON__ pending=__ENGINE_ON__
+14:57:17.581 [hijack] request replaced -> api=__ENGINE_ON__ v=1.0 data={}
+14:57:17.583 [direct] sent: __ENGINE_ON__ v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:57:17.586 [direct] done, hijack cancelled
+14:57:17.589 [mtop-req] api = __ENGINE_ON__
+14:57:17.593 [mtop-req] version = 1.0
+14:57:17.595 [mtop-req] data = {}
+14:57:38.355 [tasks] timeout: 币余额
+14:57:38.776 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:57:38.783 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:57:38.797 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:57:38.822 [mtop-req] version = 1.0
+14:57:38.829 [mtop-req] data = {"version":4}
+14:57:39.102 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:57:39.167 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:57:39.260 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:57:39.338 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:57:39.352 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:57:39.354 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:57:39.369 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=31042ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:57:39.378 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:57:42.438 [exch] rush/onecent send api=shoppingmall data={"pointProductCode":"XIANYU_BEAN","pageNumber":1,"pageSize":23,"withInventoryDetail":true,"asac":"2A24A15RJ6Q2Z171J4TFXC"}
+14:57:42.711 [direct] setDomain not found; domain-ish methods: 
+14:57:42.725 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:57:42.733 [pending-match] setApiName cur=mtop.taobao.idle.point.pointbank.shoppingmall pending=(null)
+14:57:42.741 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+14:57:42.761 [mtop-req] version = 2.0
+14:57:42.777 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+14:57:43.025 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:57:43.058 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:57:43.125 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:57:43.143 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall
+14:57:43.148 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall elapsed=341ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true} resp=MtopResponse[ api=mtop.taobao.idle.point.pointbank.shoppingmall,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=...(len=225)
+14:57:43.162 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=225 head=4d 74 6f 70 52 65 73 70)
+14:57:43.177 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:57:57.940 [exch] 兑好礼列表 attempt0 timeout, retry
+14:57:58.213 [direct] setDomain not found; domain-ish methods: 
+14:57:58.231 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:57:58.249 [pending-match] setApiName cur=mtop.taobao.idle.point.pointbank.shoppingmall pending=(null)
+14:57:58.257 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+14:57:58.285 [mtop-req] version = 2.0
+14:57:58.300 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+14:57:58.529 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:57:58.538 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:57:58.589 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:57:58.610 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=225 head=4d 74 6f 70 52 65 73 70)
+14:57:58.622 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall
+14:57:58.635 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall elapsed=322ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true} resp=MtopResponse[ api=mtop.taobao.idle.point.pointbank.shoppingmall,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=...(len=225)
+14:57:58.641 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:58:08.884 [tasks] timeout: 币余额
+14:58:09.192 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:58:09.194 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:58:09.195 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:58:09.198 [mtop-req] version = 1.0
+14:58:09.200 [mtop-req] data = {"version":4}
+14:58:09.230 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:58:09.233 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:58:09.236 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:58:09.238 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:58:09.239 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:58:09.240 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30370ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:58:09.243 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:58:13.365 [exch] 兑好礼列表 attempt1 timeout, retry
+14:58:13.622 [direct] setDomain not found; domain-ish methods: 
+14:58:13.626 [direct] sent: mtop.taobao.idle.point.pointbank.shoppingmall v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:58:13.626 [pending-match] setApiName cur=mtop.taobao.idle.point.pointbank.shoppingmall pending=(null)
+14:58:13.627 [mtop-req] api = mtop.taobao.idle.point.pointbank.shoppingmall
+14:58:13.630 [mtop-req] version = 2.0
+14:58:13.631 [mtop-req] data = {"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true}
+14:58:13.667 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:58:13.684 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:58:13.689 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:58:13.722 [task-resp] captured mtop.taobao.idle.point.pointbank.shoppingmall
+14:58:13.724 [pair] MATCHED api=mtop.taobao.idle.point.pointbank.shoppingmall elapsed=88ms req={"asac":"2A24A15RJ6Q2Z171J4TFXC","pageNumber":1,"pageSize":23,"pointProductCode":"XIANYU_BEAN","withInventoryDetail":true} resp=MtopResponse[ api=mtop.taobao.idle.point.pointbank.shoppingmall,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=...(len=225)
+14:58:13.725 [task-resp] discard non-json body for mtop.taobao.idle.point.pointbank.shoppingmall (len=225 head=4d 74 6f 70 52 65 73 70)
+14:58:13.728 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.point.pointbank.shoppingmall
+14:58:28.733 [exch] 兑好礼列表 attempt2 timeout, retry
+14:58:28.735 [exch] timeout: 兑好礼列表
+14:58:39.247 [tasks] timeout: 币余额
+14:58:39.557 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:58:39.558 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:58:39.559 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:58:39.563 [mtop-req] version = 1.0
+14:58:39.564 [mtop-req] data = {"version":4}
+14:58:39.596 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:58:39.599 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:58:39.605 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:58:39.607 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:58:39.608 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30404ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:58:39.614 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:58:39.620 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:58:56.537 [report-server] conn accepted
+14:58:56.555 [report-server] req=LIST_CACHE 商品列表
+14:58:56.558 [report-server] responded 2 chars
+14:58:56.721 [hijack] pending set: __ENGINE_ON__ data=null (waiting next request)
+14:58:56.795 [direct] sent: __ENGINE_ON__ v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:58:56.805 [direct] done, hijack cancelled
+14:58:56.807 [pending-match] setApiName cur=__ENGINE_ON__ pending=(null)
+14:58:56.809 [mtop-req] api = __ENGINE_ON__
+14:58:56.827 [mtop-req] version = 1.0
+14:58:56.836 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","originJson":false}
+14:58:56.976 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:59:00.450 [direct] sent: mtop.taobao.idle.task.queryolivertasklist v2.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:59:00.453 [pending-match] setApiName cur=mtop.taobao.idle.task.queryolivertasklist pending=(null)
+14:59:00.465 [mtop-req] api = mtop.taobao.idle.task.queryolivertasklist
+14:59:00.472 [mtop-req] version = 2.0
+14:59:00.474 [mtop-req] data = {"sceneId":496}
+14:59:00.523 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.task.queryolivertasklist
+14:59:00.541 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:59:00.550 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.task.queryolivertasklist
+14:59:00.564 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:59:00.575 [task-resp] discard non-json body for mtop.taobao.idle.task.queryolivertasklist (len=221 head=4d 74 6f 70 52 65 73 70)
+14:59:00.585 [task-resp] captured mtop.taobao.idle.task.queryolivertasklist
+14:59:00.600 [pair] MATCHED api=mtop.taobao.idle.task.queryolivertasklist elapsed=106ms req={"sceneId":496} resp=MtopResponse[ api=mtop.taobao.idle.task.queryolivertasklist,v=2.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null...(len=221)
+14:59:00.609 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.task.queryolivertasklist
+14:59:09.692 [tasks] timeout: 币余额
+14:59:10.028 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:59:10.030 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:59:10.034 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:59:10.042 [mtop-req] version = 1.0
+14:59:10.045 [mtop-req] data = {"version":4}
+14:59:10.209 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:59:10.234 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:59:10.338 [resp-body] all fields: SHARP:String TAG:String allowParseJson:Boolean api:String bParsed:Boolean bytedata:null data:null dataJsonObject:null headerFields:null mappingCode:null mappingCodeSuffix:null mtopStat:MtopStatistics originJsonObject:null responseCode:Integer responseSource:ResponseSource ret:null retCode:String retMsg:String serialVersionUID:Long streamModeData:null supportStreamJson:Boolean v:String 
+14:59:10.357 [task-resp] discard non-json body for mtop.taobao.idle.treasure.hunt.map.init (len=219 head=4d 74 6f 70 52 65 73 70)
+14:59:10.374 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:59:10.388 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30815ms req={"version":4} resp=MtopResponse[ api=mtop.taobao.idle.treasure.hunt.map.init,v=1.0,retCode=ANDROID_SYS_NETWORK_ERROR,retMsg=网络错误,mappingCode=null,mappingCodeSuffix=null,ret=null,d...(len=219)
+14:59:10.440 [resp-keep] skip empty body, keep existing for mtop.taobao.idle.treasure.hunt.map.init
+14:59:30.652 [tasks] timeout: 探测
+14:59:30.662 [probe] fail, retry in 3min
+14:59:38.431 [pending-match] setApiName cur=mtop.taobao.idle.rule.config pending=(null)
+14:59:38.435 [pending-match] setApiName cur=mtop.taobao.idlecommerce.splash.ads pending=(null)
+14:59:38.436 [mtop-req] api = mtop.taobao.idle.rule.config
+14:59:38.439 [mtop-req] api = mtop.taobao.idlecommerce.splash.ads
+14:59:38.440 [pending-match] setApiName cur=mtop.taobao.idle.rule.config pending=(null)
+14:59:38.443 [mtop-req] api = mtop.taobao.idle.rule.config
+14:59:38.448 [mtop-req] version = 1.0
+14:59:38.451 [mtop-req] version = 2.0
+14:59:38.453 [mtop-req] data = {"apiName":"mtop.taobao.idle.rule.config","apiVersioin":"1.0","originJson":false}
+14:59:38.458 [pending-match] setApiName cur=mtop.taobao.idle.device.report pending=(null)
+14:59:38.459 [mtop-req] api = mtop.taobao.idle.device.report
+14:59:38.460 [mtop-req] data = {"apiName":"mtop.taobao.idlecommerce.splash.ads","apiVersioin":"2.0","originJson":false,"requestStr":"{\"ad\":{\"height\":2340,\"width\":1080},\"app\":{\"bundle\":\"com.taobao.idlefish\"},\"device\":{\"appstore_version\":\"\",\"hms_version\":\"\",\"ua\":\"Mozilla/5.0 (Linux; Android 17; Redmi K20 Pr...(len=544)
+14:59:38.461 [mtop-req] version = 2.0
+14:59:38.465 [mtop-req] version = 1.0
+14:59:38.470 [mtop-req] data = {"apiName":"mtop.taobao.idle.rule.config","apiVersioin":"2.0","originJson":false}
+14:59:38.475 [mtop-req] data = {"action":"hotStart","aliOaid":"6c95ab28b99a9167","apiName":"mtop.taobao.idle.device.report","apiVersioin":"1.0","brand":"Xiaomi","extendArgs":"{\"androidId\":\"481374f4974faa70\",\"showPrivacyDialog\":\"false\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 17; Redmi K20 Pro Build/CP2A.260605.016; wv)...(len=598)
+14:59:38.498 [pending-match] setApiName cur=mtop.taobao.idle.ut.log.config.get pending=(null)
+14:59:38.502 [mtop-req] api = mtop.taobao.idle.ut.log.config.get
+14:59:38.508 [mtop-req] version = 1.0
+14:59:38.513 [mtop-req] data = {"apiName":"mtop.taobao.idle.ut.log.config.get","apiVersioin":"1.0","originJson":false}
+14:59:38.930 [task-resp] captured mtop.taobao.idle.rule.config
+14:59:38.999 [pair] TIMEOUT api=mtop.taobao.idle.rule.config waited=962665ms
+14:59:39.017 [pair] TIMEOUT api=mtop.taobao.idle.rule.config waited=962655ms
+14:59:39.048 [pair] TIMEOUT api=mtop.taobao.idle.rule.config waited=934921ms
+14:59:39.094 [pair] TIMEOUT api=mtop.taobao.idle.rule.config waited=934921ms
+14:59:39.109 [pair] TIMEOUT api=mtop.taobao.idle.rule.config waited=658228ms
+14:59:39.110 [task-resp] captured mtop.taobao.idle.rule.config
+14:59:39.111 [pair] TIMEOUT api=mtop.taobao.idle.rule.config waited=658175ms
+14:59:39.119 [pair] MATCHED api=mtop.taobao.idle.rule.config elapsed=516ms req={"apiName":"mtop.taobao.idle.rule.config","apiVersioin":"2.0","originJson":false} resp={"api":"mtop.taobao.idle.rule.config","data":{"complexRuleConfig":{"actors":[],"version":"2"},"configs":[],"idleRuleInfo":[{"extra":{"iosThreshold":"1.2","shake...(len=1133)
+14:59:39.125 [pair] MATCHED api=mtop.taobao.idle.rule.config elapsed=629ms req={"apiName":"mtop.taobao.idle.rule.config","apiVersioin":"1.0","originJson":false} resp={"api":"mtop.taobao.idle.rule.config","data":{"filterMtopInfo":[{"apiName":"mtop.taobao.idle.item.wind.recommend.list","apiVersion":"1.0","resDataFilter":["trac...(len=2397)
+14:59:39.157 [pending-match] setApiName cur=mtop.idle.user.asset.medal.list pending=(null)
+14:59:39.164 [mtop-req] api = mtop.idle.user.asset.medal.list
+14:59:39.180 [task-resp] captured mtop.taobao.idlecommerce.splash.ads
+14:59:39.185 [pending-match] setApiName cur=mtop.taobao.idle.user.strategy.list pending=(null)
+14:59:39.189 [mtop-req] version = 1.0
+14:59:39.200 [pair] MATCHED api=mtop.taobao.idlecommerce.splash.ads elapsed=702ms req={"apiName":"mtop.taobao.idlecommerce.splash.ads","apiVersioin":"2.0","originJson":false,"requestStr":"{\"ad\":{\"height\":2340,\"width\":1080},\"app\":{\"bundle...(len=544) resp={"api":"mtop.taobao.idlecommerce.splash.ads","data":{"adMap":{},"config":{"skip":{"padding":null,"jp":null},"shake":{"intensityAndroid":"10.0","durationAndroid"...(len=614)
+14:59:39.204 [mtop-req] api = mtop.taobao.idle.user.strategy.list
+14:59:39.207 [mtop-req] data = {"medalsAsList":true,"self":true}
+14:59:39.211 [mtop-req] version = 1.0
+14:59:39.213 [mtop-req] data = {"pageId":"fisher","ruleName":"fisher_leave"}
+14:59:39.262 [pending-match] setApiName cur=mtop.taobao.idlecommerce.splash.async.ads pending=(null)
+14:59:39.263 [mtop-req] api = mtop.taobao.idlecommerce.splash.async.ads
+14:59:39.267 [mtop-req] version = 1.0
+14:59:39.270 [mtop-req] data = {"apiName":"mtop.taobao.idlecommerce.splash.async.ads","apiVersioin":"1.0","originJson":false,"requestStr":"{\"ad\":{\"height\":2340,\"width\":1080},\"app\":{\"bundle\":\"com.taobao.idlefish\"},\"device\":{\"appstore_version\":\"\",\"hms_version\":\"\",\"ua\":\"Mozilla/5.0 (Linux; Android 17; Redmi ...(len=550)
+14:59:39.271 [pending-match] setApiName cur=mtop.taobao.idle.mini.game.coin.delivery.query pending=(null)
+14:59:39.273 [mtop-req] api = mtop.taobao.idle.mini.game.coin.delivery.query
+14:59:39.275 [mtop-req] version = 1.0
+14:59:39.276 [pending-match] setApiName cur=mtop.idle.user.level.page.head pending=(null)
+14:59:39.279 [mtop-req] api = mtop.idle.user.level.page.head
+14:59:39.280 [mtop-req] data = {}
+14:59:39.283 [mtop-req] version = 1.0
+14:59:39.287 [mtop-req] data = {"ipId":"110","topNum":5}
+14:59:39.388 [task-resp] captured mtop.taobao.idle.user.strategy.list
+14:59:39.406 [pair] TIMEOUT api=mtop.taobao.idle.user.strategy.list waited=658102ms
+14:59:39.412 [task-resp] captured mtop.taobao.idlecommerce.splash.async.ads
+14:59:39.413 [pair] MATCHED api=mtop.taobao.idle.user.strategy.list elapsed=147ms req={"pageId":"fisher","ruleName":"fisher_leave"} resp={"api":"mtop.taobao.idle.user.strategy.list","data":{"serverTime":"2026-11-04 14:59:38","strategies":[{"appSourceId":"native","bizTypeId":21,"channelId":"77JRXR...(len=4276)
+14:59:39.414 [pair] MATCHED api=mtop.taobao.idlecommerce.splash.async.ads elapsed=141ms req={"apiName":"mtop.taobao.idlecommerce.splash.async.ads","apiVersioin":"1.0","originJson":false,"requestStr":"{\"ad\":{\"height\":2340,\"width\":1080},\"app\":{\"...(len=550) resp={"api":"mtop.taobao.idlecommerce.splash.async.ads","data":{"adMap":{},"requestId":"cc9819da-9aa3-43e6-90ad-13a7599bfcff","serverTime":"2026-11-04 14:59:38"},"re...(len=191)
+14:59:39.557 [task-resp] captured mtop.taobao.idle.mini.game.coin.delivery.query
+14:59:39.558 [pair] TIMEOUT api=mtop.taobao.idle.mini.game.coin.delivery.query waited=658224ms
+14:59:39.561 [pair] MATCHED api=mtop.taobao.idle.mini.game.coin.delivery.query elapsed=270ms req={} resp={"api":"mtop.taobao.idle.mini.game.coin.delivery.query","data":{"games":[{"appkey":"35334609","gameName":"消了还想消","icon":"https://img.alicdn.com/imgextra/i2/2221...(len=3162)
+14:59:40.217 [pending-match] setApiName cur=mtop.taobao.idle.oliver.show pending=(null)
+14:59:40.220 [mtop-req] api = mtop.taobao.idle.oliver.show
+14:59:40.223 [mtop-req] version = 2.0
+14:59:40.226 [mtop-req] data = {"activityId":"102178","extend":{},"needBenefits":true,"needDetails":false,"needHadWin":false,"showEmptyInventory":false,"withInventoryDetail":false}
+14:59:40.228 [tasks] timeout: 币余额
+14:59:40.232 [learn] template captured: mtop.taobao.idle.oliver.show v2.0 tags=[coin.rushlist] data={"activityId":"102178","extend":{},"needBenefits":true,"needDetails":false,"needHadWin":false,"showEmptyInventory":false,"withInventoryDetail":false}
+14:59:40.431 [task-resp] captured mtop.taobao.idle.oliver.show
+14:59:40.433 [pair] TIMEOUT api=mtop.taobao.idle.oliver.show waited=734770ms
+14:59:40.434 [pair] TIMEOUT api=mtop.taobao.idle.oliver.show waited=731757ms
+14:59:40.439 [pair] TIMEOUT api=mtop.taobao.idle.oliver.show waited=722571ms
+14:59:40.443 [pair] TIMEOUT api=mtop.taobao.idle.oliver.show waited=719483ms
+14:59:40.444 [pair] TIMEOUT api=mtop.taobao.idle.oliver.show waited=659119ms
+14:59:40.447 [pair] TIMEOUT api=mtop.taobao.idle.oliver.show waited=658674ms
+14:59:40.456 [pair] TIMEOUT api=mtop.taobao.idle.oliver.show waited=647007ms
+14:59:40.459 [pair] MATCHED api=mtop.taobao.idle.oliver.show elapsed=199ms req={"activityId":"102178","extend":{},"needBenefits":true,"needDetails":false,"needHadWin":false,"showEmptyInventory":false,"withInventoryDetail":false} resp={"api":"mtop.taobao.idle.oliver.show","data":{"activityDO":{"activityEndTime":"2027-11-30 13:59:01","activityExtend":{"bizScope":"","diffFlag":"0","reportRules"...(len=4738)
+14:59:40.546 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:59:40.549 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+14:59:40.550 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+14:59:40.552 [mtop-req] version = 1.0
+14:59:40.553 [mtop-req] data = {"version":4}
+14:59:40.707 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+14:59:40.709 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=30650ms req={"version":4} resp={"api":"mtop.taobao.idle.treasure.hunt.map.init","data":{"abResult":{"displayFishCircle":"false","displayTreasure":"false","newFishCircle":"false"},"buffTags":[...(len=8072)
+14:59:40.711 [coinlog] 2026.11.04 14:59:40 294052
+14:59:43.411 [hijack] pending set: __ENGINE_ON__ data=null (waiting next request)
+14:59:43.434 [direct] sent: __ENGINE_ON__ v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+14:59:43.435 [direct] done, hijack cancelled
+14:59:43.437 [pending-match] setApiName cur=__ENGINE_ON__ pending=(null)
+14:59:43.438 [mtop-req] api = __ENGINE_ON__
+14:59:43.442 [mtop-req] version = 1.0
+14:59:43.446 [mtop-req] data = {"apiName":"com.taobao.idlefish.protocol.net.api.ApiProtocol","originJson":false}
+14:59:43.678 [report-server] conn accepted
+14:59:43.683 [report-server] req=LIST_CACHE %E9%B1%BC%E5%A1%98%E7%A4%BC%E5%93%81%E5%BA%97
+14:59:43.687 [report-server] responded 2 chars
+15:00:10.674 [tasks] timeout: 币余额
+15:00:11.026 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:00:11.033 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+15:00:11.043 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:00:11.060 [mtop-req] version = 1.0
+15:00:11.065 [mtop-req] data = {"version":4}
+15:00:11.577 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+15:00:11.583 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=31027ms req={"version":4} resp={"api":"mtop.taobao.idle.treasure.hunt.map.init","data":{"abResult":{"displayFishCircle":"false","displayTreasure":"false","newFishCircle":"false"},"buffTags":[...(len=8072)
+15:00:41.202 [tasks] timeout: 币余额
+15:00:41.866 [direct] sent: mtop.taobao.idle.treasure.hunt.map.init v1.0 via com.taobao.android.remoteobject.easy.MtopLauncher
+15:00:41.868 [pending-match] setApiName cur=mtop.taobao.idle.treasure.hunt.map.init pending=(null)
+15:00:41.870 [mtop-req] api = mtop.taobao.idle.treasure.hunt.map.init
+15:00:41.873 [mtop-req] version = 1.0
+15:00:41.875 [mtop-req] data = {"version":4}
+15:00:42.196 [task-resp] captured mtop.taobao.idle.treasure.hunt.map.init
+15:00:42.209 [pair] MATCHED api=mtop.taobao.idle.treasure.hunt.map.init elapsed=31122ms req={"version":4} resp={"api":"mtop.taobao.idle.treasure.hunt.map.init","data":{"abResult":{"displayFishCircle":"false","displayTreasure":"false","newFishCircle":"false"},"buffTags":[...(len=8072)
