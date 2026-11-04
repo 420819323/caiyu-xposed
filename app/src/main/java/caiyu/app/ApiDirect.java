@@ -298,6 +298,179 @@ public final class ApiDirect {
         return sendViaMtopsdk(hostCl, api, version, jsonParams);
     }
 
+
+    /**
+     * v1.3.14 照抄 小黄鱼 v1.2.6 CoinTaskEngine.send()（8424-8478 行）的同步版本：
+     *   ① Class.forName(CLS_PROTO, true, host) 取宿主协议栈类, newInstance 后 apiNameAndVersion(api,version)
+     *   ② ★ getParam() 取【现有】paramMap -> putAll(我们的参数) -> paramMap(cur) 回写
+     *      （我方原先直接 paramMap(map)，会覆盖掉签名所需参数 -> 服务端不认）
+     *   ③ ★ tryAddHeader: 往请求上加自定义头(如 asac)
+     *   ④ ★ moduleForProtocol(PAPI) -> send(payload, new Cb(reply)) 回调取回响应
+     *   ⑤ System property 标记"本条是模块自己发的"(供抓包区分), 不在返回后清除
+     * 返回响应体 JSON 字符串; 超时/失败返回 null。
+     */
+    public static String sendViaXmcSync(final ClassLoader hostCl, final String api, final String version,
+                                         final String jsonParams, long timeoutMs) {
+        try {
+            if (hostCl == null) return null;
+            final String[] holder = new String[1];
+            final Object lock = new Object();
+            Context hctx = FishMtopHook.appCtx;
+            ClassLoader host = hostCl;
+            // ① 宿主协议栈
+            Class<?> protoCls = Class.forName("com.taobao.idlefish.protocol.net.api.ApiProtocol", true, host);
+            Object request = protoCls.getDeclaredConstructor().newInstance();
+            Object payload = null;
+            try {
+                java.lang.reflect.Method withApi = findMethod(protoCls, "apiNameAndVersion", 2);
+                Object built = withApi.invoke(request, api, version);
+                if (built != null) payload = built;
+            } catch (Throwable ignored) {
+            }
+            if (payload == null) payload = request;
+            // ② 参数: getParam 取现有 Map -> putAll -> paramMap 回写
+            Map<String, Object> params = toMap(jsonParams);
+            if (!params.isEmpty()) {
+                Object cur = null;
+                try {
+                    cur = findMethod(payload.getClass(), "getParam", 0).invoke(payload);
+                } catch (Throwable ignored) {
+                }
+                if (cur instanceof Map) {
+                    try {
+                        @SuppressWarnings("unchecked")
+                        Map<Object, Object> mm = (Map<Object, Object>) cur;
+                        mm.putAll(params);
+                    } catch (Throwable ignored) {
+                        cur = null;
+                    }
+                }
+                if (cur == null) {
+                    cur = new HashMap<String, Object>(params);
+                }
+                try {
+                    Object applied = findMethod(payload.getClass(), "paramMap", 1).invoke(payload, cur);
+                    if (applied != null) payload = applied;
+                } catch (Throwable ignored) {
+                }
+            }
+            // ③ 自定义请求头(asac): 有就加
+            try {
+                // IDLE_ASAC_USED: 用闲鱼 asac(与 RhLocationContext/RhExchange 同源)
+                String asac = IDLE_ASAC;
+                if (asac != null && asac.length() > 4) {
+                    tryAddHeader(payload, "asac", asac);
+                }
+            } catch (Throwable ignored) {
+            }
+            // ④ 发送(带回调)
+            Class<?> center = Class.forName("com.taobao.idlefish.xmc.XModuleCenter", true, host);
+            Class<?> papi = Class.forName("com.taobao.idlefish.protocol.net.PApiContext", true, host);
+            java.lang.reflect.Method forProtocol = center.getDeclaredMethod("moduleForProtocol", Class.class);
+            Object module = forProtocol.invoke(null, papi);
+            if (module == null) {
+                log("[xmc-sync] moduleForProtocol -> null");
+                return null;
+            }
+            java.lang.reflect.Method sendM = findMethod(module.getClass(), "send", 2);
+            // ⑤ 自发标记(不返回即清, 交由 hook 侧按时间窗口判断)
+            try {
+                System.setProperty("caiyu.self.api", api);
+                System.setProperty("caiyu.self.at", String.valueOf(System.currentTimeMillis()));
+            } catch (Throwable ignored) {
+            }
+            final Object cb = java.lang.reflect.Proxy.newProxyInstance(
+                    host,
+                    new Class<?>[]{Class.forName("com.taobao.idlefish.protocol.net.ApiCallBack", true, host)},
+                    new java.lang.reflect.InvocationHandler() {
+                        @Override
+                        public Object invoke(Object proxy, java.lang.reflect.Method m, Object[] args) {
+                            try {
+                                if (args != null && args.length > 0 && args[0] != null) {
+                                    Object rsp = args[0];
+                                    String body = rspToJson(rsp);
+                                    if (body != null && body.length() > 4) {
+                                        synchronized (lock) {
+                                            holder[0] = body;
+                                            lock.notifyAll();
+                                        }
+                                    }
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                            return null;
+                        }
+                    });
+            sendM.invoke(module, payload, cb);
+            long deadline = System.currentTimeMillis() + (timeoutMs > 0 ? timeoutMs : 12000L);
+            synchronized (lock) {
+                while (holder[0] == null && System.currentTimeMillis() < deadline) {
+                    lock.wait(300);
+                }
+            }
+            return holder[0];
+        } catch (Throwable t) {
+            log("[xmc-sync] fail " + api + ": " + t);
+            return null;
+        }
+    }
+
+    /** 找方法(含父类), 小黄鱼同款 */
+    private static java.lang.reflect.Method findMethod(Class<?> cls, String name, int paramCount)
+            throws NoSuchMethodException {
+        for (Class<?> c = cls; c != null && c != Object.class; c = c.getSuperclass()) {
+            for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
+                if (m.getName().equals(name) && m.getParameterTypes().length == paramCount) {
+                    m.setAccessible(true);
+                    return m;
+                }
+            }
+        }
+        throw new NoSuchMethodException(cls.getName() + "." + name + "/" + paramCount);
+    }
+
+    /** 往请求上加自定义头(小黄鱼 tryAddHeader 同款) */
+    private static void tryAddHeader(Object target, String k, String v) {
+        String[] twoArg = {"addHeader", "addHeaders", "addExtHeaders", "addExtraHeaders",
+                "setHeader", "putHeader", "header"};
+        for (int i = 0; i < twoArg.length; i++) {
+            try {
+                java.lang.reflect.Method m = target.getClass().getMethod(twoArg[i],
+                        String.class, String.class);
+                m.invoke(target, k, v);
+                return;
+            } catch (Throwable ignored) {
+            }
+        }
+        String[] oneArg = {"setExtHeaders", "setHeaders", "setExtHeader", "extHeaders"};
+        for (int i = 0; i < oneArg.length; i++) {
+            try {
+                java.lang.reflect.Method m = target.getClass().getMethod(oneArg[i], Map.class);
+                HashMap<String, String> h = new HashMap<String, String>();
+                h.put(k, v);
+                m.invoke(target, h);
+                return;
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    /** 协议回包 -> JSON 字符串 */
+    private static String rspToJson(Object rsp) {
+        try {
+            if (rsp == null) return null;
+            for (java.lang.reflect.Method m : rsp.getClass().getMethods()) {
+                if ("getMtopRetResponse".equals(m.getName()) || "getResponse".equals(m.getName())) {
+                    Object inner = m.invoke(rsp);
+                    if (inner != null) return String.valueOf(inner);
+                }
+            }
+            return String.valueOf(rsp);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     /** 闲鱼自有协议栈（原逻辑） */
     private static String sendViaXmc(ClassLoader hostCl, String api, String version, String jsonParams) {
         String respPath = respFilePath(api);

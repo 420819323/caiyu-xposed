@@ -830,8 +830,18 @@ public final class RhExchange {
             }
             if (rs == null) return "会员签到接口未解析（学习器里也没有该接口的真实参数）";
             String data = RhProtoBook.replayData(rs.optString("data"), null);
-            org.json.JSONObject resp = callApi(rs.optString("api"), rs.optString("version", "1.0"),
-                    data, "会员签到", REQ_TIMEOUT_MS);
+            org.json.JSONObject resp = null;
+            // MEMBER_SIGN_XMC_SYNC: 照抄 小黄鱼 v1.2.6 的高层协议栈同步通道先试
+            try {
+                String xs = ApiDirect.sendViaXmcSync(FishMtopHook.appCtx.getClassLoader(),
+                        rs.optString("api"), rs.optString("version", "1.0"), data, 15000L);
+                if (xs != null && xs.length() > 8) resp = new org.json.JSONObject(xs);
+            } catch (Throwable ignored) {
+            }
+            if (resp == null) {
+                resp = callApi(rs.optString("api"), rs.optString("version", "1.0"),
+                        data, "会员签到", REQ_TIMEOUT_MS);
+            }
             String ret = firstRet(resp);
             appendReport("[会员签到] " + rs.optString("api") + " -> " + (ret == null ? "无响应" : ret));
             if (ret != null && ret.contains("SUCCESS")) {

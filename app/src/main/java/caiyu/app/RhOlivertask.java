@@ -646,9 +646,21 @@ public final class RhOlivertask {
                         }
                         // BORROW_TRIGGER: 该接口直调拿不到响应(宿主签名), 改借壳:
                         //   让宿主 App 自己的请求被改写成 cube.task.trigger(带真签名)
-                        // OLIVER_DIRECT_FIRST: 先直调(直调响应落在 rh_direct_<api>.json, 共享调用器可读)
-                        rj = FishTaskAuto.callApiShared("mtop.taobao.idle.cube.task.trigger",
-                                "1.0", d.toString(), "trigger");
+                        // OLIVER_USE_XMC_SYNC: 照抄 小黄鱼 v1.2.6 的高层协议栈同步通道
+                        //   (getParam->putAll->paramMap + asac 头 + send(payload, Cb) 回调取响应)
+                        String xs = null;
+                        try {
+                            xs = ApiDirect.sendViaXmcSync(ctx.getClassLoader(),
+                                    "mtop.taobao.idle.cube.task.trigger", "1.0", d.toString(), 15000L);
+                        } catch (Throwable ignored) {
+                        }
+                        if (xs != null && xs.length() > 8) {
+                            rj = parse(xs);
+                        } else {
+                            // OLIVER_DIRECT_FIRST: 回退 直调(响应落在 rh_direct_<api>.json)
+                            rj = FishTaskAuto.callApiShared("mtop.taobao.idle.cube.task.trigger",
+                                    "1.0", d.toString(), "trigger");
+                        }
                         if (rj == null || rj.length() < 8) {
                             // 直调无响应 -> 再借壳(让宿主带真签名发一次)
                             try {
